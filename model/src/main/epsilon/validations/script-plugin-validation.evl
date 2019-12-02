@@ -1,0 +1,5 @@
+import "script.evl";
+
+pre {
+  var scriptUtils = new Native("hu.blackbelt.judo.meta.script.runtime.ScriptUtils")(SCRIPT.resource.resourceSet, false);
+}
