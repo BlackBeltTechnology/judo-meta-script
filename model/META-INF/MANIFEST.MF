@@ -15,7 +15,8 @@ Require-Bundle: org.eclipse.core.runtime,
  org.eclipse.epsilon.evl.emf.validation,
  org.eclipse.ui.ide,
  org.eclipse.epsilon.common,
- hu.blackbelt.epsilon.runtime.execution
+ hu.blackbelt.epsilon.runtime.execution,
+ hu.blackbelt.judo.meta.expression.model
 Export-Package: hu.blackbelt.judo.meta.script,
  hu.blackbelt.judo.meta.script.impl,
  hu.blackbelt.judo.meta.script.runtime,
@@ -24,4 +25,5 @@ Export-Package: hu.blackbelt.judo.meta.script,
  hu.blackbelt.judo.meta.script.util.builder
 Bundle-ActivationPolicy: lazy
 Automatic-Module-Name: hu.blackbelt.judo.meta.script.model
-Import-Package: org.slf4j;version="1.7.2"
+Import-Package: hu.blackbelt.judo.meta.expression,
+ org.slf4j;version="1.7.2"

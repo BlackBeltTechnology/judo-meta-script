@@ -1,5 +1,36 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ecore:EPackage xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
     xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" name="script" nsURI="http://blackbelt.hu/judo/meta/script" nsPrefix="script">
-  <eClassifiers xsi:type="ecore:EClass" name="PlaceHolder"/>
+  <eClassifiers xsi:type="ecore:EClass" name="Script" abstract="true" interface="true">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="statements" upperBound="-1"
+        eType="#//Statement" containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="ModelAdapter"/>
+  <eClassifiers xsi:type="ecore:EClass" name="Statement" abstract="true"/>
+  <eClassifiers xsi:type="ecore:EClass" name="CreateStatement" eSuperTypes="#//Statement"/>
+  <eClassifiers xsi:type="ecore:EClass" name="ScriptExpression" eSuperTypes="../../hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//Expression"/>
+  <eClassifiers xsi:type="ecore:EClass" name="Declaration">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="variableName" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="ScriptReferenceExpression" eSuperTypes="#//ScriptExpression"/>
+  <eSubpackages name="operation" nsURI="http://blackbelt.hu/judo/meta/script/operation"
+      nsPrefix="operation">
+    <eClassifiers xsi:type="ecore:EClass" name="OperationCall" abstract="true" eSuperTypes="../../hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//ElementName">
+      <eOperations name="getOperation" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EJavaObject">
+        <eParameters name="modelAdapter" lowerBound="1" eType="#//ModelAdapter"/>
+      </eOperations>
+      <eOperations name="input" eType="ecore:EClass ../../hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//ReferenceExpression"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="BoundOperationCall" abstract="true"
+        eSuperTypes="#//operation/OperationCall">
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="operationName" lowerBound="1"
+          eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="UnboundOperationCall" eSuperTypes="#//operation/OperationCall"/>
+    <eClassifiers xsi:type="ecore:EClass" name="UnboundVoidOperationCall" eSuperTypes="#//operation/UnboundOperationCall"/>
+    <eClassifiers xsi:type="ecore:EClass" name="UnboundObjectOperationCall" eSuperTypes="#//operation/UnboundOperationCall"/>
+    <eClassifiers xsi:type="ecore:EClass" name="UnboundCollectionOperationCall" eSuperTypes="#//operation/UnboundOperationCall"/>
+    <eClassifiers xsi:type="ecore:EClass" name="BoundObjectOperationCall" eSuperTypes="#//operation/BoundOperationCall ../../hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//ObjectExpression"/>
+    <eClassifiers xsi:type="ecore:EClass" name="BoundCollectionOperationCall" eSuperTypes="#//operation/BoundOperationCall ../../hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//CollectionExpression"/>
+  </eSubpackages>
 </ecore:EPackage>

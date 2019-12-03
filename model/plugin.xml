@@ -54,4 +54,19 @@
             type="script"
             class="hu.blackbelt.judo.meta.script.util.ScriptResourceFactoryImpl"/>
    </extension>
+
+   <extension point="org.eclipse.emf.ecore.generated_package">
+      <!-- @generated script -->
+      <package
+            uri="http://blackbelt.hu/judo/meta/script/operation"
+            class="hu.blackbelt.judo.meta.script.operation.OperationPackage"
+            genModel="model/script.genmodel"/>
+   </extension>
+
+   <extension point="org.eclipse.emf.ecore.extension_parser">
+      <!-- @generated script -->
+      <parser
+            type="operation"
+            class="hu.blackbelt.judo.meta.script.operation.util.OperationResourceFactoryImpl"/>
+   </extension>
 </plugin>

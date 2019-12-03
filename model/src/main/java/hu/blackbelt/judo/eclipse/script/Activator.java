@@ -1,4 +1,4 @@
-package hu.blackbelt.judo.meta.eclipse.script;
+package hu.blackbelt.judo.eclipse.script;
 
 import org.eclipse.ui.plugin.AbstractUIPlugin;
 import org.osgi.framework.BundleContext;

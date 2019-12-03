@@ -3,12 +3,40 @@
     xmlns:genmodel="http://www.eclipse.org/emf/2002/GenModel" modelDirectory="/hu.blackbelt.judo.meta.script.model/src-gen" modelPluginID="hu.blackbelt.judo.meta.script.model"
     modelName="Script" rootExtendsClass="org.eclipse.emf.ecore.impl.MinimalEObjectImpl$Container"
     testsDirectory="" importerID="org.eclipse.emf.importer.ecore" featureDelegation="Dynamic"
-    complianceLevel="8.0" copyrightFields="false" operationReflection="true" importOrganizing="true"
-    oSGiCompatible="true">
+    complianceLevel="8.0" copyrightFields="false" usedGenPackages="../../hu.blackbelt.judo.meta.expression.model/model/expression.genmodel#//expression"
+    operationReflection="true" importOrganizing="true" oSGiCompatible="true">
   <foreignModel>script.ecore</foreignModel>
   <genPackages prefix="Script" basePackage="hu.blackbelt.judo.meta" resource="XMI"
       disposableProviderFactory="true" dataTypeConverters="true" extensibleProviderFactory="true"
-      childCreationExtenders="true" fileExtensions="script" ecorePackage="script.ecore#/">
-     <genClasses image="false" ecoreClass="script.ecore#//PlaceHolder"/>
+      childCreationExtenders="true" ecorePackage="script.ecore#/">
+    <genClasses ecoreClass="script.ecore#//Script">
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference script.ecore#//Script/statements"/>
+    </genClasses>
+    <genClasses ecoreClass="script.ecore#//ModelAdapter"/>
+    <genClasses image="false" ecoreClass="script.ecore#//Statement"/>
+    <genClasses ecoreClass="script.ecore#//CreateStatement"/>
+    <genClasses ecoreClass="script.ecore#//ScriptExpression"/>
+    <genClasses ecoreClass="script.ecore#//Declaration">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute script.ecore#//Declaration/variableName"/>
+    </genClasses>
+    <genClasses ecoreClass="script.ecore#//ScriptReferenceExpression"/>
+    <nestedGenPackages prefix="Operation" resource="XMI" disposableProviderFactory="true"
+        dataTypeConverters="true" ecorePackage="script.ecore#//operation">
+      <genClasses image="false" ecoreClass="script.ecore#//operation/OperationCall">
+        <genOperations ecoreOperation="script.ecore#//operation/OperationCall/getOperation">
+          <genParameters ecoreParameter="script.ecore#//operation/OperationCall/getOperation/modelAdapter"/>
+        </genOperations>
+        <genOperations ecoreOperation="script.ecore#//operation/OperationCall/input"/>
+      </genClasses>
+      <genClasses image="false" ecoreClass="script.ecore#//operation/BoundOperationCall">
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute script.ecore#//operation/BoundOperationCall/operationName"/>
+      </genClasses>
+      <genClasses ecoreClass="script.ecore#//operation/UnboundOperationCall"/>
+      <genClasses ecoreClass="script.ecore#//operation/UnboundVoidOperationCall"/>
+      <genClasses ecoreClass="script.ecore#//operation/UnboundObjectOperationCall"/>
+      <genClasses ecoreClass="script.ecore#//operation/UnboundCollectionOperationCall"/>
+      <genClasses ecoreClass="script.ecore#//operation/BoundObjectOperationCall"/>
+      <genClasses ecoreClass="script.ecore#//operation/BoundCollectionOperationCall"/>
+    </nestedGenPackages>
   </genPackages>
 </genmodel:GenModel>
