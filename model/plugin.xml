@@ -8,37 +8,6 @@
  $Id$
 -->
 <plugin>
-    <extension
-            point="org.eclipse.epsilon.evl.emf.validation">
-        <constraintsBinding
-                constraints="validations/script-plugin-validation.evl"
-                modelName="SCRIPT"
-                namespaceURI="http://blackbelt.hu/judo/meta/script">
-            <!-- All packages have to register
-            <additionalNamespaceURI
-                    namespaceURI="http://blackbelt.hu/judo/meta/script/subpackage">
-            </additionalNamespaceURI>
-            -->
-        </constraintsBinding>
-    </extension>
-    <extension
-            point="org.eclipse.ui.ide.markerResolution">
-        <markerResolutionGenerator
-                class="org.eclipse.epsilon.evl.emf.validation.EvlMarkerResolutionGenerator"
-                markerType="org.eclipse.emf.ecore.diagnostic">
-        </markerResolutionGenerator>
-        <markerResolutionGenerator
-                class="org.eclipse.epsilon.evl.emf.validation.EvlMarkerResolutionGenerator"
-                markerType="org.eclipse.emf.ecoretools.diagram.diagnostic">
-        </markerResolutionGenerator>
-    </extension>
-    <extension
-            point="org.eclipse.epsilon.common.dt.tool">
-        <tool
-                class="hu.blackbelt.judo.meta.script.runtime.ScriptUtils"
-                defaultName="scriptUtils"/>
-    </extension>
-
 
    <extension point="org.eclipse.emf.ecore.generated_package">
       <!-- @generated script -->
@@ -69,4 +38,5 @@
             type="operation"
             class="hu.blackbelt.judo.meta.script.operation.util.OperationResourceFactoryImpl"/>
    </extension>
+
 </plugin>

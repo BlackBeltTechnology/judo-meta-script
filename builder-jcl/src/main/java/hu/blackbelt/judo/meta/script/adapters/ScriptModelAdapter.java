@@ -1,0 +1,17 @@
+package hu.blackbelt.judo.meta.script.adapters;
+
+import hu.blackbelt.judo.meta.expression.adapters.ModelAdapter;
+
+import java.util.Optional;
+
+public interface ScriptModelAdapter<NE, P, PTE, E, C extends NE, RTE, S, M, U, OP> {
+
+    ModelAdapter<NE, P, PTE, E, C, RTE, S, M, U> getExpressionModelAdapter();
+
+    Optional<? extends OP> getOperation(NE clazz, String operationName);
+
+    Optional<? extends NE> getOperationReturnType(OP operation);
+
+    Optional<? extends NE> getOperationParameterType(OP operation);
+
+}

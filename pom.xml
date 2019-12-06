@@ -67,8 +67,8 @@
         <emf-genmodel-generator-version>1.0.0.20191105_182930_676cf43_develop</emf-genmodel-generator-version>
 		<judo-genmodel-generator-version>1.0.0.20191105_185759_897db9c_develop</judo-genmodel-generator-version>
 
-		<judo-meta-expression-version>1.0.0.20191129_081225_77a1eaa_develop</judo-meta-expression-version>
-		<judo-meta-jcl-version>1.0.0.20191127_093631_83c4f6d_develop</judo-meta-jcl-version>
+		<judo-meta-expression-version>1.0.0.20191206_122348_8109546_feature_JNG_746_Expression_builder_changes_for_script_builder</judo-meta-expression-version>
+		<judo-meta-jcl-version>1.0.0-SNAPSHOT</judo-meta-jcl-version>
 		
 		<!-- Xtend / Xcore -->
 		<emf-version>2.18.0</emf-version>
@@ -731,6 +731,7 @@
 			</activation>
 			<modules>
 				<module>targetdefinition</module>
+				<module>builder-jcl</module>
 				<module>model</module>
 				<module>model-test</module>
 				<module>osgi</module>
