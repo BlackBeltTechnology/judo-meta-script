@@ -2,6 +2,11 @@
 <ecore:EPackage xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
     xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" name="script" nsURI="http://blackbelt.hu/judo/meta/script" nsPrefix="script">
   <eClassifiers xsi:type="ecore:EClass" name="Script">
+    <eOperations name="toString" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
+        <details key="body" value="StringBuilder sb = new StringBuilder();&#xA;for (ScriptStatement scriptStatement : getStatements()) {&#xA;&#x9;sb.append(scriptStatement.toString());&#xA;&#x9;sb.append(&quot;\n&quot;);&#xA;}&#xA;return sb.toString();"/>
+      </eAnnotations>
+    </eOperations>
     <eStructuralFeatures xsi:type="ecore:EReference" name="statements" upperBound="-1"
         eType="#//ScriptStatement" containment="true"/>
   </eClassifiers>
@@ -13,6 +18,11 @@
         containment="true"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="ScriptDeclaration" eSuperTypes="#//ScriptStatement">
+    <eOperations name="toString" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
+        <details key="body" value="&#x9;&#x9;String type;&#xA;&#x9;&#x9;if (getVariable() instanceof hu.blackbelt.judo.meta.expression.variable.IntegerVariable) {&#xA;&#x9;&#x9;&#x9;type = &quot;Integer&quot;;&#xA;&#x9;&#x9;} else {&#xA;&#x9;&#x9;&#x9;type = &quot;???&quot;;&#xA;&#x9;&#x9;}&#xA;&#x9;&#x9;return String.format(&quot;var %s %s&quot;, type, getVariable().getName()); &#xA;"/>
+      </eAnnotations>
+    </eOperations>
     <eStructuralFeatures xsi:type="ecore:EReference" name="variable" eType="ecore:EClass platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//variable/Variable"
         containment="true"/>
   </eClassifiers>
@@ -22,13 +32,17 @@
         eType="#//ScriptReferenceExpression"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="value" lowerBound="1" eType="#//ScriptExpression"/>
   </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="CallStatement" eSuperTypes="#//ScriptStatement">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="call" lowerBound="1" eType="#//operation/OperationCall"
+        containment="true"/>
+  </eClassifiers>
   <eSubpackages name="operation" nsURI="http://blackbelt.hu/judo/meta/script/operation"
       nsPrefix="operation">
     <eClassifiers xsi:type="ecore:EClass" name="OperationCall" abstract="true" eSuperTypes="platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//ElementName">
       <eOperations name="getOperation" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EJavaObject">
         <eParameters name="modelAdapter" lowerBound="1" eType="#//ModelAdapter"/>
       </eOperations>
-      <eOperations name="input" eType="ecore:EClass platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//ReferenceExpression"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="input" eType="ecore:EClass platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//ReferenceExpression"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="BoundOperationCall" abstract="true"
         eSuperTypes="#//operation/OperationCall">

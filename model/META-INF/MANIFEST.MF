@@ -21,6 +21,9 @@ Export-Package: hu.blackbelt.judo.meta.script,
  hu.blackbelt.judo.meta.script.impl,
  hu.blackbelt.judo.meta.script.runtime,
  hu.blackbelt.judo.meta.script.support,
+ hu.blackbelt.judo.meta.script.operation,
+ hu.blackbelt.judo.meta.script.operation.util,
+ hu.blackbelt.judo.meta.script.operation.util.builder,
  hu.blackbelt.judo.meta.script.util,
  hu.blackbelt.judo.meta.script.util.builder
 Bundle-ActivationPolicy: lazy
