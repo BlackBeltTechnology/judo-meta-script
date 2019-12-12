@@ -5,30 +5,29 @@ import hu.blackbelt.judo.meta.expression.adapters.asm.AsmModelAdapter;
 import hu.blackbelt.judo.meta.expression.builder.jql.JqlExpressionBuilder;
 import hu.blackbelt.judo.meta.expression.support.ExpressionModelResourceSupport;
 import hu.blackbelt.judo.meta.expression.variable.IntegerVariable;
+import hu.blackbelt.judo.meta.expression.variable.TypedObjectVariable;
+import hu.blackbelt.judo.meta.jcl.jcldsl.CreateStatement;
 import hu.blackbelt.judo.meta.jcl.jcldsl.JclAction;
 import hu.blackbelt.judo.meta.jcl.runtime.JclParser;
 import hu.blackbelt.judo.meta.measure.Measure;
 import hu.blackbelt.judo.meta.measure.Unit;
 import hu.blackbelt.judo.meta.measure.support.MeasureModelResourceSupport;
-import hu.blackbelt.judo.meta.script.CallStatement;
-import hu.blackbelt.judo.meta.script.Script;
-import hu.blackbelt.judo.meta.script.ScriptDeclaration;
+import hu.blackbelt.judo.meta.script.*;
 import hu.blackbelt.judo.meta.script.adapters.AsmScriptModelAdapter;
 import hu.blackbelt.judo.meta.script.builder.jcl.JclScriptBuildException;
 import hu.blackbelt.judo.meta.script.builder.jcl.JclScriptBuilder;
 import hu.blackbelt.judo.meta.script.operation.OperationCall;
 import hu.blackbelt.judo.meta.script.operation.UnboundCollectionOperationCall;
 import hu.blackbelt.judo.meta.script.operation.UnboundObjectOperationCall;
-import hu.blackbelt.judo.meta.script.runtime.ScriptModel;
 import org.eclipse.emf.common.util.URI;
 import org.eclipse.emf.ecore.*;
 import org.eclipse.emf.ecore.resource.Resource;
 import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.io.File;
 
-import static org.eclipse.emf.ecore.util.builder.EcoreBuilders.newEPackageBuilder;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.*;
 
@@ -41,6 +40,11 @@ public class AsmJclBuilderTest {
     private JqlExpressionBuilder<EClassifier, EDataType, EAttribute, EEnum, EClass, EReference, EClassifier, Measure, Unit> expressionBuilder;
     private JclScriptBuilder scriptBuilder;
     private JclParser jclParser;
+
+    @BeforeEach
+    public void setup() {
+        initResources(null);
+    }
 
     private void initResources(EObject model) {
         try {
@@ -77,30 +81,75 @@ public class AsmJclBuilderTest {
 
     @Test
     void declaration() {
-        initResources(null);
         Assertions.assertThrows(JclScriptBuildException.class, () -> createScript("var b"));
 
-        ScriptDeclaration declaration = (ScriptDeclaration) createScript("var Integer a").getStatements().get(0);
+        ScriptDeclaration declaration = (ScriptDeclaration) createScript("var demo::types::Integer a").getStatements().get(0);
         assertThat(declaration.getVariable().getName(), is("a"));
         assertThat(declaration.getVariable(), instanceOf(IntegerVariable.class));
+
+        ScriptDeclaration toDeclaration = (ScriptDeclaration) createScript("var demo::service::OrderInfo oi").getStatements().get(0);
+        System.out.println(toDeclaration);
     }
 
     @Test
     void assignment() {
-        initResources(null);
-        String scriptBody = "var Integer a := 1";
+        String scriptBody = "var demo::types::Integer a := 1";
         Script script = createScript(scriptBody);
+        System.out.println(script);
+    }
+
+    @Test
+    void assignmentMulti() {
+        String scriptBody = "var demo::service::OrderInfo[] allOrders := demo::service::getAllOrders()";
+        Script script = createScript(scriptBody);
+        assertThat(script.getStatements().size(), is(2));
+        System.out.println(script);
     }
 
     @Test
     void unboundOperation() {
-        initResources(null);
         CallStatement unboundCollectionCallStatement = (CallStatement) createScript("demo::service::getAllOrders()").getStatements().get(0);
         OperationCall unboundCollectionCall = (UnboundCollectionOperationCall) unboundCollectionCallStatement.getCall();
+        System.out.println(unboundCollectionCall);
 
         CallStatement unboundObjectCallStatement = (CallStatement) createScript("demo::service::createOrder()").getStatements().get(0);
         OperationCall unboundObjectCall = (UnboundObjectOperationCall) unboundObjectCallStatement.getCall();
+        System.out.println(unboundObjectCall);
+    }
 
+    @Test
+    void createOperation() {
+        Script script = createScript("var demo::service::OrderInfo oi := new demo::service::OrderInfo()");
+        ScriptDeclaration declaration = (ScriptDeclaration) script.getStatements().get(0);
+        AssignStatement assignStatement = (AssignStatement) script.getStatements().get(1);
+        NewStatement newStatement = (NewStatement) assignStatement.getValue();
+        assertThat(newStatement.getName(), is("OrderInfo"));
+        assertThat(((TypedObjectVariable) declaration.getVariable()).getTypeName().getName(), is("OrderInfo"));
+        System.out.println(script);
+    }
+
+    @Test
+    void initScenario() {
+        StringBuilder scriptBody = new StringBuilder();
+        scriptBody.append("var demo::service::CategoryInfo category := new demo::service::CategoryInfo(categoryName := 'Laptop')\n");
+        scriptBody.append("var demo::service::ProductInfo product := new demo::service::ProductInfo(" +
+                "productName := 'Dell Vostro'," +
+                "unitPrice := 10000" +
+                ")\n");
+        scriptBody.append("var demo::service::ProductInfo product2 := new demo::service::ProductInfo(" +
+                "productName := 'Lenovo Yoga'," +
+                "unitPrice := 20000" +
+                ")\n");
+        scriptBody.append("product.category := category\n");
+        scriptBody.append("product2.category := category\n");
+        scriptBody.append("var demo::service::OrderItem orderItem := new demo::service::OrderItem(" +
+                "unitPrice := 1000," +
+                "quantity := 2," +
+                "discount := 0.8" +
+                ")\n");
+        scriptBody.append("orderItem.product := product\n");
+        Script script = createScript(scriptBody.toString());
+        System.out.println(script);
     }
 
 }

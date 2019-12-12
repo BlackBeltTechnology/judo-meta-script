@@ -61,8 +61,8 @@
       </location>
 
 	  <location includeAllPlatforms="false" includeConfigurePhase="true" includeMode="planner" includeSource="true" type="InstallableUnit">
-		  <repository location="https://nexus.judo.technology/repository/p2/judo-meta-expression/1.0.0.20191206_122348_8109546_feature_JNG_746_Expression_builder_changes_for_script_builder"/>
-		  <unit id="hu.blackbelt.judo.meta.expression.feature.feature.group" version="1.0.0.20191206_122348_8109546_feature_JNG_746_Expression_builder_changes_for_script_builder"/>
+		  <repository location="https://nexus.judo.technology/repository/p2/judo-meta-expression/1.0.0.20191211_133651_6f8c9ff_feature_JNG_746_Expression_builder_changes_for_script_builder"/>
+		  <unit id="hu.blackbelt.judo.meta.expression.feature.feature.group" version="1.0.0.20191211_133651_6f8c9ff_feature_JNG_746_Expression_builder_changes_for_script_builder"/>
 	  </location>
  	  <location path="/home/bertalan/judo/judo-ng/models/judo-meta-jcl/site/target/repository" type="Directory"/>
 

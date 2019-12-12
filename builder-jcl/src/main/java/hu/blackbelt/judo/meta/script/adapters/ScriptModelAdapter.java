@@ -5,7 +5,7 @@ import hu.blackbelt.judo.meta.expression.adapters.ModelAdapter;
 
 import java.util.Optional;
 
-public interface ScriptModelAdapter<NE, P, PTE, E, C extends NE, RTE, S, M, U, OP> {
+public interface ScriptModelAdapter<NE, P extends NE, PTE, E extends P, C extends NE, RTE, S, M, U, OP> {
 
     ModelAdapter<NE, P, PTE, E, C, RTE, S, M, U> getExpressionModelAdapter();
 
