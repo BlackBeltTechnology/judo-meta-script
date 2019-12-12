@@ -6,20 +6,20 @@ import hu.blackbelt.judo.meta.expression.VariableReference;
 import hu.blackbelt.judo.meta.expression.builder.jql.JqlExpressionBuilder;
 import hu.blackbelt.judo.meta.expression.builder.jql.JqlExpressionBuildingContext;
 import hu.blackbelt.judo.meta.expression.util.builder.TypeNameBuilder;
-import hu.blackbelt.judo.meta.expression.variable.*;
+import hu.blackbelt.judo.meta.expression.variable.IntegerVariable;
+import hu.blackbelt.judo.meta.expression.variable.TypedCollectionVariable;
+import hu.blackbelt.judo.meta.expression.variable.TypedObjectVariable;
 import hu.blackbelt.judo.meta.jcl.jcldsl.*;
 import hu.blackbelt.judo.meta.jql.jqldsl.JqlExpression;
 import hu.blackbelt.judo.meta.jql.jqldsl.QualifiedName;
-import hu.blackbelt.judo.meta.measure.Measure;
-import hu.blackbelt.judo.meta.measure.Unit;
-import hu.blackbelt.judo.meta.script.*;
-import hu.blackbelt.judo.meta.script.adapters.AsmScriptModelAdapter;
+import hu.blackbelt.judo.meta.script.Assignable;
+import hu.blackbelt.judo.meta.script.NewStatementParameter;
+import hu.blackbelt.judo.meta.script.Script;
+import hu.blackbelt.judo.meta.script.ScriptStatement;
 import hu.blackbelt.judo.meta.script.adapters.ScriptModelAdapter;
 import hu.blackbelt.judo.meta.script.operation.OperationCall;
-import hu.blackbelt.judo.meta.script.operation.UnboundVoidOperationCall;
 import hu.blackbelt.judo.meta.script.util.builder.NewStatementBuilder;
-import lombok.extern.slf4j.Slf4j;
-import org.eclipse.emf.ecore.*;
+import org.eclipse.emf.ecore.EObject;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -33,7 +33,6 @@ import static hu.blackbelt.judo.meta.expression.variable.util.builder.VariableBu
 import static hu.blackbelt.judo.meta.script.operation.util.builder.OperationBuilders.*;
 import static hu.blackbelt.judo.meta.script.util.builder.ScriptBuilders.*;
 
-@Slf4j
 public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, RTE, S, M, U, OP> {
 
     private final ScriptModelAdapter<NE, P, PTE, E, C, RTE, S, M, U, OP> scriptModelAdapter;

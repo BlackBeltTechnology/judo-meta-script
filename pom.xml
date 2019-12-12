@@ -68,7 +68,7 @@
 		<judo-genmodel-generator-version>1.0.0.20191105_185759_897db9c_develop</judo-genmodel-generator-version>
 
 		<judo-meta-expression-version>1.0.0.20191211_133651_6f8c9ff_feature_JNG_746_Expression_builder_changes_for_script_builder</judo-meta-expression-version>
-		<judo-meta-jcl-version>1.0.0-SNAPSHOT</judo-meta-jcl-version>
+		<judo-meta-jcl-version>1.0.0.20191212_144037_d5134b0_feature_JNG_746_JCL_Java_code_generation</judo-meta-jcl-version>
 		
 		<!-- Xtend / Xcore -->
 		<emf-version>2.18.0</emf-version>
