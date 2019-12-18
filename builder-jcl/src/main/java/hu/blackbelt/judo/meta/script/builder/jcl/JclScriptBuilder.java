@@ -10,6 +10,7 @@ import hu.blackbelt.judo.meta.expression.variable.IntegerVariable;
 import hu.blackbelt.judo.meta.expression.variable.TypedCollectionVariable;
 import hu.blackbelt.judo.meta.expression.variable.TypedObjectVariable;
 import hu.blackbelt.judo.meta.jcl.jcldsl.*;
+import hu.blackbelt.judo.meta.jcl.runtime.JclParser;
 import hu.blackbelt.judo.meta.jql.jqldsl.JqlExpression;
 import hu.blackbelt.judo.meta.jql.jqldsl.QualifiedName;
 import hu.blackbelt.judo.meta.script.Assignable;
@@ -38,12 +39,18 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
     private final ScriptModelAdapter<NE, P, PTE, E, C, RTE, S, M, U, OP> scriptModelAdapter;
     private final JqlExpressionBuilder<NE, P, PTE, E, C, RTE, S, M, U> jqlExpressionBuilder;
 
+    private final JclParser jclParser = new JclParser();
+
     public JclScriptBuilder(JqlExpressionBuilder<NE, P, PTE, E, C, RTE, S, M, U> jqlExpressionBuilder, ScriptModelAdapter<NE, P, PTE, E, C, RTE, S, M, U, OP> scriptModelAdapter) {
         this.jqlExpressionBuilder = jqlExpressionBuilder;
         this.scriptModelAdapter = scriptModelAdapter;
     }
 
-    public Script createScript(JclAction jclAction) {
+    public Script createScript(String operationBody, String typeFqName, String operationName) {
+        return createScript(jclParser.parseString(operationBody), typeFqName, operationName);
+    }
+
+    public Script createScript(JclAction jclAction, String typeFqName, String operationName) {
         List<ScriptStatement> scriptStatements = new ArrayList<>();
         JqlExpressionBuildingContext context = new JqlExpressionBuildingContext();
         for (Statement statement : jclAction.getStatements()) {

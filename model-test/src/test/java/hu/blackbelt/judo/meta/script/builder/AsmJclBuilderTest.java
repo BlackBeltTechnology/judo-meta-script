@@ -39,7 +39,6 @@ public class AsmJclBuilderTest {
     private AsmModelAdapter modelAdapter;
     private JqlExpressionBuilder<EClassifier, EDataType, EAttribute, EEnum, EClass, EReference, EClassifier, Measure, Unit> expressionBuilder;
     private JclScriptBuilder scriptBuilder;
-    private JclParser jclParser;
 
     @BeforeEach
     public void setup() {
@@ -67,15 +66,13 @@ public class AsmJclBuilderTest {
             modelAdapter = new AsmModelAdapter(asmModelResourceSupport.getResourceSet(), measureModelResourceSupport.getResourceSet());
             expressionBuilder = new JqlExpressionBuilder<>(modelAdapter, expressionModelResourceSupport.getResource());
             scriptBuilder = new JclScriptBuilder(expressionBuilder, new AsmScriptModelAdapter(modelAdapter));
-            jclParser = new JclParser();
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
     }
 
     private Script createScript(String scriptBody) {
-        JclAction jclAction = jclParser.parseString(scriptBody);
-        Script script = scriptBuilder.createScript(jclAction);
+        Script script = scriptBuilder.createScript(scriptBody, null, null);
         return script;
     }
 

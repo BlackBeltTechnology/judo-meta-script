@@ -68,8 +68,8 @@
 	  </location>
 
       <location includeAllPlatforms="false" includeConfigurePhase="true" includeMode="planner" includeSource="true" type="InstallableUnit">
-        <repository location="https://nexus.judo.technology/repository/p2/judo-meta-jcl/1.0.0.20191212_144037_d5134b0_feature_JNG_746_JCL_Java_code_generation"/>
-        <unit id="hu.blackbelt.judo.meta.jcl.feature.feature.group" version="1.0.0.20191212_144037_d5134b0_feature_JNG_746_JCL_Java_code_generation"/>
+        <repository location="https://nexus.judo.technology/repository/p2/judo-meta-jcl/1.0.0.20191218_103104_9b65f03_feature_JNG_746_JCL_Java_code_generation"/>
+        <unit id="hu.blackbelt.judo.meta.jcl.feature.feature.group" version="1.0.0.20191218_103104_9b65f03_feature_JNG_746_JCL_Java_code_generation"/>
       </location>
 
 
