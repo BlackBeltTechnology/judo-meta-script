@@ -52,6 +52,10 @@ public class ScriptModelLoadITest {
                         .groupId("hu.blackbelt.judo.meta")
                         .artifactId("hu.blackbelt.judo.meta.script.osgi")
                         .versionAsInProject()),
+                mavenBundle(maven()
+                        .groupId("hu.blackbelt.judo.meta")
+                        .artifactId("hu.blackbelt.judo.meta.expression.osgi")
+                        .versionAsInProject()),
                 getProvisonModelBundle());
     }
 

@@ -78,6 +78,11 @@
     </build>
 
     <dependencies>
+    <dependency>
+    	<groupId>hu.blackbelt.judo.meta</groupId>
+    	<artifactId>hu.blackbelt.judo.meta.expression.model</artifactId>
+    	<version>${judo-meta-expression-version}</version>
+    </dependency>
         <dependency>
             <groupId>org.eclipse.ui</groupId>
             <artifactId>workbench</artifactId>
