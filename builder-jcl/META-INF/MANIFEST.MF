@@ -37,6 +37,9 @@ Import-Package: org.eclipse.emf.common.notify,
   hu.blackbelt.judo.meta.script.util.builder,
   hu.blackbelt.judo.meta.measure,
   hu.blackbelt.judo.meta.script,
+  hu.blackbelt.judo.meta.asm.runtime,
+  hu.blackbelt.judo.meta.asm.support,
+  hu.blackbelt.judo.meta.expression.support,
   org.slf4j;version="1.7.2"
 Export-Package: hu.blackbelt.judo.meta.script.builder.jcl
 Require-Bundle: org.eclipse.emf.ecore,
