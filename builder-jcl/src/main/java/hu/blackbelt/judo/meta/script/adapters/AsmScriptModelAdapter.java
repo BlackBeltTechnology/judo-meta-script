@@ -11,7 +11,7 @@ import java.util.Optional;
 
 import static hu.blackbelt.judo.meta.expression.util.builder.ExpressionBuilders.newTypeNameBuilder;
 
-public class AsmScriptModelAdapter implements ScriptModelAdapter<EClassifier, EDataType, EAttribute, EEnum, EClass, EReference, EClassifier, Measure, Unit, EOperation> {
+public class AsmScriptModelAdapter implements ScriptModelAdapter<EClassifier, EDataType, EAttribute, EEnum, EClass, EClass, EReference, EClassifier, Measure, Unit, EOperation> {
 
     private AsmModelAdapter asmModelAdapter;
 
@@ -20,7 +20,7 @@ public class AsmScriptModelAdapter implements ScriptModelAdapter<EClassifier, ED
     }
 
     @Override
-    public ModelAdapter<EClassifier, EDataType, EAttribute, EEnum, EClass, EReference, EClassifier, Measure, Unit> getExpressionModelAdapter() {
+    public ModelAdapter<EClassifier, EDataType, EAttribute, EEnum, EClass, EClass, EReference, EClassifier, Measure, Unit> getExpressionModelAdapter() {
         return asmModelAdapter;
     }
 

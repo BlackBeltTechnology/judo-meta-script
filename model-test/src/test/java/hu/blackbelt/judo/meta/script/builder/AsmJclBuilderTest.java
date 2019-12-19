@@ -6,9 +6,6 @@ import hu.blackbelt.judo.meta.expression.builder.jql.JqlExpressionBuilder;
 import hu.blackbelt.judo.meta.expression.support.ExpressionModelResourceSupport;
 import hu.blackbelt.judo.meta.expression.variable.IntegerVariable;
 import hu.blackbelt.judo.meta.expression.variable.TypedObjectVariable;
-import hu.blackbelt.judo.meta.jcl.jcldsl.CreateStatement;
-import hu.blackbelt.judo.meta.jcl.jcldsl.JclAction;
-import hu.blackbelt.judo.meta.jcl.runtime.JclParser;
 import hu.blackbelt.judo.meta.measure.Measure;
 import hu.blackbelt.judo.meta.measure.Unit;
 import hu.blackbelt.judo.meta.measure.support.MeasureModelResourceSupport;
@@ -29,7 +26,8 @@ import org.junit.jupiter.api.Test;
 import java.io.File;
 
 import static org.hamcrest.MatcherAssert.assertThat;
-import static org.hamcrest.Matchers.*;
+import static org.hamcrest.Matchers.instanceOf;
+import static org.hamcrest.Matchers.is;
 
 public class AsmJclBuilderTest {
 
@@ -37,7 +35,7 @@ public class AsmJclBuilderTest {
     private Resource measureResource;
     private ExpressionModelResourceSupport expressionModelResourceSupport;
     private AsmModelAdapter modelAdapter;
-    private JqlExpressionBuilder<EClassifier, EDataType, EAttribute, EEnum, EClass, EReference, EClassifier, Measure, Unit> expressionBuilder;
+    private JqlExpressionBuilder<EClassifier, EDataType, EAttribute, EEnum, EClass, EClass, EReference, EClassifier, Measure, Unit> expressionBuilder;
     private JclScriptBuilder scriptBuilder;
 
     @BeforeEach
@@ -80,11 +78,11 @@ public class AsmJclBuilderTest {
     void declaration() {
         Assertions.assertThrows(JclScriptBuildException.class, () -> createScript("var b"));
 
-        ScriptDeclaration declaration = (ScriptDeclaration) createScript("var demo::types::Integer a").getStatements().get(0);
+        ScriptDeclaration declaration = (ScriptDeclaration) createScript("var demo::types::Integer a").getBlocks().get(0).getStatements().get(0);
         assertThat(declaration.getVariable().getName(), is("a"));
         assertThat(declaration.getVariable(), instanceOf(IntegerVariable.class));
 
-        ScriptDeclaration toDeclaration = (ScriptDeclaration) createScript("var demo::service::OrderInfo oi").getStatements().get(0);
+        ScriptDeclaration toDeclaration = (ScriptDeclaration) createScript("var demo::service::OrderInfo oi").getBlocks().get(0).getStatements().get(0);
         System.out.println(toDeclaration);
     }
 
@@ -99,17 +97,17 @@ public class AsmJclBuilderTest {
     void assignmentMulti() {
         String scriptBody = "var demo::service::OrderInfo[] allOrders := demo::service::getAllOrders()";
         Script script = createScript(scriptBody);
-        assertThat(script.getStatements().size(), is(2));
+        assertThat(script.getBlocks().get(0).getStatements().size(), is(2));
         System.out.println(script);
     }
 
     @Test
     void unboundOperation() {
-        CallStatement unboundCollectionCallStatement = (CallStatement) createScript("demo::service::getAllOrders()").getStatements().get(0);
+        CallStatement unboundCollectionCallStatement = (CallStatement) createScript("demo::service::getAllOrders()").getBlocks().get(0).getStatements().get(0);
         OperationCall unboundCollectionCall = (UnboundCollectionOperationCall) unboundCollectionCallStatement.getCall();
         System.out.println(unboundCollectionCall);
 
-        CallStatement unboundObjectCallStatement = (CallStatement) createScript("demo::service::createOrder()").getStatements().get(0);
+        CallStatement unboundObjectCallStatement = (CallStatement) createScript("demo::service::createOrder()").getBlocks().get(0).getStatements().get(0);
         OperationCall unboundObjectCall = (UnboundObjectOperationCall) unboundObjectCallStatement.getCall();
         System.out.println(unboundObjectCall);
     }
@@ -117,8 +115,8 @@ public class AsmJclBuilderTest {
     @Test
     void createOperation() {
         Script script = createScript("var demo::service::OrderInfo oi := new demo::service::OrderInfo()");
-        ScriptDeclaration declaration = (ScriptDeclaration) script.getStatements().get(0);
-        AssignStatement assignStatement = (AssignStatement) script.getStatements().get(1);
+        ScriptDeclaration declaration = (ScriptDeclaration) script.getBlocks().get(0).getStatements().get(0);
+        AssignStatement assignStatement = (AssignStatement) script.getBlocks().get(0).getStatements().get(1);
         NewStatement newStatement = (NewStatement) assignStatement.getValue();
         assertThat(newStatement.getName(), is("OrderInfo"));
         assertThat(((TypedObjectVariable) declaration.getVariable()).getTypeName().getName(), is("OrderInfo"));
