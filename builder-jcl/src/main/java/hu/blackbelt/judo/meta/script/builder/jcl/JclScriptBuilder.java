@@ -45,11 +45,11 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
         this.scriptModelAdapter = scriptModelAdapter;
     }
 
-    public Script createScript(String operationBody, String typeFqName, String operationName) {
-        return createScript(jclParser.parseString(operationBody), typeFqName, operationName);
+    public Script createScript(String operationBody, TypeName typeName, String operationName) {
+        return createScript(jclParser.parseString(operationBody), typeName, operationName);
     }
 
-    public Script createScript(JclAction jclAction, String typeFqName, String operationName) {
+    public Script createScript(JclAction jclAction, TypeName typeName, String operationName) {
         JqlExpressionBuildingContext context = new JqlExpressionBuildingContext();
         List<ScriptStatement> statements = new ArrayList<>();
         for (Statement statement : jclAction.getStatements()) {
