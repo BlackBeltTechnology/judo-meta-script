@@ -40,6 +40,10 @@ Import-Package: org.eclipse.emf.common.notify,
   hu.blackbelt.judo.meta.asm.runtime,
   hu.blackbelt.judo.meta.asm.support,
   hu.blackbelt.judo.meta.expression.support,
+  hu.blackbelt.judo.meta.expression.binding,
+  hu.blackbelt.judo.meta.script.binding,
+  hu.blackbelt.judo.meta.script.binding.util.builder,
+  hu.blackbelt.judo.meta.script.support,
   org.slf4j;version="1.7.2"
 Export-Package: hu.blackbelt.judo.meta.script.builder.jcl
 Require-Bundle: org.eclipse.emf.ecore,
