@@ -20,7 +20,6 @@ import hu.blackbelt.judo.meta.script.util.builder.NewStatementBuilder;
 import hu.blackbelt.judo.meta.script.util.builder.ScriptBlockBuilder;
 import org.eclipse.emf.ecore.EObject;
 
-import javax.lang.model.type.ArrayType;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -213,18 +212,27 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
     private NewStatementBuilder createNewStatement(JqlExpressionBuildingContext context, Declaration declaration) {
         CreateStatement createStatement = (CreateStatement) declaration.getRight();
         TypeName newTypeName = createTypeName(createStatement.getType());
-        NE createdType = scriptModelAdapter.getExpressionModelAdapter().get(newTypeName).orElseThrow(() -> new JclScriptBuildException("Unkown type to create: " + newTypeName));
+        NE createdType = scriptModelAdapter.getExpressionModelAdapter().get(newTypeName).orElseThrow(() -> new JclScriptBuildException("Unknown type to create: " + newTypeName));
         NewStatementBuilder newStatementBuilder = newNewStatementBuilder().withName(newTypeName.getName()).withNamespace(newTypeName.getNamespace());
         if (!createStatement.getAssignments().isEmpty()) {
             for (CreateParameter assignment : createStatement.getAssignments()) {
                 String attributeName = assignment.getName();
-                PTE attribute = scriptModelAdapter.getExpressionModelAdapter().getAttribute((C) createdType, attributeName).orElseThrow(
-                        () -> new JclScriptBuildException(String.format("Unknown parameter '%s' for type '%s'", attributeName, newTypeName)));
-                P attributeType = scriptModelAdapter.getExpressionModelAdapter().getAttributeType(attribute).orElseThrow(
-                        () -> new JclScriptBuildException(String.format("Unknown attribute type for %s", attribute)));
-                Assignable assignable = createAssignable(assignment.getRight(), context);
-                NewStatementParameter newStatementParameter = newNewStatementParameterBuilder().withName(attributeName).withValue(assignable).build();
-                newStatementBuilder.withParameters(newStatementParameter);
+                Optional<? extends RTE> optionalReference = scriptModelAdapter.getExpressionModelAdapter().getReference((C) createdType, attributeName);
+                if (optionalReference.isPresent()) {
+                    RTE reference = optionalReference.get();
+                    C referenceType = scriptModelAdapter.getExpressionModelAdapter().getTarget(reference);
+                    Assignable assignable = createAssignable(assignment.getRight(), context);
+                    NewStatementParameter newStatementParameter = newNewStatementParameterBuilder().withName(attributeName).withValue(assignable).build();
+                    newStatementBuilder.withParameters(newStatementParameter);
+                } else {
+                    PTE attribute = scriptModelAdapter.getExpressionModelAdapter().getAttribute((C) createdType, attributeName).orElseThrow(
+                            () -> new JclScriptBuildException(String.format("Unknown :( parameter '%s' for type '%s'", attributeName, newTypeName)));
+                    P attributeType = scriptModelAdapter.getExpressionModelAdapter().getAttributeType(attribute).orElseThrow(
+                            () -> new JclScriptBuildException(String.format("Unknown attribute type for %s", attribute)));
+                    Assignable assignable = createAssignable(assignment.getRight(), context);
+                    NewStatementParameter newStatementParameter = newNewStatementParameterBuilder().withName(attributeName).withValue(assignable).build();
+                    newStatementBuilder.withParameters(newStatementParameter);
+                }
             }
         }
         return newStatementBuilder;

@@ -129,14 +129,14 @@ public class AsmJclBuilderTest {
         scriptBody.append("var demo::service::CategoryInfo category := new demo::service::CategoryInfo(categoryName := 'Laptop')\n");
         scriptBody.append("var demo::service::ProductInfo product := new demo::service::ProductInfo(" +
                 "productName := 'Dell Vostro'," +
-                "unitPrice := 10000" +
+                "unitPrice := 10000"+
                 ")\n");
         scriptBody.append("var demo::service::ProductInfo product2 := new demo::service::ProductInfo(" +
                 "productName := 'Lenovo Yoga'," +
-                "unitPrice := 20000" +
+                "unitPrice := 20000," +
+                "category := category" +
                 ")\n");
         scriptBody.append("product.category := category\n");
-        scriptBody.append("product2.category := category\n");
         scriptBody.append("var demo::service::OrderItem orderItem := new demo::service::OrderItem(" +
                 "unitPrice := 1000," +
                 "quantity := 2," +
