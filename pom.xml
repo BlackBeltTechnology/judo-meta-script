@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?><project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
 	<modelVersion>4.0.0</modelVersion>
 
     <groupId>hu.blackbelt.judo.meta</groupId>
@@ -24,16 +24,32 @@
 		<url>http://github.com/${project-repositoryId}</url>
 	</scm>
 
-	<developers>
-		<developer>
-			<id>johndoe</id>
-			<name>John Doe</name>
-			<email>johndoe@example.com</email>
-            <url>http://example.com/johndoe</url>
-			<organization>Example organization</organization>
-			<organizationUrl>http://example.com</organizationUrl>
-		</developer>
-	</developers>
+    <developers>
+        <developer>
+            <id>borcsokj</id>
+            <name>Börcsök József</name>
+            <email>jozsef.borcsok@blackbelt.hu</email>
+            <url>https://github.com/borcsokj</url>
+            <organization>BlackBelt Technology</organization>
+            <organizationUrl>http://www.blackbelt.hu</organizationUrl>
+        </developer>
+        <developer>
+            <id>robson</id>
+            <name>Róbert Csákány</name>
+            <email>robert.csakany@blackbelt.hu</email>
+            <url>https://github.com/robertcsakany</url>
+            <organization>BlackBelt Technology</organization>
+            <organizationUrl>http://www.blackbelt.hu</organizationUrl>
+        </developer>
+        <developer>
+            <id>gprivi</id>
+            <name>Privitzky Gábor</name>
+            <email>gabor.privitzky@blackbelt.hu</email>
+            <url>https://github.com/gprivi</url>
+            <organization>BlackBelt Technology</organization>
+            <organizationUrl>http://www.blackbelt.hu</organizationUrl>
+        </developer>
+    </developers>
 
 	<properties>
         <project-shortname>judo-meta-script</project-shortname>
@@ -54,7 +70,7 @@
 		<timestamp>${maven.build.timestamp}</timestamp>
 		<maven.build.timestamp.format>yyyyMMddHHmmss</maven.build.timestamp.format>
 
-		<epsilon-runtime-version>1.2.0.20191018_105940_dc9d257_develop</epsilon-runtime-version>
+		<epsilon-runtime-version>1.2.0.20191216_103052_a5925f7_develop</epsilon-runtime-version>
 		<epsilon-runtime-eclipse-version>1.2.0.20191105_183445_4b0b2da_develop</epsilon-runtime-eclipse-version>
 
 		<src.dir>src/main</src.dir>
@@ -64,12 +80,20 @@
 		<tycho-version>1.4.0</tycho-version>
 		<eclipse-p2-base>http://download.eclipse.org/releases/2019-03</eclipse-p2-base>
 
-        <emf-genmodel-generator-version>1.0.0.20191105_182930_676cf43_develop</emf-genmodel-generator-version>
-		<judo-genmodel-generator-version>1.0.0.20191105_185759_897db9c_develop</judo-genmodel-generator-version>
+        <espilon-runtime-version>1.0.0.20191219_123313_2da89c5_develop</espilon-runtime-version>
 
-		<judo-meta-expression-version>1.0.0.20191219_122009_ca43260_develop</judo-meta-expression-version>
-		<judo-meta-jcl-version>1.0.0.20191219_123313_2da89c5_develop</judo-meta-jcl-version>
-		
+        <emf-genmodel-generator-version>1.0.0.20191222_154354_a61f75c_develop</emf-genmodel-generator-version>
+		<judo-genmodel-generator-version>1.0.0.20191222_154320_f477d91_develop</judo-genmodel-generator-version>
+
+        <judo-meta-psm-version>1.0.0.20191227_105210_4ce0798_develop</judo-meta-psm-version>
+        <judo-meta-psm-import-range>[1.0,1.1)</judo-meta-psm-import-range>
+
+		<judo-meta-expression-version>1.0.0.20191227_141052_92ef61c_develop</judo-meta-expression-version>
+		<judo-meta-jcl-version>1.0.0.20191227_140453_4e7756a_develop</judo-meta-jcl-version>
+        <judo-meta-asm-version>1.0.0.20191227_133234_b29974b_develop</judo-meta-asm-version>
+        <judo-meta-measure-version>1.0.0.20191227_133319_9cf536c_develop</judo-meta-measure-version>
+        <judo-meta-jql-version>1.0.0.20191227_134514_dfc1a73_develop</judo-meta-jql-version>
+
 		<!-- Xtend / Xcore -->
 		<emf-version>2.18.0</emf-version>
 		<emf-common-version>2.16.0</emf-common-version>
@@ -90,17 +114,17 @@
 		<slf4j-version>1.6.6</slf4j-version>
 
 		<karaf-version>4.2.6</karaf-version>
-		<osgi-utils-version>1.0.8.20191017_132312_ad682ad_develop</osgi-utils-version>
-		<bouncycastle-karaf-features-version>1.61.3.20191022_114357_aee679a_develop</bouncycastle-karaf-features-version>
-		<tinybundles-karaf-features-version>3.0.1.20191022_112822_116bc48_develop</tinybundles-karaf-features-version>
-		<google-karaf-features-version>1.0.4.20191022_114140_684a990_develop</google-karaf-features-version>
-		<eclipse-emf-karaf-features-version>1.0.0.20191022_114422_fafe494_develop</eclipse-emf-karaf-features-version>
-		<eclipse-epsilon-karaf-features-version>1.0.0.20191022_114323_7e8e2c9_develop</eclipse-epsilon-karaf-features-version>
-		<eclipse-xtext-karaf-features-version>1.0.0.20191022_114147_6026913_develop</eclipse-xtext-karaf-features-version>
-		<antlr-karaf-features-version>1.0.2.20191022_122300_25c8e72_develop</antlr-karaf-features-version>
-		<apache-commons-karaf-features-version>1.0.6.20191022_114658_6c2e28d_develop</apache-commons-karaf-features-version>
-		<apache-poi-karaf-features-version>1.0.3.20191022_114532_a759e74_develop</apache-poi-karaf-features-version>
-		<apache-httpclient-karaf-features-version>1.0.1.20191022_114521_71b5cd0_develop</apache-httpclient-karaf-features-version>
+		<osgi-utils-version>1.0.8.20191112_150604_8fcd0c1_develop</osgi-utils-version>
+		<bouncycastle-karaf-features-version>1.61.3.20191112_145528_65f6ec3_develop</bouncycastle-karaf-features-version>
+		<tinybundles-karaf-features-version>3.0.1.20191112_144102_0b06548_develop</tinybundles-karaf-features-version>
+		<google-karaf-features-version>1.0.4.20191112_145050_c95a06d_develop</google-karaf-features-version>
+		<eclipse-emf-karaf-features-version>1.0.0.20191112_145407_36a50ba_develop</eclipse-emf-karaf-features-version>
+		<eclipse-epsilon-karaf-features-version>1.0.0.20191112_145338_f4b7823_develop</eclipse-epsilon-karaf-features-version>
+		<eclipse-xtext-karaf-features-version>1.0.0.20191112_145149_5d3ebe1_develop</eclipse-xtext-karaf-features-version>
+		<antlr-karaf-features-version>1.0.2.20191112_150321_54f0b2e_develop</antlr-karaf-features-version>
+		<apache-commons-karaf-features-version>1.0.6.20191112_150120_8396e08_develop</apache-commons-karaf-features-version>
+		<apache-poi-karaf-features-version>1.0.3.20191112_145719_de479e7_develop</apache-poi-karaf-features-version>
+		<apache-httpclient-karaf-features-version>1.0.1.20191112_145941_a6f348a_develop</apache-httpclient-karaf-features-version>
 		<pax-exam-version>4.13.1</pax-exam-version>
 		<log4j.configuration>log4j.properties</log4j.configuration>
 
@@ -189,6 +213,7 @@
 				<plugin>
 					<groupId>org.apache.maven.plugins</groupId>
 					<artifactId>maven-compiler-plugin</artifactId>
+					<version>3.8.1</version>
 					<configuration>
 						<source>1.8</source>
 						<target>1.8</target>
