@@ -77,8 +77,7 @@ public class AsmScriptModelAdapter implements ScriptModelAdapter<EClassifier, ED
 
     @Override
     public boolean isBounded(EOperation operation) {
-        EClass container = operation.getEContainingClass();
-        return asmModelAdapter.getAsmUtils().isMappedTransferObjectType(container);
+        return asmModelAdapter.getAsmUtils().isBound(operation);
     }
 
 }
