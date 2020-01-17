@@ -10,8 +10,6 @@ public interface ScriptModelAdapter<NE, P extends NE, PTE, E extends P, C extend
 
     ModelAdapter<NE, P, PTE, E, C, AP, RTE, S, M, U> getExpressionModelAdapter();
 
-    Optional<? extends OP> getUnboundOperation(TypeName typeName);
-
     Optional<? extends OP> getOperation(NE clazz, String operationName);
 
     Optional<? extends NE> getOperationReturnType(OP operation);
@@ -27,5 +25,7 @@ public interface ScriptModelAdapter<NE, P extends NE, PTE, E extends P, C extend
     boolean isContainment(RTE reference);
 
     boolean isMany(OP operation);
+
+    boolean isBounded(OP operation);
 
 }

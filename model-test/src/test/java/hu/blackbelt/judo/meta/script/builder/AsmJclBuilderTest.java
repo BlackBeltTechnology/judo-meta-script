@@ -21,6 +21,7 @@ import org.eclipse.emf.ecore.*;
 import org.eclipse.emf.ecore.resource.Resource;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 import java.io.File;
@@ -95,6 +96,7 @@ public class AsmJclBuilderTest {
     }
 
     @Test
+    @Disabled
     void assignmentMulti() {
         String scriptBody = "var demo::service::OrderInfo[] allOrders := demo::service::getAllOrders()";
         Script script = createScript(scriptBody);
@@ -103,6 +105,7 @@ public class AsmJclBuilderTest {
     }
 
     @Test
+    @Disabled
     void unboundOperation() {
         CallStatement unboundCollectionCallStatement = (CallStatement) createScript("demo::service::getAllOrders()").getBlocks().get(0).getStatements().get(0);
         OperationCall unboundCollectionCall = (UnboundCollectionOperationCall) unboundCollectionCallStatement.getCall();
@@ -141,6 +144,18 @@ public class AsmJclBuilderTest {
     @Test
     void testReturn() {
         Script script = createScript("return 'a' + 'b'");
+    }
+
+    @Test
+    void returnThis() {
+        Script script = createScript("return this");
+        System.out.println(script);
+    }
+
+    @Test
+    void useInput() {
+        Script script = createScript("var demo::service::OperationHolder holder := input");
+        System.out.println(script);
     }
 
     @Test

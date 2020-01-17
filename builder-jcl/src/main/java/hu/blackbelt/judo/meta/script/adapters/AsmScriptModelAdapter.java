@@ -28,17 +28,6 @@ public class AsmScriptModelAdapter implements ScriptModelAdapter<EClassifier, ED
     }
 
     @Override
-    public Optional<? extends EOperation> getUnboundOperation(TypeName typeName) {
-        TypeName unboundServicesTypeName = newTypeNameBuilder().withNamespace(typeName.getNamespace()).withName("__UnboundServices").build();
-        Optional<? extends EClassifier> eClassifier = asmModelAdapter.get(unboundServicesTypeName);
-        if (eClassifier.isPresent()) {
-            return getOperation(eClassifier.get(), typeName.getName());
-        } else {
-            return Optional.empty();
-        }
-    }
-
-    @Override
     public Optional<? extends EOperation> getOperation(EClassifier clazz, String operationName) {
         return ((EClass)clazz).getEOperations().stream().filter(op -> operationName.equals(op.getName())).findAny();
     }
@@ -84,6 +73,12 @@ public class AsmScriptModelAdapter implements ScriptModelAdapter<EClassifier, ED
     @Override
     public boolean isMany(EOperation operation) {
         return operation.isMany();
+    }
+
+    @Override
+    public boolean isBounded(EOperation operation) {
+        EClass container = operation.getEContainingClass();
+        return asmModelAdapter.getAsmUtils().isMappedTransferObjectType(container);
     }
 
 }

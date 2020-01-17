@@ -52,6 +52,8 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
 
     public Script createScript(JclAction jclAction, TypeName typeName, String operationName) {
         ScriptBuilder builder = newScriptBuilder();
+        JqlExpressionBuildingContext context = new JqlExpressionBuildingContext();
+
         if (typeName != null) {
             NE type = scriptModelAdapter.getExpressionModelAdapter().get(typeName).get();
             OP operation = scriptModelAdapter.getOperation(type, operationName).get();
@@ -61,16 +63,27 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
                 NE parameterType = scriptModelAdapter.getOperationParameterType(parameter).get();
                 String parameterName = scriptModelAdapter.getOperationParameterName(parameter);
                 boolean isMany = scriptModelAdapter.isManyParameter(parameter);
+                TypeName parameterTypeName = scriptModelAdapter.getExpressionModelAdapter().getTypeName(parameterType).get();
                 ScriptInput input = newScriptInputBuilder()
-                        .withTypeName(scriptModelAdapter.getExpressionModelAdapter().getTypeName(parameterType).get())
+                        .withTypeName(parameterTypeName)
                         .withName(parameterName)
                         .withMulti(isMany)
                         .build();
                 builder.withInputs(input);
+                if (isMany) {
+                    context.pushVariable(newTypedCollectionVariableBuilder().withTypeName(parameterTypeName).withName(parameterName).build());
+                } else {
+                    context.pushVariable(newTypedObjectVariableBuilder().withTypeName(parameterTypeName).withName(parameterName).build());
+                }
+            }
+            if (scriptModelAdapter.isBounded(operation)) {
+                TypedObjectVariable objectVariable = newTypedObjectVariableBuilder().withTypeName(typeName).withName("this").build();
+                context.pushVariable(objectVariable);
             }
         }
 
-        JqlExpressionBuildingContext context = new JqlExpressionBuildingContext();
+
+
         List<ScriptStatement> statements = new ArrayList<>();
         for (Statement statement : jclAction.getStatements()) {
             try {
@@ -281,9 +294,17 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
     }
 
     private OperationCall createOperationCall(QualifiedName operationQName) {
+        TypeNameBuilder typeNameBuilder = newTypeNameBuilder();
+        StringBuilder typeStringBuilder = new StringBuilder();
+        for (int i = 0; i< operationQName.getNamespaceElements().size() - 2; i++) {
+            typeStringBuilder.append(operationQName.getNamespaceElements().get(i));
+            if (i < operationQName.getNamespaceElements().size() - 2) {
+                typeStringBuilder.append("::");
+            }
+        }
+        TypeName operationContainerTypeName = typeNameBuilder.withName(operationQName.getNamespaceElements().get(operationQName.getNamespaceElements().size() - 1)).withNamespace(typeStringBuilder.toString()).build();
         String operationName = operationQName.getName();
-        TypeName unboundOperationName = newTypeNameBuilder().withNamespace(String.join("::", operationQName.getNamespaceElements())).withName(operationName).build();
-        OP operation = scriptModelAdapter.getUnboundOperation(unboundOperationName).get();
+        OP operation = scriptModelAdapter.getOperation(scriptModelAdapter.getExpressionModelAdapter().get(operationContainerTypeName).get(), operationName).get();
         NE returnType = scriptModelAdapter.getOperationReturnType(operation).get();
         List<OPP> operationParameters = scriptModelAdapter.getOperationParameters(operation);
         Optional<? extends NE> parameterType;
@@ -293,17 +314,16 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
             parameterType = Optional.empty();
         }
         OperationCall operationCall = null;
-        String operationNamespace = unboundOperationName.getNamespace();
         if (!scriptModelAdapter.getOperationReturnType(operation).isPresent()) {
-            operationCall = newUnboundVoidOperationCallBuilder().withName(operationName).withNamespace(operationNamespace).build();
+            operationCall = newUnboundVoidOperationCallBuilder().withName(operationName).withNamespace(operationContainerTypeName.getNamespace()).build();
         } else if (scriptModelAdapter.isMany(operation)) {
-            operationCall = newUnboundCollectionOperationCallBuilder().withName(operationName).withNamespace(operationNamespace).build();
+            operationCall = newUnboundCollectionOperationCallBuilder().withName(operationName).withNamespace(operationContainerTypeName.getNamespace()).build();
         } else if (scriptModelAdapter.getExpressionModelAdapter().isObjectType(returnType)) {
-            operationCall = newUnboundObjectOperationCallBuilder().withName(operationName).withNamespace(operationNamespace).build();
+            operationCall = newUnboundObjectOperationCallBuilder().withName(operationName).withNamespace(operationContainerTypeName.getNamespace()).build();
         }
         if (operationCall != null) {
             return operationCall;
-        } else throw new JclScriptBuildException(String.format("Operation call cannot be built: %s", unboundOperationName));
+        } else throw new JclScriptBuildException(String.format("Operation call cannot be built: %s", operationContainerTypeName));
     }
 
     private NewStatementBuilder createNewStatement(JqlExpressionBuildingContext context, CreateStatement createStatement) {
