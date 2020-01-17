@@ -3,9 +3,10 @@ package hu.blackbelt.judo.meta.script.adapters;
 import hu.blackbelt.judo.meta.expression.TypeName;
 import hu.blackbelt.judo.meta.expression.adapters.ModelAdapter;
 
+import java.util.List;
 import java.util.Optional;
 
-public interface ScriptModelAdapter<NE, P extends NE, PTE, E extends P, C extends NE, AP extends NE, RTE, S, M, U, OP> {
+public interface ScriptModelAdapter<NE, P extends NE, PTE, E extends P, C extends NE, AP extends NE, RTE, S, M, U, OP, OPP> {
 
     ModelAdapter<NE, P, PTE, E, C, AP, RTE, S, M, U> getExpressionModelAdapter();
 
@@ -15,7 +16,15 @@ public interface ScriptModelAdapter<NE, P extends NE, PTE, E extends P, C extend
 
     Optional<? extends NE> getOperationReturnType(OP operation);
 
-    Optional<? extends NE> getOperationParameterType(OP operation);
+    List<OPP> getOperationParameters(OP operation);
+
+    Optional<? extends NE> getOperationParameterType(OPP operationParameter);
+
+    String getOperationParameterName(OPP operationParameter);
+
+    boolean isManyParameter(OPP operationParameter);
+
+    boolean isContainment(RTE reference);
 
     boolean isMany(OP operation);
 

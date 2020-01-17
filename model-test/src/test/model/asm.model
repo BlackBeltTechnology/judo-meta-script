@@ -577,6 +577,11 @@
         </eAnnotations>
       </eStructuralFeatures>
     </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="OperationHolder">
+      <eOperations name="operation" lowerBound="1" eType="//service/OperationHolder">
+        <eParameters name="input" lowerBound="1" eType="//service/OperationHolder" />
+      </eOperations>
+    </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="OrderInfo">
       <eAnnotations source="http://blackbelt.hu/judo/meta/ExtendedMetadata/mappedEntityType">
         <details key="value" value="demo.entities.Order"/>
