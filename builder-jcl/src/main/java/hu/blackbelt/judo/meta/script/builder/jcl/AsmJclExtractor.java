@@ -15,6 +15,7 @@ import hu.blackbelt.judo.meta.script.support.ScriptModelResourceSupport;
 import org.eclipse.emf.common.util.URI;
 import org.eclipse.emf.ecore.*;
 import org.eclipse.emf.ecore.resource.ResourceSet;
+import org.eclipse.emf.ecore.util.EcoreUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -70,7 +71,7 @@ public class AsmJclExtractor implements JclExtractor {
                 OperationBindingBuilder builder =
                         newOperationBindingBuilder()
                                 .withScript(script)
-                                .withTypeName(typeName)
+                                .withTypeName(EcoreUtil.copy(typeName))
                                 .withOperationName(operation.getName());
                 scriptResourceSet.getResources().get(0).getContents().add(builder.build());
             });
