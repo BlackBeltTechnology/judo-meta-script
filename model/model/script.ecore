@@ -14,7 +14,8 @@
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="ScriptInput">
     <eStructuralFeatures xsi:type="ecore:EReference" name="typeName" lowerBound="1"
-        eType="ecore:EClass platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//TypeName"/>
+        eType="ecore:EClass platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//TypeName"
+        containment="true"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="multi" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
   </eClassifiers>
@@ -196,7 +197,8 @@
       <eStructuralFeatures xsi:type="ecore:EReference" name="script" lowerBound="1"
           eType="#//Script"/>
       <eStructuralFeatures xsi:type="ecore:EReference" name="typeName" lowerBound="1"
-          eType="ecore:EClass platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//TypeName"/>
+          eType="ecore:EClass platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//TypeName"
+          containment="true"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="operationName" lowerBound="1"
           eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
     </eClassifiers>
