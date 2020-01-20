@@ -20,6 +20,7 @@ import hu.blackbelt.judo.meta.script.operation.OperationCall;
 import hu.blackbelt.judo.meta.script.util.builder.*;
 import org.eclipse.emf.ecore.EObject;
 import org.eclipse.emf.ecore.EParameter;
+import org.eclipse.emf.ecore.util.EcoreUtil;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -71,9 +72,9 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
                         .build();
                 builder.withInputs(input);
                 if (isMany) {
-                    context.pushVariable(newTypedCollectionVariableBuilder().withTypeName(parameterTypeName).withName(parameterName).build());
+                    context.pushVariable(newTypedCollectionVariableBuilder().withTypeName(EcoreUtil.copy(parameterTypeName)).withName(parameterName).build());
                 } else {
-                    context.pushVariable(newTypedObjectVariableBuilder().withTypeName(parameterTypeName).withName(parameterName).build());
+                    context.pushVariable(newTypedObjectVariableBuilder().withTypeName(EcoreUtil.copy(parameterTypeName)).withName(parameterName).build());
                 }
             }
             if (scriptModelAdapter.isBounded(operation)) {
