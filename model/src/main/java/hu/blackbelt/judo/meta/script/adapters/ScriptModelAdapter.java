@@ -1,10 +1,9 @@
 package hu.blackbelt.judo.meta.script.adapters;
 
-import hu.blackbelt.judo.meta.expression.TypeName;
-import hu.blackbelt.judo.meta.expression.adapters.ModelAdapter;
-
 import java.util.List;
 import java.util.Optional;
+
+import hu.blackbelt.judo.meta.expression.adapters.ModelAdapter;
 
 public interface ScriptModelAdapter<NE, P extends NE, PTE, E extends P, C extends NE, AP extends NE, RTE, S, M, U, OP, OPP> {
 

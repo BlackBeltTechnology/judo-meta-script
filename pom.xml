@@ -763,7 +763,12 @@
 			</activation>
 			<modules>
 				<module>targetdefinition</module>
+				<module>adapter-script-asm</module>
 				<module>builder-jcl</module>
+				<module>builder-jcl-asm</module>
+				<module>feature-adapter-script-asm</module>
+				<module>feature-builder-jcl</module>
+				<module>feature-builder-jcl-asm</module>
 				<module>model</module>
 				<module>model-test</module>
 				<module>osgi</module>
