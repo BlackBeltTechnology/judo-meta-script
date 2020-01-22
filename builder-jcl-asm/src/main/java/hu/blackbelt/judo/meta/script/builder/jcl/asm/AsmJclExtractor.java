@@ -1,4 +1,4 @@
-package hu.blackbelt.judo.meta.script.builder.jcl;
+package hu.blackbelt.judo.meta.script.builder.jcl.asm;
 
 import hu.blackbelt.judo.meta.asm.runtime.AsmUtils;
 import hu.blackbelt.judo.meta.asm.support.AsmModelResourceSupport;
@@ -9,9 +9,10 @@ import hu.blackbelt.judo.meta.expression.support.ExpressionModelResourceSupport;
 import hu.blackbelt.judo.meta.measure.Measure;
 import hu.blackbelt.judo.meta.measure.Unit;
 import hu.blackbelt.judo.meta.script.Script;
-import hu.blackbelt.judo.meta.script.adapters.AsmScriptModelAdapter;
+import hu.blackbelt.judo.meta.script.adapters.asm.AsmScriptModelAdapter;
 import hu.blackbelt.judo.meta.script.binding.util.builder.OperationBindingBuilder;
-import hu.blackbelt.judo.meta.script.support.ScriptModelResourceSupport;
+import hu.blackbelt.judo.meta.script.builder.jcl.JclExtractor;
+import hu.blackbelt.judo.meta.script.builder.jcl.JclScriptBuilder;
 import org.eclipse.emf.common.util.URI;
 import org.eclipse.emf.ecore.*;
 import org.eclipse.emf.ecore.resource.ResourceSet;
@@ -55,16 +56,8 @@ public class AsmJclExtractor implements JclExtractor {
 
     @Override
     public ResourceSet extractScripts() {
-//        ScriptMod
-        ScriptModelResourceSupport scriptModelResourceSupport =
-                ScriptModelResourceSupport.scriptModelResourceSupportBuilder().resourceSet(scriptResourceSet).build();
-
-        //scriptModelResourceSupport.getStreamOfScriptBindingOperationBinding()
-        //        .filter()
-
-
         asmUtils.all(EOperation.class).forEach(operation -> {
-            asmUtils.getExtensionAnnotationCustomValue(operation, "script", "body", false).ifPresent(scriptBody -> {
+            AsmUtils.getExtensionAnnotationCustomValue(operation, "script", "body", false).ifPresent(scriptBody -> {
                 TypeName typeName = modelAdapter.getTypeName(operation.getEContainingClass()).orElseThrow(() -> new IllegalStateException("Illegal type name"));
                 Script script = scriptBuilder.createScript(scriptBody, typeName, operation.getName());
                 scriptResourceSet.getResources().get(0).getContents().add(script);

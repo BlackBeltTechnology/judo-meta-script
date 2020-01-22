@@ -10,7 +10,7 @@ import hu.blackbelt.judo.meta.measure.Measure;
 import hu.blackbelt.judo.meta.measure.Unit;
 import hu.blackbelt.judo.meta.measure.support.MeasureModelResourceSupport;
 import hu.blackbelt.judo.meta.script.*;
-import hu.blackbelt.judo.meta.script.adapters.AsmScriptModelAdapter;
+import hu.blackbelt.judo.meta.script.adapters.asm.AsmScriptModelAdapter;
 import hu.blackbelt.judo.meta.script.builder.jcl.JclScriptBuildException;
 import hu.blackbelt.judo.meta.script.builder.jcl.JclScriptBuilder;
 import hu.blackbelt.judo.meta.script.operation.OperationCall;

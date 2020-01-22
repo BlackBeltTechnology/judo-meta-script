@@ -1,18 +1,14 @@
-package hu.blackbelt.judo.meta.script.adapters;
+package hu.blackbelt.judo.meta.script.adapters.asm;
 
-import hu.blackbelt.judo.meta.expression.TypeName;
 import hu.blackbelt.judo.meta.expression.adapters.ModelAdapter;
 import hu.blackbelt.judo.meta.expression.adapters.asm.AsmModelAdapter;
 import hu.blackbelt.judo.meta.measure.Measure;
 import hu.blackbelt.judo.meta.measure.Unit;
-import org.eclipse.emf.common.util.EList;
+import hu.blackbelt.judo.meta.script.adapters.ScriptModelAdapter;
 import org.eclipse.emf.ecore.*;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
-
-import static hu.blackbelt.judo.meta.expression.util.builder.ExpressionBuilders.newTypeNameBuilder;
 
 public class AsmScriptModelAdapter implements ScriptModelAdapter<EClassifier, EDataType, EAttribute, EEnum, EClass, EClass, EReference, EClassifier, Measure, Unit, EOperation, EParameter> {
 

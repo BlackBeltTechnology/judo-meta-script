@@ -52,6 +52,10 @@
 		  <repository location="https://nexus.judo.technology/repository/p2/judo-meta-asm/1.0.0.20200112_031229_be74b13_develop"/>
 	  </location>
 	  <location includeAllPlatforms="false" includeConfigurePhase="true" includeMode="planner" includeSource="true" type="InstallableUnit">
+		  <unit id="hu.blackbelt.judo.meta.esm.feature.feature.group" version="1.1.0.20200122_130853_62d2aed_develop"/>
+		  <repository location="https://nexus.judo.technology/repository/p2/judo-meta-esm/1.1.0.20200122_130853_62d2aed_develop"/>
+	  </location>	  
+	  <location includeAllPlatforms="false" includeConfigurePhase="true" includeMode="planner" includeSource="true" type="InstallableUnit">
 		  <unit id="hu.blackbelt.judo.meta.measure.feature.feature.group" version="1.0.0.20200112_030434_1a2a1fb_develop"/>
 		  <repository location="https://nexus.judo.technology/repository/p2/judo-meta-measure/1.0.0.20200112_030434_1a2a1fb_develop"/>
 	  </location>
@@ -61,10 +65,12 @@
       </location>
 
 	  <location includeAllPlatforms="false" includeConfigurePhase="true" includeMode="planner" includeSource="true" type="InstallableUnit">
-		  <repository location="https://nexus.judo.technology/repository/p2/judo-meta-expression/1.0.0.20200117_155913_78bd576_develop"/>
-		  <unit id="hu.blackbelt.judo.meta.expression.feature.feature.group" version="1.0.0.20200117_155913_78bd576_develop"/>
-		  <unit id="hu.blackbelt.judo.meta.expression.adapter.asm.feature.feature.group" version="1.0.0.20200117_155913_78bd576_develop"/>
-		  <unit id="hu.blackbelt.judo.meta.expression.builder.jql.feature.feature.group" version="1.0.0.20200117_155913_78bd576_develop"/>
+		  <repository location="https://nexus.judo.technology/repository/p2/judo-meta-expression/1.0.0.20200122_151057_52ba826_develop"/>
+		  <unit id="hu.blackbelt.judo.meta.expression.feature.feature.group" version="1.0.0.20200122_151057_52ba826_develop"/>
+		  <unit id="hu.blackbelt.judo.meta.expression.adapter.asm.feature.feature.group" version="1.0.0.20200122_151057_52ba826_develop"/>
+		  <unit id="hu.blackbelt.judo.meta.expression.adapter.esm.feature.feature.group" version="1.0.0.20200122_151057_52ba826_develop"/>
+		  <unit id="hu.blackbelt.judo.meta.expression.builder.jql.feature.feature.group" version="1.0.0.20200122_151057_52ba826_develop"/>
+		  <unit id="hu.blackbelt.judo.meta.expression.builder.jql.asm.feature.feature.group" version="1.0.0.20200122_151057_52ba826_develop"/>
 	  </location>
 
       <location includeAllPlatforms="false" includeConfigurePhase="true" includeMode="planner" includeSource="true" type="InstallableUnit">
@@ -79,6 +85,16 @@
 		<feature id="hu.blackbelt.eclipse.emf.genmodel.generator.feature"/>
 		<feature id="hu.blackbelt.epsilon.runtime.feature"/>
 		<feature id="hu.blackbelt.judo.eclipse.emf.genmodel.generator.feature"/>
+		<feature id="hu.blackbelt.judo.meta.asm.feature"/>
+		<feature id="hu.blackbelt.judo.meta.esm.feature"/>
+		<feature id="hu.blackbelt.judo.meta.expression.adapter.asm.feature"/>
+		<feature id="hu.blackbelt.judo.meta.expression.adapter.esm.feature"/>
+		<feature id="hu.blackbelt.judo.meta.expression.builder.jql.asm.feature"/>
+		<feature id="hu.blackbelt.judo.meta.expression.builder.jql.feature"/>
+		<feature id="hu.blackbelt.judo.meta.expression.feature"/>
+		<feature id="hu.blackbelt.judo.meta.jcl.feature"/>
+		<feature id="hu.blackbelt.judo.meta.jql.feature"/>
+		<feature id="hu.blackbelt.judo.meta.measure.feature"/>
 		<feature id="org.eclipse.e4.core.tools.feature"/>
 		<feature id="org.eclipse.e4.core.tools.feature.source"/>
 		<feature id="org.eclipse.e4.rcp"/>
@@ -205,7 +221,16 @@
 		<plugin id="hu.blackbelt.eclipse.emf.genmodel.generator.ecore.source"/>
 		<plugin id="hu.blackbelt.eclipse.emf.genmodel.generator.helper.source"/>
 		<plugin id="hu.blackbelt.judo.eclipse.emf.genmodel.generator.runtimemodel.source"/>
-		<plugin id="hu.blackbelt.judo.meta.expression.model"/>
+		<plugin id="hu.blackbelt.judo.meta.asm.model.source"/>
+		<plugin id="hu.blackbelt.judo.meta.expression.builder.jql.asm.source"/>
+		<plugin id="hu.blackbelt.judo.meta.expression.builder.jql.source"/>
+		<plugin id="hu.blackbelt.judo.meta.expression.model.adapter.asm.source"/>
+		<plugin id="hu.blackbelt.judo.meta.expression.model.adapter.measure"/>
+		<plugin id="hu.blackbelt.judo.meta.expression.model.adapter.measure.source"/>
+		<plugin id="hu.blackbelt.judo.meta.expression.model.source"/>
+		<plugin id="hu.blackbelt.judo.meta.jcl.model.source"/>
+		<plugin id="hu.blackbelt.judo.meta.jql.model.source"/>
+		<plugin id="hu.blackbelt.judo.meta.measure.model.source"/>
 		<plugin id="org.antlr.runtime.source"/>
 		<plugin id="org.apache.commons.cli"/>
 		<plugin id="org.apache.commons.collections"/>

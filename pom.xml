@@ -88,11 +88,12 @@
         <judo-meta-psm-version>1.0.0.20200112_024603_4a38320_develop</judo-meta-psm-version>
         <judo-meta-psm-import-range>[1.0,1.1)</judo-meta-psm-import-range>
 
-		<judo-meta-expression-version>1.0.0.20200117_155913_78bd576_develop</judo-meta-expression-version>
+		<judo-meta-asm-version>1.0.0.20200112_031229_be74b13_develop</judo-meta-asm-version>
+		<judo-meta-esm-version>1.1.0.20200122_130853_62d2aed_develop</judo-meta-esm-version>
+		<judo-meta-measure-version>1.0.0.20200112_030434_1a2a1fb_develop</judo-meta-measure-version>
+		<judo-meta-expression-version>1.0.0.20200122_151057_52ba826_develop</judo-meta-expression-version>
 		<judo-meta-jcl-version>1.0.0.20200117_155804_c2bee67_develop</judo-meta-jcl-version>
-	        <judo-meta-asm-version>1.0.0.20200112_031229_be74b13_develop</judo-meta-asm-version>
-        	<judo-meta-measure-version>1.0.0.20200112_030434_1a2a1fb_develop</judo-meta-measure-version>
-	        <judo-meta-jql-version>1.0.0.20200112_030445_9877e2b_develop</judo-meta-jql-version>
+		<judo-meta-jql-version>1.0.0.20200112_030445_9877e2b_develop</judo-meta-jql-version>
 
 		<!-- Xtend / Xcore -->
 		<emf-version>2.18.0</emf-version>
@@ -763,7 +764,14 @@
 			</activation>
 			<modules>
 				<module>targetdefinition</module>
+				<module>adapter-script-asm</module>
+				<module>adapter-script-esm</module>
 				<module>builder-jcl</module>
+				<module>builder-jcl-asm</module>
+				<module>feature-adapter-script-asm</module>
+				<module>feature-adapter-script-esm</module>
+				<module>feature-builder-jcl</module>
+				<module>feature-builder-jcl-asm</module>
 				<module>model</module>
 				<module>model-test</module>
 				<module>osgi</module>
