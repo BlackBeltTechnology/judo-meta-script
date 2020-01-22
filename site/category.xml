@@ -6,22 +6,62 @@
    <feature id="hu.blackbelt.judo.meta.script.feature">
       <category name="script"/>
    </feature>
+   <feature id="hu.blackbelt.judo.meta.script.feature.source">
+      <category name="script_source"/>
+   </feature>
+   <feature id="hu.blackbelt.judo.meta.script.adapter.asm.feature">
+      <category name="adapters"/>
+   </feature>
+   <feature id="hu.blackbelt.judo.meta.script.adapter.asm.feature.source">
+      <category name="adapters_source"/>
+   </feature>   
+   <feature id="hu.blackbelt.judo.meta.script.adapter.esm.feature">
+      <category name="adapters"/>
+   </feature>
+  <feature id="hu.blackbelt.judo.meta.script.adapter.esm.feature.source">
+      <category name="adapters_source"/>
+   </feature>
+   <feature id="hu.blackbelt.judo.meta.script.builder.jcl.asm.feature">
+      <category name="builders"/>
+   </feature>
+   <feature id="hu.blackbelt.judo.meta.script.builder.jcl.asm.feature.source">
+      <category name="builders_source"/>
+   </feature>   
+   <feature id="hu.blackbelt.judo.meta.script.builder.jcl.feature">
+      <category name="builders"/>
+   </feature>
+   <feature id="hu.blackbelt.judo.meta.script.builder.jcl.feature.source">
+      <category name="builders_source"/>
+   </feature>   
    <category-def name="script" label="Judo Script">
       <description>
          Judo Script: contains all features in this build.
       </description>
    </category-def>
-
-   <feature id="hu.blackbelt.judo.meta.script.feature.source">
-      <category name="script_source"/>
-   </feature>
    <category-def name="script_source" label="Judo Script source">
       <description>
          Judo Script: source code.
       </description>
    </category-def>
-
-   <!-- This is currently ignored by Tycho, see https://bugs.eclipse.org/bugs/show_bug.cgi?id=453708 -->
-   <!-- The tycho plugin 1.5.0 will fix it -->
+   <category-def name="adapters" label="Judo Script">
+      <description>
+         Judo Script adapters
+      </description>
+   </category-def>
+   <category-def name="adapters_source" label="Judo Script">
+      <description>
+         Judo Script adapters sources
+      </description>
+   </category-def>
+   <category-def name="builders" label="Judo Script">
+      <description>
+         Judo Script builders
+      </description>
+   </category-def>
+   <category-def name="builders_source" label="Judo Script">
+      <description>
+         Judo Script builders sources
+      </description>
+   </category-def>
    <repository-reference location="https://nexus.judo.technology/repository/p2/epsilon-runtime-eclipse/1.2.0.20200112_022936_df2f83b_develop" enabled="true" />
 </site>

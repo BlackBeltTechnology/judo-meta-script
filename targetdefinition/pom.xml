@@ -78,6 +78,17 @@
                                     <token>(judo-meta-asm\/)(.*)(\"\/&gt;)</token>
                                     <value>$1${judo-meta-asm-version}"/&gt;</value>
                                 </replacement>
+                                
+                                <!-- Judo meta ESM -->
+                                <replacement>
+                                    <token>(hu.blackbelt.judo.meta.esm.feature.feature.group\"\ version\=\")(.*)(\"\/&gt;)</token>
+                                    <value>$1${judo-meta-esm-version}"/&gt;</value>
+                                </replacement>
+                                <replacement>
+                                    <token>(judo-meta-esm\/)(.*)(\"\/&gt;)</token>
+                                    <value>$1${judo-meta-esm-version}"/&gt;</value>
+                                </replacement>
+                                
 
                                 <!-- Judo meta Measure -->
                                 <replacement>

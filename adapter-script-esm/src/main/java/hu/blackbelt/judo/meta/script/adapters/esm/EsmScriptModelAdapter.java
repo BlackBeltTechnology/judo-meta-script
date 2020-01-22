@@ -1,0 +1,79 @@
+package hu.blackbelt.judo.meta.script.adapters.esm;
+
+import hu.blackbelt.judo.meta.esm.accesspoint.AccessPoint;
+import hu.blackbelt.judo.meta.esm.measure.Measure;
+import hu.blackbelt.judo.meta.esm.measure.Unit;
+import hu.blackbelt.judo.meta.esm.namespace.NamespaceElement;
+import hu.blackbelt.judo.meta.esm.operation.Operation;
+import hu.blackbelt.judo.meta.esm.operation.OperationModifier;
+import hu.blackbelt.judo.meta.esm.operation.Parameter;
+import hu.blackbelt.judo.meta.esm.structure.Class;
+import hu.blackbelt.judo.meta.esm.structure.*;
+import hu.blackbelt.judo.meta.esm.type.EnumerationType;
+import hu.blackbelt.judo.meta.esm.type.Primitive;
+import hu.blackbelt.judo.meta.expression.adapters.ModelAdapter;
+import hu.blackbelt.judo.meta.expression.adapters.esm.EsmModelAdapter;
+import hu.blackbelt.judo.meta.script.adapters.ScriptModelAdapter;
+
+import java.util.Collections;
+import java.util.List;
+import java.util.Optional;
+
+public class EsmScriptModelAdapter implements ScriptModelAdapter<NamespaceElement, Primitive, PrimitiveTypedElement, EnumerationType, Class, AccessPoint, ReferenceTypedElement, Sequence, hu.blackbelt.judo.meta.esm.measure.Measure, hu.blackbelt.judo.meta.esm.measure.Unit, Operation, Parameter> {
+
+    private EsmModelAdapter esmModelAdapter;
+
+    public EsmScriptModelAdapter(EsmModelAdapter asmModelAdapter) {
+        this.esmModelAdapter = asmModelAdapter;
+    }
+
+    @Override
+    public ModelAdapter<NamespaceElement, Primitive, PrimitiveTypedElement, EnumerationType, Class, AccessPoint, ReferenceTypedElement, Sequence, Measure, Unit> getExpressionModelAdapter() {
+        return esmModelAdapter;
+    }
+
+    @Override
+    public Optional<? extends Operation> getOperation(NamespaceElement clazz, String operationName) {
+        return ((TransferObjectType)clazz).getOperations().stream().filter(operation -> operationName.equals(operation.getName())).findAny();
+    }
+
+    @Override
+    public Optional<? extends NamespaceElement> getOperationReturnType(Operation operation) {
+        return Optional.of(operation.getOutput().getTarget());
+    }
+
+    @Override
+    public List<Parameter> getOperationParameters(Operation operation) {
+        return Collections.singletonList(operation.getInput());
+    }
+
+    @Override
+    public Optional<? extends NamespaceElement> getOperationParameterType(Parameter operationParameter) {
+        return Optional.of(operationParameter.getTarget());
+    }
+
+    @Override
+    public String getOperationParameterName(Parameter operationParameter) {
+        return operationParameter.getName();
+    }
+
+    @Override
+    public boolean isManyParameter(Parameter operationParameter) {
+        return operationParameter.getUpper() == -1 || operationParameter.getUpper() > 1;
+    }
+
+    @Override
+    public boolean isContainment(ReferenceTypedElement reference) {
+        return reference instanceof RelationFeature && ((RelationFeature)reference).isAggregation() ;
+    }
+
+    @Override
+    public boolean isMany(Operation operation) {
+        return operation.getOutput().getUpper() == -1 || operation.getOutput().getUpper() > 1;
+    }
+
+    @Override
+    public boolean isBounded(Operation operation) {
+        return OperationModifier.NONE.equals(operation.getModifier());
+    }
+}
