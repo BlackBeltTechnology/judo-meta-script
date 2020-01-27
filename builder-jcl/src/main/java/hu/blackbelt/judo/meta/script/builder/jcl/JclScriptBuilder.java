@@ -77,8 +77,9 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
                     context.pushVariable(newTypedObjectVariableBuilder().withTypeName(EcoreUtil.copy(parameterTypeName)).withName(parameterName).build());
                 }
             }
-            if (scriptModelAdapter.isBounded(operation)) {
-                TypedObjectVariable objectVariable = newTypedObjectVariableBuilder().withTypeName(typeName).withName("this").build();
+            Optional<C> thisTypeName = scriptModelAdapter.getOperationThisType(operation);
+            if (scriptModelAdapter.isBounded(operation) && thisTypeName.isPresent()) {
+                TypedObjectVariable objectVariable = newTypedObjectVariableBuilder().withTypeName(jqlExpressionBuilder.getTypeName(thisTypeName.get()).get()).withName("this").build();
                 context.pushVariable(objectVariable);
             }
         }

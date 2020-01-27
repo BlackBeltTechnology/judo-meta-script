@@ -72,7 +72,7 @@ public class AsmJclBuilderTest {
     }
 
     private Script createScript(String scriptBody) {
-        Script script = scriptBuilder.createScript(scriptBody, newTypeNameBuilder().withNamespace("demo::service").withName("OperationHolder").build(), "operation");
+        Script script = scriptBuilder.createScript(scriptBody, newTypeNameBuilder().withNamespace("demo::entities").withName("Order").build(), "send");
         return script;
     }
 
@@ -84,7 +84,7 @@ public class AsmJclBuilderTest {
         assertThat(declaration.getVariable().getName(), is("a"));
         assertThat(declaration.getVariable(), instanceOf(IntegerVariable.class));
 
-        ScriptDeclaration toDeclaration = (ScriptDeclaration) createScript("var demo::service::OrderInfo oi").getBlocks().get(0).getStatements().get(0);
+        ScriptDeclaration toDeclaration = (ScriptDeclaration) createScript("var demo::services::OrderInfo oi").getBlocks().get(0).getStatements().get(0);
         System.out.println(toDeclaration);
     }
 
@@ -98,7 +98,7 @@ public class AsmJclBuilderTest {
     @Test
     @Disabled
     void assignmentMulti() {
-        String scriptBody = "var demo::service::OrderInfo[] allOrders := demo::service::getAllOrders()";
+        String scriptBody = "var demo::services::OrderInfo[] allOrders := demo::services::getAllOrders()";
         Script script = createScript(scriptBody);
         assertThat(script.getBlocks().get(0).getStatements().size(), is(2));
         System.out.println(script);
@@ -107,25 +107,25 @@ public class AsmJclBuilderTest {
     @Test
     @Disabled
     void unboundOperation() {
-        CallStatement unboundCollectionCallStatement = (CallStatement) createScript("demo::service::getAllOrders()").getBlocks().get(0).getStatements().get(0);
+        CallStatement unboundCollectionCallStatement = (CallStatement) createScript("demo::services::getAllOrders()").getBlocks().get(0).getStatements().get(0);
         OperationCall unboundCollectionCall = (UnboundCollectionOperationCall) unboundCollectionCallStatement.getCall();
         System.out.println(unboundCollectionCall);
 
-        CallStatement unboundObjectCallStatement = (CallStatement) createScript("demo::service::createOrder()").getBlocks().get(0).getStatements().get(0);
+        CallStatement unboundObjectCallStatement = (CallStatement) createScript("demo::services::createOrder()").getBlocks().get(0).getStatements().get(0);
         OperationCall unboundObjectCall = (UnboundObjectOperationCall) unboundObjectCallStatement.getCall();
         System.out.println(unboundObjectCall);
     }
 
     @Test
     void createStatement() {
-        Script script = createScript("new demo::service::OrderInfo()\n" +
-                "new demo::service::CategoryInfo(categoryName := 'category')");
+        Script script = createScript("new demo::services::OrderInfo()\n" +
+                "new demo::services::CategoryInfo(categoryName := 'category')");
         System.out.println(script);
     }
 
     @Test
     void createStatementDeclaration() {
-        Script script = createScript("var demo::service::OrderInfo oi := new demo::service::OrderInfo()");
+        Script script = createScript("var demo::services::OrderInfo oi := new demo::services::OrderInfo()");
         ScriptDeclaration declaration = (ScriptDeclaration) script.getBlocks().get(0).getStatements().get(0);
         AssignStatement assignStatement = (AssignStatement) script.getBlocks().get(0).getStatements().get(1);
         NewStatement newStatement = (NewStatement) assignStatement.getValue();
@@ -136,8 +136,8 @@ public class AsmJclBuilderTest {
 
     @Test
     void createStatementAssignment() {
-        Script script = createScript("var demo::service::OrderInfo oi\n" +
-                "oi := new demo::service::OrderInfo()");
+        Script script = createScript("var demo::services::OrderInfo oi\n" +
+                "oi := new demo::services::OrderInfo()");
         System.out.println(script);
     }
 
@@ -154,16 +154,16 @@ public class AsmJclBuilderTest {
 
     @Test
     void useInput() {
-        Script script = createScript("var demo::service::OperationHolder holder := input");
+        Script script = createScript("var demo::services::OrderInfo holder := input");
         System.out.println(script);
     }
 
     @Test
     void testMultiCreate() {
         StringBuilder scriptBody = new StringBuilder();
-        scriptBody.append("var demo::service::CategoryInfo category := new demo::service::CategoryInfo(" +
+        scriptBody.append("var demo::services::CategoryInfo category := new demo::services::CategoryInfo(" +
                 "categoryName := 'Laptop'," +
-                "products := new demo::service::ProductInfo[] { new demo::service::ProductInfo(productName := 'product1'), new demo::service::ProductInfo(productName := 'product2') })\n");
+                "products := new demo::services::ProductInfo[] { new demo::services::ProductInfo(productName := 'product1'), new demo::services::ProductInfo(productName := 'product2') })\n");
         Script script = createScript(scriptBody.toString());
         System.out.println(script);
     }
@@ -171,8 +171,8 @@ public class AsmJclBuilderTest {
     @Test
     void createContainment() {
         StringBuilder scriptBody = new StringBuilder();
-        scriptBody.append("var demo::service::ProductInfoQuery pi := new demo::service::ProductInfoQuery(" +
-                "category := new demo::service::CategoryInfo(categoryName := 'categoryNameValue'))");
+        scriptBody.append("var demo::services::ProductInfo pi := new demo::services::ProductInfo(" +
+                "category := new demo::services::CategoryInfo(categoryName := 'categoryNameValue'))");
         Script script = createScript(scriptBody.toString());
         System.out.println(script);
     }
@@ -181,10 +181,10 @@ public class AsmJclBuilderTest {
     @Test
     void testCollectionAdd() {
         StringBuilder scriptBody = new StringBuilder();
-        scriptBody.append("var demo::service::CategoryInfo category := new demo::service::CategoryInfo(categoryName := 'Laptop')\n");
-        scriptBody.append("var demo::service::ProductInfo product1 := new demo::service::ProductInfo(productName := 'productName1')\n");
+        scriptBody.append("var demo::services::CategoryInfo category := new demo::services::CategoryInfo(categoryName := 'Laptop')\n");
+        scriptBody.append("var demo::services::ProductInfo product1 := new demo::services::ProductInfo(productName := 'productName1')\n");
         scriptBody.append("category.products += product1\n");
-        scriptBody.append("category.products += new demo::service::ProductInfo(productName := 'productName2')\n");
+        scriptBody.append("category.products += new demo::services::ProductInfo(productName := 'productName2')\n");
         Script script = createScript(scriptBody.toString());
         System.out.println(script);
         assertThat(script.getBlocks().get(0).getStatements().size(), is(6));
@@ -193,8 +193,8 @@ public class AsmJclBuilderTest {
     @Test
     void testDelete() {
         StringBuilder scriptBody = new StringBuilder();
-        scriptBody.append("var demo::service::CategoryInfo cat1 := new demo::service::CategoryInfo(categoryName := 'Cat1')\n");
-        scriptBody.append("var demo::service::CategoryInfo cat2 := new demo::service::CategoryInfo(categoryName := 'Cat2')\n");
+        scriptBody.append("var demo::services::CategoryInfo cat1 := new demo::services::CategoryInfo(categoryName := 'Cat1')\n");
+        scriptBody.append("var demo::services::CategoryInfo cat2 := new demo::services::CategoryInfo(categoryName := 'Cat2')\n");
         scriptBody.append("delete cat1");
         Script script = createScript(scriptBody.toString());
         System.out.println(script);
@@ -203,20 +203,20 @@ public class AsmJclBuilderTest {
     @Test
     void initScenario() {
         StringBuilder scriptBody = new StringBuilder();
-        scriptBody.append("var demo::service::CategoryInfo category := new demo::service::CategoryInfo(categoryName := 'Laptop')\n");
+        scriptBody.append("var demo::services::CategoryInfo category := new demo::services::CategoryInfo(categoryName := 'Laptop')\n");
         scriptBody.append("var demo::types::Integer price := 10000");
         scriptBody.append("var demo::types::String laptopNamePrefix := 'Laptop '");
-        scriptBody.append("var demo::service::ProductInfo product := new demo::service::ProductInfo(" +
+        scriptBody.append("var demo::services::ProductInfo product := new demo::services::ProductInfo(" +
                 "productName := laptopNamePrefix + 'Dell Vostro'," +
                 "unitPrice := price"+
                 ")\n");
-        scriptBody.append("var demo::service::ProductInfo product2 := new demo::service::ProductInfo(" +
+        scriptBody.append("var demo::services::ProductInfo product2 := new demo::services::ProductInfo(" +
                 "productName := laptopNamePrefix + 'Lenovo Yoga'," +
                 "unitPrice := price * 2," +
                 "category := category" +
                 ")\n");
         scriptBody.append("product.category := category\n");
-        scriptBody.append("var demo::service::OrderItem orderItem := new demo::service::OrderItem(" +
+        scriptBody.append("var demo::services::OrderItem orderItem := new demo::services::OrderItem(" +
                 "unitPrice := 1000," +
                 "quantity := 2," +
                 "discount := 0.8" +
@@ -229,13 +229,13 @@ public class AsmJclBuilderTest {
     @Test
     void testSetUnsetReference() {
         StringBuilder scriptBody = new StringBuilder();
-        scriptBody.append("var demo::service::CategoryInfo category := new demo::service::CategoryInfo(categoryName := 'Laptop')\n");
-        scriptBody.append("var demo::service::ProductInfo product := new demo::service::ProductInfo(" +
+        scriptBody.append("var demo::services::CategoryInfo category := new demo::services::CategoryInfo(categoryName := 'Laptop')\n");
+        scriptBody.append("var demo::services::ProductInfo product := new demo::services::ProductInfo(" +
                 "productName := 'product1'," +
                 "unitPrice := 100"+
                 ")\n");
         scriptBody.append("product.category := category\n");
-        scriptBody.append("var demo::service::ProductInfo product2 := new demo::service::ProductInfo(" +
+        scriptBody.append("var demo::services::ProductInfo product2 := new demo::services::ProductInfo(" +
                 "productName := 'product2'," +
                 "unitPrice := 100 * 2," +
                 "category := category" +

@@ -8,7 +8,12 @@ import hu.blackbelt.judo.meta.esm.operation.Operation;
 import hu.blackbelt.judo.meta.esm.operation.OperationModifier;
 import hu.blackbelt.judo.meta.esm.operation.Parameter;
 import hu.blackbelt.judo.meta.esm.structure.Class;
-import hu.blackbelt.judo.meta.esm.structure.*;
+import hu.blackbelt.judo.meta.esm.structure.EntityType;
+import hu.blackbelt.judo.meta.esm.structure.PrimitiveTypedElement;
+import hu.blackbelt.judo.meta.esm.structure.ReferenceTypedElement;
+import hu.blackbelt.judo.meta.esm.structure.RelationFeature;
+import hu.blackbelt.judo.meta.esm.structure.Sequence;
+import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
 import hu.blackbelt.judo.meta.esm.type.EnumerationType;
 import hu.blackbelt.judo.meta.esm.type.Primitive;
 import hu.blackbelt.judo.meta.expression.adapters.ModelAdapter;
@@ -74,6 +79,11 @@ public class EsmScriptModelAdapter implements ScriptModelAdapter<NamespaceElemen
 
     @Override
     public boolean isBounded(Operation operation) {
-        return OperationModifier.NONE.equals(operation.getModifier());
+        return OperationModifier.NONE.equals(operation.getModifier()) && (operation.eContainer() instanceof EntityType);
+    }
+
+    @Override
+    public Optional<Class> getOperationThisType(Operation operation) {
+        return isBounded(operation) ? Optional.of((Class) operation.eContainer()) : null;
     }
 }

@@ -130,7 +130,19 @@
                                     <value>$1${judo-meta-expression-version}"/&gt;</value>
                                 </replacement>
                                 <replacement>
+                                    <token>(hu.blackbelt.judo.meta.expression.adapter.esm.feature.feature.group\"\ version\=\")(.*)(\"\/&gt;)</token>
+                                    <value>$1${judo-meta-expression-version}"/&gt;</value>
+                                </replacement>
+                                <replacement>
                                     <token>(hu.blackbelt.judo.meta.expression.builder.jql.feature.feature.group\"\ version\=\")(.*)(\"\/&gt;)</token>
+                                    <value>$1${judo-meta-expression-version}"/&gt;</value>
+                                </replacement>
+                                <replacement>
+                                    <token>(hu.blackbelt.judo.meta.expression.builder.jql.asm.feature.feature.group\"\ version\=\")(.*)(\"\/&gt;)</token>
+                                    <value>$1${judo-meta-expression-version}"/&gt;</value>
+                                </replacement>
+                                <replacement>
+                                    <token>(hu.blackbelt.judo.meta.expression.builder.jql.esm.feature.feature.group\"\ version\=\")(.*)(\"\/&gt;)</token>
                                     <value>$1${judo-meta-expression-version}"/&gt;</value>
                                 </replacement>
                                 <replacement>
