@@ -22,7 +22,6 @@ import hu.blackbelt.judo.meta.script.adapters.ScriptModelAdapter;
 import hu.blackbelt.judo.meta.script.operation.OperationCall;
 import hu.blackbelt.judo.meta.script.util.builder.*;
 import org.eclipse.emf.ecore.EObject;
-import org.eclipse.emf.ecore.EParameter;
 import org.eclipse.emf.ecore.util.EcoreUtil;
 
 import java.util.ArrayList;
@@ -220,7 +219,7 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
                 case ":=": {
                     if (call.getRight() instanceof JclExpression) {
                         Assignable assignable = createAssignable(call.getRight(), context);
-					validateAssignmentType((VariableReference) leftExpression, assignable, call.getRight());
+					validateAssignmentType(leftExpression, assignable, call.getRight());
 
 					result.add(newAssignStatementBuilder().withReference(newScriptExpressionReferenceBuilder()
 							.withExpression(newScriptExpressionBuilder().withExpression(leftExpression).build())
@@ -333,7 +332,7 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
                 } else {
                     Expression exp = jqlExpressionBuilder.createExpression(jclNavigation, context);
 					Assignable assignable = newScriptExpressionBuilder().withExpression(exp).build();
-					validateAssignmentType(variableReference, assignable, declaration.getRight());
+					validateAssignmentType((Expression) variableReference, assignable, declaration.getRight());
                     result.add(newAssignStatementBuilder()
                             .withReference(newScriptVariableReferenceBuilder().withVariable(variableReference))
                             .withValue(newScriptExpressionBuilder().withExpression(exp).build()).build());
@@ -341,7 +340,7 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
             } else {
 				Assignable assignable = newScriptExpressionBuilder()
 						.withExpression(jqlExpressionBuilder.createExpression(jqlExpression, context)).build();
-				validateAssignmentType(variableReference, assignable, declaration.getRight());
+				validateAssignmentType((Expression) variableReference, assignable, declaration.getRight());
                 result.add(newAssignStatementBuilder()
                         .withReference(newScriptVariableReferenceBuilder().withVariable(variableReference).build())
 						.withValue(assignable).build());
@@ -358,7 +357,7 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
 		}
 	}
 
-	private void validateAssignmentType(VariableReference left, Assignable right, EObject jclObject) {
+	private void validateAssignmentType(Expression left, Assignable right, EObject jclObject) {
 		String error = null;
 		if (left instanceof IntegerVariableReference) {
 			if (!(right instanceof ScriptExpression
