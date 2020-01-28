@@ -1,5 +1,6 @@
 package hu.blackbelt.judo.meta.script.adapters.asm;
 
+import hu.blackbelt.judo.meta.asm.runtime.AsmUtils;
 import hu.blackbelt.judo.meta.expression.adapters.ModelAdapter;
 import hu.blackbelt.judo.meta.expression.adapters.asm.AsmModelAdapter;
 import hu.blackbelt.judo.meta.measure.Measure;
@@ -76,4 +77,9 @@ public class AsmScriptModelAdapter implements ScriptModelAdapter<EClassifier, ED
         return asmModelAdapter.getAsmUtils().isBound(operation);
     }
 
+    @Override
+    public Optional<EClass> getOperationThisType(EOperation operation) {
+        return AsmUtils.getExtensionAnnotationValue(operation, "instanceRepresentation", false)
+                .map(fqName -> (EClass) asmModelAdapter.getAsmUtils().resolve(fqName).get());
+    }
 }
