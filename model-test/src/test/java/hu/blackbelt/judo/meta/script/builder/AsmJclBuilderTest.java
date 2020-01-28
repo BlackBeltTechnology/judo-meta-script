@@ -78,7 +78,7 @@ public class AsmJclBuilderTest {
 
     @Test
     void declaration() {
-        Assertions.assertThrows(JclScriptBuildException.class, () -> createScript("var b"));
+        Assertions.assertThrows(Exception.class, () -> createScript("var b"));
 
         ScriptDeclaration declaration = (ScriptDeclaration) createScript("var demo::types::Integer a").getBlocks().get(0).getStatements().get(0);
         assertThat(declaration.getVariable().getName(), is("a"));
