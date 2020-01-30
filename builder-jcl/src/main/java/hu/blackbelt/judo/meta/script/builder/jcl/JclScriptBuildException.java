@@ -32,7 +32,7 @@ public class JclScriptBuildException extends RuntimeException {
     }
 
 	public JclScriptBuildException(Script partialScript, List<JclScriptBuildingError> errors) {
-		super("Multiple errors");
+		super("Errors during building script.");
 		this.partialScript = partialScript;
 		this.errors = errors;
 	}
