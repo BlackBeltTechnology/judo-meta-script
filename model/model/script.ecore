@@ -22,7 +22,7 @@
   <eClassifiers xsi:type="ecore:EClass" name="ScriptBlock" eSuperTypes="#//ScriptStatement">
     <eOperations name="toString" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString">
       <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
-        <details key="body" value="StringBuilder sb = new StringBuilder();&#xA;sb.append(&quot;{&quot;);&#xA;if (getName() != null) sb.append(String.format(&quot; %s |&quot;, getName()));&#xA;sb.append(&quot;\n&quot;);&#xA;for (ScriptStatement scriptStatement : getStatements()) {&#xA;&#x9;sb.append(scriptStatement.toString());&#xA;&#x9;sb.append(&quot;\n&quot;);&#xA;}&#xA;sb.append(&quot;}&quot;);&#xA;return sb.toString();"/>
+        <details key="body" value="StringBuilder sb = new StringBuilder();&#xA;sb.append(&quot;{&quot;);&#xA;if (getName() != null) sb.append(String.format(&quot; '%s' |&quot;, getName()));&#xA;sb.append(&quot;\n&quot;);&#xA;for (ScriptStatement scriptStatement : getStatements()) {&#xA;&#x9;sb.append(scriptStatement.toString());&#xA;&#x9;sb.append(&quot;\n&quot;);&#xA;}&#xA;sb.append(&quot;}&quot;);&#xA;return sb.toString();"/>
       </eAnnotations>
     </eOperations>
     <eStructuralFeatures xsi:type="ecore:EReference" name="statements" upperBound="-1"
@@ -120,17 +120,32 @@
         containment="true"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="ScriptForStatement" eSuperTypes="#//ScriptStatement">
+    <eOperations name="toString" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
+        <details key="body" value="return String.format(&quot;for (%s in %s) %s &quot;, getVariable(), getReferences(), getStatement());"/>
+      </eAnnotations>
+    </eOperations>
     <eStructuralFeatures xsi:type="ecore:EReference" name="variable" eType="ecore:EClass platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//variable/Variable"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="references" eType="#//ScriptReference"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="statement" eType="#//ScriptStatement"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="ScriptWhileStatement" eSuperTypes="#//ScriptStatement">
+    <eOperations name="toString" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
+        <details key="body" value="return String.format(&quot;while (%s) %s&quot;, getCondition(), getStatement());"/>
+      </eAnnotations>
+    </eOperations>
     <eStructuralFeatures xsi:type="ecore:EReference" name="condition" lowerBound="1"
         eType="#//ScriptExpression"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="statement" lowerBound="1"
         eType="#//ScriptStatement"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="ScriptIfStatement" eSuperTypes="#//ScriptStatement">
+    <eOperations name="toString" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
+        <details key="body" value="return String.format(&quot;if (%s) %s %s&quot;, getCondition(), getIfBranch(), getElseBranch() == null ? &quot;&quot; : &quot;else &quot; + getElseBranch());"/>
+      </eAnnotations>
+    </eOperations>
     <eStructuralFeatures xsi:type="ecore:EReference" name="ifBranch" eType="#//ScriptStatement"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="elseBranch" eType="#//ScriptStatement"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="condition" eType="#//ScriptExpression"/>
