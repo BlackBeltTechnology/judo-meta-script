@@ -82,11 +82,14 @@
     <genClasses ecoreClass="script.ecore#//ScriptWhileStatement">
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference script.ecore#//ScriptWhileStatement/condition"/>
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference script.ecore#//ScriptWhileStatement/statement"/>
+      <genOperations ecoreOperation="script.ecore#//ScriptWhileStatement/toString"
+          body="return String.format(&quot;while (%s) %s&quot;, getCondition(), getStatement());"/>
     </genClasses>
     <genClasses ecoreClass="script.ecore#//ScriptIfStatement">
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference script.ecore#//ScriptIfStatement/ifBranch"/>
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference script.ecore#//ScriptIfStatement/elseBranch"/>
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference script.ecore#//ScriptIfStatement/condition"/>
+      <genOperations ecoreOperation="script.ecore#//ScriptIfStatement/toString" body="return String.format(&quot;if (%s) %s %s&quot;, getCondition(), getIfBranch(), getElseBranch() == null ? &quot;&quot; : &quot;else &quot; + getElseBranch());"/>
     </genClasses>
     <genClasses ecoreClass="script.ecore#//ScriptReturnStatement">
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference script.ecore#//ScriptReturnStatement/value"/>

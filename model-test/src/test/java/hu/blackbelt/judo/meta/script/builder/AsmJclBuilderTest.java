@@ -119,6 +119,7 @@ public class AsmJclBuilderTest {
     }
 
     @Test
+    @Disabled
     void assignmentMultiSelect() {
         String scriptBody = "var demo::services::ProductInfo[] allProducts := demo::services::ProductInfo";
         Script script = createScript(scriptBody);
