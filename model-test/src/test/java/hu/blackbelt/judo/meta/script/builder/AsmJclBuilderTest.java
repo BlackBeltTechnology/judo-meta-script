@@ -30,6 +30,7 @@ import static hu.blackbelt.judo.meta.expression.util.builder.ExpressionBuilders.
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.instanceOf;
 import static org.hamcrest.Matchers.is;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class AsmJclBuilderTest {
 
@@ -72,36 +73,97 @@ public class AsmJclBuilderTest {
     }
 
     private Script createScript(String scriptBody) {
-        Script script = scriptBuilder.createScript(scriptBody, newTypeNameBuilder().withNamespace("demo::entities").withName("Order").build(), "send");
-        return script;
+        try {
+            Script script = scriptBuilder.createScript(scriptBody, newTypeNameBuilder().withNamespace("demo::entities").withName("Order").build(), "send");
+            System.out.println(script);
+            return script;
+        } catch (JclScriptBuildException e) {
+            e.getErrors().stream().forEach(error -> System.out.println(error.getDescription()));
+            throw e;
+        }
     }
 
     @Test
     void declaration() {
-        Assertions.assertThrows(Exception.class, () -> createScript("var b"));
+        assertThrows(Exception.class, () -> createScript("var b"));
 
         ScriptDeclaration declaration = (ScriptDeclaration) createScript("var demo::types::Integer a").getBlocks().get(0).getStatements().get(0);
         assertThat(declaration.getVariable().getName(), is("a"));
         assertThat(declaration.getVariable(), instanceOf(IntegerVariable.class));
 
         ScriptDeclaration toDeclaration = (ScriptDeclaration) createScript("var demo::services::OrderInfo oi").getBlocks().get(0).getStatements().get(0);
-        System.out.println(toDeclaration);
+    }
+
+    @Test
+    void redeclare() {
+        assertThrows(Exception.class, () -> createScript("" +
+                "var demo::types::Integer a\n" +
+                "var demo::types::Integer a"));
+        assertThrows(Exception.class, () -> createScript("" +
+                "var demo::types::Integer a\n" +
+                "{ var demo::types::Integer b \n" +
+                " { var demo::types::Integer b }\n" +
+                "}"));
     }
 
     @Test
     void assignment() {
         String scriptBody = "var demo::types::Integer a := 1";
         Script script = createScript(scriptBody);
-        System.out.println(script);
+    }
+
+    @Test
+    void assignmentMulti() {
+        String scriptBody = "var demo::services::OrderInfo[] allOrders := new demo::services::OrderInfo[] { new demo::services::OrderInfo(), new demo::services::OrderInfo() }";
+        Script script = createScript(scriptBody);
     }
 
     @Test
     @Disabled
-    void assignmentMulti() {
-        String scriptBody = "var demo::services::OrderInfo[] allOrders := demo::services::getAllOrders()";
+    void assignmentMultiSelect() {
+        String scriptBody = "var demo::services::ProductInfo[] allProducts := demo::services::ProductInfo";
         Script script = createScript(scriptBody);
-        assertThat(script.getBlocks().get(0).getStatements().size(), is(2));
-        System.out.println(script);
+    }
+
+    @Test
+    void forLoop() {
+        String scriptBody = "var demo::services::CategoryInfo[] cats\n" +
+                "for (product in cats.products) { }";
+        createScript(scriptBody);
+        String forRedeclares = "var demo::services::CategoryInfo[] cats\n" +
+                "var demo::services::ProductInfo product\n" +
+                "for (product in cats.products) { }";
+        assertThrows(Exception.class, () -> createScript(forRedeclares));
+        String forUses = "" +
+                "var demo::services::CategoryInfo[] cats\n" +
+                "for (product in cats.products) {\n" +
+                "product.productName := 'Test'\n" +
+                "}";
+        createScript(forUses);
+    }
+
+    @Test
+    void ifStatement() {
+        createScript("if (true) { var demo::types::Integer i := 0 } else { var demo::types::Integer i := 1}");
+        createScript("var demo::services::CategoryInfo c; if (c.categoryName!length() > 1) { var demo::types::Integer i := c.categoryName!length() }");
+    }
+
+    @Test
+    void whileStatement() {
+        createScript("var demo::types::Integer i := 100; while (i > 0) { i := i-1; var demo::types::Integer j := i+1 } var demo::types::Integer j := i");
+    }
+
+
+    @Test
+    void blockScoping() {
+        String stringBody = "" +
+                "var demo::services::CategoryInfo var1\n" +
+                "{ 'My second block' | \n" +
+                "var demo::services::CategoryInfo var2\n" +
+                "}\n" +
+                "var demo::services::ProductInfo var2\n";
+        createScript(stringBody);
+
     }
 
     @Test
@@ -120,7 +182,6 @@ public class AsmJclBuilderTest {
     void createStatement() {
         Script script = createScript("new demo::services::OrderInfo()\n" +
                 "new demo::services::CategoryInfo(categoryName := 'category')");
-        System.out.println(script);
     }
 
     @Test
@@ -131,7 +192,6 @@ public class AsmJclBuilderTest {
         NewStatement newStatement = (NewStatement) assignStatement.getValue();
         assertThat(newStatement.getName(), is("OrderInfo"));
         assertThat(((TypedObjectVariable) declaration.getVariable()).getTypeName().getName(), is("OrderInfo"));
-        System.out.println(script);
     }
 
     @Test
@@ -165,7 +225,6 @@ public class AsmJclBuilderTest {
                 "categoryName := 'Laptop'," +
                 "products := new demo::services::ProductInfo[] { new demo::services::ProductInfo(productName := 'product1'), new demo::services::ProductInfo(productName := 'product2') })\n");
         Script script = createScript(scriptBody.toString());
-        System.out.println(script);
     }
 
     @Test
@@ -174,7 +233,6 @@ public class AsmJclBuilderTest {
         scriptBody.append("var demo::services::ProductInfo pi := new demo::services::ProductInfo(" +
                 "category := new demo::services::CategoryInfo(categoryName := 'categoryNameValue'))");
         Script script = createScript(scriptBody.toString());
-        System.out.println(script);
     }
 
 
@@ -186,7 +244,6 @@ public class AsmJclBuilderTest {
         scriptBody.append("category.products += product1\n");
         scriptBody.append("category.products += new demo::services::ProductInfo(productName := 'productName2')\n");
         Script script = createScript(scriptBody.toString());
-        System.out.println(script);
         assertThat(script.getBlocks().get(0).getStatements().size(), is(6));
     }
 
@@ -197,7 +254,6 @@ public class AsmJclBuilderTest {
         scriptBody.append("var demo::services::CategoryInfo cat2 := new demo::services::CategoryInfo(categoryName := 'Cat2')\n");
         scriptBody.append("delete cat1");
         Script script = createScript(scriptBody.toString());
-        System.out.println(script);
     }
 
     @Test
@@ -223,7 +279,6 @@ public class AsmJclBuilderTest {
                 ")\n");
         scriptBody.append("orderItem.product := product\n");
         Script script = createScript(scriptBody.toString());
-        System.out.println(script);
     }
 
     @Test
@@ -242,9 +297,6 @@ public class AsmJclBuilderTest {
                 ")\n");
         scriptBody.append("unset product2.category");
         Script script = createScript(scriptBody.toString());
-        System.out.println(script);
     }
-
-
 
 }

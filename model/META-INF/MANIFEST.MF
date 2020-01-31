@@ -16,7 +16,7 @@ Require-Bundle: org.eclipse.core.runtime,
  org.eclipse.ui.ide,
  org.eclipse.epsilon.common,
  hu.blackbelt.epsilon.runtime.execution,
- hu.blackbelt.judo.meta.expression.model;bundle-version="1.0.0"
+ hu.blackbelt.judo.meta.expression.model
 Export-Package: hu.blackbelt.judo.meta.script,
  hu.blackbelt.judo.meta.script.adapters,
  hu.blackbelt.judo.meta.script.impl,
