@@ -86,4 +86,22 @@ public class EsmScriptModelAdapter implements ScriptModelAdapter<NamespaceElemen
     public Optional<Class> getOperationThisType(Operation operation) {
         return isBounded(operation) ? Optional.of((Class) operation.eContainer()) : null;
     }
+
+    @Override
+    public Optional<String> getDefaultConstructorReference(Class clazz) {
+        if (clazz.getRelations().size() == 1) {
+            return Optional.of(clazz.getRelations().get(0).getName());
+        } else {
+            return Optional.empty();
+        }
+    }
+
+    @Override
+    public Optional<String> getDefaultConstructorAttribute(Class clazz) {
+        if (clazz.getAttributes().size() == 1) {
+            return Optional.of(clazz.getAttributes().get(0).getName());
+        } else {
+            return Optional.empty();
+        }
+    }
 }

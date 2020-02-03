@@ -9,13 +9,14 @@ import hu.blackbelt.judo.meta.script.adapters.ScriptModelAdapter;
 import org.eclipse.emf.ecore.*;
 
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 
 public class AsmScriptModelAdapter implements ScriptModelAdapter<EClassifier, EDataType, EAttribute, EEnum, EClass, EClass, EReference, EClassifier, Measure, Unit, EOperation, EParameter> {
 
-    private AsmModelAdapter asmModelAdapter;
+    private AsmScriptExpressionModelAdapter asmModelAdapter;
 
-    public AsmScriptModelAdapter(AsmModelAdapter asmModelAdapter) {
+    public AsmScriptModelAdapter(AsmScriptExpressionModelAdapter asmModelAdapter) {
         this.asmModelAdapter = asmModelAdapter;
     }
 
@@ -81,5 +82,23 @@ public class AsmScriptModelAdapter implements ScriptModelAdapter<EClassifier, ED
     public Optional<EClass> getOperationThisType(EOperation operation) {
         return AsmUtils.getExtensionAnnotationValue(operation, "instanceRepresentation", false)
                 .map(fqName -> (EClass) asmModelAdapter.getAsmUtils().resolve(fqName).get());
+    }
+
+    @Override
+    public Optional<String> getDefaultConstructorReference(EClass clazz) {
+        if (clazz.getEAllReferences().size() == 1) {
+            return Optional.of(clazz.getEAllReferences().get(0).getName());
+        } else {
+            return Optional.empty();
+        }
+    }
+
+    @Override
+    public Optional<String> getDefaultConstructorAttribute(EClass clazz) {
+        if (clazz.getEAllAttributes().size() ==1) {
+            return Optional.of(clazz.getEAllAttributes().get(0).getName());
+        } else {
+            return Optional.empty();
+        }
     }
 }
