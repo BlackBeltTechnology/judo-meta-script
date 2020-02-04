@@ -29,4 +29,8 @@ public interface ScriptModelAdapter<NE, P extends NE, PTE, E extends P, C extend
 
     Optional<C> getOperationThisType(OP operation);
 
+    Optional<String> getDefaultConstructorReference(C clazz);
+
+    Optional<String> getDefaultConstructorAttribute(C clazz);
+
 }
