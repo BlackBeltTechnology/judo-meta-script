@@ -49,7 +49,12 @@ public class EsmScriptModelAdapter implements ScriptModelAdapter<NamespaceElemen
 
     @Override
     public List<Parameter> getOperationParameters(Operation operation) {
-        return Collections.singletonList(operation.getInput());
+    	if (operation.getInput() != null) {
+    		return Collections.singletonList(operation.getInput());	
+    	} else {
+    		return Collections.EMPTY_LIST;
+    	}
+        
     }
 
     @Override

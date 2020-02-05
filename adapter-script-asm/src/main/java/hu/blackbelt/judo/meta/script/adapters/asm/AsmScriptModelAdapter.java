@@ -14,9 +14,9 @@ import java.util.Optional;
 
 public class AsmScriptModelAdapter implements ScriptModelAdapter<EClassifier, EDataType, EAttribute, EEnum, EClass, EClass, EReference, EClassifier, Measure, Unit, EOperation, EParameter> {
 
-    private AsmScriptExpressionModelAdapter asmModelAdapter;
+    private AsmModelAdapter asmModelAdapter;
 
-    public AsmScriptModelAdapter(AsmScriptExpressionModelAdapter asmModelAdapter) {
+    public AsmScriptModelAdapter(AsmModelAdapter asmModelAdapter) {
         this.asmModelAdapter = asmModelAdapter;
     }
 

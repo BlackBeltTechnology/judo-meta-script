@@ -17,6 +17,8 @@ import hu.blackbelt.judo.meta.script.*;
 import hu.blackbelt.judo.meta.script.adapters.ScriptModelAdapter;
 import hu.blackbelt.judo.meta.script.operation.OperationCall;
 import hu.blackbelt.judo.meta.script.util.builder.*;
+
+import org.eclipse.emf.common.util.EList;
 import org.eclipse.emf.ecore.EObject;
 import org.eclipse.emf.ecore.util.EcoreUtil;
 
@@ -508,8 +510,10 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
                 typeStringBuilder.append("::");
             }
         }
+        EList<String> operationNamespaceElements = operationQName.getNamespaceElements();
+        
         TypeName operationContainerTypeName = typeNameBuilder
-                .withName(operationQName.getNamespaceElements().get(operationQName.getNamespaceElements().size() - 1))
+                .withName(operationNamespaceElements.size() < 1 ? "" : operationNamespaceElements.get(operationQName.getNamespaceElements().size() - 1))
                 .withNamespace(typeStringBuilder.toString()).build();
         String operationName = operationQName.getName();
         OP operation = scriptModelAdapter
