@@ -1,8 +1,7 @@
 package hu.blackbelt.judo.meta.script.adapters.asm;
 
 import hu.blackbelt.judo.meta.asm.runtime.AsmUtils;
-import hu.blackbelt.judo.meta.expression.adapters.ModelAdapter;
-import hu.blackbelt.judo.meta.expression.adapters.asm.AsmModelAdapter;
+import hu.blackbelt.judo.meta.expression.TypeName;
 import hu.blackbelt.judo.meta.measure.Measure;
 import hu.blackbelt.judo.meta.measure.Unit;
 import hu.blackbelt.judo.meta.script.adapters.ScriptModelAdapter;
@@ -13,14 +12,14 @@ import java.util.Optional;
 
 public class AsmScriptModelAdapter implements ScriptModelAdapter<EClassifier, EDataType, EAttribute, EEnum, EClass, EClass, EReference, EClassifier, Measure, Unit, EOperation, EParameter> {
 
-    private AsmModelAdapter asmModelAdapter;
+    private AsmScriptExpressionModelAdapter asmModelAdapter;
 
-    public AsmScriptModelAdapter(AsmModelAdapter asmModelAdapter) {
+    public AsmScriptModelAdapter(AsmScriptExpressionModelAdapter asmModelAdapter) {
         this.asmModelAdapter = asmModelAdapter;
     }
 
     @Override
-    public ModelAdapter<EClassifier, EDataType, EAttribute, EEnum, EClass, EClass, EReference, EClassifier, Measure, Unit> getExpressionModelAdapter() {
+    public AsmScriptExpressionModelAdapter getExpressionModelAdapter() {
         return asmModelAdapter;
     }
 
@@ -81,5 +80,28 @@ public class AsmScriptModelAdapter implements ScriptModelAdapter<EClassifier, ED
     public Optional<EClass> getOperationThisType(EOperation operation) {
         return AsmUtils.getExtensionAnnotationValue(operation, "instanceRepresentation", false)
                 .map(fqName -> (EClass) asmModelAdapter.getAsmUtils().resolve(fqName).get());
+    }
+
+    @Override
+    public Optional<String> getDefaultConstructorReference(EClass clazz) {
+        if (clazz.getEAllReferences().size() == 1) {
+            return Optional.of(clazz.getEAllReferences().get(0).getName());
+        } else {
+            return Optional.empty();
+        }
+    }
+
+    @Override
+    public Optional<String> getDefaultConstructorAttribute(EClass clazz) {
+        if (clazz.getEAllAttributes().size() ==1) {
+            return Optional.of(clazz.getEAllAttributes().get(0).getName());
+        } else {
+            return Optional.empty();
+        }
+    }
+
+    @Override
+    public Optional<? extends EClassifier> getType(TypeName elementName, boolean resolveDefaultTransferObject) {
+        return getExpressionModelAdapter().get(elementName, resolveDefaultTransferObject);
     }
 }

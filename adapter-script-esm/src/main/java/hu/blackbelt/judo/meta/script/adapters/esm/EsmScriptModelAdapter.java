@@ -16,6 +16,7 @@ import hu.blackbelt.judo.meta.esm.structure.Sequence;
 import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
 import hu.blackbelt.judo.meta.esm.type.EnumerationType;
 import hu.blackbelt.judo.meta.esm.type.Primitive;
+import hu.blackbelt.judo.meta.expression.TypeName;
 import hu.blackbelt.judo.meta.expression.adapters.ModelAdapter;
 import hu.blackbelt.judo.meta.expression.adapters.esm.EsmModelAdapter;
 import hu.blackbelt.judo.meta.script.adapters.ScriptModelAdapter;
@@ -49,7 +50,12 @@ public class EsmScriptModelAdapter implements ScriptModelAdapter<NamespaceElemen
 
     @Override
     public List<Parameter> getOperationParameters(Operation operation) {
-        return Collections.singletonList(operation.getInput());
+    	if (operation.getInput() != null) {
+    		return Collections.singletonList(operation.getInput());	
+    	} else {
+    		return Collections.EMPTY_LIST;
+    	}
+        
     }
 
     @Override
@@ -85,5 +91,28 @@ public class EsmScriptModelAdapter implements ScriptModelAdapter<NamespaceElemen
     @Override
     public Optional<Class> getOperationThisType(Operation operation) {
         return isBounded(operation) ? Optional.of((Class) operation.eContainer()) : null;
+    }
+
+    @Override
+    public Optional<String> getDefaultConstructorReference(Class clazz) {
+        if (clazz.getRelations().size() == 1) {
+            return Optional.of(clazz.getRelations().get(0).getName());
+        } else {
+            return Optional.empty();
+        }
+    }
+
+    @Override
+    public Optional<String> getDefaultConstructorAttribute(Class clazz) {
+        if (clazz.getAttributes().size() == 1) {
+            return Optional.of(clazz.getAttributes().get(0).getName());
+        } else {
+            return Optional.empty();
+        }
+    }
+
+    @Override
+    public Optional<? extends NamespaceElement> getType(TypeName elementName, boolean resolveDefaultTo) {
+        return getExpressionModelAdapter().get(elementName);
     }
 }
