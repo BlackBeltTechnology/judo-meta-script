@@ -12,6 +12,7 @@
     <genClasses ecoreClass="script.ecore#//Script">
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference script.ecore#//Script/blocks"/>
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference script.ecore#//Script/inputs"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference script.ecore#//Script/thisInstance"/>
       <genOperations ecoreOperation="script.ecore#//Script/toString" body="StringBuilder sb = new StringBuilder();&#xA;for (ScriptBlock block : getBlocks()) {&#xA;&#x9;sb.append(block.toString());&#xA;&#x9;sb.append(&quot;\n&quot;);&#xA;}&#xA;return sb.toString();"/>
     </genClasses>
     <genClasses ecoreClass="script.ecore#//ScriptInput">
@@ -93,6 +94,8 @@
     </genClasses>
     <genClasses ecoreClass="script.ecore#//ScriptReturnStatement">
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference script.ecore#//ScriptReturnStatement/value"/>
+      <genOperations ecoreOperation="script.ecore#//ScriptReturnStatement/toString"
+          body="return String.format(&quot;return %s&quot;, getValue() != null ? getValue() : &quot;&quot;);"/>
     </genClasses>
     <genClasses ecoreClass="script.ecore#//NewCollection">
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference script.ecore#//NewCollection/elements"/>

@@ -9,6 +9,7 @@ import hu.blackbelt.judo.meta.expression.support.ExpressionModelResourceSupport;
 import hu.blackbelt.judo.meta.measure.Measure;
 import hu.blackbelt.judo.meta.measure.Unit;
 import hu.blackbelt.judo.meta.script.Script;
+import hu.blackbelt.judo.meta.script.adapters.asm.AsmScriptExpressionModelAdapter;
 import hu.blackbelt.judo.meta.script.adapters.asm.AsmScriptModelAdapter;
 import hu.blackbelt.judo.meta.script.binding.util.builder.OperationBindingBuilder;
 import hu.blackbelt.judo.meta.script.builder.jcl.JclExtractor;
@@ -28,7 +29,7 @@ public class AsmJclExtractor implements JclExtractor {
 
     private final AsmUtils asmUtils;
     private final ResourceSet scriptResourceSet;
-    private final AsmModelAdapter modelAdapter;
+    private final AsmScriptExpressionModelAdapter modelAdapter;
     private final JqlExpressionBuilder<EClassifier, EDataType, EAttribute, EEnum, EClass, EClass, EReference, EClassifier, Measure, Unit> expressionBuilder;
     private final JclScriptBuilder scriptBuilder;
 
@@ -37,7 +38,7 @@ public class AsmJclExtractor implements JclExtractor {
         this.scriptResourceSet = scriptResourceSet;
         asmUtils = new AsmUtils(asmResourceSet != null ? asmResourceSet : AsmModelResourceSupport.createAsmResourceSet());
 
-        modelAdapter = new AsmModelAdapter(asmResourceSet, measureResourceSet);
+        modelAdapter = new AsmScriptExpressionModelAdapter(asmResourceSet, measureResourceSet);
 
         ExpressionModelResourceSupport expressionModelResourceSupport = ExpressionModelResourceSupport.expressionModelResourceSupportBuilder()
                 .uri(URI.createURI("urn:asmjclextractor.judo-meta-expression"))

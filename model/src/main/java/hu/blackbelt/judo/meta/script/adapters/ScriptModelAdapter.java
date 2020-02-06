@@ -1,5 +1,6 @@
 package hu.blackbelt.judo.meta.script.adapters;
 
+import hu.blackbelt.judo.meta.expression.TypeName;
 import hu.blackbelt.judo.meta.expression.adapters.ModelAdapter;
 
 import java.util.List;
@@ -28,5 +29,11 @@ public interface ScriptModelAdapter<NE, P extends NE, PTE, E extends P, C extend
     boolean isBounded(OP operation);
 
     Optional<C> getOperationThisType(OP operation);
+
+    Optional<String> getDefaultConstructorReference(C clazz);
+
+    Optional<String> getDefaultConstructorAttribute(C clazz);
+
+    Optional<? extends NE> getType(TypeName elementName, boolean resolveDefaultTransferObject);
 
 }
