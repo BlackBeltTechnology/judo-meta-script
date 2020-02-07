@@ -26,22 +26,32 @@ public class AsmScriptExpressionModelAdapter extends AsmModelAdapter {
         return newTypeNameBuilder().withNamespace(String.join(NAMESPACE_SEPARATOR, namespaceElements)).withName(elementName.getName()).build();
     }
 
-    @Override
-    public Optional<? extends EClassifier> get(TypeName elementName) {
-        Optional<? extends EClassifier> optionalClassifier = super.get(elementName);
-        if (optionalClassifier.isPresent()) {
-            EClassifier c = optionalClassifier.get();
-            if (c instanceof EClass && AsmUtils.isEntityType((EClass) c)) {
-                TypeName defaultTransferObjectTypeName = getDefaultTransferObjectTypeName(super.getTypeName(c).get());
-                Optional<? extends EClassifier> eClassifier = super.get(defaultTransferObjectTypeName);
-                return eClassifier;
-            } else {
-                return optionalClassifier;
-            }
+    public Optional<? extends EClassifier> get(TypeName elementName, boolean resolveDefaultTo) {
+        if (!resolveDefaultTo) {
+            return super.get(elementName);
         } else {
-            return Optional.empty();
+            Optional<? extends EClassifier> optionalClassifier = super.get(elementName);
+            if (optionalClassifier.isPresent()) {
+                EClassifier c = optionalClassifier.get();
+                if (c instanceof EClass && AsmUtils.isEntityType((EClass) c)) {
+                    TypeName defaultTransferObjectTypeName = getDefaultTransferObjectTypeName(super.getTypeName(c).get());
+                    Optional<? extends EClassifier> eClassifier = super.get(defaultTransferObjectTypeName);
+                    return eClassifier;
+                } else {
+                    return optionalClassifier;
+                }
+            } else {
+                return Optional.empty();
+            }
         }
     }
+
+    @Override
+    public Optional<? extends EClassifier> get(TypeName elementName) {
+        return get(elementName, true);
+    }
+
+
 
     @Override
     public EList<EClass> getAllClasses() {

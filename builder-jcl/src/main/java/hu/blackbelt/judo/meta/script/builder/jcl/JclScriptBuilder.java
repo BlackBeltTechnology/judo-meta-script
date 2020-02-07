@@ -17,6 +17,8 @@ import hu.blackbelt.judo.meta.script.*;
 import hu.blackbelt.judo.meta.script.adapters.ScriptModelAdapter;
 import hu.blackbelt.judo.meta.script.operation.OperationCall;
 import hu.blackbelt.judo.meta.script.util.builder.*;
+
+import org.eclipse.emf.common.util.EList;
 import org.eclipse.emf.ecore.EObject;
 import org.eclipse.emf.ecore.util.EcoreUtil;
 
@@ -61,7 +63,7 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
         JclScriptBuildingContext context = new JclScriptBuildingContext();
 
         if (typeName != null) {
-            NE type = getExpressionModelAdapter().get(typeName).orElseThrow(() -> new IllegalStateException("Typename not found: " + typeName));
+            NE type = scriptModelAdapter.getType(typeName, false).orElseThrow(() -> new IllegalStateException("Typename not found: " + typeName));
             OP operation = scriptModelAdapter.getOperation(type, operationName).orElseThrow(() -> new IllegalStateException("Operation not found: " + operationName));
             List<OPP> operationParameters = scriptModelAdapter.getOperationParameters(operation);
 
@@ -82,10 +84,13 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
                             .withName(parameterName).build());
                 }
             }
-            Optional<C> thisTypeName = scriptModelAdapter.getOperationThisType(operation);
-            if (scriptModelAdapter.isBounded(operation) && thisTypeName.isPresent()) {
-                TypedObjectVariable objectVariable = newTypedObjectVariableBuilder().withTypeName(jqlExpressionBuilder.getTypeName(thisTypeName.get()).get()).withName("this").build();
+            Optional<C> thisType = scriptModelAdapter.getOperationThisType(operation);
+            if (scriptModelAdapter.isBounded(operation) && thisType.isPresent()) {
+                TypeName thisTypeName = jqlExpressionBuilder.getTypeName(thisType.get()).get();
+                TypedObjectVariable objectVariable = newTypedObjectVariableBuilder().withTypeName(thisTypeName).withName("this").build();
                 context.pushVariable(objectVariable);
+                ScriptInput thisInstance = newScriptInputBuilder().withTypeName(EcoreUtil.copy(thisTypeName)).withName("this").build();
+                builder.withThisInstance(thisInstance);
             }
         }
 
@@ -508,8 +513,10 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
                 typeStringBuilder.append("::");
             }
         }
+        EList<String> operationNamespaceElements = operationQName.getNamespaceElements();
+        
         TypeName operationContainerTypeName = typeNameBuilder
-                .withName(operationQName.getNamespaceElements().get(operationQName.getNamespaceElements().size() - 1))
+                .withName(operationNamespaceElements.size() < 1 ? "" : operationNamespaceElements.get(operationQName.getNamespaceElements().size() - 1))
                 .withNamespace(typeStringBuilder.toString()).build();
         String operationName = operationQName.getName();
         OP operation = scriptModelAdapter

@@ -1,8 +1,7 @@
 package hu.blackbelt.judo.meta.script.adapters.asm;
 
 import hu.blackbelt.judo.meta.asm.runtime.AsmUtils;
-import hu.blackbelt.judo.meta.expression.adapters.ModelAdapter;
-import hu.blackbelt.judo.meta.expression.adapters.asm.AsmModelAdapter;
+import hu.blackbelt.judo.meta.expression.TypeName;
 import hu.blackbelt.judo.meta.measure.Measure;
 import hu.blackbelt.judo.meta.measure.Unit;
 import hu.blackbelt.judo.meta.script.adapters.ScriptModelAdapter;
@@ -21,7 +20,7 @@ public class AsmScriptModelAdapter implements ScriptModelAdapter<EClassifier, ED
     }
 
     @Override
-    public ModelAdapter<EClassifier, EDataType, EAttribute, EEnum, EClass, EClass, EReference, EClassifier, Measure, Unit> getExpressionModelAdapter() {
+    public AsmScriptExpressionModelAdapter getExpressionModelAdapter() {
         return asmModelAdapter;
     }
 
@@ -100,5 +99,10 @@ public class AsmScriptModelAdapter implements ScriptModelAdapter<EClassifier, ED
         } else {
             return Optional.empty();
         }
+    }
+
+    @Override
+    public Optional<? extends EClassifier> getType(TypeName elementName, boolean resolveDefaultTransferObject) {
+        return getExpressionModelAdapter().get(elementName, resolveDefaultTransferObject);
     }
 }
