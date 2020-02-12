@@ -1,3 +1,4 @@
+<?xml version='1.0' encoding='UTF-8'?>
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
 	<modelVersion>4.0.0</modelVersion>
 
@@ -89,9 +90,9 @@
 		<judo-meta-psm-import-range>[1.0,1.1)</judo-meta-psm-import-range>
 
 		<judo-meta-asm-version>1.0.0.20200207_113414_05dc3e4_1_0_beta1</judo-meta-asm-version>
-		<judo-meta-esm-version>1.1.0.20200211_142426_b8ab10a_1_0_beta1</judo-meta-esm-version>
+		<judo-meta-esm-version>1.1.0.20200212_122029_76e5751_1_0_beta1</judo-meta-esm-version>
 		<judo-meta-measure-version>1.0.0.20200207_114056_6806f0b_1_0_beta1</judo-meta-measure-version>
-		<judo-meta-expression-version>1.0.0.20200212_003830_68d5e63_1_0_beta1</judo-meta-expression-version>
+		<judo-meta-expression-version>1.0.0.20200212_215004_5cb865d_1_0_beta1</judo-meta-expression-version>
 		<judo-meta-jcl-version>1.0.0.20200207_121407_6b4c116_1_0_beta1</judo-meta-jcl-version>
 		<judo-meta-jql-version>1.0.0.20200207_115435_6a6ef4f_1_0_beta1</judo-meta-jql-version>
 
