@@ -5,6 +5,7 @@ import hu.blackbelt.judo.meta.expression.TypeName;
 import hu.blackbelt.judo.meta.expression.adapters.asm.AsmModelAdapter;
 import org.eclipse.emf.common.util.ECollections;
 import org.eclipse.emf.common.util.EList;
+import org.eclipse.emf.ecore.EAttribute;
 import org.eclipse.emf.ecore.EClass;
 import org.eclipse.emf.ecore.EClassifier;
 import org.eclipse.emf.ecore.resource.ResourceSet;
@@ -51,12 +52,15 @@ public class AsmScriptExpressionModelAdapter extends AsmModelAdapter {
         return get(elementName, true);
     }
 
-
-
     @Override
     public EList<EClass> getAllClasses() {
         return ECollections.asEList(getAsmElement(EClass.class)
                 .filter(c -> (!AsmUtils.isEntityType(c) || getAsmUtils().isMappedTransferObjectType(c)) && !AsmUtils.isAccessPoint(c))
                 .collect(toList()));
+    }
+
+    @Override
+    public boolean isDerivedAttribute(EAttribute attribute) {
+        return AsmUtils.isEntityType(attribute.getEContainingClass()) && super.isDerivedAttribute(attribute);
     }
 }
