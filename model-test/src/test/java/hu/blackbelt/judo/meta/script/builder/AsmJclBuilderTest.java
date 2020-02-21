@@ -233,6 +233,12 @@ public class AsmJclBuilderTest {
     }
 
     @Test
+    void returnNew() {
+        Script script = createScript("return new northwind::services::CategoryInfo()");
+        System.out.println(script);
+    }
+
+    @Test
     void useInput() {
         Script script = createScript("var northwind::services::OrderInfo holder := input");
         System.out.println(script);

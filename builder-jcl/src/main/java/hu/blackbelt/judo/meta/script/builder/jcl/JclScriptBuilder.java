@@ -175,7 +175,7 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
             }
             return newCollectionBuilder.build();
         } else {
-            throw new JclScriptBuildException("Not supported object type for assignment: " + jclObject.getClass(),
+            throw new JclScriptBuildException("Not supported object type for assignment: " + (jclObject == null ? "null" : jclObject.getClass()),
                     jclObject);
         }
     }
