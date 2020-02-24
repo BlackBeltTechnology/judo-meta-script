@@ -3,8 +3,10 @@ package hu.blackbelt.judo.meta.script.builder.jcl;
 import hu.blackbelt.judo.meta.expression.*;
 import hu.blackbelt.judo.meta.expression.adapters.ModelAdapter;
 import hu.blackbelt.judo.meta.expression.builder.jql.JqlExpressionBuilder;
+import hu.blackbelt.judo.meta.expression.collection.CollectionNavigationFromObjectExpression;
 import hu.blackbelt.judo.meta.expression.collection.CollectionVariableReference;
 import hu.blackbelt.judo.meta.expression.numeric.IntegerVariableReference;
+import hu.blackbelt.judo.meta.expression.object.ObjectNavigationExpression;
 import hu.blackbelt.judo.meta.expression.object.ObjectVariableReference;
 import hu.blackbelt.judo.meta.expression.string.StringVariableReference;
 import hu.blackbelt.judo.meta.expression.util.builder.TypeNameBuilder;
@@ -259,10 +261,11 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
     private void transformUnset(UnsetStatement statement, JclScriptBuildingContext context,
                                 List<ScriptStatement> result) {
         Expression exp = jqlExpressionBuilder.createExpression(statement.getExpression(), context);
+        ScriptExpressionReference scriptExpressionReference = createExpressionReference(exp);
         result.add(
                 newScriptUnsetStatementBuilder()
-                        .withReference(newScriptExpressionReferenceBuilder()
-                                .withExpression(newScriptExpressionBuilder().withExpression(exp).build()).build())
+                        .withReference(scriptExpressionReference)
+                        .withEmbedded(isContainment(scriptExpressionReference))
                         .build());
     }
 
@@ -270,8 +273,7 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
                                  List<ScriptStatement> result) {
         Expression exp = jqlExpressionBuilder.createExpression(statement.getRight(), context);
         ScriptDeleteStatement deleteStatement = newScriptDeleteStatementBuilder()
-                .withReference(newScriptExpressionReferenceBuilder()
-                        .withExpression(newScriptExpressionBuilder().withExpression(exp).build()).build())
+                .withReference(createExpressionReference(exp))
                 .build();
         result.add(deleteStatement);
     }
@@ -300,8 +302,7 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
                     break;
                 }
                 case "+=": {
-                    ScriptExpressionReference left = newScriptExpressionReferenceBuilder().withExpression(
-                            newScriptExpressionBuilder().withExpression(leftExpression).build()).build();
+                    ScriptExpressionReference left = createExpressionReference(leftExpression);
                     Assignable right;
                     if (call.getRight() instanceof JclExpression) {
                         Expression expression = jqlExpressionBuilder
@@ -317,6 +318,7 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
                     validateCollectionChange(left, right, call);
                     result.add(newAddStatementBuilder()
                             .withReference(left)
+                            .withEmbedded(isContainment(left))
                             .withValue(right).build());
 
                     break;
@@ -325,9 +327,10 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
                     if (call.getRight() instanceof JclExpression) {
                         Expression expression = jqlExpressionBuilder
                                 .createExpression(((JclExpression) call.getRight()).getExpression(), context);
+                        ScriptExpressionReference scriptExpressionReference = createExpressionReference(leftExpression);
                         result.add(newRemoveStatementBuilder()
-                                .withReference(newScriptExpressionReferenceBuilder().withExpression(
-                                        newScriptExpressionBuilder().withExpression(leftExpression).build()))
+                                .withReference(scriptExpressionReference)
+                                .withEmbedded(isContainment(scriptExpressionReference))
                                 .withValue(newScriptExpressionBuilder().withExpression(expression).build()).build());
                     }
                 }
@@ -350,10 +353,26 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
         }
     }
 
+    private boolean isContainment(ScriptReference scriptReference) {
+        boolean result = false;
+        if (scriptReference instanceof ScriptExpressionReference) {
+            Expression expression = ((ScriptExpressionReference)scriptReference).getExpression().getExpression();
+            RTE reference = null;
+            if (expression instanceof ObjectNavigationExpression) {
+                reference = (RTE) ((ObjectNavigationExpression) expression).getReference(getExpressionModelAdapter());
+            } else if (expression instanceof CollectionNavigationFromObjectExpression) {
+                reference = (RTE) ((CollectionNavigationFromObjectExpression) expression).getReference(getExpressionModelAdapter());
+            }
+            result = reference != null && scriptModelAdapter.isContainment(reference);
+        }
+        return result;
+    }
+
     private void createAssignment(ScriptReference left, Assignable right, JclScriptBuildingContext context, List<ScriptStatement> result, EObject jclObject) {
         validateAssignmentType(left, right, jclObject);
         result.add(newAssignStatementBuilder().withValue(right)
                 .withReference(left)
+                .withEmbedded(isContainment(left))
                 .build());
     }
 

@@ -1,7 +1,6 @@
 package hu.blackbelt.judo.meta.script.builder;
 
 import hu.blackbelt.judo.meta.asm.support.AsmModelResourceSupport;
-import hu.blackbelt.judo.meta.expression.adapters.asm.AsmModelAdapter;
 import hu.blackbelt.judo.meta.expression.builder.jql.JqlExpressionBuilder;
 import hu.blackbelt.judo.meta.expression.support.ExpressionModelResourceSupport;
 import hu.blackbelt.judo.meta.expression.variable.IntegerVariable;
@@ -20,20 +19,17 @@ import hu.blackbelt.judo.meta.script.operation.UnboundObjectOperationCall;
 import org.eclipse.emf.common.util.URI;
 import org.eclipse.emf.ecore.*;
 import org.eclipse.emf.ecore.resource.Resource;
-import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 import java.io.File;
-import java.math.BigDecimal;
-import java.math.BigInteger;
 
 import static hu.blackbelt.judo.meta.expression.util.builder.ExpressionBuilders.newTypeNameBuilder;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.instanceOf;
 import static org.hamcrest.Matchers.is;
-import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class AsmJclBuilderTest {
 
@@ -256,9 +252,42 @@ public class AsmJclBuilderTest {
     @Test
     void createContainment() {
         StringBuilder scriptBody = new StringBuilder();
-        scriptBody.append("var northwind::services::ProductInfo pi := new northwind::services::ProductInfo(" +
-                "category := new northwind::services::CategoryInfo(categoryName := 'categoryNameValue'))");
+        scriptBody.append("var northwind::entities::Employee e := new northwind::entities::Employee(" +
+                "address := new northwind::entities::Address(address := 'addressValue'))");
         Script script = createScript(scriptBody.toString());
+    }
+
+    @Test
+    void setContainment() {
+        StringBuilder scriptBody = new StringBuilder();
+        scriptBody.append("var northwind::entities::Employee e := new northwind::entities::Employee()\n" +
+                "e.address := new northwind::entities::Address(address := 'addressValue')\n" +
+                "e.category := new northwind::entities::Category(categoryName := 'categoryName')\n" +
+                "var northwind::entities::Address address := new northwind::entities::Address(address := 'address2Value')\n" +
+                "e.address := address\n" +
+                "e.address := e.address\n" +
+                "unset e.address\n" +
+                "unset e.category");
+        Script script = createScript(scriptBody.toString());
+        ScriptStatement scriptStatement = script.getBlocks().get(0).getStatements().get(2);
+        assertTrue(((AssignStatement)scriptStatement).isEmbedded());
+        assertFalse(((AssignStatement)script.getBlocks().get(0).getStatements().get(3)).isEmbedded());
+        assertTrue(((ScriptUnsetStatement)script.getBlocks().get(0).getStatements().get(8)).isEmbedded());
+        assertFalse(((ScriptUnsetStatement)script.getBlocks().get(0).getStatements().get(9)).isEmbedded());
+    }
+
+    @Test
+    void addContainment() {
+        StringBuilder scriptBody = new StringBuilder();
+        scriptBody.append("var northwind::entities::Order o := new northwind::entities::Order()" +
+                "o.items += new northwind::entities::OrderDetail()\n" +
+                "var northwind::entities::OrderDetail od := new northwind::entities::OrderDetail()\n" +
+                "o.items += od\n" +
+                "o.items -= od");
+        Script script = createScript(scriptBody.toString());
+        assertTrue(((AddStatement)script.getBlocks().get(0).getStatements().get(2)).isEmbedded());
+        assertTrue(((AddStatement)script.getBlocks().get(0).getStatements().get(5)).isEmbedded());
+        assertTrue(((RemoveStatement)script.getBlocks().get(0).getStatements().get(6)).isEmbedded());
     }
 
 
