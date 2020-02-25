@@ -30,11 +30,6 @@ public class AsmScriptModelAdapter implements ScriptModelAdapter<EClassifier, ED
     }
 
     @Override
-    public Optional<? extends EClassifier> getOperationReturnType(EOperation operation) {
-        return Optional.of((EClass) operation.getEType());
-    }
-
-    @Override
     public List<EParameter> getOperationParameters(EOperation operation) {
         return operation.getEParameters();
     }
@@ -104,5 +99,19 @@ public class AsmScriptModelAdapter implements ScriptModelAdapter<EClassifier, ED
     @Override
     public Optional<? extends EClassifier> getType(TypeName elementName, boolean resolveDefaultTransferObject) {
         return getExpressionModelAdapter().get(elementName, resolveDefaultTransferObject);
+    }
+
+    @Override
+    public Optional<? extends EClassifier> getOperationReturnType(EOperation operation) {
+        if (operation.getEType() != null) {
+            return Optional.of((EClass) operation.getEType());
+        } else {
+            return Optional.empty();
+        }
+    }
+
+    @Override
+    public Optional<String> getOperationReturnName(EOperation operation) {
+        return AsmUtils.getOutputParameterName(operation);
     }
 }

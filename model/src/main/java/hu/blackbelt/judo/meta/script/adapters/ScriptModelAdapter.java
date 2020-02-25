@@ -36,4 +36,5 @@ public interface ScriptModelAdapter<NE, P extends NE, PTE, E extends P, C extend
 
     Optional<? extends NE> getType(TypeName elementName, boolean resolveDefaultTransferObject);
 
+    Optional<String> getOperationReturnName(OP operation);
 }

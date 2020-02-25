@@ -11,6 +11,8 @@
         eType="#//ScriptBlock" containment="true"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="inputs" upperBound="-1"
         eType="#//ScriptInput" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="output" eType="#//ScriptInput"
+        containment="true"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="thisInstance" eType="#//ScriptInput"
         containment="true"/>
   </eClassifiers>
