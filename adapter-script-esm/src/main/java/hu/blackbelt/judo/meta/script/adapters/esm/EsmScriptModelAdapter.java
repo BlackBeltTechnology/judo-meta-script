@@ -45,7 +45,11 @@ public class EsmScriptModelAdapter implements ScriptModelAdapter<NamespaceElemen
 
     @Override
     public Optional<? extends NamespaceElement> getOperationReturnType(Operation operation) {
-        return Optional.of(operation.getOutput().getTarget());
+        if (operation.getOutput() == null) {
+            return Optional.empty();
+        } else {
+            return Optional.of(operation.getOutput().getTarget());
+        }
     }
 
     @Override
@@ -114,5 +118,14 @@ public class EsmScriptModelAdapter implements ScriptModelAdapter<NamespaceElemen
     @Override
     public Optional<? extends NamespaceElement> getType(TypeName elementName, boolean resolveDefaultTo) {
         return getExpressionModelAdapter().get(elementName);
+    }
+
+    @Override
+    public Optional<String> getOperationReturnName(Operation operation) {
+        if (operation.getOutput() == null) {
+            return Optional.empty();
+        } else {
+            return Optional.of(operation.getOutput().getName());
+        }
     }
 }

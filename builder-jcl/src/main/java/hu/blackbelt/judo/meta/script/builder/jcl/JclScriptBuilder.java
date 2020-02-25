@@ -69,6 +69,16 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
             OP operation = scriptModelAdapter.getOperation(type, operationName).orElseThrow(() -> new IllegalStateException("Operation not found: " + operationName));
             List<OPP> operationParameters = scriptModelAdapter.getOperationParameters(operation);
 
+            if (scriptModelAdapter.getOperationReturnType(operation).isPresent()) {
+                NE returnType = scriptModelAdapter.getOperationReturnType(operation).get();
+                boolean many = scriptModelAdapter.isMany(operation);
+                String name = scriptModelAdapter.getOperationReturnName(operation).get();
+                builder.withOutput(newScriptInputBuilder()
+                        .withTypeName(getExpressionModelAdapter().getTypeName(returnType).get())
+                        .withMulti(many)
+                        .withName(name));
+            }
+
             for (OPP parameter : operationParameters) {
                 NE parameterType = scriptModelAdapter.getOperationParameterType(parameter).get();
                 String parameterName = scriptModelAdapter.getOperationParameterName(parameter);
