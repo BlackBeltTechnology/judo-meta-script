@@ -26,7 +26,7 @@ public interface ScriptModelAdapter<NE, P extends NE, PTE, E extends P, C extend
 
     boolean isMany(OP operation);
 
-    boolean isBounded(OP operation);
+    boolean isBound(OP operation);
 
     Optional<C> getOperationThisType(OP operation);
 

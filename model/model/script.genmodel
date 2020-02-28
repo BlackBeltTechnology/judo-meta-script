@@ -28,10 +28,6 @@
     </genClasses>
     <genClasses ecoreClass="script.ecore#//ModelAdapter"/>
     <genClasses image="false" ecoreClass="script.ecore#//ScriptStatement"/>
-    <genClasses ecoreClass="script.ecore#//ScriptExpression">
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference script.ecore#//ScriptExpression/expression"/>
-      <genOperations ecoreOperation="script.ecore#//ScriptExpression/toString" body="return java.util.Objects.toString(getExpression());"/>
-    </genClasses>
     <genClasses ecoreClass="script.ecore#//ScriptDeclaration">
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference script.ecore#//ScriptDeclaration/variable"/>
       <genOperations ecoreOperation="script.ecore#//ScriptDeclaration/toString" body="String type;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;if (getVariable() instanceof hu.blackbelt.judo.meta.expression.variable.TypedVariable) {&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;type = ((hu.blackbelt.judo.meta.expression.variable.TypedVariable)getVariable()).getTypeName().toString();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;if (getVariable() instanceof hu.blackbelt.judo.meta.expression.variable.CollectionVariable) {&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;type = type + &quot;[]&quot;;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;} else {&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;type = &quot;???&quot;;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;return String.format(&quot;var %s %s&quot;, type, getVariable().getName());"/>
@@ -122,6 +118,7 @@
       <genClasses image="false" ecoreClass="script.ecore#//operation/OperationCall">
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
             ecoreFeature="ecore:EReference script.ecore#//operation/OperationCall/input"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute script.ecore#//operation/OperationCall/operationName"/>
         <genOperations ecoreOperation="script.ecore#//operation/OperationCall/getOperation">
           <genParameters ecoreParameter="script.ecore#//operation/OperationCall/getOperation/modelAdapter"/>
         </genOperations>
@@ -129,7 +126,8 @@
             body="return getNamespace() + &quot;::&quot; + getName() + &quot;(&quot; + (getInput() != null ? getInput().toString() : &quot;&quot;) + &quot;)&quot;;"/>
       </genClasses>
       <genClasses image="false" ecoreClass="script.ecore#//operation/BoundOperationCall">
-        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute script.ecore#//operation/BoundOperationCall/operationName"/>
+        <genFeatures notify="false" createChild="false" propertySortChoices="true"
+            ecoreFeature="ecore:EReference script.ecore#//operation/BoundOperationCall/subject"/>
       </genClasses>
       <genClasses ecoreClass="script.ecore#//operation/UnboundOperationCall"/>
       <genClasses ecoreClass="script.ecore#//operation/UnboundVoidOperationCall"/>

@@ -88,13 +88,13 @@ public class EsmScriptModelAdapter implements ScriptModelAdapter<NamespaceElemen
     }
 
     @Override
-    public boolean isBounded(Operation operation) {
+    public boolean isBound(Operation operation) {
         return OperationModifier.NONE.equals(operation.getModifier()) && (operation.eContainer() instanceof EntityType);
     }
 
     @Override
     public Optional<Class> getOperationThisType(Operation operation) {
-        return isBounded(operation) ? Optional.of((Class) operation.eContainer()) : null;
+        return isBound(operation) ? Optional.of((Class) operation.eContainer()) : null;
     }
 
     @Override

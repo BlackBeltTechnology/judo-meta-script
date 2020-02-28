@@ -35,15 +35,6 @@
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="ModelAdapter"/>
   <eClassifiers xsi:type="ecore:EClass" name="ScriptStatement" abstract="true"/>
-  <eClassifiers xsi:type="ecore:EClass" name="ScriptExpression" eSuperTypes="platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//Expression #//Assignable">
-    <eOperations name="toString" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString">
-      <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
-        <details key="body" value="return java.util.Objects.toString(getExpression());"/>
-      </eAnnotations>
-    </eOperations>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="expression" eType="ecore:EClass platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//Expression"
-        containment="true"/>
-  </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="ScriptDeclaration" eSuperTypes="#//ScriptStatement">
     <eOperations name="toString" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString">
       <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
@@ -123,7 +114,7 @@
         <details key="body" value="return java.util.Objects.toString(getExpression());"/>
       </eAnnotations>
     </eOperations>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="expression" eType="#//ScriptExpression"
+    <eStructuralFeatures xsi:type="ecore:EReference" name="expression" eType="ecore:EClass platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//Expression"
         containment="true"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="ScriptForStatement" eSuperTypes="#//ScriptStatement">
@@ -143,7 +134,7 @@
       </eAnnotations>
     </eOperations>
     <eStructuralFeatures xsi:type="ecore:EReference" name="condition" lowerBound="1"
-        eType="#//ScriptExpression"/>
+        eType="#//ScriptReference"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="statement" lowerBound="1"
         eType="#//ScriptStatement"/>
   </eClassifiers>
@@ -155,7 +146,7 @@
     </eOperations>
     <eStructuralFeatures xsi:type="ecore:EReference" name="ifBranch" eType="#//ScriptStatement"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="elseBranch" eType="#//ScriptStatement"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="condition" eType="#//ScriptExpression"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="condition" eType="#//ScriptReference"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="ScriptReturnStatement" eSuperTypes="#//ScriptStatement">
     <eOperations name="toString" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString">
@@ -204,20 +195,21 @@
           <details key="body" value="return getNamespace() + &quot;::&quot; + getName() + &quot;(&quot; + (getInput() != null ? getInput().toString() : &quot;&quot;) + &quot;)&quot;;"/>
         </eAnnotations>
       </eOperations>
-      <eStructuralFeatures xsi:type="ecore:EReference" name="input" eType="ecore:EClass platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//ReferenceExpression"/>
-    </eClassifiers>
-    <eClassifiers xsi:type="ecore:EClass" name="BoundOperationCall" abstract="true"
-        eSuperTypes="#//operation/OperationCall">
+      <eStructuralFeatures xsi:type="ecore:EReference" name="input" eType="#//ScriptReference"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="operationName" lowerBound="1"
           eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
     </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="BoundOperationCall" abstract="true"
+        eSuperTypes="#//operation/OperationCall">
+      <eStructuralFeatures xsi:type="ecore:EReference" name="subject" eType="#//ScriptReference"/>
+    </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="UnboundOperationCall" eSuperTypes="#//operation/OperationCall"/>
     <eClassifiers xsi:type="ecore:EClass" name="UnboundVoidOperationCall" eSuperTypes="#//operation/UnboundOperationCall"/>
-    <eClassifiers xsi:type="ecore:EClass" name="UnboundObjectOperationCall" eSuperTypes="#//operation/UnboundOperationCall #//Assignable"/>
-    <eClassifiers xsi:type="ecore:EClass" name="UnboundCollectionOperationCall" eSuperTypes="#//operation/UnboundOperationCall #//Assignable"/>
+    <eClassifiers xsi:type="ecore:EClass" name="UnboundObjectOperationCall" eSuperTypes="#//operation/UnboundOperationCall platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//ObjectExpression"/>
+    <eClassifiers xsi:type="ecore:EClass" name="UnboundCollectionOperationCall" eSuperTypes="#//operation/UnboundOperationCall platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//CollectionExpression"/>
     <eClassifiers xsi:type="ecore:EClass" name="BoundVoidOperationCall" eSuperTypes="#//operation/BoundOperationCall"/>
-    <eClassifiers xsi:type="ecore:EClass" name="BoundObjectOperationCall" eSuperTypes="#//operation/BoundOperationCall platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//ObjectExpression #//Assignable"/>
-    <eClassifiers xsi:type="ecore:EClass" name="BoundCollectionOperationCall" eSuperTypes="#//operation/BoundOperationCall platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//CollectionExpression #//Assignable"/>
+    <eClassifiers xsi:type="ecore:EClass" name="BoundObjectOperationCall" eSuperTypes="#//operation/BoundOperationCall platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//ObjectExpression"/>
+    <eClassifiers xsi:type="ecore:EClass" name="BoundCollectionOperationCall" eSuperTypes="#//operation/BoundOperationCall platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//CollectionExpression"/>
   </eSubpackages>
   <eSubpackages name="binding" nsURI="http://blackbelt.hu/judo/meta/script/binding"
       nsPrefix="binding">
