@@ -171,9 +171,17 @@ public class AsmJclBuilderTest {
     }
 
     @Test
-    @Disabled
+    void boundOperation() {
+        Script script = createScript(
+                "var northwind::services::OrderInfo oi := new northwind::services::OrderInfo()\n" +
+                "//oi._createItems()\n" +
+                "var northwind::services::OrderItem[] items := oi._createItems()"
+        );
+    }
+
+    @Test
     void unboundOperation() {
-        CallStatement unboundCollectionCallStatement = (CallStatement) createScript("northwind::services::getAllOrders()").getBlocks().get(0).getStatements().get(0);
+        CallStatement unboundCollectionCallStatement = (CallStatement) createScript("northwind::services::ProductInfo._deleteAllProductsForExternalAP()").getBlocks().get(0).getStatements().get(0);
         OperationCall unboundCollectionCall = (UnboundCollectionOperationCall) unboundCollectionCallStatement.getCall();
         System.out.println(unboundCollectionCall);
 
