@@ -223,7 +223,7 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
         context.pushContext();
         List<ScriptStatement> statements = transformStatement(statement.getStatement(), context);
         context.popContext();
-        ScriptWhileStatement whileStatement = builder.withStatement(newScriptBlockBuilder().withStatements(statements).build()).build();
+        ScriptWhileStatement whileStatement = builder.withStatement(statements.size() == 1 ? statements.get(0) : newScriptBlockBuilder().withStatements(statements).build()).build();
         result.add(whileStatement);
     }
 
@@ -233,12 +233,13 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
         context.pushContext();
         List<ScriptStatement> thenStatements = transformStatement(statement.getThen(), context);
         context.popContext();
-        builder.withIfBranch(newScriptBlockBuilder().withStatements(thenStatements).build());
+        builder.withIfBranch(
+        		thenStatements.size() == 1 ? thenStatements.get(0) : newScriptBlockBuilder().withStatements(thenStatements).build());
         if (statement.getElse() != null) {
             context.pushContext();
             List<ScriptStatement> elseStatements = transformStatement(statement.getElse(), context);
             context.popContext();
-            builder.withElseBranch(newScriptBlockBuilder().withStatements(elseStatements).build());
+            builder.withElseBranch(elseStatements.size() == 1 ? elseStatements.get(0) : newScriptBlockBuilder().withStatements(elseStatements).build());
         }
         result.add(builder.build());
     }
@@ -254,7 +255,7 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
         context.pushVariable(variable);
         List<ScriptStatement> statements = transformStatement(jclFor.getStatement(), context);
         context.popContext();
-        builder.withStatement(newScriptBlockBuilder().withStatements(statements).build());
+        builder.withStatement(statements.size() == 1 ? statements.get(0) : newScriptBlockBuilder().withStatements(statements).build());
         builder.withVariable(variable);
         result.add(builder.build());
     }
