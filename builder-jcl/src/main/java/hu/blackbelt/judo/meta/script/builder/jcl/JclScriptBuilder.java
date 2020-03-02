@@ -22,7 +22,6 @@ import hu.blackbelt.judo.meta.script.*;
 import hu.blackbelt.judo.meta.script.adapters.ScriptModelAdapter;
 import hu.blackbelt.judo.meta.script.operation.OperationCall;
 import hu.blackbelt.judo.meta.script.util.builder.*;
-
 import org.eclipse.emf.common.util.EList;
 import org.eclipse.emf.ecore.EObject;
 import org.eclipse.emf.ecore.util.EcoreUtil;
@@ -174,18 +173,22 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
         } else if (jclObject instanceof CreateStatement) {
             return createNewStatement(context, (CreateStatement) jclObject).build();
         } else if (jclObject instanceof MultiCreate) {
-            MultiCreate multiCreate = (MultiCreate) jclObject;
-            TypeName typeName = createTypeName(multiCreate.getType());
-            NewCollectionBuilder newCollectionBuilder = newNewCollectionBuilder().withName(typeName.getName())
-                    .withNamespace(typeName.getNamespace());
-            for (JclAssignable assignable : multiCreate.getCreates()) {
-                newCollectionBuilder.withElements(createAssignable(assignable, context));
-            }
-            return newCollectionBuilder.build();
+            return createNewCollectionStatement((MultiCreate) jclObject, context).build();
         } else {
             throw new JclScriptBuildException("Not supported object type for assignment: " + (jclObject == null ? "null" : jclObject.getClass()),
                     jclObject);
         }
+    }
+
+    private NewCollectionBuilder createNewCollectionStatement(MultiCreate jclObject, JclScriptBuildingContext context) {
+        MultiCreate multiCreate = jclObject;
+        TypeName typeName = createTypeName(multiCreate.getType());
+        NewCollectionBuilder newCollectionBuilder = newNewCollectionBuilder().withName(typeName.getName())
+                .withNamespace(typeName.getNamespace());
+        for (JclAssignable assignable : multiCreate.getCreates()) {
+            newCollectionBuilder.withElements(createAssignable(assignable, context));
+        }
+        return newCollectionBuilder;
     }
 
     private List<ScriptStatement> transformStatement(Statement statement, JclScriptBuildingContext context) {
@@ -316,6 +319,8 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
                         NewStatementBuilder newStatementBuilder = createNewStatement(context,
                                 (CreateStatement) call.getRight());
                         right = newStatementBuilder.build();
+                    } else if (call.getRight() instanceof MultiCreate) {
+                        right = createNewCollectionStatement((MultiCreate) call.getRight(), context).build();
                     } else {
                         throw new JclScriptBuildException("Invalid addition", statement);
                     }
