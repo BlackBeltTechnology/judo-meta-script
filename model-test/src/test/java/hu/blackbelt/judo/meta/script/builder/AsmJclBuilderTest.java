@@ -303,6 +303,18 @@ public class AsmJclBuilderTest {
     }
 
     @Test
+    void testCollectionAddAll() {
+        StringBuilder scriptBody = new StringBuilder();
+        scriptBody.append("var northwind::services::CategoryInfo category := new northwind::services::CategoryInfo(categoryName := 'Laptop')\n");
+        scriptBody.append("var northwind::services::ProductInfo product1 := new northwind::services::ProductInfo(productName := 'productName1')\n");
+        scriptBody.append("var northwind::services::ProductInfo product2 := new northwind::services::ProductInfo(productName := 'productName2')\n");
+        scriptBody.append("category.products += new northwind::services::ProductInfo[] { product1, product2 }\n");
+        scriptBody.append("var northwind::services::ProductInfo[] addedProducts := new northwind::services::ProductInfo[] { product1, product2 }\n");
+        scriptBody.append("category.products += addedProducts\n");
+        Script script = createScript(scriptBody.toString());
+    }
+
+    @Test
     void testCollectionAddWrongType() {
         String scriptBody ="" +
                 "var northwind::services::CategoryInfo category := new northwind::services::CategoryInfo(categoryName := 'Laptop')\n" +
