@@ -8,11 +8,12 @@ import org.eclipse.emf.ecore.EObject;
 
 import java.util.*;
 
-public class JclScriptBuildingContext implements ExpressionBuildingVariableResolver {
+public class JclScriptBuildingContext<OP> implements ExpressionBuildingVariableResolver {
 
 	private final List<JclScriptBuildingError> errors = new ArrayList<>();
 	private final Deque<ExpressionBuildingVariableResolver> expressionBuildingVariableResolvers = new ArrayDeque<>();
-	
+	private OP operation;
+
 	public void addError(String description, EObject jclObject) {
 		errors.add(new JclScriptBuildingError(description, jclObject));
 	}
@@ -98,5 +99,13 @@ public class JclScriptBuildingContext implements ExpressionBuildingVariableResol
 	@Override
 	public Expression peekBaseExpression() {
 		return getCurrentContext().peekBaseExpression();
+	}
+
+	public void setOperation(OP operation) {
+		this.operation = operation;
+	}
+
+	public OP getOperation() {
+		return operation;
 	}
 }

@@ -65,20 +65,21 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
 
     public Script createScript(JclAction jclAction, TypeName typeName, String operationName) {
         ScriptBuilder builder = newScriptBuilder();
-        JclScriptBuildingContext context = new JclScriptBuildingContext();
+        JclScriptBuildingContext<OP> context = new JclScriptBuildingContext<>();
 
         if (typeName != null) {
             NE type = scriptModelAdapter.getType(typeName, false).orElseThrow(() -> new IllegalStateException("Typename not found: " + typeName));
             OP operation = scriptModelAdapter.getOperation(type, operationName).orElseThrow(() -> new IllegalStateException("Operation not found: " + operationName));
+            context.setOperation(operation);
             List<OPP> operationParameters = scriptModelAdapter.getOperationParameters(operation);
 
             if (scriptModelAdapter.getOperationReturnType(operation).isPresent()) {
                 NE returnType = scriptModelAdapter.getOperationReturnType(operation).get();
-                boolean many = scriptModelAdapter.isMany(operation);
                 String name = scriptModelAdapter.getOperationReturnName(operation).get();
                 builder.withOutput(newScriptInputBuilder()
                         .withTypeName(getExpressionModelAdapter().getTypeName(returnType).get())
-                        .withMulti(many)
+                        .withLowerBound(scriptModelAdapter.getLowerBound(operation))
+                        .withUpperBound(scriptModelAdapter.getUpperBound(operation))
                         .withName(name));
             }
 
@@ -288,10 +289,12 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
         result.add(deleteStatement);
     }
 
-    private void transformReturn(ReturnStatement statement, JclScriptBuildingContext context,
+    private void transformReturn(ReturnStatement statement, JclScriptBuildingContext<OP> context,
                                  List<ScriptStatement> result) {
+        Assignable assignable = createAssignable(statement.getExpression(), context);
+        OP operation = context.getOperation();
         ScriptReturnStatement scriptReturn = newScriptReturnStatementBuilder()
-                .withValue(createAssignable(statement.getExpression(), context)).build();
+                .withValue(assignable).build();
         result.add(scriptReturn);
     }
 
@@ -564,7 +567,7 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
         if (!scriptModelAdapter.getOperationReturnType(operation).isPresent()) {
             operationCall = newUnboundVoidOperationCallBuilder().withName(operationName)
                     .withNamespace(operationContainerTypeName.getNamespace()).build();
-        } else if (scriptModelAdapter.isMany(operation)) {
+        } else if (isMany(operation)) {
             operationCall = newUnboundCollectionOperationCallBuilder().withName(operationName)
                     .withNamespace(operationContainerTypeName.getNamespace()).build();
         } else if (getExpressionModelAdapter().isObjectType(returnType)) {
@@ -576,6 +579,11 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
         } else
             throw new JclScriptBuildException(
                     String.format("Operation call cannot be built: %s", operationContainerTypeName), operationCall);
+    }
+
+    private boolean isMany(OP operation) {
+        int upperBound = scriptModelAdapter.getUpperBound(operation);
+        return upperBound == -1 || upperBound > 1;
     }
 
     private NewStatementBuilder createNewStatement(JclScriptBuildingContext context,
