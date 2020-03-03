@@ -63,8 +63,13 @@ public class AsmScriptModelAdapter implements ScriptModelAdapter<EClassifier, ED
     }
 
     @Override
-    public boolean isMany(EOperation operation) {
-        return operation.isMany();
+    public int getLowerBound(EOperation operation) {
+        return operation.getLowerBound();
+    }
+
+    @Override
+    public int getUpperBound(EOperation operation) {
+        return operation.getUpperBound();
     }
 
     @Override

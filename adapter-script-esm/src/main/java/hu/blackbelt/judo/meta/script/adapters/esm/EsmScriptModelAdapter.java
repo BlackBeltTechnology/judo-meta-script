@@ -83,8 +83,13 @@ public class EsmScriptModelAdapter implements ScriptModelAdapter<NamespaceElemen
     }
 
     @Override
-    public boolean isMany(Operation operation) {
-        return operation.getOutput().getUpper() == -1 || operation.getOutput().getUpper() > 1;
+    public int getLowerBound(Operation operation) {
+        return operation.getOutput().getLower();
+    }
+
+    @Override
+    public int getUpperBound(Operation operation) {
+        return operation.getOutput().getUpper();
     }
 
     @Override

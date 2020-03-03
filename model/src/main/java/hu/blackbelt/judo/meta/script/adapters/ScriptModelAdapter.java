@@ -24,7 +24,9 @@ public interface ScriptModelAdapter<NE, P extends NE, PTE, E extends P, C extend
 
     boolean isContainment(RTE reference);
 
-    boolean isMany(OP operation);
+    int getLowerBound(OP operation);
+
+    int getUpperBound(OP operation);
 
     boolean isBounded(OP operation);
 
