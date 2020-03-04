@@ -60,22 +60,22 @@
 		  <repository location="https://nexus.judo.technology/repository/p2/judo-meta-measure/1.0.0.20200303_142139_7856e18_develop"/>
 	  </location>
       <location includeAllPlatforms="false" includeConfigurePhase="true" includeMode="planner" includeSource="true" type="InstallableUnit">
-          <unit id="hu.blackbelt.judo.meta.jql.feature.feature.group" version="1.0.0.20200224_223129_7311db3_develop"/>
-          <repository location="https://nexus.judo.technology/repository/p2/judo-meta-jql/1.0.0.20200224_223129_7311db3_develop"/>
+          <unit id="hu.blackbelt.judo.meta.jql.feature.feature.group" version="1.0.0.20200303_170030_ff76625_feature_JNG_1123_Change_equality_and_similar_operators"/>
+          <repository location="https://nexus.judo.technology/repository/p2/judo-meta-jql/1.0.0.20200303_170030_ff76625_feature_JNG_1123_Change_equality_and_similar_operators"/>
       </location>
 
 	  <location includeAllPlatforms="false" includeConfigurePhase="true" includeMode="planner" includeSource="true" type="InstallableUnit">
-		  <repository location="https://nexus.judo.technology/repository/p2/judo-meta-expression/1.0.0.20200303_143433_51d6639_develop"/>
-		  <unit id="hu.blackbelt.judo.meta.expression.feature.feature.group" version="1.0.0.20200303_143433_51d6639_develop"/>
-		  <unit id="hu.blackbelt.judo.meta.expression.adapter.asm.feature.feature.group" version="1.0.0.20200303_143433_51d6639_develop"/>
-		  <unit id="hu.blackbelt.judo.meta.expression.adapter.esm.feature.feature.group" version="1.0.0.20200303_143433_51d6639_develop"/>
-		  <unit id="hu.blackbelt.judo.meta.expression.builder.jql.feature.feature.group" version="1.0.0.20200303_143433_51d6639_develop"/>
-		  <unit id="hu.blackbelt.judo.meta.expression.builder.jql.asm.feature.feature.group" version="1.0.0.20200303_143433_51d6639_develop"/>
+		  <repository location="https://nexus.judo.technology/repository/p2/judo-meta-expression/1.0.0.20200303_170825_c2ad348_feature_JNG_1123_Change_equality_and_similar_operators"/>
+		  <unit id="hu.blackbelt.judo.meta.expression.feature.feature.group" version="1.0.0.20200303_170825_c2ad348_feature_JNG_1123_Change_equality_and_similar_operators"/>
+		  <unit id="hu.blackbelt.judo.meta.expression.adapter.asm.feature.feature.group" version="1.0.0.20200303_170825_c2ad348_feature_JNG_1123_Change_equality_and_similar_operators"/>
+		  <unit id="hu.blackbelt.judo.meta.expression.adapter.esm.feature.feature.group" version="1.0.0.20200303_170825_c2ad348_feature_JNG_1123_Change_equality_and_similar_operators"/>
+		  <unit id="hu.blackbelt.judo.meta.expression.builder.jql.feature.feature.group" version="1.0.0.20200303_170825_c2ad348_feature_JNG_1123_Change_equality_and_similar_operators"/>
+		  <unit id="hu.blackbelt.judo.meta.expression.builder.jql.asm.feature.feature.group" version="1.0.0.20200303_170825_c2ad348_feature_JNG_1123_Change_equality_and_similar_operators"/>
 	  </location>
 
       <location includeAllPlatforms="false" includeConfigurePhase="true" includeMode="planner" includeSource="true" type="InstallableUnit">
-        <repository location="https://nexus.judo.technology/repository/p2/judo-meta-jcl/1.0.0.20200225_074334_ab5be14_develop"/>
-        <unit id="hu.blackbelt.judo.meta.jcl.feature.feature.group" version="1.0.0.20200225_074334_ab5be14_develop"/>
+        <repository location="https://nexus.judo.technology/repository/p2/judo-meta-jcl/1.0.0.20200303_170932_c7b84b2_feature_JNG_1123_Change_equality_and_similar_operators"/>
+        <unit id="hu.blackbelt.judo.meta.jcl.feature.feature.group" version="1.0.0.20200303_170932_c7b84b2_feature_JNG_1123_Change_equality_and_similar_operators"/>
       </location>
 
 

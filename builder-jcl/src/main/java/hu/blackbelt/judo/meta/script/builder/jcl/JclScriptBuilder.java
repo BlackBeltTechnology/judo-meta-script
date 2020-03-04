@@ -312,7 +312,7 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
             }
             Expression leftExpression = jqlExpressionBuilder.createExpression(call.getReference(), context);
             switch (call.getOperator()) {
-                case ":=": {
+                case "=": {
                     ScriptExpressionReference reference = createExpressionReference(leftExpression);
                     Assignable assignable = createAssignable(call.getRight(), context);
                     createAssignment(reference, assignable, context, result, call.getRight());
