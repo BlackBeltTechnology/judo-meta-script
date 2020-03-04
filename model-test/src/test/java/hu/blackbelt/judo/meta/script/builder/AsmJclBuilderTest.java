@@ -107,25 +107,25 @@ public class AsmJclBuilderTest {
 
     @Test
     void assignment() {
-        String scriptBody = "var northwind::types::Integer a := 1";
+        String scriptBody = "var northwind::types::Integer a = 1";
         Script script = createScript(scriptBody);
     }
 
     @Test
     void assignmentMulti() {
-        String scriptBody = "var northwind::services::OrderInfo[] allOrders := new northwind::services::OrderInfo[] { new northwind::services::OrderInfo(), new northwind::services::OrderInfo() }";
+        String scriptBody = "var northwind::services::OrderInfo[] allOrders = new northwind::services::OrderInfo[] { new northwind::services::OrderInfo(), new northwind::services::OrderInfo() }";
         Script script = createScript(scriptBody);
     }
 
     @Test
     void assignmentMultiBadType() {
-        String scriptBody = "var northwind::services::OrderInfo allOrders := new northwind::services::OrderInfo[] { new northwind::services::OrderInfo() }";
+        String scriptBody = "var northwind::services::OrderInfo allOrders = new northwind::services::OrderInfo[] { new northwind::services::OrderInfo() }";
         assertThrows(Exception.class, () -> createScript(scriptBody));
     }
 
     @Test
     void assignmentMultiSelect() {
-        String scriptBody = "var northwind::services::ProductInfo[] allProducts := northwind::services::ProductInfo";
+        String scriptBody = "var northwind::services::ProductInfo[] allProducts = northwind::services::ProductInfo";
         Script script = createScript(scriptBody);
     }
 
@@ -141,20 +141,20 @@ public class AsmJclBuilderTest {
         String forUses = "" +
                 "var northwind::services::CategoryInfo[] cats\n" +
                 "for (product in cats.products) {\n" +
-                "product.productName := 'Test'\n" +
+                "product.productName = 'Test'\n" +
                 "}";
         createScript(forUses);
     }
 
     @Test
     void ifStatement() {
-        createScript("if (true) { var northwind::types::Integer i := 0 } else { var northwind::types::Integer i := 1}");
-        createScript("var northwind::services::CategoryInfo c; if (c.categoryName!length() > 1) { var northwind::types::Integer i := c.categoryName!length() }");
+        createScript("if (true) { var northwind::types::Integer i = 0 } else { var northwind::types::Integer i = 1}");
+        createScript("var northwind::services::CategoryInfo c; if (c.categoryName!length() > 1) { var northwind::types::Integer i = c.categoryName!length() }");
     }
 
     @Test
     void whileStatement() {
-        createScript("var northwind::types::Integer i := 100; while (i > 0) { i := i-1; var northwind::types::Integer j := i+1 } var northwind::types::Integer j := i");
+        createScript("var northwind::types::Integer i = 100; while (i > 0) { i = i-1; var northwind::types::Integer j = i+1 } var northwind::types::Integer j = i");
     }
 
 
@@ -193,7 +193,7 @@ public class AsmJclBuilderTest {
     @Test
     void createStatement() {
         Script script = createScript("new northwind::services::OrderInfo()\n" +
-                "new northwind::services::CategoryInfo(categoryName := 'category')");
+                "new northwind::services::CategoryInfo(categoryName = 'category')");
     }
 
     @Test
@@ -203,7 +203,7 @@ public class AsmJclBuilderTest {
 
     @Test
     void createStatementDeclaration() {
-        Script script = createScript("var northwind::services::OrderInfo oi := new northwind::services::OrderInfo()");
+        Script script = createScript("var northwind::services::OrderInfo oi = new northwind::services::OrderInfo()");
         ScriptDeclaration declaration = (ScriptDeclaration) script.getBlocks().get(0).getStatements().get(0);
         AssignStatement assignStatement = (AssignStatement) script.getBlocks().get(0).getStatements().get(1);
         NewStatement newStatement = (NewStatement) assignStatement.getValue();
@@ -214,14 +214,14 @@ public class AsmJclBuilderTest {
     @Test
     void createEntity() {
         createScript("" +
-                "var northwind::entities::Employee employee := new northwind::entities::Employee()\n" +
-                "var northwind::types::String notes := employee.notes");
+                "var northwind::entities::Employee employee = new northwind::entities::Employee()\n" +
+                "var northwind::types::String notes = employee.notes");
     }
 
     @Test
     void createStatementAssignment() {
         Script script = createScript("var northwind::services::OrderInfo oi\n" +
-                "oi := new northwind::services::OrderInfo()");
+                "oi = new northwind::services::OrderInfo()");
         System.out.println(script);
     }
 
@@ -244,36 +244,36 @@ public class AsmJclBuilderTest {
 
     @Test
     void useInput() {
-        Script script = createScript("var northwind::services::OrderInfo holder := input");
+        Script script = createScript("var northwind::services::OrderInfo holder = input");
         System.out.println(script);
     }
 
     @Test
     void testMultiCreate() {
         StringBuilder scriptBody = new StringBuilder();
-        scriptBody.append("var northwind::services::CategoryInfo category := new northwind::services::CategoryInfo(" +
-                "categoryName := 'Laptop'," +
-                "products := new northwind::services::ProductInfo[] { new northwind::services::ProductInfo(productName := 'product1'), new northwind::services::ProductInfo(productName := 'product2') })\n");
+        scriptBody.append("var northwind::services::CategoryInfo category = new northwind::services::CategoryInfo(" +
+                "categoryName = 'Laptop'," +
+                "products = new northwind::services::ProductInfo[] { new northwind::services::ProductInfo(productName = 'product1'), new northwind::services::ProductInfo(productName = 'product2') })\n");
         Script script = createScript(scriptBody.toString());
     }
 
     @Test
     void createContainment() {
         StringBuilder scriptBody = new StringBuilder();
-        scriptBody.append("var northwind::entities::Employee e := new northwind::entities::Employee(" +
-                "address := new northwind::entities::Address(address := 'addressValue'))");
+        scriptBody.append("var northwind::entities::Employee e = new northwind::entities::Employee(" +
+                "address = new northwind::entities::Address(address = 'addressValue'))");
         Script script = createScript(scriptBody.toString());
     }
 
     @Test
     void setContainment() {
         StringBuilder scriptBody = new StringBuilder();
-        scriptBody.append("var northwind::entities::Employee e := new northwind::entities::Employee()\n" +
-                "e.address := new northwind::entities::Address(address := 'addressValue')\n" +
-                "e.category := new northwind::entities::Category(categoryName := 'categoryName')\n" +
-                "var northwind::entities::Address address := new northwind::entities::Address(address := 'address2Value')\n" +
-                "e.address := address\n" +
-                "e.address := e.address\n" +
+        scriptBody.append("var northwind::entities::Employee e = new northwind::entities::Employee()\n" +
+                "e.address = new northwind::entities::Address(address = 'addressValue')\n" +
+                "e.category = new northwind::entities::Category(categoryName = 'categoryName')\n" +
+                "var northwind::entities::Address address = new northwind::entities::Address(address = 'address2Value')\n" +
+                "e.address = address\n" +
+                "e.address = e.address\n" +
                 "unset e.address\n" +
                 "unset e.category");
         Script script = createScript(scriptBody.toString());
@@ -287,9 +287,9 @@ public class AsmJclBuilderTest {
     @Test
     void addContainment() {
         StringBuilder scriptBody = new StringBuilder();
-        scriptBody.append("var northwind::entities::Order o := new northwind::entities::Order()" +
+        scriptBody.append("var northwind::entities::Order o = new northwind::entities::Order()" +
                 "o.items += new northwind::entities::OrderDetail()\n" +
-                "var northwind::entities::OrderDetail od := new northwind::entities::OrderDetail()\n" +
+                "var northwind::entities::OrderDetail od = new northwind::entities::OrderDetail()\n" +
                 "o.items += od\n" +
                 "o.items -= od");
         Script script = createScript(scriptBody.toString());
@@ -302,10 +302,10 @@ public class AsmJclBuilderTest {
     @Test
     void testCollectionAdd() {
         StringBuilder scriptBody = new StringBuilder();
-        scriptBody.append("var northwind::services::CategoryInfo category := new northwind::services::CategoryInfo(categoryName := 'Laptop')\n");
-        scriptBody.append("var northwind::services::ProductInfo product1 := new northwind::services::ProductInfo(productName := 'productName1')\n");
+        scriptBody.append("var northwind::services::CategoryInfo category = new northwind::services::CategoryInfo(categoryName = 'Laptop')\n");
+        scriptBody.append("var northwind::services::ProductInfo product1 = new northwind::services::ProductInfo(productName = 'productName1')\n");
         scriptBody.append("category.products += product1\n");
-        scriptBody.append("category.products += new northwind::services::ProductInfo(productName := 'productName2')\n");
+        scriptBody.append("category.products += new northwind::services::ProductInfo(productName = 'productName2')\n");
         Script script = createScript(scriptBody.toString());
         assertThat(script.getBlocks().get(0).getStatements().size(), is(6));
     }
@@ -313,11 +313,11 @@ public class AsmJclBuilderTest {
     @Test
     void testCollectionAddAll() {
         StringBuilder scriptBody = new StringBuilder();
-        scriptBody.append("var northwind::services::CategoryInfo category := new northwind::services::CategoryInfo(categoryName := 'Laptop')\n");
-        scriptBody.append("var northwind::services::ProductInfo product1 := new northwind::services::ProductInfo(productName := 'productName1')\n");
-        scriptBody.append("var northwind::services::ProductInfo product2 := new northwind::services::ProductInfo(productName := 'productName2')\n");
+        scriptBody.append("var northwind::services::CategoryInfo category = new northwind::services::CategoryInfo(categoryName = 'Laptop')\n");
+        scriptBody.append("var northwind::services::ProductInfo product1 = new northwind::services::ProductInfo(productName = 'productName1')\n");
+        scriptBody.append("var northwind::services::ProductInfo product2 = new northwind::services::ProductInfo(productName = 'productName2')\n");
         scriptBody.append("category.products += new northwind::services::ProductInfo[] { product1, product2 }\n");
-        scriptBody.append("var northwind::services::ProductInfo[] addedProducts := new northwind::services::ProductInfo[] { product1, product2 }\n");
+        scriptBody.append("var northwind::services::ProductInfo[] addedProducts = new northwind::services::ProductInfo[] { product1, product2 }\n");
         scriptBody.append("category.products += addedProducts\n");
         Script script = createScript(scriptBody.toString());
     }
@@ -325,8 +325,8 @@ public class AsmJclBuilderTest {
     @Test
     void testCollectionAddWrongType() {
         String scriptBody ="" +
-                "var northwind::services::CategoryInfo category := new northwind::services::CategoryInfo(categoryName := 'Laptop')\n" +
-                "var northwind::services::ProductInfo product1 := new northwind::services::ProductInfo(productName := 'productName1')\n" +
+                "var northwind::services::CategoryInfo category = new northwind::services::CategoryInfo(categoryName = 'Laptop')\n" +
+                "var northwind::services::ProductInfo product1 = new northwind::services::ProductInfo(productName = 'productName1')\n" +
                 "category += product1";
         assertThrows(JclScriptBuildException.class, () -> createScript(scriptBody));
     }
@@ -334,8 +334,8 @@ public class AsmJclBuilderTest {
     @Test
     void testDelete() {
         StringBuilder scriptBody = new StringBuilder();
-        scriptBody.append("var northwind::services::CategoryInfo cat1 := new northwind::services::CategoryInfo(categoryName := 'Cat1')\n");
-        scriptBody.append("var northwind::services::CategoryInfo cat2 := new northwind::services::CategoryInfo(categoryName := 'Cat2')\n");
+        scriptBody.append("var northwind::services::CategoryInfo cat1 = new northwind::services::CategoryInfo(categoryName = 'Cat1')\n");
+        scriptBody.append("var northwind::services::CategoryInfo cat2 = new northwind::services::CategoryInfo(categoryName = 'Cat2')\n");
         scriptBody.append("delete cat1");
         createScript(scriptBody.toString());
     }
@@ -343,35 +343,35 @@ public class AsmJclBuilderTest {
     @Test
     void initScenario() {
         StringBuilder scriptBody = new StringBuilder();
-        scriptBody.append("var northwind::services::CategoryInfo category := new northwind::services::CategoryInfo(categoryName := 'Laptop')\n");
-        scriptBody.append("var northwind::types::Integer price := 10000");
-        scriptBody.append("var northwind::types::String laptopNamePrefix := 'Laptop '");
-        scriptBody.append("var northwind::services::ProductInfo product := new northwind::services::ProductInfo(" +
-                "productName := laptopNamePrefix + 'Dell Vostro'," +
-                "unitPrice := price"+
+        scriptBody.append("var northwind::services::CategoryInfo category = new northwind::services::CategoryInfo(categoryName = 'Laptop')\n");
+        scriptBody.append("var northwind::types::Integer price = 10000");
+        scriptBody.append("var northwind::types::String laptopNamePrefix = 'Laptop '");
+        scriptBody.append("var northwind::services::ProductInfo product = new northwind::services::ProductInfo(" +
+                "productName = laptopNamePrefix + 'Dell Vostro'," +
+                "unitPrice = price"+
                 ")\n");
-        scriptBody.append("var northwind::services::ProductInfo product2 := new northwind::services::ProductInfo(" +
-                "productName := laptopNamePrefix + 'Lenovo Yoga'," +
-                "unitPrice := price * 2," +
-                "category := category" +
+        scriptBody.append("var northwind::services::ProductInfo product2 = new northwind::services::ProductInfo(" +
+                "productName = laptopNamePrefix + 'Lenovo Yoga'," +
+                "unitPrice = price * 2," +
+                "category = category" +
                 ")\n");
-        scriptBody.append("product.category := category\n");
+        scriptBody.append("product.category = category\n");
         Script script = createScript(scriptBody.toString());
     }
 
     @Test
     void testSetUnsetReference() {
         StringBuilder scriptBody = new StringBuilder();
-        scriptBody.append("var northwind::services::CategoryInfo category := new northwind::services::CategoryInfo(categoryName := 'Laptop')\n");
-        scriptBody.append("var northwind::services::ProductInfo product := new northwind::services::ProductInfo(" +
-                "productName := 'product1'," +
-                "unitPrice := 100"+
+        scriptBody.append("var northwind::services::CategoryInfo category = new northwind::services::CategoryInfo(categoryName = 'Laptop')\n");
+        scriptBody.append("var northwind::services::ProductInfo product = new northwind::services::ProductInfo(" +
+                "productName = 'product1'," +
+                "unitPrice = 100"+
                 ")\n");
-        scriptBody.append("product.category := category\n");
-        scriptBody.append("var northwind::services::ProductInfo product2 := new northwind::services::ProductInfo(" +
-                "productName := 'product2'," +
-                "unitPrice := 100 * 2," +
-                "category := category" +
+        scriptBody.append("product.category = category\n");
+        scriptBody.append("var northwind::services::ProductInfo product2 = new northwind::services::ProductInfo(" +
+                "productName = 'product2'," +
+                "unitPrice = 100 * 2," +
+                "category = category" +
                 ")\n");
         scriptBody.append("unset product2.category");
         Script script = createScript(scriptBody.toString());
