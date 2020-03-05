@@ -13,7 +13,7 @@ import hu.blackbelt.judo.meta.script.adapters.asm.AsmScriptExpressionModelAdapte
 import hu.blackbelt.judo.meta.script.adapters.asm.AsmScriptModelAdapter;
 import hu.blackbelt.judo.meta.script.builder.jcl.JclScriptBuildException;
 import hu.blackbelt.judo.meta.script.builder.jcl.JclScriptBuilder;
-import hu.blackbelt.judo.meta.script.operation.OperationCall;
+import hu.blackbelt.judo.meta.script.operation.ScriptOperationCall;
 import hu.blackbelt.judo.meta.script.operation.UnboundCollectionOperationCall;
 import hu.blackbelt.judo.meta.script.operation.UnboundObjectOperationCall;
 import org.eclipse.emf.common.util.URI;
@@ -173,21 +173,20 @@ public class AsmJclBuilderTest {
     @Test
     void boundOperation() {
         Script script = createScript(
-                "var northwind::services::OrderInfo oi := new northwind::services::OrderInfo()\n" +
-                "//oi._createItems()\n" +
-                "var northwind::services::OrderItem[] items := oi._createItems()"
-        );
+                "var northwind::services::OrderInfo oi = new northwind::services::OrderInfo()\n" +
+                "var northwind::services::OrderItem createdItem = oi._createItems()\n"+
+                "var northwind::services::OrderItem createdItem2 = oi._createItems(new northwind::services::OrderItem())\n" +
+                "var northwind::services::OrderItem createdItem3 = oi._createItems(createdItem)\n" +
+                "oi._createItems()\n" +
+                "oi._createItems(createdItem2)");
+        script = createScript(
+                "var northwind::services::CategoryInfo ci = new northwind::services::CategoryInfo()\n" +
+                "var northwind::entities::Product[] products = ci._getProducts()");
     }
 
     @Test
     void unboundOperation() {
-        CallStatement unboundCollectionCallStatement = (CallStatement) createScript("northwind::services::ProductInfo._deleteAllProductsForExternalAP()").getBlocks().get(0).getStatements().get(0);
-        OperationCall unboundCollectionCall = (UnboundCollectionOperationCall) unboundCollectionCallStatement.getCall();
-        System.out.println(unboundCollectionCall);
-
-        CallStatement unboundObjectCallStatement = (CallStatement) createScript("northwind::services::createOrder()").getBlocks().get(0).getStatements().get(0);
-        OperationCall unboundObjectCall = (UnboundObjectOperationCall) unboundObjectCallStatement.getCall();
-        System.out.println(unboundObjectCall);
+        createScript("northwind::services::ProductInfo._deleteAllProductsForExternalAP()");
     }
 
     @Test

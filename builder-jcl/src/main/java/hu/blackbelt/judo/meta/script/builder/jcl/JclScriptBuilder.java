@@ -2,8 +2,8 @@ package hu.blackbelt.judo.meta.script.builder.jcl;
 
 import hu.blackbelt.judo.meta.expression.*;
 import hu.blackbelt.judo.meta.expression.adapters.ModelAdapter;
+import hu.blackbelt.judo.meta.expression.builder.jql.ExpressionBuildingVariableResolver;
 import hu.blackbelt.judo.meta.expression.builder.jql.JqlExpressionBuilder;
-import hu.blackbelt.judo.meta.expression.builder.jql.expression.JqlNavigationTransformer;
 import hu.blackbelt.judo.meta.expression.collection.CollectionNavigationFromObjectExpression;
 import hu.blackbelt.judo.meta.expression.collection.CollectionVariableReference;
 import hu.blackbelt.judo.meta.expression.numeric.IntegerVariableReference;
@@ -14,13 +14,12 @@ import hu.blackbelt.judo.meta.expression.util.builder.TypeNameBuilder;
 import hu.blackbelt.judo.meta.expression.variable.*;
 import hu.blackbelt.judo.meta.jcl.jcldsl.*;
 import hu.blackbelt.judo.meta.jcl.runtime.JclParser;
-import hu.blackbelt.judo.meta.jql.jqldsl.Feature;
 import hu.blackbelt.judo.meta.jql.jqldsl.JqlExpression;
 import hu.blackbelt.judo.meta.jql.jqldsl.NavigationExpression;
 import hu.blackbelt.judo.meta.jql.jqldsl.QualifiedName;
 import hu.blackbelt.judo.meta.script.*;
 import hu.blackbelt.judo.meta.script.adapters.ScriptModelAdapter;
-import hu.blackbelt.judo.meta.script.operation.OperationCall;
+import hu.blackbelt.judo.meta.script.operation.ScriptOperationCall;
 import hu.blackbelt.judo.meta.script.util.builder.*;
 import org.eclipse.emf.common.util.EList;
 import org.eclipse.emf.ecore.EObject;
@@ -55,7 +54,7 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
     public JclScriptBuilder(JqlExpressionBuilder<NE, P, PTE, E, C, AP, RTE, S, M, U> jqlExpressionBuilder,
                             ScriptModelAdapter<NE, P, PTE, E, C, AP, RTE, S, M, U, OP, OPP> scriptModelAdapter) {
         this.jqlExpressionBuilder = jqlExpressionBuilder;
-        this.jqlExpressionBuilder.overrideTransformer(NavigationExpression.class, JclNavigationTransformer.class);
+        this.jqlExpressionBuilder.overrideTransformer(NavigationExpression.class, (jqlTransformers -> new JclNavigationTransformer(jqlTransformers, this)));
         this.scriptModelAdapter = scriptModelAdapter;
     }
 
@@ -158,7 +157,7 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
         return scriptModelAdapter.getExpressionModelAdapter().getTypeName(scriptModelAdapter.getExpressionModelAdapter().get(typeNameBuilder.withName(name).build()).get()).get();
     }
 
-    private Assignable createAssignable(EObject jclObject, JclScriptBuildingContext context) {
+    public Assignable createAssignable(EObject jclObject, ExpressionBuildingVariableResolver context) {
         if (jclObject instanceof JclExpression) {
             JqlExpression jqlExpression = ((JclExpression) jclObject).getExpression();
             if (jqlExpression instanceof JclNavigationExpression) {
@@ -181,7 +180,7 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
         }
     }
 
-    private NewCollectionBuilder createNewCollectionStatement(MultiCreate jclObject, JclScriptBuildingContext context) {
+    private NewCollectionBuilder createNewCollectionStatement(MultiCreate jclObject, ExpressionBuildingVariableResolver context) {
         MultiCreate multiCreate = jclObject;
         TypeName typeName = createTypeName(multiCreate.getType());
         NewCollectionBuilder newCollectionBuilder = newNewCollectionBuilder().withName(typeName.getName())
@@ -349,9 +348,8 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
             }
         } else {
             // without an operator this must be an operation call
-            JclNavigationExpression reference = call.getReference();
-            OperationCall operationCall = createOperationCall(reference, context);
-            result.add(newCallStatementBuilder().withCall(operationCall).build());
+            Expression expression = jqlExpressionBuilder.createExpression(call.getReference(), context);
+            result.add(newCallStatementBuilder().withCall((ScriptOperationCall)expression).build());
         }
     }
 
@@ -534,7 +532,7 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
         return result;
     }
 
-    private OperationCall createOperationCall(JclNavigationExpression navigationExpression, JclScriptBuildingContext context) {
+    private ScriptOperationCall createOperationCall(JclNavigationExpression navigationExpression, JclScriptBuildingContext context) {
         jqlExpressionBuilder.createExpression(navigationExpression, context);
         QualifiedName operationQName = navigationExpression.getBase();
         TypeNameBuilder typeNameBuilder = newTypeNameBuilder();
@@ -563,7 +561,7 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
         } else {
             parameterType = Optional.empty();
         }
-        OperationCall operationCall = null;
+        ScriptOperationCall operationCall = null;
         if (!scriptModelAdapter.getOperationReturnType(operation).isPresent()) {
             operationCall = newUnboundVoidOperationCallBuilder().withName(operationName)
                     .withNamespace(operationContainerTypeName.getNamespace()).build();
@@ -586,7 +584,7 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
         return upperBound == -1 || upperBound > 1;
     }
 
-    private NewStatementBuilder createNewStatement(JclScriptBuildingContext context,
+    private NewStatementBuilder createNewStatement(ExpressionBuildingVariableResolver context,
                                                    CreateStatement createStatement) {
         TypeName newTypeName = createTypeName(createStatement.getType());
         NE createdType = getExpressionModelAdapter().get(newTypeName).orElseThrow(
@@ -609,7 +607,7 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
         return newStatementBuilder;
     }
 
-    private void addCreateParameter(JclScriptBuildingContext context, CreateStatement createStatement, TypeName newTypeName, C createdType, NewStatementBuilder newStatementBuilder, String attributeName, JclAssignable jclAssignable) {
+    private void addCreateParameter(ExpressionBuildingVariableResolver context, CreateStatement createStatement, TypeName newTypeName, C createdType, NewStatementBuilder newStatementBuilder, String attributeName, JclAssignable jclAssignable) {
         Optional<? extends RTE> optionalReference = getExpressionModelAdapter()
                 .getReference(createdType, attributeName);
         if (optionalReference.isPresent()) {
@@ -636,4 +634,7 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
         }
     }
 
+    public ScriptModelAdapter<NE, P, PTE, E, C, AP, RTE, S, M, U, OP, OPP> getScriptModelAdapter() {
+        return scriptModelAdapter;
+    }
 }
