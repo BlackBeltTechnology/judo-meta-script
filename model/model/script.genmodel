@@ -19,6 +19,8 @@
     <genClasses ecoreClass="script.ecore#//ScriptInput">
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference script.ecore#//ScriptInput/typeName"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute script.ecore#//ScriptInput/name"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute script.ecore#//ScriptInput/lowerBound"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute script.ecore#//ScriptInput/upperBound"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute script.ecore#//ScriptInput/multi"/>
     </genClasses>
     <genClasses ecoreClass="script.ecore#//ScriptBlock">
@@ -43,7 +45,7 @@
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference script.ecore#//AssignStatement/reference"/>
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference script.ecore#//AssignStatement/value"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute script.ecore#//AssignStatement/embedded"/>
-      <genOperations ecoreOperation="script.ecore#//AssignStatement/toString" body="return String.format(&quot;%s := %s&quot;, getReference(), getValue());"/>
+      <genOperations ecoreOperation="script.ecore#//AssignStatement/toString" body="return String.format(&quot;%s = %s&quot;, getReference(), getValue());"/>
     </genClasses>
     <genClasses ecoreClass="script.ecore#//RemoveStatement">
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference script.ecore#//RemoveStatement/reference"/>
@@ -56,7 +58,7 @@
     </genClasses>
     <genClasses ecoreClass="script.ecore#//NewStatement">
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference script.ecore#//NewStatement/parameters"/>
-      <genOperations ecoreOperation="script.ecore#//NewStatement/toString" body="String paramString = getParameters().stream().map(param -> String.format(&quot;%s := %s&quot;, param.getName(), param.getValue())).collect(java.util.stream.Collectors.joining(&quot;, &quot;));&#xA;return String.format(&quot;new %s::%s(%s)&quot;, getNamespace(), getName(), paramString);&#xA;"/>
+      <genOperations ecoreOperation="script.ecore#//NewStatement/toString" body="String paramString = getParameters().stream().map(param -> String.format(&quot;%s = %s&quot;, param.getName(), param.getValue())).collect(java.util.stream.Collectors.joining(&quot;, &quot;));&#xA;return String.format(&quot;new %s::%s(%s)&quot;, getNamespace(), getName(), paramString);&#xA;"/>
     </genClasses>
     <genClasses image="false" ecoreClass="script.ecore#//Assignable"/>
     <genClasses ecoreClass="script.ecore#//NewStatementParameter">

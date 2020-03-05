@@ -22,7 +22,6 @@ import hu.blackbelt.judo.meta.script.*;
 import hu.blackbelt.judo.meta.script.adapters.ScriptModelAdapter;
 import hu.blackbelt.judo.meta.script.operation.OperationCall;
 import hu.blackbelt.judo.meta.script.util.builder.*;
-
 import org.eclipse.emf.common.util.EList;
 import org.eclipse.emf.ecore.EObject;
 import org.eclipse.emf.ecore.util.EcoreUtil;
@@ -66,20 +65,21 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
 
     public Script createScript(JclAction jclAction, TypeName typeName, String operationName) {
         ScriptBuilder builder = newScriptBuilder();
-        JclScriptBuildingContext context = new JclScriptBuildingContext();
+        JclScriptBuildingContext<OP> context = new JclScriptBuildingContext<>();
 
         if (typeName != null) {
             NE type = scriptModelAdapter.getType(typeName, false).orElseThrow(() -> new IllegalStateException("Typename not found: " + typeName));
             OP operation = scriptModelAdapter.getOperation(type, operationName).orElseThrow(() -> new IllegalStateException("Operation not found: " + operationName));
+            context.setOperation(operation);
             List<OPP> operationParameters = scriptModelAdapter.getOperationParameters(operation);
 
             if (scriptModelAdapter.getOperationReturnType(operation).isPresent()) {
                 NE returnType = scriptModelAdapter.getOperationReturnType(operation).get();
-                boolean many = scriptModelAdapter.isMany(operation);
                 String name = scriptModelAdapter.getOperationReturnName(operation).get();
                 builder.withOutput(newScriptInputBuilder()
                         .withTypeName(getExpressionModelAdapter().getTypeName(returnType).get())
-                        .withMulti(many)
+                        .withLowerBound(scriptModelAdapter.getLowerBound(operation))
+                        .withUpperBound(scriptModelAdapter.getUpperBound(operation))
                         .withName(name));
             }
 
@@ -174,18 +174,22 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
         } else if (jclObject instanceof CreateStatement) {
             return createNewStatement(context, (CreateStatement) jclObject).build();
         } else if (jclObject instanceof MultiCreate) {
-            MultiCreate multiCreate = (MultiCreate) jclObject;
-            TypeName typeName = createTypeName(multiCreate.getType());
-            NewCollectionBuilder newCollectionBuilder = newNewCollectionBuilder().withName(typeName.getName())
-                    .withNamespace(typeName.getNamespace());
-            for (JclAssignable assignable : multiCreate.getCreates()) {
-                newCollectionBuilder.withElements(createAssignable(assignable, context));
-            }
-            return newCollectionBuilder.build();
+            return createNewCollectionStatement((MultiCreate) jclObject, context).build();
         } else {
             throw new JclScriptBuildException("Not supported object type for assignment: " + (jclObject == null ? "null" : jclObject.getClass()),
                     jclObject);
         }
+    }
+
+    private NewCollectionBuilder createNewCollectionStatement(MultiCreate jclObject, JclScriptBuildingContext context) {
+        MultiCreate multiCreate = jclObject;
+        TypeName typeName = createTypeName(multiCreate.getType());
+        NewCollectionBuilder newCollectionBuilder = newNewCollectionBuilder().withName(typeName.getName())
+                .withNamespace(typeName.getNamespace());
+        for (JclAssignable assignable : multiCreate.getCreates()) {
+            newCollectionBuilder.withElements(createAssignable(assignable, context));
+        }
+        return newCollectionBuilder;
     }
 
     private List<ScriptStatement> transformStatement(Statement statement, JclScriptBuildingContext context) {
@@ -223,7 +227,7 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
         context.pushContext();
         List<ScriptStatement> statements = transformStatement(statement.getStatement(), context);
         context.popContext();
-        ScriptWhileStatement whileStatement = builder.withStatement(newScriptBlockBuilder().withStatements(statements).build()).build();
+        ScriptWhileStatement whileStatement = builder.withStatement(statements.size() == 1 ? statements.get(0) : newScriptBlockBuilder().withStatements(statements).build()).build();
         result.add(whileStatement);
     }
 
@@ -233,12 +237,13 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
         context.pushContext();
         List<ScriptStatement> thenStatements = transformStatement(statement.getThen(), context);
         context.popContext();
-        builder.withIfBranch(newScriptBlockBuilder().withStatements(thenStatements).build());
+        builder.withIfBranch(
+        		thenStatements.size() == 1 ? thenStatements.get(0) : newScriptBlockBuilder().withStatements(thenStatements).build());
         if (statement.getElse() != null) {
             context.pushContext();
             List<ScriptStatement> elseStatements = transformStatement(statement.getElse(), context);
             context.popContext();
-            builder.withElseBranch(newScriptBlockBuilder().withStatements(elseStatements).build());
+            builder.withElseBranch(elseStatements.size() == 1 ? elseStatements.get(0) : newScriptBlockBuilder().withStatements(elseStatements).build());
         }
         result.add(builder.build());
     }
@@ -254,7 +259,7 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
         context.pushVariable(variable);
         List<ScriptStatement> statements = transformStatement(jclFor.getStatement(), context);
         context.popContext();
-        builder.withStatement(newScriptBlockBuilder().withStatements(statements).build());
+        builder.withStatement(statements.size() == 1 ? statements.get(0) : newScriptBlockBuilder().withStatements(statements).build());
         builder.withVariable(variable);
         result.add(builder.build());
     }
@@ -284,10 +289,12 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
         result.add(deleteStatement);
     }
 
-    private void transformReturn(ReturnStatement statement, JclScriptBuildingContext context,
+    private void transformReturn(ReturnStatement statement, JclScriptBuildingContext<OP> context,
                                  List<ScriptStatement> result) {
+        Assignable assignable = createAssignable(statement.getExpression(), context);
+        OP operation = context.getOperation();
         ScriptReturnStatement scriptReturn = newScriptReturnStatementBuilder()
-                .withValue(createAssignable(statement.getExpression(), context)).build();
+                .withValue(assignable).build();
         result.add(scriptReturn);
     }
 
@@ -298,7 +305,7 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
             JclNavigationExpression jclNavigation = statement.getReference();
             Expression leftExpression = jqlExpressionBuilder.createExpression(call.getReference(), context);
             switch (call.getOperator()) {
-                case ":=": {
+                case "=": {
                     ScriptExpressionReference reference = createExpressionReference(leftExpression);
                     Assignable assignable = createAssignable(call.getRight(), context);
                     createAssignment(reference, assignable, context, result, call.getRight());
@@ -315,6 +322,8 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
                         NewStatementBuilder newStatementBuilder = createNewStatement(context,
                                 (CreateStatement) call.getRight());
                         right = newStatementBuilder.build();
+                    } else if (call.getRight() instanceof MultiCreate) {
+                        right = createNewCollectionStatement((MultiCreate) call.getRight(), context).build();
                     } else {
                         throw new JclScriptBuildException("Invalid addition", statement);
                     }
@@ -558,7 +567,7 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
         if (!scriptModelAdapter.getOperationReturnType(operation).isPresent()) {
             operationCall = newUnboundVoidOperationCallBuilder().withName(operationName)
                     .withNamespace(operationContainerTypeName.getNamespace()).build();
-        } else if (scriptModelAdapter.isMany(operation)) {
+        } else if (isMany(operation)) {
             operationCall = newUnboundCollectionOperationCallBuilder().withName(operationName)
                     .withNamespace(operationContainerTypeName.getNamespace()).build();
         } else if (getExpressionModelAdapter().isObjectType(returnType)) {
@@ -570,6 +579,11 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
         } else
             throw new JclScriptBuildException(
                     String.format("Operation call cannot be built: %s", operationContainerTypeName), operationCall);
+    }
+
+    private boolean isMany(OP operation) {
+        int upperBound = scriptModelAdapter.getUpperBound(operation);
+        return upperBound == -1 || upperBound > 1;
     }
 
     private NewStatementBuilder createNewStatement(JclScriptBuildingContext context,
