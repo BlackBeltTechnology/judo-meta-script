@@ -8,7 +8,6 @@ import hu.blackbelt.judo.meta.script.adapters.ScriptModelAdapter;
 import org.eclipse.emf.ecore.*;
 
 import java.util.List;
-import java.util.Objects;
 import java.util.Optional;
 
 public class AsmScriptModelAdapter implements ScriptModelAdapter<EClassifier, EDataType, EAttribute, EEnum, EClass, EClass, EReference, EClassifier, Measure, Unit, EOperation, EParameter> {
@@ -45,8 +44,13 @@ public class AsmScriptModelAdapter implements ScriptModelAdapter<EClassifier, ED
     }
 
     @Override
-    public boolean isManyParameter(EParameter operationParameter) {
-        return operationParameter.isMany();
+    public int getParameterLowerBound(EParameter parameter) {
+        return parameter.getLowerBound();
+    }
+
+    @Override
+    public int getParameterUpperBound(EParameter parameter) {
+        return parameter.getUpperBound();
     }
 
     public Optional<? extends EClassifier> getOperationParameterType(EOperation operation) {
@@ -73,7 +77,7 @@ public class AsmScriptModelAdapter implements ScriptModelAdapter<EClassifier, ED
     }
 
     @Override
-    public boolean isBounded(EOperation operation) {
+    public boolean isBound(EOperation operation) {
         return asmModelAdapter.getAsmUtils().isBound(operation);
     }
 

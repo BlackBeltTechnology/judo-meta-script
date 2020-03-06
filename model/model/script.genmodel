@@ -21,7 +21,6 @@
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute script.ecore#//ScriptInput/name"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute script.ecore#//ScriptInput/lowerBound"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute script.ecore#//ScriptInput/upperBound"/>
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute script.ecore#//ScriptInput/multi"/>
     </genClasses>
     <genClasses ecoreClass="script.ecore#//ScriptBlock">
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference script.ecore#//ScriptBlock/statements"/>
@@ -30,10 +29,6 @@
     </genClasses>
     <genClasses ecoreClass="script.ecore#//ModelAdapter"/>
     <genClasses image="false" ecoreClass="script.ecore#//ScriptStatement"/>
-    <genClasses ecoreClass="script.ecore#//ScriptExpression">
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference script.ecore#//ScriptExpression/expression"/>
-      <genOperations ecoreOperation="script.ecore#//ScriptExpression/toString" body="return java.util.Objects.toString(getExpression());"/>
-    </genClasses>
     <genClasses ecoreClass="script.ecore#//ScriptDeclaration">
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference script.ecore#//ScriptDeclaration/variable"/>
       <genOperations ecoreOperation="script.ecore#//ScriptDeclaration/toString" body="String type;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;if (getVariable() instanceof hu.blackbelt.judo.meta.expression.variable.TypedVariable) {&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;type = ((hu.blackbelt.judo.meta.expression.variable.TypedVariable)getVariable()).getTypeName().toString();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;if (getVariable() instanceof hu.blackbelt.judo.meta.expression.variable.CollectionVariable) {&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;type = type + &quot;[]&quot;;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;} else {&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;type = &quot;???&quot;;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;return String.format(&quot;var %s %s&quot;, type, getVariable().getName());"/>
@@ -59,6 +54,7 @@
     </genClasses>
     <genClasses ecoreClass="script.ecore#//CallStatement">
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference script.ecore#//CallStatement/call"/>
+      <genOperations ecoreOperation="script.ecore#//CallStatement/toString" body="return String.valueOf(getCall());"/>
     </genClasses>
     <genClasses ecoreClass="script.ecore#//NewStatement">
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference script.ecore#//NewStatement/parameters"/>
@@ -121,17 +117,21 @@
     <nestedGenPackages prefix="Operation" resource="XMI" disposableProviderFactory="true"
         dataTypeConverters="true" extensibleProviderFactory="true" childCreationExtenders="true"
         ecorePackage="script.ecore#//operation">
-      <genClasses image="false" ecoreClass="script.ecore#//operation/OperationCall">
+      <genClasses image="false" ecoreClass="script.ecore#//operation/ScriptOperationCall">
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute script.ecore#//operation/ScriptOperationCall/operationName"/>
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
-            ecoreFeature="ecore:EReference script.ecore#//operation/OperationCall/input"/>
-        <genOperations ecoreOperation="script.ecore#//operation/OperationCall/getOperation">
-          <genParameters ecoreParameter="script.ecore#//operation/OperationCall/getOperation/modelAdapter"/>
+            ecoreFeature="ecore:EReference script.ecore#//operation/ScriptOperationCall/input"/>
+        <genOperations ecoreOperation="script.ecore#//operation/ScriptOperationCall/getOperation">
+          <genParameters ecoreParameter="script.ecore#//operation/ScriptOperationCall/getOperation/modelAdapter"/>
         </genOperations>
-        <genOperations ecoreOperation="script.ecore#//operation/OperationCall/toString"
-            body="return getNamespace() + &quot;::&quot; + getName() + &quot;(&quot; + (getInput() != null ? getInput().toString() : &quot;&quot;) + &quot;)&quot;;"/>
+        <genOperations ecoreOperation="script.ecore#//operation/ScriptOperationCall/toString"
+            body="return getNamespace() + &quot;::&quot; + getName() + &quot;.&quot; + getOperationName() + &quot;(&quot; + (getInput() != null ? getInput().toString() : &quot;&quot;) + &quot;)&quot;;"/>
       </genClasses>
       <genClasses image="false" ecoreClass="script.ecore#//operation/BoundOperationCall">
-        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute script.ecore#//operation/BoundOperationCall/operationName"/>
+        <genFeatures notify="false" createChild="false" propertySortChoices="true"
+            ecoreFeature="ecore:EReference script.ecore#//operation/BoundOperationCall/subject"/>
+        <genOperations ecoreOperation="script.ecore#//operation/BoundOperationCall/toString"
+            body="return getSubject() + &quot;.&quot; + getOperationName() + &quot;(&quot; + (getInput() != null ? getInput().toString() : &quot;&quot;) + &quot;)&quot;;"/>
       </genClasses>
       <genClasses ecoreClass="script.ecore#//operation/UnboundOperationCall"/>
       <genClasses ecoreClass="script.ecore#//operation/UnboundVoidOperationCall"/>
@@ -140,6 +140,14 @@
       <genClasses ecoreClass="script.ecore#//operation/BoundVoidOperationCall"/>
       <genClasses ecoreClass="script.ecore#//operation/BoundObjectOperationCall"/>
       <genClasses ecoreClass="script.ecore#//operation/BoundCollectionOperationCall"/>
+      <genClasses ecoreClass="script.ecore#//operation/OperationCallParameter">
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference script.ecore#//operation/OperationCallParameter/value"/>
+        <genOperations ecoreOperation="script.ecore#//operation/OperationCallParameter/toString"
+            body="return String.valueOf(getValue());"/>
+      </genClasses>
+      <genClasses image="false" ecoreClass="script.ecore#//operation/TypedOperationCall">
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute script.ecore#//operation/TypedOperationCall/outputName"/>
+      </genClasses>
     </nestedGenPackages>
     <nestedGenPackages prefix="Binding" resource="XMI" disposableProviderFactory="true"
         dataTypeConverters="true" extensibleProviderFactory="true" childCreationExtenders="true"
