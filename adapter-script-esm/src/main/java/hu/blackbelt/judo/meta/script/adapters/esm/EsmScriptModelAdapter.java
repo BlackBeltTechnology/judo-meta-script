@@ -73,8 +73,13 @@ public class EsmScriptModelAdapter implements ScriptModelAdapter<NamespaceElemen
     }
 
     @Override
-    public boolean isManyParameter(Parameter operationParameter) {
-        return operationParameter.getUpper() == -1 || operationParameter.getUpper() > 1;
+    public int getParameterLowerBound(Parameter parameter) {
+        return parameter.getLower();
+    }
+
+    @Override
+    public int getParameterUpperBound(Parameter parameter) {
+        return parameter.getUpper();
     }
 
     @Override

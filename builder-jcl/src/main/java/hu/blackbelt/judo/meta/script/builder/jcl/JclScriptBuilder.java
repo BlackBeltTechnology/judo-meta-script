@@ -21,7 +21,6 @@ import hu.blackbelt.judo.meta.script.*;
 import hu.blackbelt.judo.meta.script.adapters.ScriptModelAdapter;
 import hu.blackbelt.judo.meta.script.operation.ScriptOperationCall;
 import hu.blackbelt.judo.meta.script.util.builder.*;
-import org.eclipse.emf.common.util.EList;
 import org.eclipse.emf.ecore.EObject;
 import org.eclipse.emf.ecore.util.EcoreUtil;
 
@@ -41,7 +40,6 @@ import static hu.blackbelt.judo.meta.expression.temporal.util.builder.TemporalBu
 import static hu.blackbelt.judo.meta.expression.temporal.util.builder.TemporalBuilders.newTimestampVariableReferenceBuilder;
 import static hu.blackbelt.judo.meta.expression.util.builder.ExpressionBuilders.newTypeNameBuilder;
 import static hu.blackbelt.judo.meta.expression.variable.util.builder.VariableBuilders.*;
-import static hu.blackbelt.judo.meta.script.operation.util.builder.OperationBuilders.*;
 import static hu.blackbelt.judo.meta.script.util.builder.ScriptBuilders.*;
 
 public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, AP extends NE, RTE, S, M, U, OP, OPP> {
@@ -85,11 +83,12 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
             for (OPP parameter : operationParameters) {
                 NE parameterType = scriptModelAdapter.getOperationParameterType(parameter).get();
                 String parameterName = scriptModelAdapter.getOperationParameterName(parameter);
-                boolean isMany = scriptModelAdapter.isManyParameter(parameter);
+                boolean isMany = isMany(scriptModelAdapter.getParameterUpperBound(parameter));
                 TypeName parameterTypeName = getExpressionModelAdapter().getTypeName(parameterType)
                         .get();
                 ScriptInput input = newScriptInputBuilder().withTypeName(parameterTypeName).withName(parameterName)
-                        .withMulti(isMany).build();
+                        .withLowerBound(scriptModelAdapter.getParameterLowerBound(parameter))
+                        .withUpperBound(scriptModelAdapter.getParameterUpperBound(parameter)).build();
                 builder.withInputs(input);
                 if (isMany) {
                     context.pushVariable(newTypedCollectionVariableBuilder()
@@ -116,7 +115,6 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
             } catch (JclScriptBuildException e) {
                 context.addError(e.getMessage(), e.getJclObject());
             } catch (Exception e) {
-                e.printStackTrace();
                 context.addError("Error building model from statement. Cause: " + (e.getCause() == null ? e.getMessage() : e.getCause().getMessage()), statement);
             }
         }
@@ -532,55 +530,7 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
         return result;
     }
 
-    private ScriptOperationCall createOperationCall(JclNavigationExpression navigationExpression, JclScriptBuildingContext context) {
-        jqlExpressionBuilder.createExpression(navigationExpression, context);
-        QualifiedName operationQName = navigationExpression.getBase();
-        TypeNameBuilder typeNameBuilder = newTypeNameBuilder();
-        StringBuilder typeStringBuilder = new StringBuilder();
-        for (int i = 0; i < operationQName.getNamespaceElements().size() - 2; i++) {
-            typeStringBuilder.append(operationQName.getNamespaceElements().get(i));
-            if (i < operationQName.getNamespaceElements().size() - 2) {
-                typeStringBuilder.append("::");
-            }
-        }
-        EList<String> operationNamespaceElements = operationQName.getNamespaceElements();
-        
-        TypeName operationContainerTypeName = typeNameBuilder
-                .withName(operationNamespaceElements.size() < 1 ? "" : operationNamespaceElements.get(operationQName.getNamespaceElements().size() - 1))
-                .withNamespace(typeStringBuilder.toString()).build();
-        String operationName = operationQName.getName();
-        OP operation = scriptModelAdapter
-                .getOperation(getExpressionModelAdapter().get(operationContainerTypeName).get(),
-                        operationName)
-                .get();
-        NE returnType = scriptModelAdapter.getOperationReturnType(operation).get();
-        List<OPP> operationParameters = scriptModelAdapter.getOperationParameters(operation);
-        Optional<? extends NE> parameterType;
-        if (!operationParameters.isEmpty()) {
-            parameterType = scriptModelAdapter.getOperationParameterType(operationParameters.get(0));
-        } else {
-            parameterType = Optional.empty();
-        }
-        ScriptOperationCall operationCall = null;
-        if (!scriptModelAdapter.getOperationReturnType(operation).isPresent()) {
-            operationCall = newUnboundVoidOperationCallBuilder().withName(operationName)
-                    .withNamespace(operationContainerTypeName.getNamespace()).build();
-        } else if (isMany(operation)) {
-            operationCall = newUnboundCollectionOperationCallBuilder().withName(operationName)
-                    .withNamespace(operationContainerTypeName.getNamespace()).build();
-        } else if (getExpressionModelAdapter().isObjectType(returnType)) {
-            operationCall = newUnboundObjectOperationCallBuilder().withName(operationName)
-                    .withNamespace(operationContainerTypeName.getNamespace()).build();
-        }
-        if (operationCall != null) {
-            return operationCall;
-        } else
-            throw new JclScriptBuildException(
-                    String.format("Operation call cannot be built: %s", operationContainerTypeName), operationCall);
-    }
-
-    private boolean isMany(OP operation) {
-        int upperBound = scriptModelAdapter.getUpperBound(operation);
+    private boolean isMany(int upperBound) {
         return upperBound == -1 || upperBound > 1;
     }
 
