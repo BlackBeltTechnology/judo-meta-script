@@ -21,7 +21,6 @@
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute script.ecore#//ScriptInput/name"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute script.ecore#//ScriptInput/lowerBound"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute script.ecore#//ScriptInput/upperBound"/>
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute script.ecore#//ScriptInput/multi"/>
     </genClasses>
     <genClasses ecoreClass="script.ecore#//ScriptBlock">
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference script.ecore#//ScriptBlock/statements"/>
@@ -119,9 +118,9 @@
         dataTypeConverters="true" extensibleProviderFactory="true" childCreationExtenders="true"
         ecorePackage="script.ecore#//operation">
       <genClasses image="false" ecoreClass="script.ecore#//operation/ScriptOperationCall">
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute script.ecore#//operation/ScriptOperationCall/operationName"/>
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
             ecoreFeature="ecore:EReference script.ecore#//operation/ScriptOperationCall/input"/>
-        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute script.ecore#//operation/ScriptOperationCall/operationName"/>
         <genOperations ecoreOperation="script.ecore#//operation/ScriptOperationCall/getOperation">
           <genParameters ecoreParameter="script.ecore#//operation/ScriptOperationCall/getOperation/modelAdapter"/>
         </genOperations>
@@ -141,6 +140,12 @@
       <genClasses ecoreClass="script.ecore#//operation/BoundVoidOperationCall"/>
       <genClasses ecoreClass="script.ecore#//operation/BoundObjectOperationCall"/>
       <genClasses ecoreClass="script.ecore#//operation/BoundCollectionOperationCall"/>
+      <genClasses ecoreClass="script.ecore#//operation/OperationCallParameter">
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference script.ecore#//operation/OperationCallParameter/value"/>
+      </genClasses>
+      <genClasses image="false" ecoreClass="script.ecore#//operation/TypedOperationCall">
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute script.ecore#//operation/TypedOperationCall/outputName"/>
+      </genClasses>
     </nestedGenPackages>
     <nestedGenPackages prefix="Binding" resource="XMI" disposableProviderFactory="true"
         dataTypeConverters="true" extensibleProviderFactory="true" childCreationExtenders="true"
