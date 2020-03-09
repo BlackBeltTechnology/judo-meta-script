@@ -13,14 +13,10 @@ import hu.blackbelt.judo.meta.script.adapters.asm.AsmScriptExpressionModelAdapte
 import hu.blackbelt.judo.meta.script.adapters.asm.AsmScriptModelAdapter;
 import hu.blackbelt.judo.meta.script.builder.jcl.JclScriptBuildException;
 import hu.blackbelt.judo.meta.script.builder.jcl.JclScriptBuilder;
-import hu.blackbelt.judo.meta.script.operation.ScriptOperationCall;
-import hu.blackbelt.judo.meta.script.operation.UnboundCollectionOperationCall;
-import hu.blackbelt.judo.meta.script.operation.UnboundObjectOperationCall;
 import org.eclipse.emf.common.util.URI;
 import org.eclipse.emf.ecore.*;
 import org.eclipse.emf.ecore.resource.Resource;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 import java.io.File;
@@ -115,6 +111,14 @@ public class AsmJclBuilderTest {
     void assignmentMulti() {
         String scriptBody = "var northwind::services::OrderInfo[] allOrders = new northwind::services::OrderInfo[] { new northwind::services::OrderInfo(), new northwind::services::OrderInfo() }";
         Script script = createScript(scriptBody);
+    }
+
+    @Test
+    void declarationMulti() {
+        String scriptBody = "var northwind::services::OrderInfo[] allOrders";
+        Script script = createScript(scriptBody);
+        assertThat(script.getBlocks().get(0).getStatements().size(), is(2));
+        assertThat(script.getBlocks().get(0).getStatements().get(1), instanceOf(AssignStatement.class));
     }
 
     @Test
