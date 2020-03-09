@@ -13,6 +13,7 @@ import hu.blackbelt.judo.meta.script.adapters.asm.AsmScriptExpressionModelAdapte
 import hu.blackbelt.judo.meta.script.adapters.asm.AsmScriptModelAdapter;
 import hu.blackbelt.judo.meta.script.binding.util.builder.OperationBindingBuilder;
 import hu.blackbelt.judo.meta.script.builder.jcl.JclExtractor;
+import hu.blackbelt.judo.meta.script.builder.jcl.JclScriptBuildException;
 import hu.blackbelt.judo.meta.script.builder.jcl.JclScriptBuilder;
 import org.eclipse.emf.common.util.URI;
 import org.eclipse.emf.ecore.*;
@@ -60,6 +61,7 @@ public class AsmJclExtractor implements JclExtractor {
         asmUtils.all(EOperation.class).forEach(operation -> {
             AsmUtils.getExtensionAnnotationCustomValue(operation, "script", "body", false).ifPresent(scriptBody -> {
                 TypeName typeName = modelAdapter.getTypeName(operation.getEContainingClass()).orElseThrow(() -> new IllegalStateException("Illegal type name"));
+                try {
                 Script script = scriptBuilder.createScript(scriptBody, typeName, operation.getName());
                 scriptResourceSet.getResources().get(0).getContents().add(script);
                 OperationBindingBuilder builder =
@@ -68,6 +70,9 @@ public class AsmJclExtractor implements JclExtractor {
                                 .withTypeName(EcoreUtil.copy(typeName))
                                 .withOperationName(operation.getName());
                 scriptResourceSet.getResources().get(0).getContents().add(builder.build());
+                } catch (JclScriptBuildException scriptBuildException) {
+                    log.error("Script building errors", scriptBuildException.getErrors().toArray());
+                }
             });
         });
         return scriptResourceSet;
