@@ -357,6 +357,11 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
         if (declaration.getRight() != null) {
             Assignable assignable = createAssignable(declaration.getRight(), context);
             createAssignment(variableReference, assignable, context, result, declaration);
+        } else if (declaration.isMulti()) {
+            TypeName typeName = createTypeName(declaration.getType());
+            NewCollectionBuilder newCollectionBuilder = newNewCollectionBuilder().withName(typeName.getName())
+                    .withNamespace(typeName.getNamespace());
+            createAssignment(variableReference, newCollectionBuilder.build(), context, result, declaration);
         }
     }
 
