@@ -147,6 +147,7 @@
       </genClasses>
       <genClasses image="false" ecoreClass="script.ecore#//operation/TypedOperationCall">
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute script.ecore#//operation/TypedOperationCall/outputName"/>
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference script.ecore#//operation/TypedOperationCall/typeName"/>
       </genClasses>
     </nestedGenPackages>
     <nestedGenPackages prefix="Binding" resource="XMI" disposableProviderFactory="true"

@@ -73,7 +73,7 @@ public class JclNavigationTransformer<NE, P extends NE, PTE, E extends P, C exte
                                 .withName(subjectTypeName.getName())
                                 .withNamespace(subjectTypeName.getNamespace());
                         scriptBuilder.getScriptModelAdapter().getOperationReturnName(op).ifPresent(builder::withOutputName);
-                        createParam(jclCall, context).map(assignable -> {
+                        scriptBuilder.getScriptModelAdapter().getExpressionModelAdapter().getTypeName(resultNavigationBase).ifPresent(builder::withTypeName);                        createParam(jclCall, context).map(assignable -> {
                             OPP firstParam = scriptBuilder.getScriptModelAdapter().getOperationParameters(op).get(0);
                             return createOperationCallParameter(assignable, firstParam);
                         }).ifPresent(builder::withInput);
@@ -85,6 +85,7 @@ public class JclNavigationTransformer<NE, P extends NE, PTE, E extends P, C exte
                                 .withName(subjectTypeName.getName())
                                 .withNamespace(subjectTypeName.getNamespace());
                         scriptBuilder.getScriptModelAdapter().getOperationReturnName(op).ifPresent(builder::withOutputName);
+                        scriptBuilder.getScriptModelAdapter().getExpressionModelAdapter().getTypeName(resultNavigationBase).ifPresent(builder::withTypeName);
                         createParam(jclCall, context).map(assignable -> {
                             OPP firstParam = scriptBuilder.getScriptModelAdapter().getOperationParameters(op).get(0);
                             return createOperationCallParameter(assignable, firstParam);
@@ -102,6 +103,7 @@ public class JclNavigationTransformer<NE, P extends NE, PTE, E extends P, C exte
                             return createOperationCallParameter(assignable, firstParam);
                         }).ifPresent(builder::withInput);
                         scriptBuilder.getScriptModelAdapter().getOperationReturnName(op).ifPresent(builder::withOutputName);
+                        scriptBuilder.getScriptModelAdapter().getExpressionModelAdapter().getTypeName(resultNavigationBase).ifPresent(builder::withTypeName);
                         resultBaseExpression = builder.build();
                     } else {
                         UnboundCollectionOperationCallBuilder builder = newUnboundCollectionOperationCallBuilder();
@@ -113,6 +115,7 @@ public class JclNavigationTransformer<NE, P extends NE, PTE, E extends P, C exte
                             return createOperationCallParameter(assignable, firstParam);
                         }).ifPresent(builder::withInput);
                         scriptBuilder.getScriptModelAdapter().getOperationReturnName(op).ifPresent(builder::withOutputName);
+                        scriptBuilder.getScriptModelAdapter().getExpressionModelAdapter().getTypeName(resultNavigationBase).ifPresent(builder::withTypeName);
                         resultBaseExpression = builder.build();
                     }
                 }
