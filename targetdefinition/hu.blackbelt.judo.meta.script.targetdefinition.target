@@ -52,8 +52,8 @@
 		  <repository location="https://nexus.judo.technology/repository/p2/judo-meta-asm/1.0.0.20200319_170715_c25fe12_develop"/>
 	  </location>
 	  <location includeAllPlatforms="false" includeConfigurePhase="true" includeMode="planner" includeSource="true" type="InstallableUnit">
-		  <unit id="hu.blackbelt.judo.meta.esm.feature.feature.group" version="1.1.0.20200319_083038_d8f4842_develop"/>
-		  <repository location="https://nexus.judo.technology/repository/p2/judo-meta-esm/1.1.0.20200319_083038_d8f4842_develop"/>
+		  <unit id="hu.blackbelt.judo.meta.esm.feature.feature.group" version="1.1.0.20200320_082437_c02dfda_develop"/>
+		  <repository location="https://nexus.judo.technology/repository/p2/judo-meta-esm/1.1.0.20200320_082437_c02dfda_develop"/>
 	  </location>	  
 	  <location includeAllPlatforms="false" includeConfigurePhase="true" includeMode="planner" includeSource="true" type="InstallableUnit">
 		  <unit id="hu.blackbelt.judo.meta.measure.feature.feature.group" version="1.0.0.20200319_171617_08a456f_develop"/>
@@ -65,12 +65,12 @@
       </location>
 
 	  <location includeAllPlatforms="false" includeConfigurePhase="true" includeMode="planner" includeSource="true" type="InstallableUnit">
-		  <repository location="https://nexus.judo.technology/repository/p2/judo-meta-expression/1.0.0.20200319_173313_ebcf158_develop"/>
-		  <unit id="hu.blackbelt.judo.meta.expression.feature.feature.group" version="1.0.0.20200319_173313_ebcf158_develop"/>
-		  <unit id="hu.blackbelt.judo.meta.expression.adapter.asm.feature.feature.group" version="1.0.0.20200319_173313_ebcf158_develop"/>
-		  <unit id="hu.blackbelt.judo.meta.expression.adapter.esm.feature.feature.group" version="1.0.0.20200319_173313_ebcf158_develop"/>
-		  <unit id="hu.blackbelt.judo.meta.expression.builder.jql.feature.feature.group" version="1.0.0.20200319_173313_ebcf158_develop"/>
-		  <unit id="hu.blackbelt.judo.meta.expression.builder.jql.asm.feature.feature.group" version="1.0.0.20200319_173313_ebcf158_develop"/>
+		  <repository location="https://nexus.judo.technology/repository/p2/judo-meta-expression/1.0.0.20200320_135737_3a54ed1_develop"/>
+		  <unit id="hu.blackbelt.judo.meta.expression.feature.feature.group" version="1.0.0.20200320_135737_3a54ed1_develop"/>
+		  <unit id="hu.blackbelt.judo.meta.expression.adapter.asm.feature.feature.group" version="1.0.0.20200320_135737_3a54ed1_develop"/>
+		  <unit id="hu.blackbelt.judo.meta.expression.adapter.esm.feature.feature.group" version="1.0.0.20200320_135737_3a54ed1_develop"/>
+		  <unit id="hu.blackbelt.judo.meta.expression.builder.jql.feature.feature.group" version="1.0.0.20200320_135737_3a54ed1_develop"/>
+		  <unit id="hu.blackbelt.judo.meta.expression.builder.jql.asm.feature.feature.group" version="1.0.0.20200320_135737_3a54ed1_develop"/>
 	  </location>
 
       <location includeAllPlatforms="false" includeConfigurePhase="true" includeMode="planner" includeSource="true" type="InstallableUnit">
