@@ -17,8 +17,11 @@ import hu.blackbelt.judo.meta.jcl.runtime.JclParser;
 import hu.blackbelt.judo.meta.jql.jqldsl.JqlExpression;
 import hu.blackbelt.judo.meta.jql.jqldsl.NavigationExpression;
 import hu.blackbelt.judo.meta.jql.jqldsl.QualifiedName;
+import hu.blackbelt.judo.meta.jql.jqldsl.UnaryOperation;
 import hu.blackbelt.judo.meta.script.*;
 import hu.blackbelt.judo.meta.script.adapters.ScriptModelAdapter;
+import hu.blackbelt.judo.meta.script.builder.jcl.jqloverride.JclNavigationTransformer;
+import hu.blackbelt.judo.meta.script.builder.jcl.jqloverride.JclUnaryOperationTransformer;
 import hu.blackbelt.judo.meta.script.operation.ScriptOperationCall;
 import hu.blackbelt.judo.meta.script.util.builder.*;
 import org.eclipse.emf.ecore.EObject;
@@ -52,7 +55,8 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
     public JclScriptBuilder(JqlExpressionBuilder<NE, P, PTE, E, C, AP, RTE, S, M, U> jqlExpressionBuilder,
                             ScriptModelAdapter<NE, P, PTE, E, C, AP, RTE, S, M, U, OP, OPP> scriptModelAdapter) {
         this.jqlExpressionBuilder = jqlExpressionBuilder;
-        this.jqlExpressionBuilder.overrideTransformer(NavigationExpression.class, (jqlTransformers -> new JclNavigationTransformer(jqlTransformers, this)));
+        this.jqlExpressionBuilder.overrideTransformer(NavigationExpression.class, (jqlTransformers -> new JclNavigationTransformer(this, jqlTransformers)));
+        this.jqlExpressionBuilder.overrideTransformer(UnaryOperation.class, (jqlTransformers -> new JclUnaryOperationTransformer(jqlTransformers)));
         this.scriptModelAdapter = scriptModelAdapter;
     }
 
@@ -158,9 +162,8 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
     public Assignable createAssignable(EObject jclObject, ExpressionBuildingVariableResolver context) {
         if (jclObject instanceof JclExpression) {
             JqlExpression jqlExpression = ((JclExpression) jclObject).getExpression();
-            if (jqlExpression instanceof JclNavigationExpression) {
-                JclNavigationExpression jclNavigation = (JclNavigationExpression) jqlExpression;
-                    Expression exp = jqlExpressionBuilder.createExpression(jclNavigation, context);
+            if (jqlExpression instanceof NavigationExpression) {
+                    Expression exp = jqlExpressionBuilder.createExpression(jqlExpression, context);
                     Assignable assignable = newScriptExpressionReferenceBuilder().withExpression(exp).build();
                     return assignable;
             } else {
@@ -299,7 +302,6 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
                                        List<ScriptStatement> result) {
         ExtendedCall call = statement;
         if (call.getOperator() != null) {
-            JclNavigationExpression jclNavigation = statement.getReference();
             Expression leftExpression = jqlExpressionBuilder.createExpression(call.getReference(), context);
             switch (call.getOperator()) {
                 case "=": {
@@ -592,4 +594,5 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
     public ScriptModelAdapter<NE, P, PTE, E, C, AP, RTE, S, M, U, OP, OPP> getScriptModelAdapter() {
         return scriptModelAdapter;
     }
+
 }

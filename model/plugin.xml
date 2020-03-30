@@ -54,4 +54,12 @@
             class="hu.blackbelt.judo.meta.script.binding.util.BindingResourceFactoryImpl"/>
    </extension>
 
+   <extension point="org.eclipse.emf.ecore.generated_package">
+      <!-- @generated script -->
+      <package
+            uri="http://blackbelt.hu/judo/meta/script/immutable"
+            class="hu.blackbelt.judo.meta.script.immutable.ImmutablePackage"
+            genModel="model/script.genmodel"/>
+   </extension>
+
 </plugin>

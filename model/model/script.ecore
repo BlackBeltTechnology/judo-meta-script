@@ -44,6 +44,7 @@
     </eOperations>
     <eStructuralFeatures xsi:type="ecore:EReference" name="variable" eType="ecore:EClass platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//variable/Variable"
         containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="immutable" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="ScriptReference" eSuperTypes="#//Assignable"/>
   <eClassifiers xsi:type="ecore:EClass" name="AddStatement" eSuperTypes="#//ScriptStatement">
@@ -249,6 +250,30 @@
           containment="true"/>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="operationName" lowerBound="1"
           eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    </eClassifiers>
+  </eSubpackages>
+  <eSubpackages name="immutable" nsURI="http://blackbelt.hu/judo/meta/script/immutable"
+      nsPrefix="immutable">
+    <eClassifiers xsi:type="ecore:EClass" name="ImmutableAwareObjectExpression" eSuperTypes="platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//ObjectExpression #//immutable/ImmutableAwareExpression">
+      <eOperations name="toString" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString">
+        <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
+          <details key="body" value="return String.format(&quot;(%s %s)&quot;, isImmutable() ? &quot;immutable&quot; : &quot;mutable&quot;, getExpression());"/>
+        </eAnnotations>
+      </eOperations>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="expression" eType="ecore:EClass platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//ObjectExpression"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="ImmutableAwareCollectionExpression"
+        eSuperTypes="platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//CollectionExpression #//immutable/ImmutableAwareExpression">
+      <eOperations name="toString" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString">
+        <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
+          <details key="body" value="return String.format(&quot;(%s %s)&quot;, isImmutable() ? &quot;immutable&quot; : &quot;mutable&quot;, getExpression());"/>
+        </eAnnotations>
+      </eOperations>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="expression" eType="ecore:EClass platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//CollectionExpression"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="ImmutableAwareExpression" abstract="true"
+        eSuperTypes="platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//Expression">
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="immutable" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
     </eClassifiers>
   </eSubpackages>
 </ecore:EPackage>

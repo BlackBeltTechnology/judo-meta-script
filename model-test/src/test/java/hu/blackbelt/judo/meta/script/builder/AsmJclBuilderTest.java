@@ -23,8 +23,7 @@ import java.io.File;
 
 import static hu.blackbelt.judo.meta.expression.util.builder.ExpressionBuilders.newTypeNameBuilder;
 import static org.hamcrest.MatcherAssert.assertThat;
-import static org.hamcrest.Matchers.instanceOf;
-import static org.hamcrest.Matchers.is;
+import static org.hamcrest.Matchers.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class AsmJclBuilderTest {
@@ -105,6 +104,14 @@ public class AsmJclBuilderTest {
     void assignment() {
         String scriptBody = "var northwind::types::Integer a = 1";
         Script script = createScript(scriptBody);
+    }
+
+    @Test
+    void immutable() {
+        Script script = createScript("" +
+                "var northwind::services::ProductInfo product = new northwind::services::ProductInfo()\n" +
+                "var immutable northwind::services::ProductInfo p = immutable product\n" +
+                "var immutable northwind::services::CategoryInfo c = immutable (mutable p).category");
     }
 
     @Test
