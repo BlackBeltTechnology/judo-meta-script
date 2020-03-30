@@ -437,8 +437,9 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
         return scriptModelAdapter.getExpressionModelAdapter();
     }
 
-    private ScriptVariableReference createDeclaredVariableReference(String declaredVariableName, TypeName declarationTypeName, boolean multi, JclScriptBuildingContext context, List<ScriptStatement> result, EObject jclObject) {
-        Variable variable = createVariable(declaredVariableName, declarationTypeName, multi, jclObject);
+    private ScriptVariableReference createDeclaredVariableReference(Declaration declaration, JclScriptBuildingContext context, List<ScriptStatement> result, EObject jclObject) {
+        TypeName declarationTypeName = createTypeName(declaration.getType());
+        Variable variable = createVariable(declaration.getName(), declarationTypeName, declaration.isMulti(), jclObject);
         context.pushVariable(variable);
         result.add(newScriptDeclarationBuilder().withVariable(variable).build());
         VariableReference variableReference = createVariableReference(variable);
@@ -475,9 +476,7 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
         if (declaration.getType() == null) {
             throw new JclScriptBuildException("No type in statement", declaration);
         }
-        TypeName declarationTypeName = createTypeName(declaration.getType());
-
-        return createDeclaredVariableReference(declaration.getName(), declarationTypeName, declaration.isMulti(), context, result, declaration);
+        return createDeclaredVariableReference(declaration, context, result, declaration);
     }
 
     private void validateAssignmentType(ScriptReference left, Assignable right, EObject jclObject) {

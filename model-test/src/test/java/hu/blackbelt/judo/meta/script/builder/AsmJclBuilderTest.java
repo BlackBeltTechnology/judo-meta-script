@@ -111,8 +111,18 @@ public class AsmJclBuilderTest {
         Script script = createScript("" +
                 "var northwind::services::ProductInfo product = new northwind::services::ProductInfo()\n" +
                 "var immutable northwind::services::ProductInfo p = immutable product\n" +
-                "var immutable northwind::services::CategoryInfo c = immutable (mutable p).category");
+                "var immutable northwind::services::CategoryInfo c = immutable (mutable p).category\n" +
+                "(mutable c).categoryName = 'newCat'");
+        System.out.println(script);
     }
+
+    @Test
+    void immutableAssignment() {
+        Script script = createScript("" +
+                "var northwind::services::ProductInfo product = new northwind::services::ProductInfo()\n" +
+                "var northwind::services::ProductInfo p = immutable product");
+    }
+
 
     @Test
     void assignmentMulti() {

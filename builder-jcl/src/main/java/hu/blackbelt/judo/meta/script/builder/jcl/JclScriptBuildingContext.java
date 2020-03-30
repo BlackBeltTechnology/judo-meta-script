@@ -8,6 +8,8 @@ import org.eclipse.emf.ecore.EObject;
 
 import java.util.*;
 
+import static java.lang.Boolean.FALSE;
+
 public class JclScriptBuildingContext<OP> implements ExpressionBuildingVariableResolver {
 
 	private final List<JclScriptBuildingError> errors = new ArrayList<>();
@@ -59,6 +61,15 @@ public class JclScriptBuildingContext<OP> implements ExpressionBuildingVariableR
 			throw new IllegalStateException(String.format("Variable %s already defined", variable.getName()));
 		}
 		getCurrentContext().pushVariable(variable);
+	}
+
+	public void pushImmutableVariable(Variable variable) {
+		pushVariable(variable);
+
+	}
+
+	public Optional<Boolean> isImmutableVariable(String variable) {
+		return Optional.of(FALSE);
 	}
 
 	@Override
