@@ -63,15 +63,6 @@ public class JclScriptBuildingContext<OP> implements ExpressionBuildingVariableR
 		getCurrentContext().pushVariable(variable);
 	}
 
-	public void pushImmutableVariable(Variable variable) {
-		pushVariable(variable);
-
-	}
-
-	public Optional<Boolean> isImmutableVariable(String variable) {
-		return Optional.of(FALSE);
-	}
-
 	@Override
 	public Variable popVariable() {
 		return getCurrentContext().popVariable();

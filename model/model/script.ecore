@@ -34,17 +34,15 @@
         eType="#//ScriptStatement" containment="true"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
   </eClassifiers>
-  <eClassifiers xsi:type="ecore:EClass" name="ModelAdapter"/>
   <eClassifiers xsi:type="ecore:EClass" name="ScriptStatement" abstract="true"/>
   <eClassifiers xsi:type="ecore:EClass" name="ScriptDeclaration" eSuperTypes="#//ScriptStatement">
     <eOperations name="toString" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString">
       <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
-        <details key="body" value="String type;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;if (getVariable() instanceof hu.blackbelt.judo.meta.expression.variable.TypedVariable) {&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;type = ((hu.blackbelt.judo.meta.expression.variable.TypedVariable)getVariable()).getTypeName().toString();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;if (getVariable() instanceof hu.blackbelt.judo.meta.expression.variable.CollectionVariable) {&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;type = type + &quot;[]&quot;;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;} else {&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;type = &quot;???&quot;;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;return String.format(&quot;var %s %s&quot;, type, getVariable().getName());"/>
+        <details key="body" value="&#x9;&#x9;String type;&#xA;&#x9;&#x9;if (getVariable() instanceof hu.blackbelt.judo.meta.expression.variable.TypedVariable) {&#xA;&#x9;&#x9;&#x9;type = ((hu.blackbelt.judo.meta.expression.variable.TypedVariable)getVariable()).getTypeName().toString();&#xA;&#x9;&#x9;&#x9;if (getVariable() instanceof hu.blackbelt.judo.meta.expression.variable.CollectionVariable) {&#xA;&#x9;&#x9;&#x9;&#x9;type = type + &quot;[]&quot;;&#xA;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;} else {&#xA;&#x9;&#x9;&#x9;type = &quot;???&quot;;&#xA;&#x9;&#x9;}&#xA;&#x9;&#x9;boolean immutable = getVariable() instanceof hu.blackbelt.judo.meta.script.immutable.ImmutableAware &amp;&amp; ((hu.blackbelt.judo.meta.script.immutable.ImmutableAware)getVariable()).isImmutable();&#xA;&#x9;&#x9;return String.format(&quot;var %s%s %s&quot;, immutable ? &quot;immutable &quot; : &quot;&quot;, type, getVariable().getName());&#xA;"/>
       </eAnnotations>
     </eOperations>
     <eStructuralFeatures xsi:type="ecore:EReference" name="variable" eType="ecore:EClass platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//variable/Variable"
         containment="true"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="immutable" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="ScriptReference" eSuperTypes="#//Assignable"/>
   <eClassifiers xsi:type="ecore:EClass" name="AddStatement" eSuperTypes="#//ScriptStatement">
@@ -90,10 +88,10 @@
     <eStructuralFeatures xsi:type="ecore:EReference" name="call" lowerBound="1" eType="#//operation/ScriptOperationCall"
         containment="true"/>
   </eClassifiers>
-  <eClassifiers xsi:type="ecore:EClass" name="NewStatement" eSuperTypes="#//ScriptStatement platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//ElementName #//Assignable">
+  <eClassifiers xsi:type="ecore:EClass" name="NewStatement" eSuperTypes="#//ScriptStatement platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//ElementName #//Assignable #//immutable/ImmutableAware">
     <eOperations name="toString" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString">
       <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
-        <details key="body" value="String paramString = getParameters().stream().map(param -> String.format(&quot;%s = %s&quot;, param.getName(), param.getValue())).collect(java.util.stream.Collectors.joining(&quot;, &quot;));&#xA;return String.format(&quot;new %s::%s(%s)&quot;, getNamespace(), getName(), paramString);&#xA;"/>
+        <details key="body" value="String paramString = getParameters().stream().map(param -> String.format(&quot;%s = %s&quot;, param.getName(), param.getValue())).collect(java.util.stream.Collectors.joining(&quot;, &quot;));&#xA;return String.format(&quot;new %s%s::%s(%s)&quot;, isImmutable() ? &quot;immutable &quot; : &quot;&quot;, getNamespace(), getName(), paramString);&#xA;"/>
       </eAnnotations>
     </eOperations>
     <eStructuralFeatures xsi:type="ecore:EReference" name="parameters" upperBound="-1"
@@ -163,10 +161,10 @@
     </eOperations>
     <eStructuralFeatures xsi:type="ecore:EReference" name="value" eType="#//Assignable"/>
   </eClassifiers>
-  <eClassifiers xsi:type="ecore:EClass" name="NewCollection" eSuperTypes="#//Assignable platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//ElementName">
+  <eClassifiers xsi:type="ecore:EClass" name="NewCollection" eSuperTypes="#//Assignable platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//ElementName #//immutable/ImmutableAware">
     <eOperations name="toString" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString">
       <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
-        <details key="body" value="String paramString = getElements().stream().map(element -> java.util.Objects.toString(element)).collect(java.util.stream.Collectors.joining(&quot;, &quot;));&#xA;return String.format(&quot;new %s::%s[]{%s}&quot;, getNamespace(), getName(), paramString);&#xA;"/>
+        <details key="body" value="String paramString = getElements().stream().map(element -> java.util.Objects.toString(element)).collect(java.util.stream.Collectors.joining(&quot;, &quot;));&#xA;return String.format(&quot;new %s%s::%s[]{%s}&quot;, isImmutable() ? &quot;immutable &quot;: &quot;&quot;, getNamespace(), getName(), paramString);&#xA;"/>
       </eAnnotations>
     </eOperations>
     <eStructuralFeatures xsi:type="ecore:EReference" name="elements" upperBound="-1"
@@ -196,7 +194,7 @@
     <eClassifiers xsi:type="ecore:EClass" name="ScriptOperationCall" abstract="true"
         eSuperTypes="platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//ElementName platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//Expression">
       <eOperations name="getOperation" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EJavaObject">
-        <eParameters name="modelAdapter" lowerBound="1" eType="#//ModelAdapter"/>
+        <eParameters name="modelAdapter" lowerBound="1" eType="ecore:EClass platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//ModelAdapter"/>
       </eOperations>
       <eOperations name="toString" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString">
         <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
@@ -272,8 +270,26 @@
       <eStructuralFeatures xsi:type="ecore:EReference" name="expression" eType="ecore:EClass platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//CollectionExpression"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="ImmutableAwareExpression" abstract="true"
-        eSuperTypes="platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//Expression">
+        eSuperTypes="platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//Expression #//immutable/ImmutableAware"/>
+    <eClassifiers xsi:type="ecore:EClass" name="ImmutableAware" abstract="true">
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="immutable" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="ImmutableAwareObjectVariable" eSuperTypes="#//immutable/ImmutableAware platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//variable/TypedObjectVariable">
+      <eOperations name="getObjectType" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EJavaObject">
+        <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
+          <details key="body" value="return getTypeName().get(modelAdapter);"/>
+        </eAnnotations>
+        <eParameters name="modelAdapter" lowerBound="1" eType="ecore:EClass platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//ModelAdapter"/>
+      </eOperations>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="ImmutableAwareCollectionVariable"
+        eSuperTypes="platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//variable/TypedCollectionVariable #//immutable/ImmutableAware">
+      <eOperations name="getObjectType" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EJavaObject">
+        <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
+          <details key="body" value="return getTypeName().get(modelAdapter);"/>
+        </eAnnotations>
+        <eParameters name="modelAdapter" lowerBound="1" eType="ecore:EClass platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//ModelAdapter"/>
+      </eOperations>
     </eClassifiers>
   </eSubpackages>
 </ecore:EPackage>

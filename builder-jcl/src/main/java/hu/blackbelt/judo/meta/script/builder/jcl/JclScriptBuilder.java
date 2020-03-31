@@ -26,6 +26,8 @@ import hu.blackbelt.judo.meta.script.operation.ScriptOperationCall;
 import hu.blackbelt.judo.meta.script.util.builder.*;
 import org.eclipse.emf.ecore.EObject;
 import org.eclipse.emf.ecore.util.EcoreUtil;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -43,9 +45,13 @@ import static hu.blackbelt.judo.meta.expression.temporal.util.builder.TemporalBu
 import static hu.blackbelt.judo.meta.expression.temporal.util.builder.TemporalBuilders.newTimestampVariableReferenceBuilder;
 import static hu.blackbelt.judo.meta.expression.util.builder.ExpressionBuilders.newTypeNameBuilder;
 import static hu.blackbelt.judo.meta.expression.variable.util.builder.VariableBuilders.*;
+import static hu.blackbelt.judo.meta.script.immutable.util.builder.ImmutableBuilders.newImmutableAwareCollectionVariableBuilder;
+import static hu.blackbelt.judo.meta.script.immutable.util.builder.ImmutableBuilders.newImmutableAwareObjectVariableBuilder;
 import static hu.blackbelt.judo.meta.script.util.builder.ScriptBuilders.*;
 
 public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, AP extends NE, RTE, S, M, U, OP, OPP> {
+
+    private final Logger log = LoggerFactory.getLogger(JclScriptBuilder.class);
 
     private final ScriptModelAdapter<NE, P, PTE, E, C, AP, RTE, S, M, U, OP, OPP> scriptModelAdapter;
     private final JqlExpressionBuilder<NE, P, PTE, E, C, AP, RTE, S, M, U> jqlExpressionBuilder;
@@ -118,8 +124,10 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
                 statements.addAll(transformStatement(statement, context));
             } catch (JclScriptBuildException e) {
                 context.addError(e.getMessage(), e.getJclObject());
+                log.debug(e.getMessage(), e);
             } catch (Exception e) {
                 context.addError("Error building model from statement. Cause: " + (e.getCause() == null ? e.getMessage() : e.getCause().getMessage()), statement);
+                log.debug(e.getMessage(), e);
             }
         }
 
@@ -132,8 +140,8 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
         }
     }
 
-    private ScriptBlock transformBlock(Block block, JclScriptBuildingContext context,
-                                       List<ScriptStatement> result) {
+    private void transformBlock(Block block, JclScriptBuildingContext<OP> context,
+                                List<ScriptStatement> result) {
         List<ScriptStatement> blockStatements = new ArrayList<>();
         ScriptBlockBuilder builder = newScriptBlockBuilder().withName(block.getTitle());
         context.pushContext();
@@ -144,8 +152,6 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
         builder.withStatements(blockStatements);
         ScriptBlock scriptBlock = builder.build();
         result.add(scriptBlock);
-
-        return scriptBlock;
     }
 
     private TypeName createTypeName(QualifiedName qName) {
@@ -184,7 +190,8 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
     private NewCollectionBuilder createNewCollectionStatement(MultiCreate jclObject, ExpressionBuildingVariableResolver context) {
         MultiCreate multiCreate = jclObject;
         TypeName typeName = createTypeName(multiCreate.getType());
-        NewCollectionBuilder newCollectionBuilder = newNewCollectionBuilder().withName(typeName.getName())
+        NewCollectionBuilder newCollectionBuilder = newNewCollectionBuilder()
+                .withName(typeName.getName())
                 .withNamespace(typeName.getNamespace());
         for (JclAssignable assignable : multiCreate.getCreates()) {
             newCollectionBuilder.withElements(createAssignable(assignable, context));
@@ -254,7 +261,7 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
         TypeName typeName = getExpressionModelAdapter().getTypeName(objectType).get();
         ScriptExpressionReference collectionExpressionReference = createExpressionReference(collectionExpression);
         ScriptForStatementBuilder builder = newScriptForStatementBuilder().withReferences(collectionExpressionReference);
-        Variable variable = createVariable(jclFor.getVariable(), EcoreUtil.copy(typeName), false, jclFor);
+        Variable variable = createVariable(jclFor.getVariable(), EcoreUtil.copy(typeName), false, false, jclFor);
         context.pushContext();
         context.pushVariable(variable);
         List<ScriptStatement> statements = transformStatement(jclFor.getStatement(), context);
@@ -395,7 +402,7 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
                 .withExpression(expression).build();
     }
 
-    private Variable createVariable(String name, TypeName typeName, boolean multi, EObject jclObject) {
+    private Variable createVariable(String name, TypeName typeName, boolean multi, boolean immutable, EObject jclObject) {
         NE type = getExpressionModelAdapter().get(typeName).orElseThrow(
                 () -> new JclScriptBuildException("Unkown type in model: " + typeName, jclObject));
         if (!getExpressionModelAdapter().isObjectType(type)) {
@@ -423,14 +430,19 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
             }
         } else {
             if (multi) {
-                return newTypedCollectionVariableBuilder()
-                        .withTypeName(typeName).withName(name).build();
+                return newImmutableAwareCollectionVariableBuilder()
+                        .withTypeName(typeName)
+                        .withName(name)
+                        .withImmutable(immutable)
+                        .build();
             } else {
-                return newTypedObjectVariableBuilder().withTypeName(typeName)
-                        .withName(name).build();
+                return newImmutableAwareObjectVariableBuilder()
+                        .withTypeName(typeName)
+                        .withName(name)
+                        .withImmutable(immutable)
+                        .build();
             }
         }
-
     }
 
     private ModelAdapter<NE, P, PTE, E, C, AP, RTE, S, M, U> getExpressionModelAdapter() {
@@ -439,7 +451,7 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
 
     private ScriptVariableReference createDeclaredVariableReference(Declaration declaration, JclScriptBuildingContext context, List<ScriptStatement> result, EObject jclObject) {
         TypeName declarationTypeName = createTypeName(declaration.getType());
-        Variable variable = createVariable(declaration.getName(), declarationTypeName, declaration.isMulti(), jclObject);
+        Variable variable = createVariable(declaration.getName(), declarationTypeName, declaration.isMulti(), declaration.isImmutable(), jclObject);
         context.pushVariable(variable);
         result.add(newScriptDeclarationBuilder().withVariable(variable).build());
         VariableReference variableReference = createVariableReference(variable);
