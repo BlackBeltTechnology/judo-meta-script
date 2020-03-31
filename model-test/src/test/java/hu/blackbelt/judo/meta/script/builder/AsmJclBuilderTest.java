@@ -112,7 +112,7 @@ public class AsmJclBuilderTest {
                 "var northwind::services::ProductInfo product = new northwind::services::ProductInfo()\n" +
                 "var immutable northwind::services::ProductInfo p = immutable product\n" +
                 "var immutable northwind::services::CategoryInfo c = immutable (mutable p).category\n" +
-                "(mutable c).categoryName = 'newCat'");
+                "(mutable c).categoryName = '22'");
         System.out.println(script);
     }
 
@@ -226,7 +226,7 @@ public class AsmJclBuilderTest {
         Script script = createScript("var northwind::services::OrderInfo oi = new northwind::services::OrderInfo()");
         ScriptDeclaration declaration = (ScriptDeclaration) script.getBlocks().get(0).getStatements().get(0);
         AssignStatement assignStatement = (AssignStatement) script.getBlocks().get(0).getStatements().get(1);
-        NewStatement newStatement = (NewStatement) assignStatement.getValue();
+        NewStatement newStatement = (NewStatement) ((ScriptExpressionReference)assignStatement.getValue()).getExpression();
         assertThat(newStatement.getName(), is("OrderInfo"));
         assertThat(((TypedObjectVariable) declaration.getVariable()).getTypeName().getName(), is("OrderInfo"));
     }
