@@ -4,9 +4,13 @@ import hu.blackbelt.judo.meta.expression.*;
 import hu.blackbelt.judo.meta.expression.adapters.ModelAdapter;
 import hu.blackbelt.judo.meta.expression.builder.jql.ExpressionBuildingVariableResolver;
 import hu.blackbelt.judo.meta.expression.builder.jql.JqlExpressionBuilder;
+import hu.blackbelt.judo.meta.expression.collection.CollectionNavigationFromCollectionExpression;
 import hu.blackbelt.judo.meta.expression.collection.CollectionNavigationFromObjectExpression;
 import hu.blackbelt.judo.meta.expression.collection.CollectionVariableReference;
+import hu.blackbelt.judo.meta.expression.collection.ObjectNavigationFromCollectionExpression;
 import hu.blackbelt.judo.meta.expression.object.ObjectNavigationExpression;
+import hu.blackbelt.judo.meta.expression.object.ObjectSelectorExpression;
+import hu.blackbelt.judo.meta.expression.object.ObjectVariableReference;
 import hu.blackbelt.judo.meta.expression.util.builder.TypeNameBuilder;
 import hu.blackbelt.judo.meta.expression.variable.*;
 import hu.blackbelt.judo.meta.jcl.jcldsl.*;
@@ -19,6 +23,7 @@ import hu.blackbelt.judo.meta.script.*;
 import hu.blackbelt.judo.meta.script.adapters.ScriptModelAdapter;
 import hu.blackbelt.judo.meta.script.builder.jcl.jqloverride.JclNavigationTransformer;
 import hu.blackbelt.judo.meta.script.builder.jcl.jqloverride.JclUnaryOperationTransformer;
+import hu.blackbelt.judo.meta.script.immutable.ImmutableAware;
 import hu.blackbelt.judo.meta.script.operation.ScriptOperationCall;
 import hu.blackbelt.judo.meta.script.util.builder.*;
 import org.eclipse.emf.ecore.EObject;
@@ -189,7 +194,8 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
         TypeName typeName = createTypeName(multiCreate.getType());
         NewCollectionBuilder newCollectionBuilder = newNewCollectionBuilder()
                 .withName(typeName.getName())
-                .withNamespace(typeName.getNamespace());
+                .withNamespace(typeName.getNamespace())
+                .withImmutable(jclObject.isImmutable());
         for (JclAssignable assignable : multiCreate.getCreates()) {
             newCollectionBuilder.withElements(createAssignable(assignable, context));
         }
@@ -514,8 +520,12 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
             if (type.isInstance(validatedLeft)) {
                 if (right instanceof ScriptExpressionReference) {
                     ScriptExpressionReference rightReference = (ScriptExpressionReference) right;
-                    if (!type.isInstance(rightReference.getExpression())) {
+                    if (!areCompatibleTypes(type, rightReference.getExpression().getClass())) {
                         error = String.format("Expected %s, got %s", type.getSimpleName(), rightReference.getExpression().getClass().getSimpleName());
+                    } else {
+                        if (!validateImmutable(validatedLeft, rightReference.getExpression())) {
+                            error = String.format("Immutable and mutable cannot be mixed");
+                        }
                     }
                 } else {
                     error = String.format("Expected %s, got %s", type.getSimpleName(), right.getClass().getSimpleName());
@@ -525,7 +535,54 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
         if (error != null) {
             throw new JclScriptBuildException(error, jclObject);
         }
+    }
 
+    private boolean validateImmutable(Object left, Expression right) {
+        Object validatedLeft = getValidationBase(left);
+        boolean leftImmutable = validatedLeft instanceof ImmutableAware && ((ImmutableAware)validatedLeft).isImmutable();
+        boolean rightImmutable = right instanceof ImmutableAware && ((ImmutableAware)right).isImmutable();
+        boolean bothImmutable = leftImmutable && rightImmutable;
+        boolean valid = bothImmutable || (!leftImmutable && !rightImmutable);
+        valid = valid && validateImmutableSelector(validatedLeft);
+        return valid;
+    }
+
+    private Object getValidationBase(Object left) {
+        Object validatedLeft;
+        if (left instanceof ObjectVariableReference) {
+            validatedLeft = ((ObjectVariableReference)left).getVariable();
+        } else if (left instanceof CollectionVariableReference) {
+            validatedLeft = ((CollectionVariableReference)left).getVariable();
+        } else {
+            validatedLeft = left;
+        }
+        return validatedLeft;
+    }
+
+    private boolean validateImmutableSelector(Object left) {
+        boolean valid = true;
+        Object validatedLeft = left;
+        if (left instanceof AttributeSelector || left instanceof ReferenceSelector) {
+            if (left instanceof AttributeSelector) {
+                validatedLeft = getValidationBase(((AttributeSelector) left).getObjectExpression());
+            } else if (left instanceof ObjectNavigationExpression) {
+                validatedLeft = getValidationBase(((ObjectNavigationExpression) left).getObjectExpression());
+            } else if (left instanceof ObjectNavigationFromCollectionExpression) {
+                validatedLeft = getValidationBase(((ObjectNavigationFromCollectionExpression) left).getCollectionExpression());
+            } else if (left instanceof CollectionNavigationFromObjectExpression) {
+                validatedLeft = getValidationBase(((CollectionNavigationFromObjectExpression) left).getObjectExpression());
+            } else if (left instanceof CollectionNavigationFromCollectionExpression) {
+                validatedLeft = getValidationBase(((CollectionNavigationFromCollectionExpression) left).getCollectionExpression());
+            }
+            valid = !(validatedLeft instanceof ImmutableAware && ((ImmutableAware)validatedLeft).isImmutable());
+        }
+        return valid;
+    }
+
+    private boolean areCompatibleTypes(Class<? extends Expression> left, Class<? extends Expression> right) {
+        boolean result = left.isAssignableFrom(right)
+                || (DecimalExpression.class.isAssignableFrom(left) && IntegerExpression.class.isAssignableFrom(right));
+        return result;
     }
 
     private void validateCollectionChange(ScriptReference left, Assignable right, EObject jclObject) {
@@ -555,8 +612,11 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
         TypeName newTypeName = createTypeName(createStatement.getType());
         NE createdType = getExpressionModelAdapter().get(newTypeName).orElseThrow(
                 () -> new JclScriptBuildException("Unknown type to create: " + newTypeName, createStatement));
-        NewStatementBuilder newStatementBuilder = newNewStatementBuilder().withName(newTypeName.getName())
-                .withNamespace(newTypeName.getNamespace());
+        NewStatementBuilder newStatementBuilder =
+                newNewStatementBuilder()
+                    .withName(newTypeName.getName())
+                    .withNamespace(newTypeName.getNamespace())
+                    .withImmutable(createStatement.isImmutable());
         if (createStatement.getValue() != null) {
             String defaultConstructorParam =
                     scriptModelAdapter.getDefaultConstructorAttribute((C) createdType)

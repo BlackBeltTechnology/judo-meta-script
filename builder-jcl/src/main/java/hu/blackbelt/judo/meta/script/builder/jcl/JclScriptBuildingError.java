@@ -20,5 +20,10 @@ public class JclScriptBuildingError {
 		return jclObject;
 	}
 	
+	@Override
+	public String toString() {
+		return description + " " + jclObject;
+	}
+	
 	
 }

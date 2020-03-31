@@ -166,12 +166,20 @@
             ecoreFeature="ecore:EReference script.ecore#//immutable/ImmutableAwareObjectExpression/expression"/>
         <genOperations ecoreOperation="script.ecore#//immutable/ImmutableAwareObjectExpression/toString"
             body="return String.format(&quot;(%s %s)&quot;, isImmutable() ? &quot;immutable&quot; : &quot;mutable&quot;, getExpression());"/>
+        <genOperations ecoreOperation="script.ecore#//immutable/ImmutableAwareObjectExpression/getObjectType"
+            body="return getExpression().getObjectType(modelAdapter);">
+          <genParameters ecoreParameter="script.ecore#//immutable/ImmutableAwareObjectExpression/getObjectType/modelAdapter"/>
+        </genOperations>
       </genClasses>
       <genClasses ecoreClass="script.ecore#//immutable/ImmutableAwareCollectionExpression">
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
             ecoreFeature="ecore:EReference script.ecore#//immutable/ImmutableAwareCollectionExpression/expression"/>
         <genOperations ecoreOperation="script.ecore#//immutable/ImmutableAwareCollectionExpression/toString"
             body="return String.format(&quot;(%s %s)&quot;, isImmutable() ? &quot;immutable&quot; : &quot;mutable&quot;, getExpression());"/>
+        <genOperations ecoreOperation="script.ecore#//immutable/ImmutableAwareCollectionExpression/getObjectType"
+            body="return getExpression().getObjectType(modelAdapter);">
+          <genParameters ecoreParameter="script.ecore#//immutable/ImmutableAwareCollectionExpression/getObjectType/modelAdapter"/>
+        </genOperations>
       </genClasses>
       <genClasses image="false" ecoreClass="script.ecore#//immutable/ImmutableAwareExpression"/>
       <genClasses image="false" ecoreClass="script.ecore#//immutable/ImmutableAware">

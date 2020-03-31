@@ -23,7 +23,7 @@ public class JclNavigationTransformer<NE, P extends NE, PTE, E extends P, C exte
     protected JqlFeatureTransformResult<C> findBase(JqlExpression navigation, ExpressionBuildingVariableResolver context) {
         JqlFeatureTransformResult<C> result;
         if (navigation instanceof UnaryOperation) {
-            JqlFeatureTransformResult<C> defaultResult = super.findBase(((UnaryOperation) navigation).getOperand(), context);
+            JqlFeatureTransformResult<C> defaultResult = findBase(((UnaryOperation) navigation).getOperand(), context);
             Expression newBase = JclUnaryOperationTransformer.wrapExpression((UnaryOperation) navigation, defaultResult.baseExpression);
             result = new JqlFeatureTransformResult<>(defaultResult.navigationBase, newBase);
         } else {

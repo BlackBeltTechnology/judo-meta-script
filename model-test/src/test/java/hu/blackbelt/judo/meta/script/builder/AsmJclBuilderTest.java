@@ -102,7 +102,10 @@ public class AsmJclBuilderTest {
 
     @Test
     void assignment() {
-        String scriptBody = "var northwind::types::Integer a = 1";
+        String scriptBody = "" +
+                "var northwind::types::Double a = 1.0\n" +
+                "var northwind::types::Double b = 2" +
+                "a = b";
         Script script = createScript(scriptBody);
     }
 
@@ -117,10 +120,20 @@ public class AsmJclBuilderTest {
     }
 
     @Test
+    void immutableReferenceSet() {
+        createScript("" +
+           "var immutable northwind::services::CategoryInfo c = new immutable northwind::services::CategoryInfo()\n" +
+            "(mutable c).categoryName= 'categoryName'\n" +
+            "var immutable northwind::services::ProductInfo p = new immutable northwind::services::ProductInfo()\n" +
+            "(mutable (immutable (mutable p))).category = c"
+        );
+    }
+
+    @Test
     void immutableAssignment() {
         Script script = createScript("" +
                 "var northwind::services::ProductInfo product = new northwind::services::ProductInfo()\n" +
-                "var northwind::services::ProductInfo p = immutable product");
+                "var immutable northwind::services::ProductInfo p = immutable product");
     }
 
 
