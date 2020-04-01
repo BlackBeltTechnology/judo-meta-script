@@ -23,7 +23,7 @@ public class JclUnaryOperationTransformer<NE, P extends NE, PTE, E extends P, C 
 
     @Override
     protected Expression doTransform(UnaryOperation unaryOperation, ExpressionBuildingVariableResolver context) {
-        if (unaryOperation.getOperator().equals(IMMUTABLE) || unaryOperation.getOperand().equals(MUTABLE)) {
+        if (unaryOperation.getOperator().equals(IMMUTABLE) || unaryOperation.getOperator().equals(MUTABLE)) {
             Expression transformed = jqlTransformers.transform(unaryOperation.getOperand(), context);
             return wrapExpression(unaryOperation, transformed);
         } else {

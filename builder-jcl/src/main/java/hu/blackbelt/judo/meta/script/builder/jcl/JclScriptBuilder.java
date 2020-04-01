@@ -30,6 +30,7 @@ import org.eclipse.emf.ecore.EObject;
 import org.eclipse.emf.ecore.util.EcoreUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.w3c.dom.Attr;
 
 import java.util.*;
 
@@ -197,9 +198,24 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
                 .withNamespace(typeName.getNamespace())
                 .withImmutable(jclObject.isImmutable());
         for (JclAssignable assignable : multiCreate.getCreates()) {
-            newCollectionBuilder.withElements(createAssignable(assignable, context));
+            Assignable element = createAssignable(assignable, context);
+            if (jclObject.isImmutable()) {
+                if (!isImmutable(element)) {
+                    throw new JclScriptBuildException("Mutable element added to immutable collection", jclObject);
+                }
+            } else {
+                if (isImmutable(element)) {
+                    throw new JclScriptBuildException("Immutable element added to mutable collection", jclObject);
+                }
+            }
+            newCollectionBuilder.withElements(element);
         }
         return newCollectionBuilder;
+    }
+
+    private boolean isImmutable(Object element) {
+        Object validationBase = getValidationBase(element);
+        return validationBase instanceof ImmutableAware && ((ImmutableAware) validationBase).isImmutable();
     }
 
     private List<ScriptStatement> transformStatement(Statement statement, JclScriptBuildingContext context) {
@@ -264,7 +280,7 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
         TypeName typeName = getExpressionModelAdapter().getTypeName(objectType).get();
         ScriptExpressionReference collectionExpressionReference = createExpressionReference(collectionExpression);
         ScriptForStatementBuilder builder = newScriptForStatementBuilder().withReferences(collectionExpressionReference);
-        Variable variable = createVariable(jclFor.getVariable(), EcoreUtil.copy(typeName), false, false, jclFor);
+        Variable variable = createVariable(jclFor.getVariable(), EcoreUtil.copy(typeName), false, isImmutable(collectionExpression), jclFor);
         context.pushContext();
         context.pushVariable(variable);
         List<ScriptStatement> statements = transformStatement(jclFor.getStatement(), context);
@@ -549,10 +565,24 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
 
     private Object getValidationBase(Object left) {
         Object validatedLeft;
-        if (left instanceof ObjectVariableReference) {
+        if (left instanceof ScriptExpressionReference) {
+            return getValidationBase(((ScriptExpressionReference)left).getExpression());
+        } else if (left instanceof ScriptVariableReference) {
+            return ((ScriptVariableReference)left).getVariable();
+        } else if (left instanceof ObjectVariableReference) {
             validatedLeft = ((ObjectVariableReference)left).getVariable();
         } else if (left instanceof CollectionVariableReference) {
             validatedLeft = ((CollectionVariableReference)left).getVariable();
+        } else if (left instanceof AttributeSelector) {
+            validatedLeft = getValidationBase(((AttributeSelector) left).getObjectExpression());
+        } else if (left instanceof ObjectNavigationExpression) {
+            validatedLeft = getValidationBase(((ObjectNavigationExpression) left).getObjectExpression());
+        } else if (left instanceof ObjectNavigationFromCollectionExpression) {
+            validatedLeft = getValidationBase(((ObjectNavigationFromCollectionExpression) left).getCollectionExpression());
+        } else if (left instanceof CollectionNavigationFromObjectExpression) {
+            validatedLeft = getValidationBase(((CollectionNavigationFromObjectExpression) left).getObjectExpression());
+        } else if (left instanceof CollectionNavigationFromCollectionExpression) {
+            validatedLeft = getValidationBase(((CollectionNavigationFromCollectionExpression) left).getCollectionExpression());
         } else {
             validatedLeft = left;
         }
@@ -561,20 +591,9 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
 
     private boolean validateImmutableSelector(Object left) {
         boolean valid = true;
-        Object validatedLeft = left;
         if (left instanceof AttributeSelector || left instanceof ReferenceSelector) {
-            if (left instanceof AttributeSelector) {
-                validatedLeft = getValidationBase(((AttributeSelector) left).getObjectExpression());
-            } else if (left instanceof ObjectNavigationExpression) {
-                validatedLeft = getValidationBase(((ObjectNavigationExpression) left).getObjectExpression());
-            } else if (left instanceof ObjectNavigationFromCollectionExpression) {
-                validatedLeft = getValidationBase(((ObjectNavigationFromCollectionExpression) left).getCollectionExpression());
-            } else if (left instanceof CollectionNavigationFromObjectExpression) {
-                validatedLeft = getValidationBase(((CollectionNavigationFromObjectExpression) left).getObjectExpression());
-            } else if (left instanceof CollectionNavigationFromCollectionExpression) {
-                validatedLeft = getValidationBase(((CollectionNavigationFromCollectionExpression) left).getCollectionExpression());
-            }
-            valid = !(validatedLeft instanceof ImmutableAware && ((ImmutableAware)validatedLeft).isImmutable());
+            Object validatedLeft = getValidationBase(left);
+            valid = !(validatedLeft instanceof ImmutableAware && ((ImmutableAware) validatedLeft).isImmutable());
         }
         return valid;
     }
@@ -587,15 +606,31 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
 
     private void validateCollectionChange(ScriptReference left, Assignable right, EObject jclObject) {
         String error = null;
+        Expression leftExpression;
         if (left instanceof ScriptVariableReference) {
             VariableReference variable = ((ScriptVariableReference) left).getVariable();
             if (!(variable instanceof CollectionVariableReference)) {
                 error = "Collection expected";
+            } else {
+                leftExpression = (CollectionVariableReference)variable;
+                if (!validateImmutableSelector(variable)) {
+                    error = "Immutable selector";
+                }
+                if (!isImmutable(leftExpression) && isImmutable(right)) {
+                    error = "Immutable element";
+                }
             }
         } else if (left instanceof ScriptExpressionReference) {
             Expression expression = ((ScriptExpressionReference) left).getExpression();
             if (!(expression instanceof CollectionExpression)) {
                 error = "Collection expected";
+            } else {
+                if (!validateImmutableSelector(expression)) {
+                    error = "Immutable selector";
+                }
+                if (!isImmutable(expression) && isImmutable(right)) {
+                    error = "Immutable element";
+                }
             }
         }
         if (error != null) {
