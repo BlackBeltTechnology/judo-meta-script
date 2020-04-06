@@ -42,19 +42,22 @@ public class JclNavigationFeatureTransformer<NE, P extends NE, PTE, E extends P,
     }
 
     @Override
-    protected JqlFeatureTransformResult transformExtendedFeature(Feature jqlFeature, ExpressionBuildingVariableResolver context, Expression baseExpression, C navigationBase) {
+    protected JqlFeatureTransformResult<C> transformExtendedFeature(Feature jqlFeature, ExpressionBuildingVariableResolver context, Expression baseExpression, C navigationBase) {
         JclFeature jclFeature = (JclFeature) jqlFeature;
         if (jclFeature.isCall()) {
             TypeName subjectTypeName = getSubjectTypeName(navigationBase);
             OP op = scriptBuilder.getScriptModelAdapter().getOperation(navigationBase, jclFeature.getName()).orElseThrow(() -> new IllegalArgumentException(String.format("Unknown operation %s in type %s", jclFeature.getName(), navigationBase)));
             C resultNavigationBase = (C) scriptBuilder.getScriptModelAdapter().getOperationReturnType(op).orElse(null);
             Expression resultBaseExpression = null;
-            if (resultNavigationBase != null) {
-                if (scriptBuilder.getScriptModelAdapter().isBound(op)) {
+            if (resultNavigationBase != null) { // Not void
+                if (scriptBuilder.getScriptModelAdapter().isBound(op)) { // bound
                     if (baseExpression == null) {
                         throw new IllegalArgumentException("No subject of operation call " + jclFeature);
                     }
-                    if (scriptBuilder.getScriptModelAdapter().getUpperBound(op) == 1) {
+                    if (JclScriptBuilder.isImmutable(baseExpression)) {
+                        throw new IllegalArgumentException("Cannot call operation on immutable object");
+                    }
+                    if (scriptBuilder.getScriptModelAdapter().getUpperBound(op) == 1) { // single
                         BoundObjectOperationCallBuilder builder = newBoundObjectOperationCallBuilder();
                         builder.withSubject(newScriptExpressionReferenceBuilder().withExpression(baseExpression).build());
                         builder.withOperationName(jclFeature.getName())
@@ -67,7 +70,7 @@ public class JclNavigationFeatureTransformer<NE, P extends NE, PTE, E extends P,
                             return createOperationCallParameter(assignable, firstParam);
                         }).ifPresent(builder::withInput);
                         resultBaseExpression = builder.build();
-                    } else {
+                    } else { // multi
                         BoundCollectionOperationCallBuilder builder = newBoundCollectionOperationCallBuilder();
                         builder.withSubject(newScriptExpressionReferenceBuilder().withExpression(baseExpression).build());
                         builder.withOperationName(jclFeature.getName())
@@ -81,7 +84,7 @@ public class JclNavigationFeatureTransformer<NE, P extends NE, PTE, E extends P,
                         }).ifPresent(builder::withInput);
                         resultBaseExpression = builder.build();
                     }
-                } else {
+                } else { // unbound
                     if (scriptBuilder.getScriptModelAdapter().getUpperBound(op) == 1) {
                         UnboundObjectOperationCallBuilder builder = newUnboundObjectOperationCallBuilder();
                         builder.withOperationName(jclFeature.getName())
@@ -108,9 +111,12 @@ public class JclNavigationFeatureTransformer<NE, P extends NE, PTE, E extends P,
                         resultBaseExpression = builder.build();
                     }
                 }
-            } else {
-                if (scriptBuilder.getScriptModelAdapter().isBound(op)) {
+            } else { // void
+                if (scriptBuilder.getScriptModelAdapter().isBound(op)) { // bound void
                     BoundVoidOperationCallBuilder builder = newBoundVoidOperationCallBuilder();
+                    if (JclScriptBuilder.isImmutable(baseExpression)) {
+                        throw new IllegalArgumentException("Cannot call operation on immutable object");
+                    }
                     builder
                             .withSubject(newScriptExpressionReferenceBuilder().withExpression(baseExpression).build())
                             .withOperationName(jclFeature.getName())
@@ -121,7 +127,7 @@ public class JclNavigationFeatureTransformer<NE, P extends NE, PTE, E extends P,
                         return createOperationCallParameter(assignable, firstParam);
                     }).ifPresent(builder::withInput);
                     resultBaseExpression = builder.build();
-                } else {
+                } else { // unbound void
                     UnboundVoidOperationCallBuilder builder = newUnboundVoidOperationCallBuilder();
                     builder
                             .withOperationName(jclFeature.getName())

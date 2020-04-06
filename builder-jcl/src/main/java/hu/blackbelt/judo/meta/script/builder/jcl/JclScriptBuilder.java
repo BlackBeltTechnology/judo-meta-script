@@ -9,7 +9,6 @@ import hu.blackbelt.judo.meta.expression.collection.CollectionNavigationFromObje
 import hu.blackbelt.judo.meta.expression.collection.CollectionVariableReference;
 import hu.blackbelt.judo.meta.expression.collection.ObjectNavigationFromCollectionExpression;
 import hu.blackbelt.judo.meta.expression.object.ObjectNavigationExpression;
-import hu.blackbelt.judo.meta.expression.object.ObjectSelectorExpression;
 import hu.blackbelt.judo.meta.expression.object.ObjectVariableReference;
 import hu.blackbelt.judo.meta.expression.util.builder.TypeNameBuilder;
 import hu.blackbelt.judo.meta.expression.variable.*;
@@ -30,7 +29,6 @@ import org.eclipse.emf.ecore.EObject;
 import org.eclipse.emf.ecore.util.EcoreUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.w3c.dom.Attr;
 
 import java.util.*;
 
@@ -99,15 +97,30 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
                         .get();
                 ScriptInput input = newScriptInputBuilder().withTypeName(parameterTypeName).withName(parameterName)
                         .withLowerBound(scriptModelAdapter.getParameterLowerBound(parameter))
-                        .withUpperBound(scriptModelAdapter.getParameterUpperBound(parameter)).build();
+                        .withUpperBound(scriptModelAdapter.getParameterUpperBound(parameter))
+                        .withImmutable(scriptModelAdapter.isImmutableParameter(parameter))
+                        .build();
                 builder.withInputs(input);
+                Variable variable;
                 if (isMany) {
-                    context.pushVariable(newTypedCollectionVariableBuilder()
-                            .withTypeName(EcoreUtil.copy(parameterTypeName)).withName(parameterName).build());
+                    variable = input.isImmutable() ? newImmutableAwareCollectionVariableBuilder()
+                            .withTypeName(EcoreUtil.copy(parameterTypeName))
+                            .withName(parameterName)
+                            .withImmutable(true)
+                            .build() :
+                            newTypedCollectionVariableBuilder()
+                                    .withTypeName(EcoreUtil.copy(parameterTypeName)).withName(parameterName).build();
+                    context.pushVariable(variable);
                 } else {
-                    context.pushVariable(newTypedObjectVariableBuilder().withTypeName(EcoreUtil.copy(parameterTypeName))
-                            .withName(parameterName).build());
+                    variable = input.isImmutable() ? newImmutableAwareObjectVariableBuilder()
+                            .withTypeName(EcoreUtil.copy(parameterTypeName))
+                            .withName(parameterName)
+                            .withImmutable(true)
+                            .build() :
+                            newTypedObjectVariableBuilder()
+                                    .withTypeName(EcoreUtil.copy(parameterTypeName)).withName(parameterName).build();
                 }
+                context.pushVariable(variable);
             }
             Optional<C> thisType = scriptModelAdapter.getOperationThisType(operation);
             if (scriptModelAdapter.isBound(operation) && thisType.isPresent()) {
@@ -213,7 +226,7 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
         return newCollectionBuilder;
     }
 
-    private boolean isImmutable(Object element) {
+    public static boolean isImmutable(Object element) {
         Object validationBase = getValidationBase(element);
         return validationBase instanceof ImmutableAware && ((ImmutableAware) validationBase).isImmutable();
     }
@@ -563,7 +576,7 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
         return valid;
     }
 
-    private Object getValidationBase(Object left) {
+    private static Object getValidationBase(Object left) {
         Object validatedLeft;
         if (left instanceof ScriptExpressionReference) {
             return getValidationBase(((ScriptExpressionReference)left).getExpression());
@@ -616,9 +629,6 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
                 if (!validateImmutableSelector(variable)) {
                     error = "Immutable selector";
                 }
-                if (!isImmutable(leftExpression) && isImmutable(right)) {
-                    error = "Immutable element";
-                }
             }
         } else if (left instanceof ScriptExpressionReference) {
             Expression expression = ((ScriptExpressionReference) left).getExpression();
@@ -627,9 +637,6 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
             } else {
                 if (!validateImmutableSelector(expression)) {
                     error = "Immutable selector";
-                }
-                if (!isImmutable(expression) && isImmutable(right)) {
-                    error = "Immutable element";
                 }
             }
         }

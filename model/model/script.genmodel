@@ -21,6 +21,7 @@
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute script.ecore#//ScriptInput/name"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute script.ecore#//ScriptInput/lowerBound"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute script.ecore#//ScriptInput/upperBound"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute script.ecore#//ScriptInput/immutable"/>
     </genClasses>
     <genClasses ecoreClass="script.ecore#//ScriptBlock">
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference script.ecore#//ScriptBlock/statements"/>

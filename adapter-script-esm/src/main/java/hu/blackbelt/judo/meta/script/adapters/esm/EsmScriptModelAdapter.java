@@ -83,6 +83,11 @@ public class EsmScriptModelAdapter implements ScriptModelAdapter<NamespaceElemen
     }
 
     @Override
+    public boolean isImmutableParameter(Parameter parameter) {
+        return false;
+    }
+
+    @Override
     public boolean isContainment(ReferenceTypedElement reference) {
         return reference instanceof RelationFeature && ((RelationFeature)reference).isAggregation() ;
     }

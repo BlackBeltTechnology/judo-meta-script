@@ -53,6 +53,11 @@ public class AsmScriptModelAdapter implements ScriptModelAdapter<EClassifier, ED
         return parameter.getUpperBound();
     }
 
+    @Override
+    public boolean isImmutableParameter(EParameter parameter) {
+        return AsmUtils.annotatedAsTrue(parameter, "immutable");
+    }
+
     public Optional<? extends EClassifier> getOperationParameterType(EOperation operation) {
         if (operation.getEParameters().size() > 0) {
             return Optional.of(operation.getEParameters().get(0).getEType());
