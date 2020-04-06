@@ -81,6 +81,7 @@ public class AsmJclExtractor implements JclExtractor {
                                 operation.getName(),
                                 scriptBuildException.getErrors().stream().map(JclScriptBuildingError::getDescription).collect(Collectors.toList()).toString()
                         });
+                    throw scriptBuildException;
                 }
             });
         });

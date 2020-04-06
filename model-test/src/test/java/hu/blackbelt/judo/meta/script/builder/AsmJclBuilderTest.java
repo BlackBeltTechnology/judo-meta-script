@@ -23,8 +23,7 @@ import java.io.File;
 
 import static hu.blackbelt.judo.meta.expression.util.builder.ExpressionBuilders.newTypeNameBuilder;
 import static org.hamcrest.MatcherAssert.assertThat;
-import static org.hamcrest.Matchers.instanceOf;
-import static org.hamcrest.Matchers.is;
+import static org.hamcrest.Matchers.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class AsmJclBuilderTest {
@@ -103,9 +102,40 @@ public class AsmJclBuilderTest {
 
     @Test
     void assignment() {
-        String scriptBody = "var northwind::types::Integer a = 1";
+        String scriptBody = "" +
+                "var northwind::types::Double a = 1.0\n" +
+                "var northwind::types::Double b = 2" +
+                "a = b";
         Script script = createScript(scriptBody);
     }
+
+    @Test
+    void immutable() {
+        Script script = createScript("" +
+                "var northwind::services::ProductInfo product = new northwind::services::ProductInfo()\n" +
+                "var immutable northwind::services::ProductInfo p = immutable product\n" +
+                "var immutable northwind::services::CategoryInfo c = immutable (mutable p).category\n" +
+                "(mutable c).categoryName = '22'");
+        System.out.println(script);
+    }
+
+    @Test
+    void immutableReferenceSet() {
+        createScript("" +
+           "var immutable northwind::services::CategoryInfo c = new immutable northwind::services::CategoryInfo()\n" +
+            "(mutable c).categoryName= 'categoryName'\n" +
+            "var immutable northwind::services::ProductInfo p = new immutable northwind::services::ProductInfo()\n" +
+            "(mutable (immutable (mutable p))).category = c"
+        );
+    }
+
+    @Test
+    void immutableAssignment() {
+        Script script = createScript("" +
+                "var northwind::services::ProductInfo product = new northwind::services::ProductInfo()\n" +
+                "var immutable northwind::services::ProductInfo p = immutable product");
+    }
+
 
     @Test
     void assignmentMulti() {
@@ -209,7 +239,7 @@ public class AsmJclBuilderTest {
         Script script = createScript("var northwind::services::OrderInfo oi = new northwind::services::OrderInfo()");
         ScriptDeclaration declaration = (ScriptDeclaration) script.getBlocks().get(0).getStatements().get(0);
         AssignStatement assignStatement = (AssignStatement) script.getBlocks().get(0).getStatements().get(1);
-        NewStatement newStatement = (NewStatement) assignStatement.getValue();
+        NewStatement newStatement = (NewStatement) ((ScriptExpressionReference)assignStatement.getValue()).getExpression();
         assertThat(newStatement.getName(), is("OrderInfo"));
         assertThat(((TypedObjectVariable) declaration.getVariable()).getTypeName().getName(), is("OrderInfo"));
     }

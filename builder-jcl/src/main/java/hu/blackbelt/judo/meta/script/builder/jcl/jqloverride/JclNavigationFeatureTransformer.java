@@ -1,49 +1,38 @@
-package hu.blackbelt.judo.meta.script.builder.jcl;
+package hu.blackbelt.judo.meta.script.builder.jcl.jqloverride;
 
 import hu.blackbelt.judo.meta.expression.Expression;
 import hu.blackbelt.judo.meta.expression.TypeName;
 import hu.blackbelt.judo.meta.expression.builder.jql.ExpressionBuildingVariableResolver;
 import hu.blackbelt.judo.meta.expression.builder.jql.JqlTransformers;
-import hu.blackbelt.judo.meta.expression.builder.jql.expression.JqlNavigationTransformer;
+import hu.blackbelt.judo.meta.expression.builder.jql.expression.JqlNavigationFeatureTransformer;
 import hu.blackbelt.judo.meta.jcl.jcldsl.CallParameter;
 import hu.blackbelt.judo.meta.jcl.jcldsl.JclFeature;
-import hu.blackbelt.judo.meta.jcl.jcldsl.OperationCall;
 import hu.blackbelt.judo.meta.jql.jqldsl.Feature;
-import hu.blackbelt.judo.meta.jql.jqldsl.NavigationExpression;
 import hu.blackbelt.judo.meta.script.Assignable;
-import hu.blackbelt.judo.meta.script.adapters.ScriptModelAdapter;
+import hu.blackbelt.judo.meta.script.builder.jcl.JclScriptBuilder;
 import hu.blackbelt.judo.meta.script.operation.OperationCallParameter;
 import hu.blackbelt.judo.meta.script.operation.util.builder.*;
 
-import javax.swing.text.html.Option;
 import java.util.Optional;
 
-import static hu.blackbelt.judo.meta.expression.util.builder.ExpressionBuilders.newTypeNameBuilder;
 import static hu.blackbelt.judo.meta.script.operation.util.builder.OperationBuilders.*;
 import static hu.blackbelt.judo.meta.script.util.builder.ScriptBuilders.newScriptExpressionReferenceBuilder;
 
-public class JclNavigationTransformer<NE, P extends NE, PTE, E extends P, C extends NE, AP extends NE, RTE, S, M, U, OP, OPP> extends JqlNavigationTransformer<NE, P, PTE, E, C, AP, RTE, S, M, U> {
-
+public class JclNavigationFeatureTransformer<NE, P extends NE, PTE, E extends P, C extends NE, AP extends NE, RTE, S, M, U, OP, OPP> extends JqlNavigationFeatureTransformer<NE, P, PTE, E, C, AP, RTE, S, M, U> {
 
     private final JclScriptBuilder<NE, P, PTE, E, C, AP, RTE, S, M, U, OP, OPP> scriptBuilder;
 
-    public JclNavigationTransformer(JqlTransformers jqlTransformers, JclScriptBuilder<NE, P, PTE, E, C, AP, RTE, S, M, U, OP, OPP> scriptBuilder) {
+    public JclNavigationFeatureTransformer(JqlTransformers jqlTransformers, JclScriptBuilder<NE, P, PTE, E, C, AP, RTE, S, M, U, OP, OPP> scriptBuilder) {
         super(jqlTransformers);
         this.scriptBuilder = scriptBuilder;
     }
 
     @Override
-    public Expression doTransform(NavigationExpression jqlExpression, ExpressionBuildingVariableResolver context) {
-        return super.doTransform(jqlExpression, context);
+    protected boolean isExtendedFeature(Feature jqlFeature, ExpressionBuildingVariableResolver context) {
+        return jqlFeature instanceof JclFeature && ((JclFeature)jqlFeature).isCall();
     }
 
-    @Override
-    protected boolean isExtendedFeaturePresent(NavigationExpression jqlExpression, Feature jqlFeature, ExpressionBuildingVariableResolver context) {
-        return jqlFeature instanceof JclFeature && ((JclFeature)jqlFeature).getCall() != null;
-    }
-
-    private Optional<Assignable> createParam(OperationCall call, ExpressionBuildingVariableResolver context) {
-        CallParameter param = call.getParam();
+    private Optional<Assignable> createParam(CallParameter param, ExpressionBuildingVariableResolver context) {
         if (param != null) {
             Assignable assignable = scriptBuilder.createAssignable(param.getParam(), context);
             return Optional.of(assignable);
@@ -53,52 +42,55 @@ public class JclNavigationTransformer<NE, P extends NE, PTE, E extends P, C exte
     }
 
     @Override
-    protected JqlFeatureTransformResult transformExtendedFeature(NavigationExpression jqlExpression, ExpressionBuildingVariableResolver context, Expression baseExpression, C navigationBase, Feature jqlFeature) {
+    protected JqlFeatureTransformResult<C> transformExtendedFeature(Feature jqlFeature, ExpressionBuildingVariableResolver context, Expression baseExpression, C navigationBase) {
         JclFeature jclFeature = (JclFeature) jqlFeature;
-        if (jclFeature.getCall() != null) {
-            TypeName subjectTypeName = getSubjectTypeName(jqlExpression, navigationBase);
-            OperationCall jclCall = jclFeature.getCall();
-            OP op = scriptBuilder.getScriptModelAdapter().getOperation(navigationBase, jclCall.getName()).orElseThrow(() -> new IllegalArgumentException(String.format("Unknown operation %s in type %s", jclCall.getName(), navigationBase)));
+        if (jclFeature.isCall()) {
+            TypeName subjectTypeName = getSubjectTypeName(navigationBase);
+            OP op = scriptBuilder.getScriptModelAdapter().getOperation(navigationBase, jclFeature.getName()).orElseThrow(() -> new IllegalArgumentException(String.format("Unknown operation %s in type %s", jclFeature.getName(), navigationBase)));
             C resultNavigationBase = (C) scriptBuilder.getScriptModelAdapter().getOperationReturnType(op).orElse(null);
             Expression resultBaseExpression = null;
-            if (resultNavigationBase != null) {
-                if (scriptBuilder.getScriptModelAdapter().isBound(op)) {
+            if (resultNavigationBase != null) { // Not void
+                if (scriptBuilder.getScriptModelAdapter().isBound(op)) { // bound
                     if (baseExpression == null) {
-                        throw new IllegalArgumentException("No subject of operation call " + jclCall);
+                        throw new IllegalArgumentException("No subject of operation call " + jclFeature);
                     }
-                    if (scriptBuilder.getScriptModelAdapter().getUpperBound(op) == 1) {
+                    if (JclScriptBuilder.isImmutable(baseExpression)) {
+                        throw new IllegalArgumentException("Cannot call operation on immutable object");
+                    }
+                    if (scriptBuilder.getScriptModelAdapter().getUpperBound(op) == 1) { // single
                         BoundObjectOperationCallBuilder builder = newBoundObjectOperationCallBuilder();
                         builder.withSubject(newScriptExpressionReferenceBuilder().withExpression(baseExpression).build());
-                        builder.withOperationName(jclCall.getName())
-                                .withName(subjectTypeName.getName())
-                                .withNamespace(subjectTypeName.getNamespace());
-                        scriptBuilder.getScriptModelAdapter().getOperationReturnName(op).ifPresent(builder::withOutputName);
-                        scriptBuilder.getScriptModelAdapter().getExpressionModelAdapter().getTypeName(resultNavigationBase).ifPresent(builder::withTypeName);                        createParam(jclCall, context).map(assignable -> {
-                            OPP firstParam = scriptBuilder.getScriptModelAdapter().getOperationParameters(op).get(0);
-                            return createOperationCallParameter(assignable, firstParam);
-                        }).ifPresent(builder::withInput);
-                        resultBaseExpression = builder.build();
-                    } else {
-                        BoundCollectionOperationCallBuilder builder = newBoundCollectionOperationCallBuilder();
-                        builder.withSubject(newScriptExpressionReferenceBuilder().withExpression(baseExpression).build());
-                        builder.withOperationName(jclCall.getName())
+                        builder.withOperationName(jclFeature.getName())
                                 .withName(subjectTypeName.getName())
                                 .withNamespace(subjectTypeName.getNamespace());
                         scriptBuilder.getScriptModelAdapter().getOperationReturnName(op).ifPresent(builder::withOutputName);
                         scriptBuilder.getScriptModelAdapter().getExpressionModelAdapter().getTypeName(resultNavigationBase).ifPresent(builder::withTypeName);
-                        createParam(jclCall, context).map(assignable -> {
+                        createParam(jclFeature.getParam(), context).map(assignable -> {
+                            OPP firstParam = scriptBuilder.getScriptModelAdapter().getOperationParameters(op).get(0);
+                            return createOperationCallParameter(assignable, firstParam);
+                        }).ifPresent(builder::withInput);
+                        resultBaseExpression = builder.build();
+                    } else { // multi
+                        BoundCollectionOperationCallBuilder builder = newBoundCollectionOperationCallBuilder();
+                        builder.withSubject(newScriptExpressionReferenceBuilder().withExpression(baseExpression).build());
+                        builder.withOperationName(jclFeature.getName())
+                                .withName(subjectTypeName.getName())
+                                .withNamespace(subjectTypeName.getNamespace());
+                        scriptBuilder.getScriptModelAdapter().getOperationReturnName(op).ifPresent(builder::withOutputName);
+                        scriptBuilder.getScriptModelAdapter().getExpressionModelAdapter().getTypeName(resultNavigationBase).ifPresent(builder::withTypeName);
+                        createParam(jclFeature.getParam(), context).map(assignable -> {
                             OPP firstParam = scriptBuilder.getScriptModelAdapter().getOperationParameters(op).get(0);
                             return createOperationCallParameter(assignable, firstParam);
                         }).ifPresent(builder::withInput);
                         resultBaseExpression = builder.build();
                     }
-                } else {
+                } else { // unbound
                     if (scriptBuilder.getScriptModelAdapter().getUpperBound(op) == 1) {
                         UnboundObjectOperationCallBuilder builder = newUnboundObjectOperationCallBuilder();
-                        builder.withOperationName(jclCall.getName())
+                        builder.withOperationName(jclFeature.getName())
                                 .withName(subjectTypeName.getName())
                                 .withNamespace(subjectTypeName.getNamespace());
-                        createParam(jclCall, context).map(assignable -> {
+                        createParam(jclFeature.getParam(), context).map(assignable -> {
                             OPP firstParam = scriptBuilder.getScriptModelAdapter().getOperationParameters(op).get(0);
                             return createOperationCallParameter(assignable, firstParam);
                         }).ifPresent(builder::withInput);
@@ -107,10 +99,10 @@ public class JclNavigationTransformer<NE, P extends NE, PTE, E extends P, C exte
                         resultBaseExpression = builder.build();
                     } else {
                         UnboundCollectionOperationCallBuilder builder = newUnboundCollectionOperationCallBuilder();
-                        builder.withOperationName(jclCall.getName())
+                        builder.withOperationName(jclFeature.getName())
                                 .withName(subjectTypeName.getName())
                                 .withNamespace(subjectTypeName.getNamespace());
-                        createParam(jclCall, context).map(assignable -> {
+                        createParam(jclFeature.getParam(), context).map(assignable -> {
                             OPP firstParam = scriptBuilder.getScriptModelAdapter().getOperationParameters(op).get(0);
                             return createOperationCallParameter(assignable, firstParam);
                         }).ifPresent(builder::withInput);
@@ -119,26 +111,29 @@ public class JclNavigationTransformer<NE, P extends NE, PTE, E extends P, C exte
                         resultBaseExpression = builder.build();
                     }
                 }
-            } else {
-                if (scriptBuilder.getScriptModelAdapter().isBound(op)) {
+            } else { // void
+                if (scriptBuilder.getScriptModelAdapter().isBound(op)) { // bound void
                     BoundVoidOperationCallBuilder builder = newBoundVoidOperationCallBuilder();
+                    if (JclScriptBuilder.isImmutable(baseExpression)) {
+                        throw new IllegalArgumentException("Cannot call operation on immutable object");
+                    }
                     builder
                             .withSubject(newScriptExpressionReferenceBuilder().withExpression(baseExpression).build())
-                            .withOperationName(jclCall.getName())
+                            .withOperationName(jclFeature.getName())
                             .withNamespace(subjectTypeName.getNamespace())
                             .withName(subjectTypeName.getName());
-                    createParam(jclCall, context).map(assignable -> {
+                    createParam(jclFeature.getParam(), context).map(assignable -> {
                         OPP firstParam = scriptBuilder.getScriptModelAdapter().getOperationParameters(op).get(0);
                         return createOperationCallParameter(assignable, firstParam);
                     }).ifPresent(builder::withInput);
                     resultBaseExpression = builder.build();
-                } else {
+                } else { // unbound void
                     UnboundVoidOperationCallBuilder builder = newUnboundVoidOperationCallBuilder();
                     builder
-                            .withOperationName(jclCall.getName())
+                            .withOperationName(jclFeature.getName())
                             .withNamespace(subjectTypeName.getNamespace())
                             .withName(subjectTypeName.getName());
-                    createParam(jclCall, context).map(assignable -> {
+                    createParam(jclFeature.getParam(), context).map(assignable -> {
                         OPP firstParam = scriptBuilder.getScriptModelAdapter().getOperationParameters(op).get(0);
                         return createOperationCallParameter(assignable, firstParam);
                     }).ifPresent(builder::withInput);
@@ -147,7 +142,7 @@ public class JclNavigationTransformer<NE, P extends NE, PTE, E extends P, C exte
             }
             return new JqlFeatureTransformResult<C>(resultNavigationBase, resultBaseExpression);
         } else {
-            return super.transformExtendedFeature(jqlExpression, context, baseExpression, navigationBase, jqlFeature);
+            return super.transformExtendedFeature(jqlFeature, context, baseExpression, navigationBase);
         }
     }
 
@@ -163,15 +158,10 @@ public class JclNavigationTransformer<NE, P extends NE, PTE, E extends P, C exte
         return operationCallParameter;
     }
 
-    private TypeName getSubjectTypeName(NavigationExpression jqlExpression, C navigationBase) {
-        TypeName subjectTypeName;
+    private TypeName getSubjectTypeName(C navigationBase) {
+        TypeName subjectTypeName = null;
         if (navigationBase != null) {
             subjectTypeName = getModelAdapter().getTypeName(navigationBase).get();
-        } else {
-            subjectTypeName = newTypeNameBuilder()
-                    .withName(jqlExpression.getBase().getName())
-                    .withNamespace(String.join("::", jqlExpression.getBase().getNamespaceElements()))
-                    .build();
         }
         return subjectTypeName;
     }

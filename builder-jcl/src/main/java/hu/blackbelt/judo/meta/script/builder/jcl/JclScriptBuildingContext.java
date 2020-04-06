@@ -8,6 +8,8 @@ import org.eclipse.emf.ecore.EObject;
 
 import java.util.*;
 
+import static java.lang.Boolean.FALSE;
+
 public class JclScriptBuildingContext<OP> implements ExpressionBuildingVariableResolver {
 
 	private final List<JclScriptBuildingError> errors = new ArrayList<>();

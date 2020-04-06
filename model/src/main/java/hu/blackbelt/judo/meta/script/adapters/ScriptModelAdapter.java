@@ -24,6 +24,8 @@ public interface ScriptModelAdapter<NE, P extends NE, PTE, E extends P, C extend
 
     int getParameterUpperBound(OPP parameter);
 
+    boolean isImmutableParameter(OPP parameter);
+
     boolean isContainment(RTE reference);
 
     int getLowerBound(OP operation);

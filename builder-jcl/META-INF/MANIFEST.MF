@@ -2,7 +2,7 @@ Manifest-Version: 1.0
 Bundle-ManifestVersion: 2
 Bundle-Name: %pluginName
 Bundle-SymbolicName: hu.blackbelt.judo.meta.script.builder.jcl;singleton:=true
-Bundle-Version: 1.0.0.qualifier
+Bundle-Version: 1.0.1.qualifier
 Bundle-ClassPath: .
 Bundle-Vendor: %providerName
 Bundle-Localization: plugin
@@ -41,10 +41,13 @@ Import-Package: hu.blackbelt.judo.meta.expression,
  hu.blackbelt.judo.meta.script.operation,
  hu.blackbelt.judo.meta.script.operation.util.builder,
  hu.blackbelt.judo.meta.script.util.builder,
+ hu.blackbelt.judo.meta.script.immutable,
+ hu.blackbelt.judo.meta.script.immutable.util.builder,
+ hu.blackbelt.judo.meta.expression.builder.jql.expression,
+ hu.blackbelt.judo.meta.expression.builder.jql.operation,
  org.eclipse.emf.ecore,
  org.eclipse.emf.ecore.resource,
  org.eclipse.emf.ecore.util,
  org.slf4j;version="1.7.2"
 Export-Package: hu.blackbelt.judo.meta.script.builder.jcl
-Require-Bundle: org.eclipse.emf.ecore,
-  hu.blackbelt.judo.meta.expression.builder.jql
+Require-Bundle: org.eclipse.emf.ecore

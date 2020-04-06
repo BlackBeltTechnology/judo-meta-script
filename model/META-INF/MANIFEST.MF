@@ -2,7 +2,7 @@ Manifest-Version: 1.0
 Bundle-ManifestVersion: 2
 Bundle-Name: %pluginName
 Bundle-SymbolicName: hu.blackbelt.judo.meta.script.model;singleton:=true
-Bundle-Version: 1.0.0.qualifier
+Bundle-Version: 1.0.1.qualifier
 Bundle-ClassPath: .
 Bundle-Vendor: %providerName
 Bundle-Localization: plugin
@@ -29,7 +29,9 @@ Export-Package: hu.blackbelt.judo.meta.script,
  hu.blackbelt.judo.meta.script.util.builder,
  hu.blackbelt.judo.meta.script.binding,
  hu.blackbelt.judo.meta.script.binding.util,
- hu.blackbelt.judo.meta.script.binding.util.builder
+ hu.blackbelt.judo.meta.script.binding.util.builder,
+ hu.blackbelt.judo.meta.script.immutable,
+ hu.blackbelt.judo.meta.script.immutable.util.builder
 Bundle-ActivationPolicy: lazy
 Automatic-Module-Name: hu.blackbelt.judo.meta.script.model
 Import-Package: hu.blackbelt.judo.meta.expression,
