@@ -110,7 +110,6 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
                             .build() :
                             newTypedCollectionVariableBuilder()
                                     .withTypeName(EcoreUtil.copy(parameterTypeName)).withName(parameterName).build();
-                    context.pushVariable(variable);
                 } else {
                     variable = input.isImmutable() ? newImmutableAwareObjectVariableBuilder()
                             .withTypeName(EcoreUtil.copy(parameterTypeName))
