@@ -45,7 +45,11 @@
     <eStructuralFeatures xsi:type="ecore:EReference" name="variable" eType="ecore:EClass platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//variable/Variable"
         containment="true"/>
   </eClassifiers>
-  <eClassifiers xsi:type="ecore:EClass" name="ScriptReference" eSuperTypes="#//Assignable"/>
+  <eClassifiers xsi:type="ecore:EClass" name="ScriptReference" abstract="true" eSuperTypes="#//Assignable">
+    <eOperations name="getObjectType" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EJavaObject">
+      <eParameters name="modelAdapter" lowerBound="1" eType="ecore:EClass platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//ModelAdapter"/>
+    </eOperations>
+  </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="AddStatement" eSuperTypes="#//ScriptStatement">
     <eOperations name="toString" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString">
       <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
@@ -95,6 +99,12 @@
         <details key="body" value="String paramString = getParameters().stream().map(param -> String.format(&quot;%s = %s&quot;, param.getName(), param.getValue())).collect(java.util.stream.Collectors.joining(&quot;, &quot;));&#xA;return String.format(&quot;new %s%s::%s(%s)&quot;, isImmutable() ? &quot;immutable &quot; : &quot;&quot;, getNamespace(), getName(), paramString);&#xA;"/>
       </eAnnotations>
     </eOperations>
+    <eOperations name="getObjectType" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EJavaObject">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
+        <details key="body" value="return modelAdapter.get(hu.blackbelt.judo.meta.expression.util.builder.TypeNameBuilder.create().withNamespace(getNamespace()).withName(getName()).build()).orElse(null);"/>
+      </eAnnotations>
+      <eParameters name="modelAdapter" lowerBound="1" eType="ecore:EClass platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//ModelAdapter"/>
+    </eOperations>
     <eStructuralFeatures xsi:type="ecore:EReference" name="parameters" upperBound="-1"
         eType="#//NewStatementParameter" containment="true"/>
   </eClassifiers>
@@ -111,6 +121,12 @@
         <details key="body" value="return java.util.Objects.toString(getVariable());"/>
       </eAnnotations>
     </eOperations>
+    <eOperations name="getObjectType" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EJavaObject">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
+        <details key="body" value="&#x9;&#x9;if (getVariable() instanceof hu.blackbelt.judo.meta.expression.ReferenceExpression) {&#xA;&#x9;&#x9;&#x9;return ((hu.blackbelt.judo.meta.expression.ReferenceExpression) getVariable()).getObjectType(modelAdapter);&#xA;&#x9;&#x9;} else {&#xA;&#x9;&#x9;&#x9;return null;&#xA;&#x9;&#x9;}&#xA;"/>
+      </eAnnotations>
+      <eParameters name="modelAdapter" lowerBound="1" eType="ecore:EClass platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//ModelAdapter"/>
+    </eOperations>
     <eStructuralFeatures xsi:type="ecore:EReference" name="variable" eType="ecore:EClass platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//VariableReference"
         containment="true"/>
   </eClassifiers>
@@ -119,6 +135,12 @@
       <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
         <details key="body" value="return java.util.Objects.toString(getExpression());"/>
       </eAnnotations>
+    </eOperations>
+    <eOperations name="getObjectType" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EJavaObject">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
+        <details key="body" value="&#x9;&#x9;if (getExpression() instanceof hu.blackbelt.judo.meta.expression.ReferenceExpression) {&#xA;&#x9;&#x9;&#x9;return ((hu.blackbelt.judo.meta.expression.ReferenceExpression) getExpression()).getObjectType(modelAdapter);&#xA;&#x9;&#x9;} else {&#xA;&#x9;&#x9;&#x9;return null;&#xA;&#x9;&#x9;}&#xA;"/>
+      </eAnnotations>
+      <eParameters name="modelAdapter" lowerBound="1" eType="ecore:EClass platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//ModelAdapter"/>
     </eOperations>
     <eStructuralFeatures xsi:type="ecore:EReference" name="expression" eType="ecore:EClass platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//Expression"
         containment="true"/>
@@ -167,6 +189,12 @@
       <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
         <details key="body" value="String paramString = getElements().stream().map(element -> java.util.Objects.toString(element)).collect(java.util.stream.Collectors.joining(&quot;, &quot;));&#xA;return String.format(&quot;new %s%s::%s[]{%s}&quot;, isImmutable() ? &quot;immutable &quot;: &quot;&quot;, getNamespace(), getName(), paramString);&#xA;"/>
       </eAnnotations>
+    </eOperations>
+    <eOperations name="getObjectType" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EJavaObject">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
+        <details key="body" value="return modelAdapter.get(hu.blackbelt.judo.meta.expression.util.builder.TypeNameBuilder.create().withNamespace(getNamespace()).withName(getName()).build()).orElse(null);"/>
+      </eAnnotations>
+      <eParameters name="modelAdapter" lowerBound="1" eType="ecore:EClass platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//ModelAdapter"/>
     </eOperations>
     <eStructuralFeatures xsi:type="ecore:EReference" name="elements" upperBound="-1"
         eType="#//Assignable" containment="true"/>

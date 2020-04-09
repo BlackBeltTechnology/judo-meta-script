@@ -33,7 +33,11 @@
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference script.ecore#//ScriptDeclaration/variable"/>
       <genOperations ecoreOperation="script.ecore#//ScriptDeclaration/toString" body="&#x9;&#x9;String type;&#xA;&#x9;&#x9;if (getVariable() instanceof hu.blackbelt.judo.meta.expression.variable.TypedVariable) {&#xA;&#x9;&#x9;&#x9;type = ((hu.blackbelt.judo.meta.expression.variable.TypedVariable)getVariable()).getTypeName().toString();&#xA;&#x9;&#x9;&#x9;if (getVariable() instanceof hu.blackbelt.judo.meta.expression.variable.CollectionVariable) {&#xA;&#x9;&#x9;&#x9;&#x9;type = type + &quot;[]&quot;;&#xA;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;} else {&#xA;&#x9;&#x9;&#x9;type = &quot;???&quot;;&#xA;&#x9;&#x9;}&#xA;&#x9;&#x9;boolean immutable = getVariable() instanceof hu.blackbelt.judo.meta.script.immutable.ImmutableAware &amp;&amp; ((hu.blackbelt.judo.meta.script.immutable.ImmutableAware)getVariable()).isImmutable();&#xA;&#x9;&#x9;return String.format(&quot;var %s%s %s&quot;, immutable ? &quot;immutable &quot; : &quot;&quot;, type, getVariable().getName());&#xA;"/>
     </genClasses>
-    <genClasses ecoreClass="script.ecore#//ScriptReference"/>
+    <genClasses ecoreClass="script.ecore#//ScriptReference">
+      <genOperations ecoreOperation="script.ecore#//ScriptReference/getObjectType">
+        <genParameters ecoreParameter="script.ecore#//ScriptReference/getObjectType/modelAdapter"/>
+      </genOperations>
+    </genClasses>
     <genClasses ecoreClass="script.ecore#//AddStatement">
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference script.ecore#//AddStatement/reference"/>
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference script.ecore#//AddStatement/value"/>
@@ -59,6 +63,9 @@
     <genClasses ecoreClass="script.ecore#//NewStatement">
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference script.ecore#//NewStatement/parameters"/>
       <genOperations ecoreOperation="script.ecore#//NewStatement/toString" body="String paramString = getParameters().stream().map(param -> String.format(&quot;%s = %s&quot;, param.getName(), param.getValue())).collect(java.util.stream.Collectors.joining(&quot;, &quot;));&#xA;return String.format(&quot;new %s%s::%s(%s)&quot;, isImmutable() ? &quot;immutable &quot; : &quot;&quot;, getNamespace(), getName(), paramString);&#xA;"/>
+      <genOperations ecoreOperation="script.ecore#//NewStatement/getObjectType" body="return modelAdapter.get(hu.blackbelt.judo.meta.expression.util.builder.TypeNameBuilder.create().withNamespace(getNamespace()).withName(getName()).build()).orElse(null);">
+        <genParameters ecoreParameter="script.ecore#//NewStatement/getObjectType/modelAdapter"/>
+      </genOperations>
     </genClasses>
     <genClasses image="false" ecoreClass="script.ecore#//Assignable"/>
     <genClasses ecoreClass="script.ecore#//NewStatementParameter">
@@ -70,11 +77,19 @@
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference script.ecore#//ScriptVariableReference/variable"/>
       <genOperations ecoreOperation="script.ecore#//ScriptVariableReference/toString"
           body="return java.util.Objects.toString(getVariable());"/>
+      <genOperations ecoreOperation="script.ecore#//ScriptVariableReference/getObjectType"
+          body="&#x9;&#x9;if (getVariable() instanceof hu.blackbelt.judo.meta.expression.ReferenceExpression) {&#xA;&#x9;&#x9;&#x9;return ((hu.blackbelt.judo.meta.expression.ReferenceExpression) getVariable()).getObjectType(modelAdapter);&#xA;&#x9;&#x9;} else {&#xA;&#x9;&#x9;&#x9;return null;&#xA;&#x9;&#x9;}&#xA;">
+        <genParameters ecoreParameter="script.ecore#//ScriptVariableReference/getObjectType/modelAdapter"/>
+      </genOperations>
     </genClasses>
     <genClasses ecoreClass="script.ecore#//ScriptExpressionReference">
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference script.ecore#//ScriptExpressionReference/expression"/>
       <genOperations ecoreOperation="script.ecore#//ScriptExpressionReference/toString"
           body="return java.util.Objects.toString(getExpression());"/>
+      <genOperations ecoreOperation="script.ecore#//ScriptExpressionReference/getObjectType"
+          body="&#x9;&#x9;if (getExpression() instanceof hu.blackbelt.judo.meta.expression.ReferenceExpression) {&#xA;&#x9;&#x9;&#x9;return ((hu.blackbelt.judo.meta.expression.ReferenceExpression) getExpression()).getObjectType(modelAdapter);&#xA;&#x9;&#x9;} else {&#xA;&#x9;&#x9;&#x9;return null;&#xA;&#x9;&#x9;}&#xA;">
+        <genParameters ecoreParameter="script.ecore#//ScriptExpressionReference/getObjectType/modelAdapter"/>
+      </genOperations>
     </genClasses>
     <genClasses ecoreClass="script.ecore#//ScriptForStatement">
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference script.ecore#//ScriptForStatement/variable"/>
@@ -102,6 +117,9 @@
     <genClasses ecoreClass="script.ecore#//NewCollection">
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference script.ecore#//NewCollection/elements"/>
       <genOperations ecoreOperation="script.ecore#//NewCollection/toString" body="String paramString = getElements().stream().map(element -> java.util.Objects.toString(element)).collect(java.util.stream.Collectors.joining(&quot;, &quot;));&#xA;return String.format(&quot;new %s%s::%s[]{%s}&quot;, isImmutable() ? &quot;immutable &quot;: &quot;&quot;, getNamespace(), getName(), paramString);&#xA;"/>
+      <genOperations ecoreOperation="script.ecore#//NewCollection/getObjectType" body="return modelAdapter.get(hu.blackbelt.judo.meta.expression.util.builder.TypeNameBuilder.create().withNamespace(getNamespace()).withName(getName()).build()).orElse(null);">
+        <genParameters ecoreParameter="script.ecore#//NewCollection/getObjectType/modelAdapter"/>
+      </genOperations>
     </genClasses>
     <genClasses ecoreClass="script.ecore#//ScriptDeleteStatement">
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference script.ecore#//ScriptDeleteStatement/reference"/>
