@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<ecore:EPackage xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" xmi:id="_6zyHUENiEeqYivr_LKWYxQ" name="northwind" nsURI="http://blackbelt.hu/judo/northwind-esm/northwind" nsPrefix="runtimenorthwind-esmNorthwind">
+<ecore:EPackage xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ast="http://www.eclipse.org/acceleo/query/1.0" xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" xmi:id="_6zyHUENiEeqYivr_LKWYxQ" name="northwind" nsURI="http://blackbelt.hu/judo/northwind-esm/northwind" nsPrefix="runtimenorthwind-esmNorthwind">
   <eClassifiers xsi:type="ecore:EClass" xmi:id="_6x0_gENiEeqYivr_LKWYxQ" name="InternalAP" abstract="true" interface="true">
     <eAnnotations xmi:id="_6x0YcENiEeqYivr_LKWYxQ" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/accessPoint">
       <details xmi:id="_60R2kENiEeqYivr_LKWYxQ" key="value" value="true"/>
@@ -63,7 +63,44 @@
         <eAnnotations xmi:id="_L8oTRUEhEeq8lZJlc7xDvw" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/outputParameterName">
           <details xmi:id="_L9ZIQ0EhEeq8lZJlc7xDvw" key="value" value="output"/>
         </eAnnotations>
-        <eParameters name="input" lowerBound="1" eType="_6z0jlENiEeqYivr_LKWYxQ"/>
+        <eParameters xmi:id="_Xs4rEXmREeqgHZ62Z9Dn8A" name="input" lowerBound="1" eType="_6z0jlENiEeqYivr_LKWYxQ"/>
+      </eOperations>
+      <eOperations xmi:id="_UtqcsHmYEeqhko015_hrSA" name="testReturnTypes" ordered="false" unique="false" eType="_6z0jlENiEeqYivr_LKWYxQ">
+        <eAnnotations xmi:id="_Y18gsHmYEeqhko015_hrSA" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/bound">
+          <details xmi:id="_opAw0HmYEeqhko015_hrSA" key="value" value="true"/>
+        </eAnnotations>
+        <eAnnotations xmi:id="_H9kY4HmZEeqhko015_hrSA" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/stateful">
+          <details xmi:id="_UBtgMHmZEeqhko015_hrSA" key="value" value="true"/>
+        </eAnnotations>
+        <eAnnotations xmi:id="_IY-igHmZEeqhko015_hrSA" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/exposedBy">
+          <details xmi:id="_WIg0oHmZEeqhko015_hrSA" key="value" value="northwind.InternalAP"/>
+        </eAnnotations>
+        <eAnnotations xmi:id="_I3se0HmZEeqhko015_hrSA" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/instanceRepresentation">
+          <details xmi:id="_XF8tQHmZEeqhko015_hrSA" key="value" value="northwind._default_transferobjecttypes.entities.Order"/>
+        </eAnnotations>
+        <eAnnotations xmi:id="_KVJ7UHmZEeqhko015_hrSA" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/outputParameterName">
+          <details xmi:id="_b6NmIHmcEeqhko015_hrSA" key="value" value="output"/>
+        </eAnnotations>
+      </eOperations>
+      <eOperations xmi:id="_Trcf0HmaEeqhko015_hrSA" name="testReturnTypesCollection" upperBound="-1" eType="_6z0jlENiEeqYivr_LKWYxQ">
+        <eAnnotations xmi:id="_ZGLDIHmaEeqhko015_hrSA" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/bound">
+          <details xmi:id="_bgDroHmaEeqhko015_hrSA" key="value" value="true"/>
+        </eAnnotations>
+        <eAnnotations xmi:id="_Zep0kHmaEeqhko015_hrSA" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/stateful">
+          <details xmi:id="_cfXzkHmaEeqhko015_hrSA" key="value" value="true"/>
+        </eAnnotations>
+        <eAnnotations xmi:id="_Z560QHmaEeqhko015_hrSA" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/exposedBy">
+          <details xmi:id="_dH-rsHmaEeqhko015_hrSA" key="value" value="northwind.InternalAP"/>
+        </eAnnotations>
+        <eAnnotations xmi:id="_aPQyIHmaEeqhko015_hrSA" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/instanceRepresentation">
+          <details xmi:id="_d8iVIHmaEeqhko015_hrSA" key="value" value="northwind._default_transferobjecttypes.entities.Order"/>
+        </eAnnotations>
+        <eAnnotations xmi:id="_akh3gHmaEeqhko015_hrSA" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/outputParameterName">
+          <details xmi:id="_fAMxkHmaEeqhko015_hrSA" key="value" value="output"/>
+        </eAnnotations>
+      </eOperations>
+      <eOperations xmi:id="_dcMCQHp4Eeqsaa9fkgO9fw" name="testReturnTypeInheritance">
+        <eType xsi:type="ecore:EDataType" href="http://www.eclipse.org/emf/2002/Ecore#//EJavaObject"/>
       </eOperations>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" xmi:id="_6zz8iUNiEeqYivr_LKWYxQ" name="OrderInforQuery">
@@ -2899,6 +2936,12 @@
         </eAnnotations>
       </eStructuralFeatures>
       <eStructuralFeatures xsi:type="ecore:EAttribute" xmi:id="_60D0LkNiEeqYivr_LKWYxQ" name="orderDate" eType="_60MXAENiEeqYivr_LKWYxQ" changeable="false"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" xmi:id="_nGXokHp4Eeqsaa9fkgO9fw" name="childTester" eSuperTypes="_6z0jlENiEeqYivr_LKWYxQ">
+ 	<eAnnotations xmi:id="_qX1ZUHp4Eeqsaa9fkgO9fw" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/exposedBy">
+        <details xmi:id="_sFsCQHp4Eeqsaa9fkgO9fw" key="value" value="northwind.InternalAP"/>
+      </eAnnotations>
+
     </eClassifiers>
   </eSubpackages>
   <eSubpackages xmi:id="_6zyuYENiEeqYivr_LKWYxQ" name="entities" nsURI="http://blackbelt.hu/judo/northwind-esm/northwind/entities" nsPrefix="runtimenorthwind-esmNorthwindEntities">
