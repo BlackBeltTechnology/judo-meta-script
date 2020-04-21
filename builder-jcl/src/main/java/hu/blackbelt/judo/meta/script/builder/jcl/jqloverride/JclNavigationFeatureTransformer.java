@@ -8,7 +8,7 @@ import hu.blackbelt.judo.meta.expression.builder.jql.expression.JqlNavigationFea
 import hu.blackbelt.judo.meta.jcl.jcldsl.CallParameter;
 import hu.blackbelt.judo.meta.jcl.jcldsl.JclFeature;
 import hu.blackbelt.judo.meta.jql.jqldsl.Feature;
-import hu.blackbelt.judo.meta.script.Assignable;
+import hu.blackbelt.judo.meta.script.ScriptExpressionReference;
 import hu.blackbelt.judo.meta.script.builder.jcl.JclScriptBuilder;
 import hu.blackbelt.judo.meta.script.operation.OperationCallParameter;
 import hu.blackbelt.judo.meta.script.operation.util.builder.*;
@@ -32,9 +32,9 @@ public class JclNavigationFeatureTransformer<NE, P extends NE, PTE, E extends P,
         return jqlFeature instanceof JclFeature && ((JclFeature)jqlFeature).isCall();
     }
 
-    private Optional<Assignable> createParam(CallParameter param, ExpressionBuildingVariableResolver context) {
+    private Optional<ScriptExpressionReference> createParam(CallParameter param, ExpressionBuildingVariableResolver context) {
         if (param != null) {
-            Assignable assignable = scriptBuilder.createAssignable(param.getParam(), context);
+            ScriptExpressionReference assignable = scriptBuilder.createAssignable(param.getParam(), context);
             return Optional.of(assignable);
         } else {
             return Optional.empty();
@@ -146,7 +146,7 @@ public class JclNavigationFeatureTransformer<NE, P extends NE, PTE, E extends P,
         }
     }
 
-    private OperationCallParameter createOperationCallParameter(Assignable assignable, OPP firstParam) {
+    private OperationCallParameter createOperationCallParameter(ScriptExpressionReference assignable, OPP firstParam) {
         OperationCallParameter operationCallParameter = newOperationCallParameterBuilder()
                 .withValue(assignable)
                 .withLowerBound(scriptBuilder.getScriptModelAdapter().getParameterLowerBound(firstParam))

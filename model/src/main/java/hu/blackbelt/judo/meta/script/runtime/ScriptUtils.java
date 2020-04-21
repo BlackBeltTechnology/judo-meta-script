@@ -1,43 +1,14 @@
 package hu.blackbelt.judo.meta.script.runtime;
-import org.eclipse.emf.common.notify.Notifier;
-import org.eclipse.emf.common.util.ECollections;
-import org.eclipse.emf.common.util.EMap;
-import org.eclipse.emf.common.util.UniqueEList;
-import org.eclipse.emf.ecore.resource.ResourceSet;
-import org.eclipse.emf.ecore.util.EcoreUtil;
-import org.slf4j.LoggerFactory;
 
 import hu.blackbelt.judo.meta.expression.CollectionExpression;
-import hu.blackbelt.judo.meta.expression.ReferenceExpression;
-import hu.blackbelt.judo.meta.expression.ReferenceSelector;
-import hu.blackbelt.judo.meta.expression.variable.CollectionVariable;
-import hu.blackbelt.judo.meta.expression.variable.ObjectVariable;
-import hu.blackbelt.judo.meta.expression.variable.TypedCollectionVariable;
-import hu.blackbelt.judo.meta.expression.variable.TypedObjectVariable;
-import hu.blackbelt.judo.meta.script.Assignable;
-import hu.blackbelt.judo.meta.script.Script;
-import hu.blackbelt.judo.meta.script.ScriptBlock;
-import hu.blackbelt.judo.meta.script.ScriptExpressionReference;
-import hu.blackbelt.judo.meta.script.ScriptForStatement;
-import hu.blackbelt.judo.meta.script.ScriptIfStatement;
-import hu.blackbelt.judo.meta.script.ScriptReference;
-import hu.blackbelt.judo.meta.script.ScriptReturnStatement;
-import hu.blackbelt.judo.meta.script.ScriptStatement;
-import hu.blackbelt.judo.meta.script.ScriptVariableReference;
-import hu.blackbelt.judo.meta.script.ScriptWhileStatement;
-
+import hu.blackbelt.judo.meta.script.*;
+import org.eclipse.emf.ecore.resource.ResourceSet;
 import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.util.ArrayList;
-import java.util.Collection;
-import java.util.Collections;
 import java.util.List;
-import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
-import java.util.stream.Collector;
 import java.util.stream.Collectors;
-import java.util.stream.Stream;
-import java.util.stream.StreamSupport;
 
 public class ScriptUtils {
 
@@ -157,17 +128,15 @@ public class ScriptUtils {
     	return returnStatements;
     }
     
-    public static List<ScriptReference> getReturnReferences(Script script) {    	
-    	return 	collectReturnStatementInScript(script).stream().filter(s -> s.getValue()!= null && s.getValue() instanceof ScriptReference)
-    			.map(s -> (ScriptReference)s.getValue())
+    public static List<ScriptExpressionReference> getReturnReferences(Script script) {
+    	return 	collectReturnStatementInScript(script).stream().filter(s -> s.getValue()!= null)
+    			.map(ScriptReturnStatement::getValue)
     	    	.collect(Collectors.toList());
     }
     
-    public boolean scriptReferenceIsMany(ScriptReference ref) {
-    	if (ref instanceof ScriptVariableReference) {
-    		return ((ScriptVariableReference) ref).getVariable() instanceof TypedCollectionVariable;
-    	} else if (ref instanceof ScriptExpressionReference) {
-    		return ((ScriptExpressionReference) ref).getExpression() instanceof CollectionExpression;
+    public boolean scriptReferenceIsMany(ScriptExpressionReference ref) {
+    	if (ref != null) {
+    		return ref.getExpression() instanceof CollectionExpression;
     	}
     	return false;
     }

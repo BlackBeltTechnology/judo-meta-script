@@ -379,7 +379,7 @@ public class AsmJclBuilderTest {
 
 	@Test
 	void testReturn() {
-		Script script = createScript("return 'a' + 'b'");
+		Script script = createScript("return new northwind::services::CategoryInfo('a' + 'b')");
 		scriptModelResourceSupport.addContent(script);
 	}
 

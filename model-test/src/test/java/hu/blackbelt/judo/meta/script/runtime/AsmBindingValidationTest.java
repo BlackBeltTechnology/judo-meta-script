@@ -6,6 +6,7 @@ import static hu.blackbelt.epsilon.runtime.execution.model.emf.WrappedEmfModelCo
 import static hu.blackbelt.judo.meta.expression.util.builder.ExpressionBuilders.newTypeNameBuilder;
 import static hu.blackbelt.judo.meta.script.binding.util.builder.BindingBuilders.newOperationBindingBuilder;
 import static hu.blackbelt.judo.meta.script.support.ScriptModelResourceSupport.scriptModelResourceSupportBuilder;
+import static hu.blackbelt.judo.meta.script.util.builder.ScriptBuilders.*;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.instanceOf;
 import static org.hamcrest.Matchers.is;
@@ -18,6 +19,7 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.stream.Collectors;
 
+import hu.blackbelt.judo.meta.script.binding.OperationBinding;
 import org.eclipse.emf.common.util.URI;
 import org.eclipse.emf.ecore.EAttribute;
 import org.eclipse.emf.ecore.EClass;
@@ -30,10 +32,7 @@ import org.eclipse.emf.ecore.EReference;
 import org.eclipse.emf.ecore.resource.Resource;
 import org.eclipse.emf.ecore.resource.ResourceSet;
 import org.eclipse.emf.ecore.util.EcoreUtil;
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.TestInfo;
+import org.junit.jupiter.api.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -178,28 +177,46 @@ public class AsmBindingValidationTest {
 	private EClass findBase(String entityName) {
         return asmUtils.all(EClass.class).filter(c -> entityName.equals(c.getName())).findAny().orElseThrow(IllegalArgumentException::new);
     }
-    
-	private Script createScript(String container, String operationName, String scriptBody) {
-		try {
+
+    private class ScriptBinder {
+		private final EOperation operation;
+		private final TypeName typeName;
+
+		private ScriptBinder(String container, String operationName) {
 			EClass tester = findBase(container);
 			String operationFqName =  asmUtils.getClassifierFQName(tester) + OPERATION_SEPARATOR + operationName;
-			EOperation operation = asmUtils.resolveOperation(operationFqName).get();
-			
-           TypeName typeName = exprAdapter.getTypeName(operation.getEContainingClass()).orElseThrow(() -> new IllegalStateException("Illegal type name"));
-            
-            Script script = scriptBuilder.createScript(scriptBody, typeName, operation.getName());
-            scriptModelResourceSupport.getResourceSet().getResources().get(0).getContents().add(script);
-            OperationBindingBuilder builder =
-                    newOperationBindingBuilder()
-                            .withScript(script)
-                            .withTypeName(EcoreUtil.copy(typeName))
-                            .withOperationName(operation.getName());
-            scriptModelResourceSupport.getResourceSet().getResources().get(0).getContents().add(builder.build());
+			operation = asmUtils.resolveOperation(operationFqName).get();
+			typeName = exprAdapter.getTypeName(operation.getEContainingClass()).orElseThrow(() -> new IllegalStateException("Illegal type name"));
+		}
 
+		public Script bindScript(String scriptBody) {
+			Script script = scriptBuilder.createScript(scriptBody, typeName, operation.getName());
+			bindScript(script);
 			return script;
+		}
+
+		public Script bindScript(Script script) {
+			scriptModelResourceSupport.getResourceSet().getResources().get(0).getContents().add(script);
+			OperationBinding binding =
+					newOperationBindingBuilder()
+							.withScript(script)
+							.withTypeName(EcoreUtil.copy(typeName))
+							.withOperationName(operation.getName()).build();
+			scriptModelResourceSupport.getResourceSet().getResources().get(0).getContents().add(binding);
+			return script;
+		}
+	}
+
+	private Script createScript(String container, String operationName, Script script) {
+		return new ScriptBinder(container, operationName).bindScript(script);
+	}
+
+	private Script createScript(String container, String operationName, String scriptBody) {
+		try {
+			return new ScriptBinder(container, operationName).bindScript(scriptBody);
 		} catch (JclScriptBuildException e) {
-			 e.getErrors().stream().forEach(error ->
-			 System.out.println(error.getDescription()));
+			e.getErrors().stream().forEach(error ->
+					System.out.println(error.getDescription()));
 			throw e;
 		}
 	}
@@ -221,9 +238,12 @@ public class AsmBindingValidationTest {
 	
 	@Test
 	void testReturnValidTypeInvalidCardinality() throws Exception {
-		Script script = createScript("Tester","testReturnTypesCollection",
-				"return new northwind::services::Tester()");
-
+		Script script = newScriptBuilder().withBlocks(newScriptBlockBuilder().withStatements(
+								newScriptReturnStatementBuilder().withValue(newScriptExpressionReferenceBuilder().withExpression(
+								newNewStatementBuilder().withNamespace("northwind::services").withName("Tester").build()).build()).build()
+		)).withOutput(newScriptInputBuilder().withUpperBound(-1))
+				.build();
+		createScript("Tester", "testReturnTypesCollection", script);
 		scriptModelResourceSupport.addContent(script);
 		runEpsilon(ImmutableList.of("ScriptReturnStatementCardinalityIsValidCollection|One or more return statement don't match the output cardinality of operation 'testReturnTypesCollection'"),
 				Collections.emptyList());
@@ -268,6 +288,7 @@ public class AsmBindingValidationTest {
 	}
 	
 	@Test
+	@Disabled
 	void testReturnCardinalityMoreReturnStatementsMixed() throws Exception {
 		Script script = createScript("Tester","testReturnTypes",
 				"var northwind::services::CategoryInfo[] cats\n" + 
@@ -292,6 +313,7 @@ public class AsmBindingValidationTest {
 	}
 	
 	@Test
+	@Disabled
 	void testReturnCardinalityMoreReturnStatementsValidType() throws Exception {
 		Script script = createScript("Tester","testReturnTypes",
 				"var northwind::services::Tester[] cats\n" + 
