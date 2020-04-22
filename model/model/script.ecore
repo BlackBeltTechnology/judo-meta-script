@@ -218,11 +218,39 @@
     <eClassifiers xsi:type="ecore:EClass" name="UnboundOperationCall" abstract="true"
         eSuperTypes="#//operation/ScriptOperationCall"/>
     <eClassifiers xsi:type="ecore:EClass" name="UnboundVoidOperationCall" eSuperTypes="#//operation/UnboundOperationCall"/>
-    <eClassifiers xsi:type="ecore:EClass" name="UnboundObjectOperationCall" eSuperTypes="#//operation/UnboundOperationCall platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//ObjectExpression #//operation/TypedOperationCall"/>
-    <eClassifiers xsi:type="ecore:EClass" name="UnboundCollectionOperationCall" eSuperTypes="#//operation/UnboundOperationCall platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//CollectionExpression #//operation/TypedOperationCall"/>
+    <eClassifiers xsi:type="ecore:EClass" name="UnboundObjectOperationCall" eSuperTypes="#//operation/UnboundOperationCall platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//ObjectExpression #//operation/TypedOperationCall">
+      <eOperations name="getObjectType" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EJavaObject">
+        <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
+          <details key="body" value="return modelAdapter.get(getTypeName()).orElse(null);"/>
+        </eAnnotations>
+        <eParameters name="modelAdapter" lowerBound="1" eType="ecore:EClass platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//ModelAdapter"/>
+      </eOperations>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="UnboundCollectionOperationCall" eSuperTypes="#//operation/UnboundOperationCall platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//CollectionExpression #//operation/TypedOperationCall">
+      <eOperations name="getObjectType" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EJavaObject">
+        <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
+          <details key="body" value="return modelAdapter.get(getTypeName()).orElse(null);"/>
+        </eAnnotations>
+        <eParameters name="modelAdapter" lowerBound="1" eType="ecore:EClass platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//ModelAdapter"/>
+      </eOperations>
+    </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="BoundVoidOperationCall" eSuperTypes="#//operation/BoundOperationCall"/>
-    <eClassifiers xsi:type="ecore:EClass" name="BoundObjectOperationCall" eSuperTypes="#//operation/BoundOperationCall platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//ObjectExpression #//operation/TypedOperationCall"/>
-    <eClassifiers xsi:type="ecore:EClass" name="BoundCollectionOperationCall" eSuperTypes="#//operation/BoundOperationCall platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//CollectionExpression #//operation/TypedOperationCall"/>
+    <eClassifiers xsi:type="ecore:EClass" name="BoundObjectOperationCall" eSuperTypes="#//operation/BoundOperationCall platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//ObjectExpression #//operation/TypedOperationCall">
+      <eOperations name="getObjectType" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EJavaObject">
+        <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
+          <details key="body" value="return modelAdapter.get(getTypeName()).orElse(null);"/>
+        </eAnnotations>
+        <eParameters name="modelAdapter" lowerBound="1" eType="ecore:EClass platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//ModelAdapter"/>
+      </eOperations>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="BoundCollectionOperationCall" eSuperTypes="#//operation/BoundOperationCall platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//CollectionExpression #//operation/TypedOperationCall">
+      <eOperations name="getObjectType" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EJavaObject">
+        <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
+          <details key="body" value="return modelAdapter.get(getTypeName()).orElse(null);"/>
+        </eAnnotations>
+        <eParameters name="modelAdapter" lowerBound="1" eType="ecore:EClass platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//ModelAdapter"/>
+      </eOperations>
+    </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="OperationCallParameter" eSuperTypes="#//ScriptInput">
       <eOperations name="toString" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString">
         <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">

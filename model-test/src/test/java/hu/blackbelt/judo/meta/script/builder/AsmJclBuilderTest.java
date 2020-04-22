@@ -378,12 +378,6 @@ public class AsmJclBuilderTest {
 	}
 
 	@Test
-	void testReturn() {
-		Script script = createScript("return new northwind::services::CategoryInfo('a' + 'b')");
-		scriptModelResourceSupport.addContent(script);
-	}
-
-	@Test
 	void returnThis() {
 		Script script = createScript("return this");
 		scriptModelResourceSupport.addContent(script);
@@ -392,14 +386,13 @@ public class AsmJclBuilderTest {
 
 	@Test
 	void returnNew() {
-		Script script = createScript("return new northwind::services::CategoryInfo()");
+		Script script = createScript("return new northwind::_default_transferobjecttypes::entities::Order()");
 		scriptModelResourceSupport.addContent(script);
-		System.out.println(script);
 	}
 
 	@Test
 	void useInput() {
-		Script script = createScript("var northwind::services::OrderInfo holder = input");
+		Script script = createScript("var northwind::services::Tester holder = input");
 		scriptModelResourceSupport.addContent(script);
 		System.out.println(script);
 	}

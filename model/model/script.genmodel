@@ -135,11 +135,31 @@
       </genClasses>
       <genClasses ecoreClass="script.ecore#//operation/UnboundOperationCall"/>
       <genClasses ecoreClass="script.ecore#//operation/UnboundVoidOperationCall"/>
-      <genClasses ecoreClass="script.ecore#//operation/UnboundObjectOperationCall"/>
-      <genClasses ecoreClass="script.ecore#//operation/UnboundCollectionOperationCall"/>
+      <genClasses ecoreClass="script.ecore#//operation/UnboundObjectOperationCall">
+        <genOperations ecoreOperation="script.ecore#//operation/UnboundObjectOperationCall/getObjectType"
+            body="return modelAdapter.get(getTypeName()).orElse(null);">
+          <genParameters ecoreParameter="script.ecore#//operation/UnboundObjectOperationCall/getObjectType/modelAdapter"/>
+        </genOperations>
+      </genClasses>
+      <genClasses ecoreClass="script.ecore#//operation/UnboundCollectionOperationCall">
+        <genOperations ecoreOperation="script.ecore#//operation/UnboundCollectionOperationCall/getObjectType"
+            body="return modelAdapter.get(getTypeName()).orElse(null);">
+          <genParameters ecoreParameter="script.ecore#//operation/UnboundCollectionOperationCall/getObjectType/modelAdapter"/>
+        </genOperations>
+      </genClasses>
       <genClasses ecoreClass="script.ecore#//operation/BoundVoidOperationCall"/>
-      <genClasses ecoreClass="script.ecore#//operation/BoundObjectOperationCall"/>
-      <genClasses ecoreClass="script.ecore#//operation/BoundCollectionOperationCall"/>
+      <genClasses ecoreClass="script.ecore#//operation/BoundObjectOperationCall">
+        <genOperations ecoreOperation="script.ecore#//operation/BoundObjectOperationCall/getObjectType"
+            body="return modelAdapter.get(getTypeName()).orElse(null);">
+          <genParameters ecoreParameter="script.ecore#//operation/BoundObjectOperationCall/getObjectType/modelAdapter"/>
+        </genOperations>
+      </genClasses>
+      <genClasses ecoreClass="script.ecore#//operation/BoundCollectionOperationCall">
+        <genOperations ecoreOperation="script.ecore#//operation/BoundCollectionOperationCall/getObjectType"
+            body="return modelAdapter.get(getTypeName()).orElse(null);">
+          <genParameters ecoreParameter="script.ecore#//operation/BoundCollectionOperationCall/getObjectType/modelAdapter"/>
+        </genOperations>
+      </genClasses>
       <genClasses ecoreClass="script.ecore#//operation/OperationCallParameter">
         <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference script.ecore#//operation/OperationCallParameter/value"/>
         <genOperations ecoreOperation="script.ecore#//operation/OperationCallParameter/toString"

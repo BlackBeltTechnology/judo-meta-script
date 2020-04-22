@@ -47,7 +47,7 @@
       <eAnnotations xmi:id="_66t1wENiEeqYivr_LKWYxQ" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/exposedBy">
         <details xmi:id="_66t1wUNiEeqYivr_LKWYxQ" key="value" value="northwind.InternalAP"/>
       </eAnnotations>
-      <eOperations xmi:id="_6zqypUNiEeqYivr_LKWYxQ" name="test" eType="_6z0jlENiEeqYivr_LKWYxQ">
+      <eOperations xmi:id="_6zqypUNiEeqYivr_LKWYxQ" name="test" eType="_6zz8k0NiEeqYivr_LKWYxQ">
         <eAnnotations xmi:id="_6zmhrUNiEeqYivr_LKWYxQ" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/bound">
           <details xmi:id="_66M4YUNiEeqYivr_LKWYxQ" key="value" value="true"/>
         </eAnnotations>

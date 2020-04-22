@@ -8,6 +8,7 @@ import hu.blackbelt.judo.meta.expression.collection.CollectionNavigationFromColl
 import hu.blackbelt.judo.meta.expression.collection.CollectionNavigationFromObjectExpression;
 import hu.blackbelt.judo.meta.expression.collection.CollectionVariableReference;
 import hu.blackbelt.judo.meta.expression.collection.ObjectNavigationFromCollectionExpression;
+import hu.blackbelt.judo.meta.expression.collection.util.builder.CollectionVariableReferenceBuilder;
 import hu.blackbelt.judo.meta.expression.object.ObjectNavigationExpression;
 import hu.blackbelt.judo.meta.expression.object.ObjectVariableReference;
 import hu.blackbelt.judo.meta.expression.util.builder.TypeNameBuilder;
@@ -31,6 +32,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.util.*;
+import java.util.function.Function;
 
 import static hu.blackbelt.judo.meta.expression.collection.util.builder.CollectionBuilders.newCollectionVariableReferenceBuilder;
 import static hu.blackbelt.judo.meta.expression.custom.util.builder.CustomBuilders.newCustomVariableReferenceBuilder;
@@ -330,9 +332,20 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
                                  List<ScriptStatement> result) {
         ScriptExpressionReference assignable = createAssignable(statement.getExpression(), context);
         OP operation = context.getOperation();
-        Class<? extends Expression> scriptOutputType =
-                isMany(scriptModelAdapter.getUpperBound(operation)) ? CollectionExpression.class : ObjectExpression.class;
-        validateTypeCompatibility(scriptOutputType, assignable.getExpression().getClass(), statement);
+        NE scriptOutputObjectType = scriptModelAdapter.getOperationReturnType(operation).get();
+        Expression outputExpression;
+        if (isMany(scriptModelAdapter.getUpperBound(operation))) {
+            // output is effectively a CollectionVariableReference
+            outputExpression = newCollectionVariableReferenceBuilder().withVariable(
+                    newTypedCollectionVariableBuilder()
+                            .withTypeName(getExpressionModelAdapter().getTypeName(scriptOutputObjectType).get()).build()).build();
+        } else {
+            // or an ObjectVariableReference
+            outputExpression = newObjectVariableReferenceBuilder().withVariable(
+                    newTypedObjectVariableBuilder()
+                            .withTypeName(getExpressionModelAdapter().getTypeName(scriptOutputObjectType).get()).build()).build();
+        }
+        validateTypeCompatibility(outputExpression, assignable.getExpression(), statement);
         ScriptReturnStatement scriptReturn = newScriptReturnStatementBuilder()
                 .withValue(assignable).build();
         result.add(scriptReturn);
@@ -521,7 +534,7 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
         return createDeclaredVariableReference(declaration, context, result, declaration);
     }
 
-    private void validateTypeCompatibility(Class<? extends Expression> leftExpressionType, Class<? extends Expression> rightExpressionType, EObject jclObject) {
+    private void validateTypeCompatibility(Expression leftExpression, Expression rightExpression, EObject jclObject) {
         String error = null;
         List<Class<? extends Expression>> validatedTypes =
                 Arrays.asList(
@@ -538,9 +551,22 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
                 );
         for (Iterator<Class<? extends Expression>> iterator = validatedTypes.iterator(); iterator.hasNext() && error == null; ) {
             Class<? extends Expression> type = iterator.next();
-            if (type.isAssignableFrom(leftExpressionType)) {
-                if (!areCompatibleTypes(type, rightExpressionType)) {
-                    error = String.format("Expected %s, got %s", type.getSimpleName(), rightExpressionType.getSimpleName());
+            if (type.isAssignableFrom(leftExpression.getClass())) {
+                if (!areCompatibleTypes(type, rightExpression.getClass())) {
+                    error = String.format("Expected %s, got %s", type.getSimpleName(),
+                            rightExpression.getClass().getSimpleName());
+                } else if (!areCompatibleObjectTypes(leftExpression, rightExpression)) {
+                    Function<Expression, String> detailFunction = (e) -> {
+                        if (e instanceof ObjectExpression) {
+                            return " of " + ((ObjectExpression)e).getObjectType(getExpressionModelAdapter());
+                        } else if (e instanceof CollectionExpression) {
+                            return " of " + ((CollectionExpression)e).getObjectType(getExpressionModelAdapter());
+                        } else {
+                            return "";
+                        }
+                    };
+                    error = String.format("Expected %s%s, got %s%s", type.getSimpleName(), detailFunction.apply(leftExpression),
+                            rightExpression.getClass().getSimpleName(), detailFunction.apply(rightExpression));
                 }
             }
         }
@@ -551,7 +577,7 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
 
     private void validateAssignmentType(ScriptExpressionReference left, ScriptExpressionReference right, EObject jclObject) {
         String error = null;
-        validateTypeCompatibility(left.getExpression().getClass(), right.getExpression().getClass(), jclObject);
+        validateTypeCompatibility(left.getExpression(), right.getExpression(), jclObject);
         Expression validatedLeft = left.getExpression();
         if (!validateImmutable(validatedLeft, right.getExpression())) {
             error = "Immutable and mutable cannot be mixed";
@@ -605,9 +631,21 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
     }
 
     private boolean areCompatibleTypes(Class<? extends Expression> left, Class<? extends Expression> right) {
-        boolean result = left.isAssignableFrom(right)
+        return left.isAssignableFrom(right)
                 || (DecimalExpression.class.isAssignableFrom(left) && IntegerExpression.class.isAssignableFrom(right));
-        return result;
+    }
+
+    private boolean areCompatibleObjectTypes(Expression left, Expression right) {
+        if (left instanceof ObjectExpression) {
+            C leftObjectType= (C) ((ObjectExpression) left).getObjectType(getExpressionModelAdapter());
+            C rightObjectType = (C) ((ObjectExpression) right).getObjectType(getExpressionModelAdapter());
+            return leftObjectType.equals(rightObjectType) || getExpressionModelAdapter().getSuperTypes(rightObjectType).contains(leftObjectType);
+        } else if (left instanceof CollectionExpression) {
+            C leftObjectType= (C) ((CollectionExpression) left).getObjectType(getExpressionModelAdapter());
+            C rightObjectType = (C) ((CollectionExpression) right).getObjectType(getExpressionModelAdapter());
+            return leftObjectType.equals(rightObjectType) || getExpressionModelAdapter().getSuperTypes(rightObjectType).contains(leftObjectType);
+        }
+        return true;
     }
 
     private void validateCollectionChange(ScriptExpressionReference left, ScriptExpressionReference right, EObject jclObject) {

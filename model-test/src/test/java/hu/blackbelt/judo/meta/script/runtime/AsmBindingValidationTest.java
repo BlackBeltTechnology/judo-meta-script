@@ -9,6 +9,7 @@ import hu.blackbelt.judo.meta.asm.runtime.AsmUtils;
 import hu.blackbelt.judo.meta.asm.support.AsmModelResourceSupport;
 import hu.blackbelt.judo.meta.expression.TypeName;
 import hu.blackbelt.judo.meta.expression.builder.jql.JqlExpressionBuilder;
+import hu.blackbelt.judo.meta.expression.constant.util.builder.BooleanConstantBuilder;
 import hu.blackbelt.judo.meta.measure.Measure;
 import hu.blackbelt.judo.meta.measure.Unit;
 import hu.blackbelt.judo.meta.measure.support.MeasureModelResourceSupport;
@@ -34,6 +35,7 @@ import java.util.Collections;
 import static hu.blackbelt.epsilon.runtime.execution.ExecutionContext.executionContextBuilder;
 import static hu.blackbelt.epsilon.runtime.execution.contexts.EvlExecutionContext.evlExecutionContextBuilder;
 import static hu.blackbelt.epsilon.runtime.execution.model.emf.WrappedEmfModelContext.wrappedEmfModelContextBuilder;
+import static hu.blackbelt.judo.meta.expression.constant.util.builder.ConstantBuilders.newBooleanConstantBuilder;
 import static hu.blackbelt.judo.meta.script.binding.util.builder.BindingBuilders.newOperationBindingBuilder;
 import static hu.blackbelt.judo.meta.script.support.ScriptModelResourceSupport.scriptModelResourceSupportBuilder;
 import static hu.blackbelt.judo.meta.script.util.builder.ScriptBuilders.*;
@@ -215,20 +217,33 @@ public class AsmBindingValidationTest {
 	
 	@Test
 	void testReturnValidTypeMoreReturnStatementsIf() throws Exception {
-		Script script = createScript("Tester","testReturnTypes",
-				 "if (true) { "
-				+ "return new northwind::services::Tester()"
-				+ "} else if (true) {"
-					+ "if (true) { "
-					+ "return new northwind::services::OrderInfo() }"
-				+ "}");
-
+		Script script = newScriptBuilder().withBlocks(newScriptBlockBuilder().withStatements(
+				newScriptIfStatementBuilder()
+						.withCondition(newScriptExpressionReferenceBuilder().withExpression(newBooleanConstantBuilder().withValue(true).build()))
+						.withIfBranch(
+							newScriptReturnStatementBuilder().withValue(newScriptExpressionReferenceBuilder().withExpression(
+								newNewStatementBuilder().withNamespace("northwind::services").withName("Tester").build()).build()).build())
+						.withElseBranch(
+							newScriptIfStatementBuilder()
+									.withCondition(newScriptExpressionReferenceBuilder().withExpression(newBooleanConstantBuilder().withValue(true).build()))
+									.withIfBranch(newScriptBlockBuilder().withStatements(
+										newScriptIfStatementBuilder()
+												.withCondition(newScriptExpressionReferenceBuilder().withExpression(newBooleanConstantBuilder().withValue(true).build()))
+												.withIfBranch(
+														newScriptReturnStatementBuilder().withValue(newScriptExpressionReferenceBuilder().withExpression(
+																newNewStatementBuilder().withNamespace("northwind::services").withName("OrderInfo").build()).build()).build())
+												.build()).build())
+									.build())
+						.build())
+		).withOutput(newScriptInputBuilder().withUpperBound(-1)).build();
+		createScript("Tester", "testReturnTypes", script);
 		scriptModelResourceSupport.addContent(script);
 		runEpsilon(ImmutableList.of("ScriptReturnTypeIsValid|One or more return statement don't match the output type of operation 'testReturnTypes'"),
 				Collections.emptyList());
 	}
 	
 	@Test
+	@Disabled("Test script must be simplified and rewritten without JCL")
 	void testReturnValidTypeMoreReturnStatementsMixed() throws Exception {
 		Script script = createScript("Tester","testReturnTypes",
 				"var northwind::services::CategoryInfo[] cats\n" + 
