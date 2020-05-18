@@ -7,6 +7,7 @@ import hu.blackbelt.judo.meta.expression.variable.Variable;
 import org.eclipse.emf.ecore.EObject;
 
 import java.util.*;
+import java.util.stream.Collectors;
 
 import static java.lang.Boolean.FALSE;
 
@@ -15,6 +16,7 @@ public class JclScriptBuildingContext<OP> implements ExpressionBuildingVariableR
 	private final List<JclScriptBuildingError> errors = new ArrayList<>();
 	private final Deque<ExpressionBuildingVariableResolver> expressionBuildingVariableResolvers = new ArrayDeque<>();
 	private OP operation;
+	private EObject lastBuiltPart;
 
 	public void addError(String description, EObject jclObject) {
 		errors.add(new JclScriptBuildingError(description, jclObject));
@@ -109,5 +111,19 @@ public class JclScriptBuildingContext<OP> implements ExpressionBuildingVariableR
 
 	public OP getOperation() {
 		return operation;
+	}
+
+	@Override
+	public Collection<Variable> getVariables() {
+		return expressionBuildingVariableResolvers.stream().flatMap(context -> context.getVariables().stream()).collect(Collectors.toList());
+
+	}
+
+	public void setLastBuiltPart(EObject jclPart) {
+		this.lastBuiltPart = jclPart;
+	}
+
+	public EObject getLastBuiltPart() {
+		return lastBuiltPart;
 	}
 }

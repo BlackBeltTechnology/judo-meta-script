@@ -70,11 +70,9 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
     public Script createScript(String operationBody, TypeName typeName, String operationName) {
         return createScript(jclParser.parseString(operationBody), typeName, operationName);
     }
-
-    public Script createScript(JclAction jclAction, TypeName typeName, String operationName) {
+    
+    private Script createScript(JclAction jclAction, TypeName typeName, String operationName, JclScriptBuildingContext<OP> context) {
         ScriptBuilder builder = newScriptBuilder();
-        JclScriptBuildingContext<OP> context = new JclScriptBuildingContext<>();
-
         if (typeName != null) {
             NE type = scriptModelAdapter.getType(typeName, false).orElseThrow(() -> new IllegalStateException("Typename not found: " + typeName));
             OP operation = scriptModelAdapter.getOperation(type, operationName).orElseThrow(() -> new IllegalStateException("Operation not found: " + operationName));
@@ -137,6 +135,9 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
         for (Statement statement : jclAction.getStatements()) {
             try {
                 statements.addAll(transformStatement(statement, context));
+                if (statement.equals(context.getLastBuiltPart())) {
+                	break;
+                }
             } catch (JclScriptBuildException e) {
                 context.addError(e.getMessage(), e.getJclObject());
                 log.debug(e.getMessage(), e);
@@ -153,6 +154,29 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
         } else {
             return script;
         }
+    }
+
+    public Script createScript(JclAction jclAction, TypeName typeName, String operationName) {
+        return createScript(jclAction, typeName, operationName, new JclScriptBuildingContext<>());
+    }
+
+    public PartialScript createPartialScript(EObject jclPart, TypeName typeName, String operationName) {
+        Script script = null;
+        JclScriptBuildingContext<OP> context = new JclScriptBuildingContext<>();
+        if (!(jclPart instanceof JclAction)) {
+        	context.setLastBuiltPart(jclPart);
+        }
+        JclAction jclAction = (JclAction) EcoreUtil.getRootContainer(jclPart);        
+        try {
+            script = createScript(jclAction, typeName, operationName, context);
+        } catch (JclScriptBuildException exception) {
+            script = exception.getPartialScript();
+        }
+        return new PartialScript<OP>(script, context);
+    }
+    
+    public PartialScript createPartialScript(String operationBody, TypeName typeName, String operationName) {
+    	return createPartialScript(jclParser.parseString(operationBody), typeName, operationName);
     }
 
     private void transformBlock(Block block, JclScriptBuildingContext<OP> context,
