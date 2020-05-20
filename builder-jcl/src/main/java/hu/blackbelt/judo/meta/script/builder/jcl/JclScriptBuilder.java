@@ -135,15 +135,16 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
         for (Statement statement : jclAction.getStatements()) {
             try {
                 statements.addAll(transformStatement(statement, context));
-                if (statement.equals(context.getLastBuiltPart())) {
-                	break;
-                }
             } catch (JclScriptBuildException e) {
                 context.addError(e.getMessage(), e.getJclObject());
                 log.debug(e.getMessage(), e);
             } catch (Exception e) {
                 context.addError("Error building model from statement. Cause: " + (e.getCause() == null ? e.getMessage() : e.getCause().getMessage()), statement);
                 log.debug(e.getMessage(), e);
+            } finally {
+                if (statement.equals(context.getLastBuiltPart())) {
+                	break;
+                }
             }
         }
 
@@ -160,7 +161,7 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
         return createScript(jclAction, typeName, operationName, new JclScriptBuildingContext<>());
     }
 
-    public PartialScript createPartialScript(EObject jclPart, TypeName typeName, String operationName) {
+    public PartialScript<OP> createPartialScript(EObject jclPart, TypeName typeName, String operationName) {
         Script script = null;
         JclScriptBuildingContext<OP> context = new JclScriptBuildingContext<>();
         if (!(jclPart instanceof JclAction)) {
@@ -175,7 +176,7 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
         return new PartialScript<OP>(script, context);
     }
     
-    public PartialScript createPartialScript(String operationBody, TypeName typeName, String operationName) {
+    public PartialScript<OP> createPartialScript(String operationBody, TypeName typeName, String operationName) {
     	return createPartialScript(jclParser.parseString(operationBody), typeName, operationName);
     }
 
@@ -582,9 +583,11 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
                 } else if (!areCompatibleObjectTypes(leftExpression, rightExpression)) {
                     Function<Expression, String> detailFunction = (e) -> {
                         if (e instanceof ObjectExpression) {
-                            return " of " + ((ObjectExpression)e).getObjectType(getExpressionModelAdapter());
+                        	NE objectType = (NE) ((ObjectExpression)e).getObjectType(getExpressionModelAdapter());
+                            return " of " + getExpressionModelAdapter().getTypeName(objectType).get();
                         } else if (e instanceof CollectionExpression) {
-                            return " of " + ((CollectionExpression)e).getObjectType(getExpressionModelAdapter());
+                            NE objectType = (NE) ((CollectionExpression)e).getObjectType(getExpressionModelAdapter());
+                            return " of " + getExpressionModelAdapter().getTypeName(objectType).get();
                         } else {
                             return "";
                         }
