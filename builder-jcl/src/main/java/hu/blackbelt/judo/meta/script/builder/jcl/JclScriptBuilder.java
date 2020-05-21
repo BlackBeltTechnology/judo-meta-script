@@ -432,16 +432,22 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
 
     private void transformDeclaration(Declaration declaration, JclScriptBuildingContext<OP> context,
                                       List<ScriptStatement> result) {
-        ScriptExpressionReference variableReference = createDeclaredVariableReference(declaration, context, result);
+    	// if right side is present, create declaration only if the right side is correct 
         if (declaration.getRight() != null) {
             ScriptExpressionReference assignable = createAssignable(declaration.getRight(), context);
+            ScriptExpressionReference variableReference = createDeclaredVariableReference(declaration, context, result);            
             createAssignment(variableReference, assignable, context, result, declaration);
-        } else if (declaration.isMulti()) {
-            TypeName typeName = createTypeName(declaration.getType());
-            NewCollectionBuilder newCollectionBuilder = newNewCollectionBuilder().withName(typeName.getName())
-                    .withNamespace(typeName.getNamespace());
-            createAssignment(variableReference, newScriptExpressionReferenceBuilder().withExpression(newCollectionBuilder.build()).build(), context, result, declaration);
-        }
+		} else {
+			ScriptExpressionReference variableReference = createDeclaredVariableReference(declaration, context, result);
+			if (declaration.isMulti()) {
+				// multi declaration without right side will create a collection implicitly
+				TypeName typeName = createTypeName(declaration.getType());
+				NewCollectionBuilder newCollectionBuilder = newNewCollectionBuilder().withName(typeName.getName())
+						.withNamespace(typeName.getNamespace());
+
+				createAssignment(variableReference, newScriptExpressionReferenceBuilder().withExpression(newCollectionBuilder.build()).build(), context, result, declaration);
+			}
+		}
     }
 
     private boolean isContainment(ScriptExpressionReference scriptReference) {
