@@ -70,11 +70,9 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
     public Script createScript(String operationBody, TypeName typeName, String operationName) {
         return createScript(jclParser.parseString(operationBody), typeName, operationName);
     }
-
-    public Script createScript(JclAction jclAction, TypeName typeName, String operationName) {
+    
+    private Script createScript(JclAction jclAction, TypeName typeName, String operationName, JclScriptBuildingContext<OP> context) {
         ScriptBuilder builder = newScriptBuilder();
-        JclScriptBuildingContext<OP> context = new JclScriptBuildingContext<>();
-
         if (typeName != null) {
             NE type = scriptModelAdapter.getType(typeName, false).orElseThrow(() -> new IllegalStateException("Typename not found: " + typeName));
             OP operation = scriptModelAdapter.getOperation(type, operationName).orElseThrow(() -> new IllegalStateException("Operation not found: " + operationName));
@@ -143,6 +141,10 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
             } catch (Exception e) {
                 context.addError("Error building model from statement. Cause: " + (e.getCause() == null ? e.getMessage() : e.getCause().getMessage()), statement);
                 log.debug(e.getMessage(), e);
+            } finally {
+                if (statement.equals(context.getLastBuiltPart())) {
+                	break;
+                }
             }
         }
 
@@ -153,6 +155,29 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
         } else {
             return script;
         }
+    }
+
+    public Script createScript(JclAction jclAction, TypeName typeName, String operationName) {
+        return createScript(jclAction, typeName, operationName, new JclScriptBuildingContext<>());
+    }
+
+    public PartialScript<OP> createPartialScript(EObject jclPart, TypeName typeName, String operationName) {
+        Script script = null;
+        JclScriptBuildingContext<OP> context = new JclScriptBuildingContext<>();
+        if (!(jclPart instanceof JclAction)) {
+        	context.setLastBuiltPart(jclPart);
+        }
+        JclAction jclAction = (JclAction) EcoreUtil.getRootContainer(jclPart);        
+        try {
+            script = createScript(jclAction, typeName, operationName, context);
+        } catch (JclScriptBuildException exception) {
+            script = exception.getPartialScript();
+        }
+        return new PartialScript<OP>(script, context);
+    }
+    
+    public PartialScript<OP> createPartialScript(String operationBody, TypeName typeName, String operationName) {
+    	return createPartialScript(jclParser.parseString(operationBody), typeName, operationName);
     }
 
     private void transformBlock(Block block, JclScriptBuildingContext<OP> context,
@@ -407,16 +432,22 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
 
     private void transformDeclaration(Declaration declaration, JclScriptBuildingContext<OP> context,
                                       List<ScriptStatement> result) {
-        ScriptExpressionReference variableReference = createDeclaredVariableReference(declaration, context, result);
+    	// if right side is present, create declaration only if the right side is correct 
         if (declaration.getRight() != null) {
             ScriptExpressionReference assignable = createAssignable(declaration.getRight(), context);
+            ScriptExpressionReference variableReference = createDeclaredVariableReference(declaration, context, result);            
             createAssignment(variableReference, assignable, context, result, declaration);
-        } else if (declaration.isMulti()) {
-            TypeName typeName = createTypeName(declaration.getType());
-            NewCollectionBuilder newCollectionBuilder = newNewCollectionBuilder().withName(typeName.getName())
-                    .withNamespace(typeName.getNamespace());
-            createAssignment(variableReference, newScriptExpressionReferenceBuilder().withExpression(newCollectionBuilder.build()).build(), context, result, declaration);
-        }
+		} else {
+			ScriptExpressionReference variableReference = createDeclaredVariableReference(declaration, context, result);
+			if (declaration.isMulti()) {
+				// multi declaration without right side will create a collection implicitly
+				TypeName typeName = createTypeName(declaration.getType());
+				NewCollectionBuilder newCollectionBuilder = newNewCollectionBuilder().withName(typeName.getName())
+						.withNamespace(typeName.getNamespace());
+
+				createAssignment(variableReference, newScriptExpressionReferenceBuilder().withExpression(newCollectionBuilder.build()).build(), context, result, declaration);
+			}
+		}
     }
 
     private boolean isContainment(ScriptExpressionReference scriptReference) {
@@ -558,9 +589,11 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
                 } else if (!areCompatibleObjectTypes(leftExpression, rightExpression)) {
                     Function<Expression, String> detailFunction = (e) -> {
                         if (e instanceof ObjectExpression) {
-                            return " of " + ((ObjectExpression)e).getObjectType(getExpressionModelAdapter());
+                        	NE objectType = (NE) ((ObjectExpression)e).getObjectType(getExpressionModelAdapter());
+                            return " of " + getExpressionModelAdapter().getTypeName(objectType).get();
                         } else if (e instanceof CollectionExpression) {
-                            return " of " + ((CollectionExpression)e).getObjectType(getExpressionModelAdapter());
+                            NE objectType = (NE) ((CollectionExpression)e).getObjectType(getExpressionModelAdapter());
+                            return " of " + getExpressionModelAdapter().getTypeName(objectType).get();
                         } else {
                             return "";
                         }
