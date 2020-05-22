@@ -126,4 +126,9 @@ public class JclScriptBuildingContext<OP> implements ExpressionBuildingVariableR
 	public EObject getLastBuiltPart() {
 		return lastBuiltPart;
 	}
+
+	@Override
+	public void removeVariable(Variable variable) {
+		getCurrentContext().removeVariable(variable);
+	}
 }
