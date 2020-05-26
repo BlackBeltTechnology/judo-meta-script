@@ -33,7 +33,7 @@ public class JclNavigationTransformer<NE, P extends NE, PTE, E extends P, C exte
     }
 
     @Override
-    protected JqlNavigationFeatureTransformer<NE, P, PTE, E, C, AP, RTE, S, M, U> getFeatureTransformer() {
+    public JqlNavigationFeatureTransformer<NE, P, PTE, E, C, AP, RTE, S, M, U> getFeatureTransformer() {
         return featureTransformer;
     }
 }
