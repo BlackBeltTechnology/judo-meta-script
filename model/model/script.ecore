@@ -51,7 +51,8 @@
         <details key="body" value="return String.format(&quot;%s += %s&quot;, getReference(), getValue());"/>
       </eAnnotations>
     </eOperations>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="value" lowerBound="1" eType="#//ScriptExpressionReference"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="value" lowerBound="1" eType="#//ScriptExpressionReference"
+        containment="true"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="embedded" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="AssignStatement" eSuperTypes="#//ScriptStatement #//ReferenceActor">
@@ -70,7 +71,8 @@
         <details key="body" value="return String.format(&quot;%s -= %s&quot;, getReference(), getValue());"/>
       </eAnnotations>
     </eOperations>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="value" lowerBound="1" eType="#//ScriptExpressionReference"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="value" lowerBound="1" eType="#//ScriptExpressionReference"
+        containment="true"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="embedded" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="CallStatement" eSuperTypes="#//ScriptStatement">
@@ -125,7 +127,8 @@
       </eAnnotations>
     </eOperations>
     <eStructuralFeatures xsi:type="ecore:EReference" name="variable" eType="ecore:EClass platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//variable/Variable"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="statement" eType="#//ScriptStatement"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="statement" eType="#//ScriptStatement"
+        containment="true"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="ScriptWhileStatement" eSuperTypes="#//ScriptStatement">
     <eOperations name="toString" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString">
@@ -134,9 +137,9 @@
       </eAnnotations>
     </eOperations>
     <eStructuralFeatures xsi:type="ecore:EReference" name="condition" lowerBound="1"
-        eType="#//ScriptExpressionReference"/>
+        eType="#//ScriptExpressionReference" containment="true"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="statement" lowerBound="1"
-        eType="#//ScriptStatement"/>
+        eType="#//ScriptStatement" containment="true"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="ScriptIfStatement" eSuperTypes="#//ScriptStatement">
     <eOperations name="toString" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString">
@@ -144,9 +147,12 @@
         <details key="body" value="return String.format(&quot;if (%s) %s %s&quot;, getCondition(), getIfBranch(), getElseBranch() == null ? &quot;&quot; : &quot;else &quot; + getElseBranch());"/>
       </eAnnotations>
     </eOperations>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="ifBranch" eType="#//ScriptStatement"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="elseBranch" eType="#//ScriptStatement"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="condition" eType="#//ScriptExpressionReference"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="ifBranch" eType="#//ScriptStatement"
+        containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="elseBranch" eType="#//ScriptStatement"
+        containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="condition" eType="#//ScriptExpressionReference"
+        containment="true"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="ScriptReturnStatement" eSuperTypes="#//ScriptStatement">
     <eOperations name="toString" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString">
@@ -154,7 +160,8 @@
         <details key="body" value="return String.format(&quot;return %s&quot;, getValue() != null ? getValue() : &quot;&quot;);"/>
       </eAnnotations>
     </eOperations>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="value" eType="#//ScriptExpressionReference"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="value" eType="#//ScriptExpressionReference"
+        containment="true"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="NewCollection" eSuperTypes="platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//ElementName #//immutable/ImmutableAware platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//CollectionExpression">
     <eOperations name="toString" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString">
@@ -204,7 +211,8 @@
       </eOperations>
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="operationName" lowerBound="1"
           eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
-      <eStructuralFeatures xsi:type="ecore:EReference" name="input" eType="#//operation/OperationCallParameter"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="input" eType="#//operation/OperationCallParameter"
+          containment="true"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="BoundOperationCall" abstract="true"
         eSuperTypes="#//operation/ScriptOperationCall">
@@ -213,7 +221,8 @@
           <details key="body" value="return getSubject() + &quot;.&quot; + getOperationName() + &quot;(&quot; + (getInput() != null ? getInput().toString() : &quot;&quot;) + &quot;)&quot;;"/>
         </eAnnotations>
       </eOperations>
-      <eStructuralFeatures xsi:type="ecore:EReference" name="subject" eType="#//ScriptExpressionReference"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="subject" eType="#//ScriptExpressionReference"
+          containment="true"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="UnboundOperationCall" abstract="true"
         eSuperTypes="#//operation/ScriptOperationCall"/>
@@ -293,7 +302,8 @@
         </eAnnotations>
         <eParameters name="modelAdapter" lowerBound="1" eType="ecore:EClass platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//ModelAdapter"/>
       </eOperations>
-      <eStructuralFeatures xsi:type="ecore:EReference" name="expression" eType="ecore:EClass platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//ObjectExpression"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="expression" eType="ecore:EClass platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//ObjectExpression"
+          containment="true"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="ImmutableAwareCollectionExpression"
         eSuperTypes="platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//CollectionExpression #//immutable/ImmutableAwareExpression">
@@ -308,7 +318,8 @@
         </eAnnotations>
         <eParameters name="modelAdapter" lowerBound="1" eType="ecore:EClass platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//ModelAdapter"/>
       </eOperations>
-      <eStructuralFeatures xsi:type="ecore:EReference" name="expression" eType="ecore:EClass platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//CollectionExpression"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="expression" eType="ecore:EClass platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//CollectionExpression"
+          containment="true"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="ImmutableAwareExpression" abstract="true"
         eSuperTypes="platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//Expression #//immutable/ImmutableAware"/>

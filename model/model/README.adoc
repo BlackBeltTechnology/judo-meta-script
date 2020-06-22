@@ -1,0 +1,4 @@
+When editing the ecore file in Eclipse, you must edit the ecore and genmodel xml files directly afterwards:
+For Expression references replace ../../../ (or ../../ or ../, depends on the actual Eclipse project setup) with 
+platform:/resource/
+ 
