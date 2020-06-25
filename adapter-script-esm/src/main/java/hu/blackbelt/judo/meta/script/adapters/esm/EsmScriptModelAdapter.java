@@ -4,7 +4,7 @@ import hu.blackbelt.judo.meta.esm.measure.Measure;
 import hu.blackbelt.judo.meta.esm.measure.Unit;
 import hu.blackbelt.judo.meta.esm.namespace.NamespaceElement;
 import hu.blackbelt.judo.meta.esm.operation.Operation;
-import hu.blackbelt.judo.meta.esm.operation.OperationModifier;
+import hu.blackbelt.judo.meta.esm.operation.OperationType;
 import hu.blackbelt.judo.meta.esm.operation.Parameter;
 import hu.blackbelt.judo.meta.esm.structure.Class;
 import hu.blackbelt.judo.meta.esm.structure.EntityType;
@@ -103,7 +103,7 @@ public class EsmScriptModelAdapter implements ScriptModelAdapter<NamespaceElemen
 
     @Override
     public boolean isBound(Operation operation) {
-        return OperationModifier.NONE.equals(operation.getModifier()) && (operation.eContainer() instanceof EntityType);
+        return OperationType.INSTANCE.equals(operation.getOperationType()) && (operation.eContainer() instanceof EntityType);
     }
 
     @Override
