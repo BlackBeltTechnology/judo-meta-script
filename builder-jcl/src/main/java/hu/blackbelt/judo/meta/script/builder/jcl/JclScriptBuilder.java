@@ -83,7 +83,7 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
                 NE returnType = scriptModelAdapter.getOperationReturnType(operation).get();
                 String name = scriptModelAdapter.getOperationReturnName(operation).get();
                 builder.withOutput(newScriptInputBuilder()
-                        .withTypeName(getExpressionModelAdapter().getTypeName(returnType).get())
+                        .withTypeName(getExpressionModelAdapter().buildTypeName(returnType).get())
                         .withLowerBound(scriptModelAdapter.getLowerBound(operation))
                         .withUpperBound(scriptModelAdapter.getUpperBound(operation))
                         .withName(name));
@@ -93,7 +93,7 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
                 NE parameterType = scriptModelAdapter.getOperationParameterType(parameter).get();
                 String parameterName = scriptModelAdapter.getOperationParameterName(parameter);
                 boolean isMany = isMany(scriptModelAdapter.getParameterUpperBound(parameter));
-                TypeName parameterTypeName = getExpressionModelAdapter().getTypeName(parameterType)
+                TypeName parameterTypeName = getExpressionModelAdapter().buildTypeName(parameterType)
                         .get();
                 ScriptInput input = newScriptInputBuilder().withTypeName(parameterTypeName).withName(parameterName)
                         .withLowerBound(scriptModelAdapter.getParameterLowerBound(parameter))
@@ -123,7 +123,7 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
             }
             Optional<C> thisType = scriptModelAdapter.getOperationThisType(operation);
             if (scriptModelAdapter.isBound(operation) && thisType.isPresent()) {
-                TypeName thisTypeName = jqlExpressionBuilder.getTypeName(thisType.get()).get();
+                TypeName thisTypeName = jqlExpressionBuilder.buildTypeName(thisType.get()).get();
                 TypedObjectVariable objectVariable = newTypedObjectVariableBuilder().withTypeName(thisTypeName).withName("this").build();
                 context.pushVariable(objectVariable);
                 ScriptInput thisInstance = newScriptInputBuilder().withTypeName(EcoreUtil.copy(thisTypeName)).withName("this").build();
@@ -202,7 +202,7 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
         if (namespace != null) {
             typeNameBuilder = typeNameBuilder.withNamespace(namespace);
         }
-        return scriptModelAdapter.getExpressionModelAdapter().getTypeName(scriptModelAdapter.getExpressionModelAdapter().get(typeNameBuilder.withName(name).build()).get()).get();
+        return scriptModelAdapter.getExpressionModelAdapter().buildTypeName(scriptModelAdapter.getExpressionModelAdapter().get(typeNameBuilder.withName(name).build()).get()).get();
     }
 
     public ScriptExpressionReference createAssignable(EObject jclObject, ExpressionBuildingVariableResolver context) {
@@ -315,7 +315,7 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
     private void transformFor(ForStatement jclFor, JclScriptBuildingContext<OP> context, List<ScriptStatement> result) {
         ReferenceExpression collectionExpression = (ReferenceExpression) jqlExpressionBuilder.createExpression(jclFor.getReferences(), context);
         NE objectType = (NE) collectionExpression.getObjectType(getExpressionModelAdapter());
-        TypeName typeName = getExpressionModelAdapter().getTypeName(objectType).get();
+        TypeName typeName = getExpressionModelAdapter().buildTypeName(objectType).get();
         ScriptExpressionReference collectionExpressionReference = createExpressionReference(collectionExpression);
         ScriptForStatementBuilder builder = newScriptForStatementBuilder().withReference(collectionExpressionReference);
         Variable variable = createVariable(jclFor.getVariable(), EcoreUtil.copy(typeName), false, isImmutable(collectionExpression), jclFor);
@@ -363,12 +363,12 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
             // output is effectively a CollectionVariableReference
             outputExpression = newCollectionVariableReferenceBuilder().withVariable(
                     newTypedCollectionVariableBuilder()
-                            .withTypeName(getExpressionModelAdapter().getTypeName(scriptOutputObjectType).get()).build()).build();
+                            .withTypeName(getExpressionModelAdapter().buildTypeName(scriptOutputObjectType).get()).build()).build();
         } else {
             // or an ObjectVariableReference
             outputExpression = newObjectVariableReferenceBuilder().withVariable(
                     newTypedObjectVariableBuilder()
-                            .withTypeName(getExpressionModelAdapter().getTypeName(scriptOutputObjectType).get()).build()).build();
+                            .withTypeName(getExpressionModelAdapter().buildTypeName(scriptOutputObjectType).get()).build()).build();
         }
         validateTypeCompatibility(outputExpression, assignable.getExpression(), statement);
         ScriptReturnStatement scriptReturn = newScriptReturnStatementBuilder()
@@ -590,10 +590,10 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
                     Function<Expression, String> detailFunction = (e) -> {
                         if (e instanceof ObjectExpression) {
                         	NE objectType = (NE) ((ObjectExpression)e).getObjectType(getExpressionModelAdapter());
-                            return " of " + getExpressionModelAdapter().getTypeName(objectType).get();
+                            return " of " + getExpressionModelAdapter().buildTypeName(objectType).get();
                         } else if (e instanceof CollectionExpression) {
                             NE objectType = (NE) ((CollectionExpression)e).getObjectType(getExpressionModelAdapter());
-                            return " of " + getExpressionModelAdapter().getTypeName(objectType).get();
+                            return " of " + getExpressionModelAdapter().buildTypeName(objectType).get();
                         } else {
                             return "";
                         }

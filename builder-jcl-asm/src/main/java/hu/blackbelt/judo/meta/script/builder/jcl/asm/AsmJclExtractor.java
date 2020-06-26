@@ -64,7 +64,7 @@ public class AsmJclExtractor implements JclExtractor {
     public ResourceSet extractScripts() {
         asmUtils.all(EOperation.class).forEach(operation -> {
             AsmUtils.getExtensionAnnotationCustomValue(operation, "script", "body", false).ifPresent(scriptBody -> {
-                TypeName typeName = modelAdapter.getTypeName(operation.getEContainingClass()).orElseThrow(() -> new IllegalStateException("Illegal type name"));
+                TypeName typeName = modelAdapter.buildTypeName(operation.getEContainingClass()).orElseThrow(() -> new IllegalStateException("Illegal type name"));
                 try {
                     Script script = scriptBuilder.createScript(scriptBody, typeName, operation.getName());
                     scriptResourceSet.getResources().get(0).getContents().add(script);
