@@ -35,7 +35,7 @@ public class AsmScriptExpressionModelAdapter extends AsmModelAdapter {
             if (optionalClassifier.isPresent()) {
                 EClassifier c = optionalClassifier.get();
                 if (c instanceof EClass && AsmUtils.isEntityType((EClass) c)) {
-                    TypeName defaultTransferObjectTypeName = getDefaultTransferObjectTypeName(super.getTypeName(c).get());
+                    TypeName defaultTransferObjectTypeName = getDefaultTransferObjectTypeName(super.buildTypeName(c).get());
                     Optional<? extends EClassifier> eClassifier = super.get(defaultTransferObjectTypeName);
                     return eClassifier;
                 } else {
@@ -52,12 +52,12 @@ public class AsmScriptExpressionModelAdapter extends AsmModelAdapter {
         return get(elementName, true);
     }
 
-    @Override
-    public EList<EClass> getAllClasses() {
-        return ECollections.asEList(getAsmElement(EClass.class)
-                .filter(c -> (!AsmUtils.isEntityType(c) || getAsmUtils().isMappedTransferObjectType(c)) && !AsmUtils.isAccessPoint(c))
-                .collect(toList()));
-    }
+//    @Override
+//    public EList<EClass> getAllClasses() {
+//        return ECollections.asEList(getAsmElement(EClass.class)
+//                .filter(c -> (!AsmUtils.isEntityType(c) || getAsmUtils().isMappedTransferObjectType(c)) && !AsmUtils.isAccessPoint(c))
+//                .collect(toList()));
+//    }
 
     @Override
     public boolean isDerivedAttribute(EAttribute attribute) {
