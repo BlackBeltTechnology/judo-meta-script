@@ -70,23 +70,23 @@
 
 		<maven.compiler.source>1.8</maven.compiler.source>
 		<maven.compiler.target>1.8</maven.compiler.target>
-		<tycho-version>1.4.0</tycho-version>
-		<eclipse-p2-base>http://download.eclipse.org/releases/2019-03</eclipse-p2-base>
+		<tycho-version>1.7.0</tycho-version>
+		<eclipse-p2-base>https://download.eclipse.org/releases/2019-03</eclipse-p2-base>
 
         <espilon-runtime-version>1.0.0.20191219_123313_2da89c5_develop</espilon-runtime-version>
 
         <emf-genmodel-generator-version>1.0.0</emf-genmodel-generator-version>
 		<judo-genmodel-generator-version>1.0.0</judo-genmodel-generator-version>
 
-		<judo-meta-psm-version>1.1.0.20200619_155646_34c22b5_develop</judo-meta-psm-version>
+		<judo-meta-psm-version>1.1.0.20200629_201844_9705490_develop</judo-meta-psm-version>
 		<judo-meta-psm-import-range>[1.0,1.1)</judo-meta-psm-import-range>
 
-		<judo-meta-asm-version>1.1.0.20200619_161113_927157f_develop</judo-meta-asm-version>
-		<judo-meta-esm-version>1.1.0.20200619_155210_ec4f76d_develop</judo-meta-esm-version>
-		<judo-meta-measure-version>1.0.0.20200619_154219_0665452_develop</judo-meta-measure-version>
-		<judo-meta-expression-version>1.0.1.20200625_183239_4fc64ff_feature_JNG_1484_fix_expression_builder_and_model_adapter</judo-meta-expression-version>
-		<judo-meta-jcl-version>1.0.1.20200619_163407_707d97a_develop</judo-meta-jcl-version>
-		<judo-meta-jql-version>1.0.1.20200619_161236_570d40a_develop</judo-meta-jql-version>
+		<judo-meta-asm-version>1.1.0.20200630_013620_4eb0b43_develop</judo-meta-asm-version>
+		<judo-meta-esm-version>1.1.0.20200629_201342_8f1e8ac_develop</judo-meta-esm-version>
+		<judo-meta-measure-version>1.0.0.20200630_014254_d7bdaac_develop</judo-meta-measure-version>
+		<judo-meta-expression-version>1.0.1.20200630_020239_546d239_develop</judo-meta-expression-version>
+		<judo-meta-jcl-version>1.0.1.20200630_021012_eece377_develop</judo-meta-jcl-version>
+		<judo-meta-jql-version>1.0.1.20200630_013651_8437b63_develop</judo-meta-jql-version>
 
 		<!-- Xtend / Xcore -->
 		<emf-version>2.18.0</emf-version>
@@ -108,10 +108,10 @@
 		<slf4j-version>1.6.6</slf4j-version>
 
 		<karaf-version>4.2.6</karaf-version>
-		<osgi-utils-version>1.0.9</osgi-utils-version>
+		<osgi-utils-version>1.0.10</osgi-utils-version>
 		<bouncycastle-karaf-features-version>1.61.2</bouncycastle-karaf-features-version>
 		<tinybundles-karaf-features-version>1.0.0</tinybundles-karaf-features-version>
-		<google-karaf-features-version>1.0.5</google-karaf-features-version>
+		<google-karaf-features-version>1.0.6</google-karaf-features-version>
 		<eclipse-emf-karaf-features-version>1.0.1</eclipse-emf-karaf-features-version>
 		<eclipse-epsilon-karaf-features-version>1.0.3</eclipse-epsilon-karaf-features-version>
 		<eclipse-xtext-karaf-features-version>1.0.2</eclipse-xtext-karaf-features-version>
@@ -119,7 +119,7 @@
 		<apache-commons-karaf-features-version>1.0.5</apache-commons-karaf-features-version>
 		<apache-poi-karaf-features-version>1.0.2</apache-poi-karaf-features-version>
 		<apache-httpclient-karaf-features-version>1.0.0</apache-httpclient-karaf-features-version>
-		<pax-exam-version>4.13.1</pax-exam-version>
+		<pax-exam-version>4.13.3</pax-exam-version>
 		<log4j.configuration>log4j.properties</log4j.configuration>
 
 	</properties>
@@ -226,7 +226,7 @@
 				<plugin>
 					<groupId>org.codehaus.mojo</groupId>
 					<artifactId>exec-maven-plugin</artifactId>
-					<version>1.6.0</version>
+					<version>3.0.0</version>
 					<dependencies>
 						<dependency>
 							<groupId>org.eclipse.platform</groupId>
@@ -590,7 +590,7 @@
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-surefire-plugin</artifactId>
-                    <version>3.0.0-M3</version>
+                    <version>3.0.0-M5</version>
                 </plugin>
 
             </plugins>
@@ -610,7 +610,7 @@
 		<dependency>
 			<groupId>com.google.guava</groupId>
 			<artifactId>guava</artifactId>
-			<version>20.0</version>
+			<version>27.1-jre</version>
 		</dependency>
 
 		<dependency>
@@ -649,13 +649,13 @@
 		<dependency>
 			<groupId>hu.blackbelt.osgi.utils</groupId>
 			<artifactId>osgi-api</artifactId>
-			<version>1.0.6</version>
+			<version>${osgi-utils-version}</version>
 			<scope>provided</scope>
 		</dependency>
 		<dependency>
 			<groupId>org.projectlombok</groupId>
 			<artifactId>lombok</artifactId>
-			<version>1.18.4</version>
+			<version>1.18.12</version>
 		</dependency>
 		<dependency>
 			<groupId>org.junit.jupiter</groupId>
