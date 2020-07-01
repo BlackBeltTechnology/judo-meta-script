@@ -63,5 +63,7 @@
          Judo Script builders sources
       </description>
    </category-def>
+   <!--
    <repository-reference location="https://nexus.judo.technology/repository/p2/epsilon-runtime-eclipse/1.2.2" enabled="true" />
+   -->
 </site>
