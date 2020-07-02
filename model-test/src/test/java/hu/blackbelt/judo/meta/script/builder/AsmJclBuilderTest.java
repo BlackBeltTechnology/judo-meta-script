@@ -129,7 +129,7 @@ public class AsmJclBuilderTest {
 								.aliases(ImmutableList.of("ASM")).resource(asmResource).build(),
 						wrappedEmfModelContextBuilder().log(log).name("NORTHWIND_MEASURES").validateModel(false)
 								.aliases(ImmutableList.of("MEASURES")).resource(measureResource).build(),
-						wrappedEmfModelContextBuilder().log(log).name("SCRIPT").validateModel(false)
+						wrappedEmfModelContextBuilder().log(log).name("SCRIPT").validateModel(true)
 								.aliases(ImmutableList.of("SCRIPT"))
 								.resource(scriptModelResourceSupport.getResource()).build()))
 				.injectContexts(ImmutableMap.of("scriptAdapter", scriptAdapter,

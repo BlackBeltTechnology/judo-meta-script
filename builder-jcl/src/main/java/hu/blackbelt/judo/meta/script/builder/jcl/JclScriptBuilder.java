@@ -118,13 +118,16 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
                             .build() :
                             newTypedObjectVariableBuilder()
                                     .withTypeName(EcoreUtil.copy(parameterTypeName)).withName(parameterName).build();
+
                 }
+                storeObject(variable);
                 context.pushVariable(variable);
             }
             Optional<C> thisType = scriptModelAdapter.getOperationThisType(operation);
             if (scriptModelAdapter.isBound(operation) && thisType.isPresent()) {
                 TypeName thisTypeName = jqlExpressionBuilder.buildTypeName(thisType.get()).get();
                 TypedObjectVariable objectVariable = newTypedObjectVariableBuilder().withTypeName(thisTypeName).withName("this").build();
+                storeObject(objectVariable);
                 context.pushVariable(objectVariable);
                 ScriptInput thisInstance = newScriptInputBuilder().withTypeName(EcoreUtil.copy(thisTypeName)).withName("this").build();
                 builder.withThisInstance(thisInstance);
@@ -155,6 +158,10 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
         } else {
             return script;
         }
+    }
+
+    private boolean storeObject(Variable variable) {
+        return jqlExpressionBuilder.getExpressionResource().getContents().add(variable);
     }
 
     public Script createScript(JclAction jclAction, TypeName typeName, String operationName) {
@@ -477,46 +484,49 @@ public class JclScriptBuilder<NE, P extends NE, PTE, E extends P, C extends NE, 
     }
 
     private Variable createVariable(String name, TypeName typeName, boolean multi, boolean immutable, EObject jclObject) {
+        Variable variable;
         NE type = getExpressionModelAdapter().get(typeName).orElseThrow(
                 () -> new JclScriptBuildException("Unkown type in model: " + typeName, jclObject));
         if (!getExpressionModelAdapter().isObjectType(type)) {
             P primitiveType = (P) type;
             if (getExpressionModelAdapter().isInteger(primitiveType)) {
-                return newIntegerVariableBuilder().withTypeName(typeName)
+                variable =  newIntegerVariableBuilder().withTypeName(typeName)
                         .withName(name).build();
             } else if (getExpressionModelAdapter().isString(primitiveType)) {
-                return newStringVariableBuilder().withTypeName(typeName)
+                variable = newStringVariableBuilder().withTypeName(typeName)
                         .withName(name).build();
             } else if (getExpressionModelAdapter().isEnumeration(primitiveType)) {
-                return newEnumerationVariableBuilder().withTypeName(typeName).withName(name).build();
+                variable = newEnumerationVariableBuilder().withTypeName(typeName).withName(name).build();
             } else if (getExpressionModelAdapter().isDecimal(primitiveType)) {
-                return newDecimalVariableBuilder().withTypeName(typeName).withName(name).build();
+                variable = newDecimalVariableBuilder().withTypeName(typeName).withName(name).build();
             } else if (getExpressionModelAdapter().isDate(primitiveType)) {
-                return newDateVariableBuilder().withTypeName(typeName).withName(name).build();
+                variable = newDateVariableBuilder().withTypeName(typeName).withName(name).build();
             } else if (getExpressionModelAdapter().isTimestamp(primitiveType)) {
-                return newTimestampVariableBuilder().withTypeName(typeName).withName(name).build();
+                variable = newTimestampVariableBuilder().withTypeName(typeName).withName(name).build();
             } else if (getExpressionModelAdapter().isBoolean(primitiveType)) {
-                return newBooleanVariableBuilder().withTypeName(typeName).withName(name).build();
+                variable = newBooleanVariableBuilder().withTypeName(typeName).withName(name).build();
             } else if (getExpressionModelAdapter().isCustom(primitiveType)) {
-                return newCustomVariableBuilder().withTypeName(typeName).withName(name).build();
+                variable = newCustomVariableBuilder().withTypeName(typeName).withName(name).build();
             } else {
                 throw new UnsupportedOperationException("Unsupported type in expression: " + primitiveType);
             }
         } else {
             if (multi) {
-                return newImmutableAwareCollectionVariableBuilder()
+                variable = newImmutableAwareCollectionVariableBuilder()
                         .withTypeName(typeName)
                         .withName(name)
                         .withImmutable(immutable)
                         .build();
             } else {
-                return newImmutableAwareObjectVariableBuilder()
+                variable = newImmutableAwareObjectVariableBuilder()
                         .withTypeName(typeName)
                         .withName(name)
                         .withImmutable(immutable)
                         .build();
             }
         }
+        storeObject(variable);
+        return variable;
     }
 
     private ModelAdapter<NE, P, PTE, E, C, AP, RTE, S, M, U> getExpressionModelAdapter() {

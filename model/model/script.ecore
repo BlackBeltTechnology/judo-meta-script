@@ -126,7 +126,8 @@
         <details key="body" value="return String.format(&quot;for (%s in %s) %s &quot;, getVariable(), getReference(), getStatement());"/>
       </eAnnotations>
     </eOperations>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="variable" eType="ecore:EClass platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//variable/Variable"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="variable" eType="ecore:EClass platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//variable/Variable"
+        containment="true"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="statement" eType="#//ScriptStatement"
         containment="true"/>
   </eClassifiers>
