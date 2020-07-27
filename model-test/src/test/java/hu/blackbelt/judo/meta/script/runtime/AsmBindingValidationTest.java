@@ -243,7 +243,7 @@ public class AsmBindingValidationTest {
 	}
 	
 	@Test
-	@Disabled("Test script must be simplified and rewritten without JCL")
+	@Disabled("JNG-1302 Test script must be simplified and rewritten without JCL")
 	void testReturnValidTypeMoreReturnStatementsMixed() throws Exception {
 		Script script = createScript("Tester","testReturnTypes",
 				"var northwind::services::CategoryInfo[] cats\n" + 
