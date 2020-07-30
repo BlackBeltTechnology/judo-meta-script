@@ -75,18 +75,18 @@
 
         <espilon-runtime-version>1.0.0.20191219_123313_2da89c5_develop</espilon-runtime-version>
 
-        <emf-genmodel-generator-version>1.0.0</emf-genmodel-generator-version>
+        <emf-genmodel-generator-version>1.0.1</emf-genmodel-generator-version>
 		<judo-genmodel-generator-version>1.0.0</judo-genmodel-generator-version>
 
-		<judo-meta-psm-version>1.1.0.20200713_163329_7a60b11_develop</judo-meta-psm-version>
+		<judo-meta-psm-version>1.1.0.20200729_134732_6890b78_develop</judo-meta-psm-version>
 		<judo-meta-psm-import-range>[1.0,1.1)</judo-meta-psm-import-range>
 
-		<judo-meta-asm-version>1.1.0.20200716_154215_68ace55_develop</judo-meta-asm-version>
-		<judo-meta-esm-version>1.1.0.20200715_164020_6285970_develop</judo-meta-esm-version>
-		<judo-meta-measure-version>1.0.0.20200716_155041_bd4be91_develop</judo-meta-measure-version>
-		<judo-meta-expression-version>1.0.1.20200716_160510_a2361b7_develop</judo-meta-expression-version>
-		<judo-meta-jcl-version>1.0.1.20200716_160637_64ac7f8_develop</judo-meta-jcl-version>
-		<judo-meta-jql-version>1.0.1.20200716_154230_8ac04e8_develop</judo-meta-jql-version>
+		<judo-meta-asm-version>1.1.0.20200730_120436_2d4c8e9_develop</judo-meta-asm-version>
+		<judo-meta-esm-version>1.1.0.20200730_095346_44e0e04_develop</judo-meta-esm-version>
+		<judo-meta-measure-version>1.0.0.20200730_121243_b5021b0_develop</judo-meta-measure-version>
+		<judo-meta-expression-version>1.0.1.20200730_122623_b6f8242_develop</judo-meta-expression-version>
+		<judo-meta-jcl-version>1.0.1.20200730_122644_5827666_develop</judo-meta-jcl-version>
+		<judo-meta-jql-version>1.0.1.20200730_120503_5dc3fb9_develop</judo-meta-jql-version>
 
 		<!-- Xtend / Xcore -->
 		<emf-version>2.18.0</emf-version>
