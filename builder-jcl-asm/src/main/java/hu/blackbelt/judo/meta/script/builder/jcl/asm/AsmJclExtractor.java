@@ -35,7 +35,7 @@ public class AsmJclExtractor implements JclExtractor {
     private final AsmUtils asmUtils;
     private final ResourceSet scriptResourceSet;
     private final AsmScriptExpressionModelAdapter modelAdapter;
-    private final JqlExpressionBuilder<EClassifier, EDataType, EAttribute, EEnum, EClass, EClass, EReference, EClassifier, Measure, Unit> expressionBuilder;
+    private final JqlExpressionBuilder<EClassifier, EDataType, EEnum, EClass,  EAttribute, EReference, EClass, EAttribute, EReference, EClassifier, Measure, Unit> expressionBuilder;
     private final JclScriptBuilder scriptBuilder;
 
 

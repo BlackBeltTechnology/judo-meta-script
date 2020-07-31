@@ -24,7 +24,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 
-public class EsmScriptModelAdapter implements ScriptModelAdapter<NamespaceElement, Primitive, PrimitiveTypedElement, EnumerationType, Class, TransferObjectType, ReferenceTypedElement, Sequence, hu.blackbelt.judo.meta.esm.measure.Measure, hu.blackbelt.judo.meta.esm.measure.Unit, Operation, Parameter> {
+public class EsmScriptModelAdapter implements ScriptModelAdapter<NamespaceElement, Primitive, EnumerationType, Class, PrimitiveTypedElement, ReferenceTypedElement, TransferObjectType, PrimitiveTypedElement, ReferenceTypedElement, Sequence, hu.blackbelt.judo.meta.esm.measure.Measure, hu.blackbelt.judo.meta.esm.measure.Unit, Operation, Parameter> {
 
     private EsmModelAdapter esmModelAdapter;
 
@@ -33,7 +33,7 @@ public class EsmScriptModelAdapter implements ScriptModelAdapter<NamespaceElemen
     }
 
     @Override
-    public ModelAdapter<NamespaceElement, Primitive, PrimitiveTypedElement, EnumerationType, Class, TransferObjectType, ReferenceTypedElement, Sequence, Measure, Unit> getExpressionModelAdapter() {
+    public ModelAdapter<NamespaceElement, Primitive, EnumerationType, Class, PrimitiveTypedElement, ReferenceTypedElement, TransferObjectType, PrimitiveTypedElement, ReferenceTypedElement, Sequence, Measure, Unit> getExpressionModelAdapter() {
         return esmModelAdapter;
     }
 

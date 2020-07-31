@@ -10,7 +10,7 @@ import org.eclipse.emf.ecore.*;
 import java.util.List;
 import java.util.Optional;
 
-public class AsmScriptModelAdapter implements ScriptModelAdapter<EClassifier, EDataType, EAttribute, EEnum, EClass, EClass, EReference, EClassifier, Measure, Unit, EOperation, EParameter> {
+public class AsmScriptModelAdapter implements ScriptModelAdapter<EClassifier, EDataType, EEnum, EClass, EAttribute, EReference, EClass, EAttribute, EReference, EClassifier, Measure, Unit, EOperation, EParameter> {
 
     private AsmScriptExpressionModelAdapter asmModelAdapter;
 

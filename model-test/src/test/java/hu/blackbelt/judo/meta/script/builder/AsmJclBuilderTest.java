@@ -62,7 +62,7 @@ import hu.blackbelt.judo.meta.script.support.ScriptModelResourceSupport;
 
 public class AsmJclBuilderTest {
 
-	private JqlExpressionBuilder<EClassifier, EDataType, EAttribute, EEnum, EClass, EClass, EReference, EClassifier, Measure, Unit> expressionBuilder;
+	private JqlExpressionBuilder<EClassifier, EDataType, EEnum, EClass, EAttribute, EReference, EClass, EAttribute, EReference, EClassifier, Measure, Unit> expressionBuilder;
 	private static final Log log = new Slf4jLog();
 
 	private Resource asmResource;

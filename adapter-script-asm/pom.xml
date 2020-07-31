@@ -33,6 +33,11 @@
             <artifactId>hu.blackbelt.judo.meta.asm.model</artifactId>
             <version>${judo-meta-asm-version}</version>
         </dependency>
+        <dependency>
+            <groupId>hu.blackbelt.judo.meta</groupId>
+            <artifactId>hu.blackbelt.judo.meta.measure.model</artifactId>
+            <version>${judo-meta-measure-version}</version>
+        </dependency>
 
     </dependencies>
 </project>
