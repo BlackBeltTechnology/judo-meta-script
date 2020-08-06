@@ -142,7 +142,7 @@
                         <artifact>
                             <groupId>hu.blackbelt.judo.meta</groupId>
                             <artifactId>hu.blackbelt.judo.meta.script.targetdefinition</artifactId>
-                            <version>${project.version}</version>v
+                            <version>${project.version}</version>
                         </artifact>
                     </target>
 					<environments>
