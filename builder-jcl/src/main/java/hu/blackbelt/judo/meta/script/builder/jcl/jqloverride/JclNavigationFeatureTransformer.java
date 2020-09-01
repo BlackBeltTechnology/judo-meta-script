@@ -18,11 +18,11 @@ import java.util.Optional;
 import static hu.blackbelt.judo.meta.script.operation.util.builder.OperationBuilders.*;
 import static hu.blackbelt.judo.meta.script.util.builder.ScriptBuilders.newScriptExpressionReferenceBuilder;
 
-public class JclNavigationFeatureTransformer<NE, P extends NE, PTE, E extends P, C extends NE, AP extends NE, RTE, S, M, U, OP, OPP> extends JqlNavigationFeatureTransformer<NE, P, PTE, E, C, AP, RTE, S, M, U> {
+public class JclNavigationFeatureTransformer<NE, P extends NE, E extends P, C extends NE, PTE, RTE, TO extends NE, TA, TR, S, M, U, OP, OPP> extends JqlNavigationFeatureTransformer<NE, P, E, C, PTE, RTE, TO, TA, TR, S, M, U> {
 
-    private final JclScriptBuilder<NE, P, PTE, E, C, AP, RTE, S, M, U, OP, OPP> scriptBuilder;
+    private final JclScriptBuilder<NE, P, E, C, PTE, RTE, TO, TA, TR, S, M, U, OP, OPP> scriptBuilder;
 
-    public JclNavigationFeatureTransformer(JqlTransformers jqlTransformers, JclScriptBuilder<NE, P, PTE, E, C, AP, RTE, S, M, U, OP, OPP> scriptBuilder) {
+    public JclNavigationFeatureTransformer(JqlTransformers jqlTransformers, JclScriptBuilder<NE, P, E, C, PTE, RTE, TO, TA, TR, S, M, U, OP, OPP> scriptBuilder) {
         super(jqlTransformers);
         this.scriptBuilder = scriptBuilder;
     }

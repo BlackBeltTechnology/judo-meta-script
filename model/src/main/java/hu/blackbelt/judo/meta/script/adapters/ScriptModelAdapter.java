@@ -6,9 +6,9 @@ import hu.blackbelt.judo.meta.expression.adapters.ModelAdapter;
 import java.util.List;
 import java.util.Optional;
 
-public interface ScriptModelAdapter<NE, P extends NE, PTE, E extends P, C extends NE, AP extends NE, RTE, S, M, U, OP, OPP> {
+public interface ScriptModelAdapter<NE, P extends NE, E extends P, C extends NE, PTE, RTE, TO extends NE, TA, TR, S, M, U, OP, OPP> {
 
-    ModelAdapter<NE, P, PTE, E, C, AP, RTE, S, M, U> getExpressionModelAdapter();
+    ModelAdapter<NE, P, E, C, PTE, RTE, TO, TA, TR, S, M, U> getExpressionModelAdapter();
 
     Optional<? extends OP> getOperation(NE clazz, String operationName);
 

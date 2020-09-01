@@ -10,11 +10,11 @@ import hu.blackbelt.judo.meta.jql.jqldsl.JqlExpression;
 import hu.blackbelt.judo.meta.jql.jqldsl.UnaryOperation;
 import hu.blackbelt.judo.meta.script.builder.jcl.JclScriptBuilder;
 
-public class JclNavigationTransformer<NE, P extends NE, PTE, E extends P, C extends NE, AP extends NE, RTE, S, M, U, OP, OPP> extends JqlNavigationTransformer<NE, P, PTE, E, C, AP, RTE, S, M, U> {
+public class JclNavigationTransformer<NE, P extends NE, E extends P, C extends NE, PTE, RTE, TO extends NE, TA, TR, S, M, U, OP, OPP> extends JqlNavigationTransformer<NE, P, E, C, PTE, RTE, TO, TA, TR, S, M, U> {
 
-    private final JclNavigationFeatureTransformer<NE, P, PTE, E, C, AP, RTE, S, M, U, OP, OPP> featureTransformer;
+    private final JclNavigationFeatureTransformer<NE, P, E, C, PTE, RTE, TO, TA, TR, S, M, U, OP, OPP> featureTransformer;
 
-    public JclNavigationTransformer(JclScriptBuilder<NE, P, PTE, E, C, AP, RTE, S, M, U, OP, OPP> jclScriptBuilder, JqlTransformers<NE, P, PTE, E, C, AP, RTE, S, M, U> jqlTransformers) {
+    public JclNavigationTransformer(JclScriptBuilder<NE, P, E, C, PTE, RTE, TO, TA, TR, S, M, U, OP, OPP> jclScriptBuilder, JqlTransformers<NE, P, E, C, PTE, RTE, TO, TA, TR, S, M, U> jqlTransformers) {
         super(jqlTransformers);
         featureTransformer = new JclNavigationFeatureTransformer<>(jqlTransformers, jclScriptBuilder);
     }
@@ -33,7 +33,7 @@ public class JclNavigationTransformer<NE, P extends NE, PTE, E extends P, C exte
     }
 
     @Override
-    public JqlNavigationFeatureTransformer<NE, P, PTE, E, C, AP, RTE, S, M, U> getFeatureTransformer() {
+    public JqlNavigationFeatureTransformer<NE, P, E, C, PTE, RTE, TO, TA, TR, S, M, U> getFeatureTransformer() {
         return featureTransformer;
     }
 }
