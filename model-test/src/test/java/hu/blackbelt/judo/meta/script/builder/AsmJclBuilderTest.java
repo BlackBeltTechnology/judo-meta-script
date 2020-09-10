@@ -398,6 +398,13 @@ public class AsmJclBuilderTest {
 	}
 
 	@Test
+	void testDefinedVariable() {
+		Script script = createScript("var northwind::services::Tester holder = input\n" +
+				"var northwind::types::Boolean b = holder!isDefined()");
+		scriptModelResourceSupport.addContent(script);
+	}
+
+	@Test
 	void testMultiCreate() {
 		StringBuilder scriptBody = new StringBuilder();
 		scriptBody.append("var northwind::services::CategoryInfo category = new northwind::services::CategoryInfo("
