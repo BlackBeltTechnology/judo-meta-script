@@ -546,7 +546,10 @@ public class AsmJclBuilderTest {
 		StringBuilder scriptBody = new StringBuilder();
 		scriptBody.append(
 				"var northwind::types::Integer i = northwind::services::Tester.simpleArithmeticResult\n" +
-				"var northwind::entities::Product p = northwind::services::Tester.p");
+				"var northwind::entities::Product p = northwind::services::Tester.p\n" +
+				"var northwind::entities::Product[] ps = northwind::services::Tester.ps\n" +
+				"var northwind::types::String productName = northwind::services::Tester.p.productName");
+
 		Script script = createScript(scriptBody.toString());
 		scriptModelResourceSupport.addContent(script);
 	}
