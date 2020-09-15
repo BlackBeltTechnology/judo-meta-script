@@ -110,6 +110,7 @@ public class AsmJclBuilderTest {
 					measureModelResourceSupport.getResourceSet());
 			
 			expressionBuilder = new JqlExpressionBuilder<>(scriptAdapter, scriptModelResourceSupport.getResource());
+			expressionBuilder.setResolveDerived(false);
 			scriptBuilder = new JclScriptBuilder(expressionBuilder, new AsmScriptModelAdapter(scriptAdapter));
 			
 			scriptUtils = new ScriptUtils(scriptModelResourceSupport.getResourceSet(), false);
@@ -536,6 +537,19 @@ public class AsmJclBuilderTest {
 		scriptBody.append("var northwind::services::ProductInfo product2 = new northwind::services::ProductInfo("
 				+ "productName = 'product2'," + "unitPrice = 100 * 2," + "category = category" + ")\n");
 		scriptBody.append("unset product2.category");
+		Script script = createScript(scriptBody.toString());
+		scriptModelResourceSupport.addContent(script);
+	}
+
+	@Test
+	void testUnmappedStaticAttribute() {
+		StringBuilder scriptBody = new StringBuilder();
+		scriptBody.append(
+				"var northwind::types::Integer i = northwind::services::Tester.simpleArithmeticResult\n" +
+				"var northwind::entities::Product p = northwind::services::Tester.p\n" +
+				"var northwind::entities::Product[] ps = northwind::services::Tester.ps\n" +
+				"var northwind::types::String productName = northwind::services::Tester.p.productName");
+
 		Script script = createScript(scriptBody.toString());
 		scriptModelResourceSupport.addContent(script);
 	}

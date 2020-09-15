@@ -114,6 +114,13 @@
     <genClasses ecoreClass="script.ecore#//ReferenceActor">
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference script.ecore#//ReferenceActor/reference"/>
     </genClasses>
+    <genClasses ecoreClass="script.ecore#//TypeReference">
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference script.ecore#//TypeReference/typeName"/>
+      <genOperations ecoreOperation="script.ecore#//TypeReference/getObjectType" body="return getTypeName().get(modelAdapter);">
+        <genParameters ecoreParameter="script.ecore#//TypeReference/getObjectType/modelAdapter"/>
+      </genOperations>
+      <genOperations ecoreOperation="script.ecore#//TypeReference/toString" body="return String.format(&quot;%s&quot;, getTypeName());"/>
+    </genClasses>
     <nestedGenPackages prefix="Operation" resource="XMI" disposableProviderFactory="true"
         dataTypeConverters="true" extensibleProviderFactory="true" childCreationExtenders="true"
         ecorePackage="script.ecore#//operation">
