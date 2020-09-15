@@ -108,6 +108,17 @@
           <details xmi:id="_itNa4vdGEeqlp_6AjA5CYg" key="getter.dialect" value="JQL"/>
         </eAnnotations>
       </eStructuralFeatures>
+      <eStructuralFeatures xsi:type="ecore:EReference" xmi:id="_PjP74PdQEeqZbotRRiH70g" name="p" eType="_6zz8mkNiEeqYivr_LKWYxQ" changeable="false" derived="true" containment="true">
+        <eAnnotations xmi:id="_arliQPdQEeqZbotRRiH70g" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/expression">
+          <details xmi:id="_arliQfdQEeqZbotRRiH70g" key="getter" value="northwind::entities::Product!filter(p | p.productName == 'a')!any()"/>
+          <details xmi:id="_arliQvdQEeqZbotRRiH70g" key="getter.dialect" value="JQL"/>
+        </eAnnotations>
+        <eAnnotations xmi:id="_g3cnkPdQEeqZbotRRiH70g" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/embedded">
+          <details xmi:id="_s31QQPdQEeqZbotRRiH70g" key="create" value="false"/>
+          <details xmi:id="_vESgwPdQEeqZbotRRiH70g" key="update" value="false"/>
+          <details xmi:id="_wlvFYPdQEeqZbotRRiH70g" key="delete" value="false"/>
+        </eAnnotations>
+      </eStructuralFeatures>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" xmi:id="_6zz8iUNiEeqYivr_LKWYxQ" name="OrderInforQuery">
       <eAnnotations xmi:id="_6zzVeUNiEeqYivr_LKWYxQ" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/mappedEntityType">

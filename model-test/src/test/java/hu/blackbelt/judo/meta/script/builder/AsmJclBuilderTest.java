@@ -110,6 +110,7 @@ public class AsmJclBuilderTest {
 					measureModelResourceSupport.getResourceSet());
 			
 			expressionBuilder = new JqlExpressionBuilder<>(scriptAdapter, scriptModelResourceSupport.getResource());
+			expressionBuilder.setResolveDerived(false);
 			scriptBuilder = new JclScriptBuilder(expressionBuilder, new AsmScriptModelAdapter(scriptAdapter));
 			
 			scriptUtils = new ScriptUtils(scriptModelResourceSupport.getResourceSet(), false);
@@ -544,7 +545,8 @@ public class AsmJclBuilderTest {
 	void testUnmappedStaticAttribute() {
 		StringBuilder scriptBody = new StringBuilder();
 		scriptBody.append(
-				"var northwind::types::Integer i = northwind::services::Tester.simpleArithmeticResult");
+				"var northwind::types::Integer i = northwind::services::Tester.simpleArithmeticResult\n" +
+				"var northwind::entities::Product p = northwind::services::Tester.p");
 		Script script = createScript(scriptBody.toString());
 		scriptModelResourceSupport.addContent(script);
 	}

@@ -12,6 +12,7 @@ import hu.blackbelt.judo.meta.jql.jqldsl.NavigationExpression;
 import hu.blackbelt.judo.meta.jql.jqldsl.UnaryOperation;
 import hu.blackbelt.judo.meta.script.builder.jcl.JclScriptBuilder;
 import hu.blackbelt.judo.meta.script.util.builder.TypeReferenceBuilder;
+import org.eclipse.emf.ecore.util.EcoreUtil;
 
 import java.util.Optional;
 
@@ -39,7 +40,7 @@ public class JclNavigationTransformer<NE, P extends NE, E extends P, C extends N
                 if (typeName != null) {
                     NE type = this.getModelAdapter().get(typeName).get();
                     if (this.getModelAdapter().getAllUnmappedTransferObjectTypes().contains(type)) {
-                        result = new JqlFeatureTransformResult<>((C) type, TypeReferenceBuilder.create().withTypeName(typeName).build());
+                        result = new JqlFeatureTransformResult<>((C) type, TypeReferenceBuilder.create().withTypeName(EcoreUtil.copy(typeName)).build());
                         result = getFeatureTransformer().transform(navigation.getFeatures(), result.baseExpression, result.navigationBase, context);
                     }
                 }
