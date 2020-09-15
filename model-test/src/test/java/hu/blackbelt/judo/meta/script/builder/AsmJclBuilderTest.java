@@ -540,4 +540,13 @@ public class AsmJclBuilderTest {
 		scriptModelResourceSupport.addContent(script);
 	}
 
+	@Test
+	void testUnmappedStaticAttribute() {
+		StringBuilder scriptBody = new StringBuilder();
+		scriptBody.append(
+				"var northwind::types::Integer i = northwind::services::Tester.simpleArithmeticResult");
+		Script script = createScript(scriptBody.toString());
+		scriptModelResourceSupport.addContent(script);
+	}
+
 }
