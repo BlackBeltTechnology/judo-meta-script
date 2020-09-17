@@ -553,5 +553,32 @@ public class AsmJclBuilderTest {
 		Script script = createScript(scriptBody.toString());
 		scriptModelResourceSupport.addContent(script);
 	}
+	
+	@Test
+	void testSpawn() {
+		StringBuilder scriptBody = new StringBuilder();
+		scriptBody.append(
+				"var northwind::services::CategoryInfo category = new northwind::services::CategoryInfo(categoryName = 'Laptop')\n");
+		scriptBody.append("var northwind::services::ProductInfo product = new northwind::services::ProductInfo("
+				+ "productName = 'product1'," + "unitPrice = 100" + ")\n");
+		scriptBody.append("product.category = category\n");
+		scriptBody.append("var northwind::services::ProductInfoExt productImplicit = product\n");
+		scriptBody.append("var northwind::services::ProductInfoExt productExplicit = product as northwind::services::ProductInfoExt\n");
+		scriptBody.append("var northwind::services::ProductInfo productImplicit2 = productExplicit\n");
+		scriptBody.append("var northwind::services::InternationalOrderInfo io\n");
+		scriptBody.append("var northwind::services::OrderInfo o = io\n");
+		scriptBody.append("var northwind::services::InternationalOrderInfo io2 = o as northwind::services::InternationalOrderInfo\n");
+		scriptBody.append("productExplicit.productName = 'product2Name'");
+		Script script = createScript(scriptBody.toString());
+		scriptModelResourceSupport.addContent(script);
+	}
+	
+	@Test
+	void testSpawnError() {
+		StringBuilder scriptBody = new StringBuilder();
+		scriptBody.append("var northwind::services::ProductInfo product\n"
+				+ "var northwind::services::OrderInfo o2 = product as northwind::services::OrderInfo\n");
+		assertThrows(RuntimeException.class, () -> createScript(scriptBody.toString()));
+	}
 
 }

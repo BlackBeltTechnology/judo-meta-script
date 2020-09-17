@@ -22,7 +22,7 @@ public class JclNavigationFeatureTransformer<NE, P extends NE, E extends P, C ex
 
     private final JclScriptBuilder<NE, P, E, C, PTE, RTE, TO, TA, TR, S, M, U, OP, OPP> scriptBuilder;
 
-    public JclNavigationFeatureTransformer(JqlTransformers jqlTransformers, JclScriptBuilder<NE, P, E, C, PTE, RTE, TO, TA, TR, S, M, U, OP, OPP> scriptBuilder) {
+    public JclNavigationFeatureTransformer(JqlTransformers<NE, P, E, C, PTE, RTE, TO, TA, TR, S, M, U>  jqlTransformers, JclScriptBuilder<NE, P, E, C, PTE, RTE, TO, TA, TR, S, M, U, OP, OPP> scriptBuilder) {
         super(jqlTransformers);
         this.scriptBuilder = scriptBuilder;
     }

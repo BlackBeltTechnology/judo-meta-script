@@ -18,14 +18,18 @@ import hu.blackbelt.judo.meta.jcl.runtime.JclParser;
 import hu.blackbelt.judo.meta.jql.jqldsl.JqlExpression;
 import hu.blackbelt.judo.meta.jql.jqldsl.NavigationExpression;
 import hu.blackbelt.judo.meta.jql.jqldsl.QualifiedName;
+import hu.blackbelt.judo.meta.jql.jqldsl.SpawnOperation;
 import hu.blackbelt.judo.meta.jql.jqldsl.UnaryOperation;
 import hu.blackbelt.judo.meta.script.*;
 import hu.blackbelt.judo.meta.script.adapters.ScriptModelAdapter;
+import hu.blackbelt.judo.meta.script.builder.jcl.jqloverride.JclSpawnOperationTransformer;
 import hu.blackbelt.judo.meta.script.builder.jcl.jqloverride.JclNavigationTransformer;
 import hu.blackbelt.judo.meta.script.builder.jcl.jqloverride.JclUnaryOperationTransformer;
 import hu.blackbelt.judo.meta.script.immutable.ImmutableAware;
 import hu.blackbelt.judo.meta.script.operation.ScriptOperationCall;
 import hu.blackbelt.judo.meta.script.util.builder.*;
+
+import org.eclipse.emf.common.util.EList;
 import org.eclipse.emf.ecore.EObject;
 import org.eclipse.emf.ecore.util.EcoreUtil;
 import org.slf4j.Logger;
@@ -64,6 +68,7 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
         this.jqlExpressionBuilder = jqlExpressionBuilder;
         this.jqlExpressionBuilder.overrideTransformer(NavigationExpression.class, (jqlTransformers -> new JclNavigationTransformer<>(this, jqlTransformers)));
         this.jqlExpressionBuilder.overrideTransformer(UnaryOperation.class, (JclUnaryOperationTransformer::new));
+        this.jqlExpressionBuilder.overrideTransformer(SpawnOperation.class, (JclSpawnOperationTransformer::new));
         this.scriptModelAdapter = scriptModelAdapter;
     }
 
@@ -682,7 +687,8 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
         if (left instanceof ObjectExpression) {
             C leftObjectType= (C) ((ObjectExpression) left).getObjectType(getExpressionModelAdapter());
             C rightObjectType = (C) ((ObjectExpression) right).getObjectType(getExpressionModelAdapter());
-            return leftObjectType.equals(rightObjectType) || getExpressionModelAdapter().getSuperTypes(rightObjectType).contains(leftObjectType);
+            return leftObjectType.equals(rightObjectType) || getExpressionModelAdapter().getSuperTypes(rightObjectType).contains(leftObjectType)
+            		|| mappedToSameEntityType(leftObjectType, rightObjectType);
         } else if (left instanceof CollectionExpression) {
             C leftObjectType= (C) ((CollectionExpression) left).getObjectType(getExpressionModelAdapter());
             C rightObjectType = (C) ((CollectionExpression) right).getObjectType(getExpressionModelAdapter());
@@ -691,7 +697,18 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
         return true;
     }
 
-    private void validateCollectionChange(ScriptExpressionReference left, ScriptExpressionReference right, EObject jclObject) {
+    private boolean mappedToSameEntityType(C leftObjectType, C rightObjectType) {
+    	boolean result = false;
+    	EList<TO> allMappedTransferObjectTypes = getExpressionModelAdapter().getAllMappedTransferObjectTypes();
+    	if (allMappedTransferObjectTypes.contains(leftObjectType) && allMappedTransferObjectTypes.contains(rightObjectType)) {
+    		TO leftTo = (TO) leftObjectType;
+    		TO rightTo = (TO) rightObjectType;
+    		result = getExpressionModelAdapter().getMappedEntityType(leftTo).equals(getExpressionModelAdapter().getMappedEntityType(rightTo));
+    	}
+    	return result;
+	}
+
+	private void validateCollectionChange(ScriptExpressionReference left, ScriptExpressionReference right, EObject jclObject) {
         String error = null;
         Expression leftExpression = left.getExpression();
         if (!(leftExpression instanceof CollectionExpression)) {

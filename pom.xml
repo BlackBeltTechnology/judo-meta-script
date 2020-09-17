@@ -84,9 +84,9 @@
 		<judo-meta-asm-version>1.1.0.20200911_151049_9abab0f_develop</judo-meta-asm-version>
 		<judo-meta-esm-version>1.1.0.20200911_111742_b774166_develop</judo-meta-esm-version>
 		<judo-meta-measure-version>1.0.0.20200911_151807_a1d34f8_develop</judo-meta-measure-version>
-		<judo-meta-expression-version>1.0.1.20200911_153042_848a9f3_develop</judo-meta-expression-version>
-		<judo-meta-jcl-version>1.0.1.20200911_153138_1b36cee_develop</judo-meta-jcl-version>
-		<judo-meta-jql-version>1.0.1.20200911_151101_497f524_develop</judo-meta-jql-version>
+		<judo-meta-expression-version>1.0.1-SNAPSHOT</judo-meta-expression-version>
+		<judo-meta-jcl-version>1.0.1-SNAPSHOT</judo-meta-jcl-version>
+		<judo-meta-jql-version>1.0.1-SNAPSHOT</judo-meta-jql-version>
 
 		<!-- Xtend / Xcore -->
 		<emf-version>2.18.0</emf-version>
@@ -593,6 +593,13 @@
 				<artifactId>hu.blackbelt.judo.meta.script.model</artifactId>
 				<version>${project.version}</version>
 			</dependency>
+			<dependency>
+				<groupId>org.junit</groupId>
+				<artifactId>junit-bom</artifactId>
+				<version>5.6.2</version>
+				<type>pom</type>
+				<scope>import</scope>
+			</dependency>
 		</dependencies>
 	</dependencyManagement>
 
@@ -650,35 +657,19 @@
 		<dependency>
 			<groupId>org.junit.jupiter</groupId>
 			<artifactId>junit-jupiter-api</artifactId>
-			<version>5.3.2</version>
 			<scope>test</scope>
 		</dependency>
 		<dependency>
 			<groupId>org.junit.jupiter</groupId>
 			<artifactId>junit-jupiter-engine</artifactId>
-			<version>5.3.2</version>
 			<scope>test</scope>
-		</dependency>
+		</dependency>		
 		<dependency>
 			<groupId>com.jcabi</groupId>
 			<artifactId>jcabi-log</artifactId>
 			<version>0.18</version>
 			<scope>test</scope>
 		</dependency>
-<!-- 
-		<dependency>
-			<groupId>org.junit.vintage</groupId>
-			<artifactId>junit-vintage-engine</artifactId>
-			<version>4.12.0</version>
-			<scope>test</scope>
-		</dependency>
-		<dependency>
-			<groupId>org.junit.platform</groupId>
-			<artifactId>junit-platform-runner</artifactId>
-			<version>1.4.2</version>
-			<scope>test</scope>
-		</dependency>
--->
 		<dependency>
 			<groupId>org.slf4j</groupId>
 			<artifactId>slf4j-log4j12</artifactId>
