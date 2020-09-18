@@ -217,21 +217,34 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
         return scriptModelAdapter.getExpressionModelAdapter().buildTypeName(scriptModelAdapter.getExpressionModelAdapter().get(typeNameBuilder.withName(name).build()).get()).get();
     }
 
-    public ScriptExpressionReference createAssignable(EObject jclObject, ExpressionBuildingVariableResolver context) {
+    private Expression spawnObjectIfNeeded(Expression source, Optional<TypeName> targetTypeName) {
+    	Expression result = source;
+    	if (source instanceof ObjectExpression && targetTypeName.isPresent()) {
+    		ObjectExpression sourceObject = (ObjectExpression) source;
+    		NE sourceType = (NE) sourceObject.getObjectType(getExpressionModelAdapter());
+    		NE targetType = getExpressionModelAdapter().get(targetTypeName.get()).get();
+    		if (!sourceType.equals(targetType)) {
+    			result = newSpawnExpressionBuilder().withTypeName(targetTypeName.get()).withObjectExpression(sourceObject).build();
+    		}
+    	}    	
+    	return result;
+    }
+    
+    public ScriptExpressionReference createAssignable(EObject jclObject, ExpressionBuildingVariableResolver context, Optional<TypeName> targetType) {
         if (jclObject instanceof JclExpression) {
             JqlExpression jqlExpression = ((JclExpression) jclObject).getExpression();
             if (jqlExpression instanceof NavigationExpression) {
-                Expression exp = jqlExpressionBuilder.createExpression(jqlExpression, context);
+                Expression exp = spawnObjectIfNeeded(jqlExpressionBuilder.createExpression(jqlExpression, context), targetType);
                 ScriptExpressionReference assignable = newScriptExpressionReferenceBuilder().withExpression(exp).build();
                 return assignable;
             } else {
                 ScriptExpressionReference assignable = newScriptExpressionReferenceBuilder()
-                        .withExpression(jqlExpressionBuilder.createExpression(jqlExpression, context)).build();
+                        .withExpression(spawnObjectIfNeeded(jqlExpressionBuilder.createExpression(jqlExpression, context), targetType)).build();
                 return assignable;
             }
         } else if (jclObject instanceof CreateStatement) {
             NewStatement newStatement = createNewStatement(context, (CreateStatement) jclObject).build();
-            return newScriptExpressionReferenceBuilder().withExpression(newStatement).build();
+            return newScriptExpressionReferenceBuilder().withExpression(spawnObjectIfNeeded(newStatement, targetType)).build();
         } else if (jclObject instanceof MultiCreate) {
             NewCollection newCollection = createNewCollectionStatement((MultiCreate) jclObject, context).build();
             return newScriptExpressionReferenceBuilder().withExpression(newCollection).build();
@@ -248,7 +261,7 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
                 .withNamespace(typeName.getNamespace())
                 .withImmutable(multiCreate.isImmutable());
         for (JclAssignable assignable : multiCreate.getCreates()) {
-            ScriptExpressionReference element = createAssignable(assignable, context);
+            ScriptExpressionReference element = createAssignable(assignable, context, Optional.of(jqlExpressionBuilder.getTypeNameFromResource(multiCreate.getType())));
             if (multiCreate.isImmutable()) {
                 if (!isImmutable(element)) {
                     throw new JclScriptBuildException("Mutable element added to immutable collection", multiCreate);
@@ -299,7 +312,7 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
 
     private void transformWhile(WhileStatement statement, JclScriptBuildingContext<OP> context, List<ScriptStatement> result) {
         JclAssignable jclCondition = statement.getExpression();
-        ScriptWhileStatementBuilder builder = newScriptWhileStatementBuilder().withCondition((ScriptExpressionReference) createAssignable(jclCondition, context));
+        ScriptWhileStatementBuilder builder = newScriptWhileStatementBuilder().withCondition((ScriptExpressionReference) createAssignable(jclCondition, context, Optional.empty()));
         context.pushContext();
         List<ScriptStatement> statements = transformStatement(statement.getStatement(), context);
         context.popContext();
@@ -309,7 +322,7 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
 
     private void transformIf(IfStatement statement, JclScriptBuildingContext<OP> context, List<ScriptStatement> result) {
         JclAssignable jclCondition = statement.getIf();
-        ScriptIfStatementBuilder builder = newScriptIfStatementBuilder().withCondition((ScriptExpressionReference) createAssignable(jclCondition, context));
+        ScriptIfStatementBuilder builder = newScriptIfStatementBuilder().withCondition((ScriptExpressionReference) createAssignable(jclCondition, context, Optional.empty()));
         context.pushContext();
         List<ScriptStatement> thenStatements = transformStatement(statement.getThen(), context);
         context.popContext();
@@ -342,7 +355,7 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
 
     private void transformCreate(CreateStatement statement, JclScriptBuildingContext<OP> context,
                                  List<ScriptStatement> result) {
-        result.add((NewStatement) ((ScriptExpressionReference) createAssignable(statement, context)).getExpression());
+        result.add((NewStatement) ((ScriptExpressionReference) createAssignable(statement, context, Optional.of(jqlExpressionBuilder.getTypeNameFromResource(statement.getType()))).getExpression()));
     }
 
     private void transformUnset(UnsetStatement statement, JclScriptBuildingContext<OP> context,
@@ -367,9 +380,9 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
 
     private void transformReturn(ReturnStatement statement, JclScriptBuildingContext<OP> context,
                                  List<ScriptStatement> result) {
-        ScriptExpressionReference assignable = createAssignable(statement.getExpression(), context);
-        OP operation = context.getOperation();
-        NE scriptOutputObjectType = scriptModelAdapter.getOperationReturnType(operation).get();
+    	OP operation = context.getOperation();
+    	NE scriptOutputObjectType = scriptModelAdapter.getOperationReturnType(operation).get();
+        ScriptExpressionReference assignable = createAssignable(statement.getExpression(), context, getExpressionModelAdapter().buildTypeName(scriptOutputObjectType));
         Expression outputExpression;
         if (isMany(scriptModelAdapter.getUpperBound(operation))) {
             // output is effectively a CollectionVariableReference
@@ -395,7 +408,13 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
             switch (call.getOperator()) {
                 case "=": {
                     ScriptExpressionReference reference = createExpressionReference(leftExpression);
-                    ScriptExpressionReference assignable = createAssignable(call.getRight(), context);
+                    Optional<TypeName> targetType = 
+                    		Optional.of(reference.getExpression())
+                    			.filter(e -> e instanceof ObjectExpression)
+                    			.map(e -> (ObjectExpression)e)
+                    			.map(e -> e.getObjectType(getExpressionModelAdapter()))
+                    			.flatMap(o -> getExpressionModelAdapter().buildTypeName((NE)o));                    			
+                    ScriptExpressionReference assignable = createAssignable(call.getRight(), context, targetType);
                     createAssignment(reference, assignable, context, result, call.getRight());
                     break;
                 }
@@ -446,7 +465,8 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
                                       List<ScriptStatement> result) {
     	// if right side is present, create declaration only if the right side is correct 
         if (declaration.getRight() != null) {
-            ScriptExpressionReference assignable = createAssignable(declaration.getRight(), context);
+        	
+            ScriptExpressionReference assignable = createAssignable(declaration.getRight(), context, Optional.of(jqlExpressionBuilder.getTypeNameFromResource(declaration.getType())));
             ScriptExpressionReference variableReference = createDeclaredVariableReference(declaration, context, result);            
             createAssignment(variableReference, assignable, context, result, declaration);
 		} else {
@@ -759,7 +779,7 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
         if (optionalReference.isPresent()) {
             RTE reference = optionalReference.get();
             C referenceType = getExpressionModelAdapter().getTarget(reference);
-            ScriptExpressionReference assignable = createAssignable(jclAssignable, context);
+            ScriptExpressionReference assignable = createAssignable(jclAssignable, context, getExpressionModelAdapter().buildTypeName(referenceType));
             NewStatementParameter newStatementParameter = newNewStatementParameterBuilder()
                     .withName(attributeName).withValue(assignable)
                     .withEmbedded(scriptModelAdapter.isContainment(reference)).build();
@@ -773,7 +793,7 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
             P attributeType = getExpressionModelAdapter().getAttributeType(attribute)
                     .orElseThrow(() -> new JclScriptBuildException(
                             String.format("Unknown attribute type for %s", attribute), createStatement));
-            ScriptExpressionReference assignable = createAssignable(jclAssignable, context);
+            ScriptExpressionReference assignable = createAssignable(jclAssignable, context, Optional.empty());
             NewStatementParameter newStatementParameter = newNewStatementParameterBuilder()
                     .withName(attributeName).withValue(assignable).build();
             newStatementBuilder.withParameters(newStatementParameter);
