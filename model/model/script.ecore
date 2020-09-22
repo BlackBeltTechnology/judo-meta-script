@@ -233,6 +233,14 @@
         eType="ecore:EClass platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//TypeName"
         containment="true"/>
   </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="IsAssignableExpression" eSuperTypes="platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//LogicalExpression">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="objectExpression" lowerBound="1"
+        eType="ecore:EClass platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//ObjectExpression"
+        containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="elementName" lowerBound="1"
+        eType="ecore:EClass platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//TypeName"
+        containment="true"/>
+  </eClassifiers>
   <eSubpackages name="operation" nsURI="http://blackbelt.hu/judo/meta/script/operation"
       nsPrefix="operation">
     <eClassifiers xsi:type="ecore:EClass" name="ScriptOperationCall" abstract="true"

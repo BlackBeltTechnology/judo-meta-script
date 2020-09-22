@@ -4,6 +4,7 @@ import hu.blackbelt.judo.meta.expression.*;
 import hu.blackbelt.judo.meta.expression.adapters.ModelAdapter;
 import hu.blackbelt.judo.meta.expression.builder.jql.ExpressionBuildingVariableResolver;
 import hu.blackbelt.judo.meta.expression.builder.jql.JqlExpressionBuilder;
+import hu.blackbelt.judo.meta.expression.builder.jql.function.JqlParameterizedFunctionTransformer;
 import hu.blackbelt.judo.meta.expression.collection.CollectionNavigationFromCollectionExpression;
 import hu.blackbelt.judo.meta.expression.collection.CollectionNavigationFromObjectExpression;
 import hu.blackbelt.judo.meta.expression.collection.CollectionVariableReference;
@@ -15,6 +16,7 @@ import hu.blackbelt.judo.meta.expression.util.builder.TypeNameBuilder;
 import hu.blackbelt.judo.meta.expression.variable.*;
 import hu.blackbelt.judo.meta.jcl.jcldsl.*;
 import hu.blackbelt.judo.meta.jcl.runtime.JclParser;
+import hu.blackbelt.judo.meta.jql.jqldsl.FunctionParameter;
 import hu.blackbelt.judo.meta.jql.jqldsl.JqlExpression;
 import hu.blackbelt.judo.meta.jql.jqldsl.NavigationExpression;
 import hu.blackbelt.judo.meta.jql.jqldsl.QualifiedName;
@@ -69,6 +71,16 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
         this.jqlExpressionBuilder.overrideTransformer(NavigationExpression.class, (jqlTransformers -> new JclNavigationTransformer<>(this, jqlTransformers)));
         this.jqlExpressionBuilder.overrideTransformer(UnaryOperation.class, (JclUnaryOperationTransformer::new));
         this.jqlExpressionBuilder.overrideTransformer(SpawnOperation.class, (JclSpawnOperationTransformer::new));
+        this.jqlExpressionBuilder.addFunctionTransformer("isassignable", (jqlTransformers -> new JqlParameterizedFunctionTransformer<ObjectExpression, QualifiedName, IsAssignableExpression>(jqlTransformers, 
+        		(expression, qName) -> {
+        			TypeName typeNameFromResource = jqlExpressionBuilder.getTypeNameFromResource(qName);
+        	        if (typeNameFromResource == null) {
+        	            throw new IllegalArgumentException("Type not found: " + qName);
+        	        }
+        	        return IsAssignableExpressionBuilder.create().withObjectExpression(expression).withElementName(typeNameFromResource).build();
+        		}, 
+        		parameter -> ((NavigationExpression)parameter).getQName()
+        		)));
         this.scriptModelAdapter = scriptModelAdapter;
     }
 
@@ -355,7 +367,9 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
 
     private void transformCreate(CreateStatement statement, JclScriptBuildingContext<OP> context,
                                  List<ScriptStatement> result) {
-        result.add((NewStatement) ((ScriptExpressionReference) createAssignable(statement, context, Optional.of(jqlExpressionBuilder.getTypeNameFromResource(statement.getType()))).getExpression()));
+    	Optional<TypeName> typeName = Optional.of(jqlExpressionBuilder.buildTypeName(statement.getType()));
+    	ScriptExpressionReference assignable = createAssignable(statement, context, typeName);
+        result.add((NewStatement) assignable.getExpression());
     }
 
     private void transformUnset(UnsetStatement statement, JclScriptBuildingContext<OP> context,
@@ -465,8 +479,7 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
                                       List<ScriptStatement> result) {
     	// if right side is present, create declaration only if the right side is correct 
         if (declaration.getRight() != null) {
-        	
-            ScriptExpressionReference assignable = createAssignable(declaration.getRight(), context, Optional.of(jqlExpressionBuilder.getTypeNameFromResource(declaration.getType())));
+            ScriptExpressionReference assignable = createAssignable(declaration.getRight(), context, Optional.of(jqlExpressionBuilder.buildTypeName(declaration.getType())));
             ScriptExpressionReference variableReference = createDeclaredVariableReference(declaration, context, result);            
             createAssignment(variableReference, assignable, context, result, declaration);
 		} else {

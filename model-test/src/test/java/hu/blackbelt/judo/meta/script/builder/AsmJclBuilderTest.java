@@ -568,7 +568,8 @@ public class AsmJclBuilderTest {
 		scriptBody.append("var northwind::services::InternationalOrderInfo io\n");
 		scriptBody.append("var northwind::services::OrderInfo o = io\n");
 		scriptBody.append("var northwind::services::InternationalOrderInfo io2 = o as northwind::services::InternationalOrderInfo\n");
-		scriptBody.append("productExplicit.productName = 'product2Name'");
+		scriptBody.append("productExplicit.productName = 'product2Name'\n");
+		scriptBody.append("(product as northwind::services::ProductInfoExt).productName = 'product3Name'");
 		Script script = createScript(scriptBody.toString());
 		scriptModelResourceSupport.addContent(script);
 	}
