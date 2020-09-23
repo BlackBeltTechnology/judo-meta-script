@@ -7,6 +7,10 @@ import hu.blackbelt.judo.meta.expression.builder.jql.ExpressionBuildingVariableR
 import hu.blackbelt.judo.meta.expression.builder.jql.JqlTransformers;
 import hu.blackbelt.judo.meta.expression.builder.jql.expression.AbstractJqlExpressionTransformer;
 import hu.blackbelt.judo.meta.jql.jqldsl.SpawnOperation;
+import hu.blackbelt.judo.meta.script.builder.jcl.JclScriptBuilder;
+import hu.blackbelt.judo.meta.script.immutable.ImmutableAware;
+import hu.blackbelt.judo.meta.script.immutable.ImmutableAwareExpression;
+import hu.blackbelt.judo.meta.script.immutable.ImmutableAwareObjectVariable;
 import hu.blackbelt.judo.meta.script.util.builder.SpawnExpressionBuilder;
 
 public class JclSpawnOperationTransformer<NE, P extends NE, E extends P, C extends NE, PTE, RTE, TO extends NE, TA, TR, S, M, U> extends AbstractJqlExpressionTransformer<SpawnOperation, NE, P, E, C, PTE, RTE, TO, TA, TR, S, M, U> {
@@ -16,9 +20,12 @@ public class JclSpawnOperationTransformer<NE, P extends NE, E extends P, C exten
     }
 
     @Override
-    protected Expression doTransform(SpawnOperation castOperation, ExpressionBuildingVariableResolver context) {
-    	ObjectExpression transformedOperand = (ObjectExpression) jqlTransformers.transform(castOperation.getOperand(), context);
-    	TypeName typeName = jqlTransformers.buildTypeName(castOperation.getType());
+    protected Expression doTransform(SpawnOperation spawnOperation, ExpressionBuildingVariableResolver context) {
+    	ObjectExpression transformedOperand = (ObjectExpression) jqlTransformers.transform(spawnOperation.getOperand(), context);
+    	if (JclScriptBuilder.isImmutable(transformedOperand)) {
+    			throw new IllegalArgumentException("Cannot spawn immutable objects");
+    	}
+    	TypeName typeName = jqlTransformers.buildTypeName(spawnOperation.getType());
     	TO sourceType = (TO) transformedOperand.getObjectType(getModelAdapter());
     	TO targetType = (TO) getModelAdapter().get(typeName).get();
     	if (!jqlTransformers.isCompatibleType(sourceType, targetType)) {
