@@ -1642,172 +1642,10 @@
         <details xmi:id="_610us0NiEeqYivr_LKWYxQ" key="value" value="northwind.entities.OrderDetail"/>
       </eAnnotations>
     </eClassifiers>
-    <eClassifiers xsi:type="ecore:EClass" xmi:id="_6zz8gUNiEeqYivr_LKWYxQ" name="InternationalOrderInfo">
+    <eClassifiers xsi:type="ecore:EClass" xmi:id="_6zz8gUNiEeqYivr_LKWYxQ" name="InternationalOrderInfo" eSuperTypes="_6zz8h0NiEeqYivr_LKWYxQ">
       <eAnnotations xmi:id="_6zzVcUNiEeqYivr_LKWYxQ" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/mappedEntityType">
         <details xmi:id="_611VwUNiEeqYivr_LKWYxQ" key="value" value="northwind.entities.InternationalOrder"/>
       </eAnnotations>
-      <eOperations xmi:id="_6znvT0NiEeqYivr_LKWYxQ" name="_createItems" lowerBound="1" eType="_6zz8iENiEeqYivr_LKWYxQ">
-        <eAnnotations xmi:id="_6y1sIkNiEeqYivr_LKWYxQ" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/outputParameterName">
-          <details xmi:id="_6233lENiEeqYivr_LKWYxQ" key="value" value="output"/>
-        </eAnnotations>
-        <eAnnotations xmi:id="_6zWpgkNiEeqYivr_LKWYxQ" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/stateful">
-          <details xmi:id="_6233lUNiEeqYivr_LKWYxQ" key="value" value="true"/>
-        </eAnnotations>
-        <eAnnotations xmi:id="_6zmhWkNiEeqYivr_LKWYxQ" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/bound">
-          <details xmi:id="_6233lkNiEeqYivr_LKWYxQ" key="value" value="true"/>
-        </eAnnotations>
-        <eAnnotations xmi:id="_6233mENiEeqYivr_LKWYxQ" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/binding">
-          <details xmi:id="_6233mUNiEeqYivr_LKWYxQ" key="value" value="_createItemsFornorthwind_services_InternationalOrderInfo"/>
-        </eAnnotations>
-        <eAnnotations xmi:id="_6zsAxkNiEeqYivr_LKWYxQ" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/behaviour">
-          <details xmi:id="_624eoENiEeqYivr_LKWYxQ" key="type" value="create"/>
-          <details xmi:id="_624eoUNiEeqYivr_LKWYxQ" key="owner" value="northwind.services.InternationalOrderInfo#items"/>
-        </eAnnotations>
-        <eParameters xmi:id="_6yqF-ENiEeqYivr_LKWYxQ" name="input" lowerBound="1" eType="_6zz8iENiEeqYivr_LKWYxQ"/>
-      </eOperations>
-      <eOperations xmi:id="_6znvUENiEeqYivr_LKWYxQ" name="_createShipper" lowerBound="1" eType="_6zz8hkNiEeqYivr_LKWYxQ">
-        <eAnnotations xmi:id="_6y1sI0NiEeqYivr_LKWYxQ" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/outputParameterName">
-          <details xmi:id="_624epkNiEeqYivr_LKWYxQ" key="value" value="output"/>
-        </eAnnotations>
-        <eAnnotations xmi:id="_6zWpg0NiEeqYivr_LKWYxQ" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/stateful">
-          <details xmi:id="_624ep0NiEeqYivr_LKWYxQ" key="value" value="true"/>
-        </eAnnotations>
-        <eAnnotations xmi:id="_6zmhW0NiEeqYivr_LKWYxQ" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/bound">
-          <details xmi:id="_624eqENiEeqYivr_LKWYxQ" key="value" value="true"/>
-        </eAnnotations>
-        <eAnnotations xmi:id="_625FsUNiEeqYivr_LKWYxQ" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/binding">
-          <details xmi:id="_625FskNiEeqYivr_LKWYxQ" key="value" value="_createShipperFornorthwind_services_InternationalOrderInfo"/>
-        </eAnnotations>
-        <eAnnotations xmi:id="_6zsnwENiEeqYivr_LKWYxQ" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/behaviour">
-          <details xmi:id="_625Fs0NiEeqYivr_LKWYxQ" key="type" value="create"/>
-          <details xmi:id="_625FtENiEeqYivr_LKWYxQ" key="owner" value="northwind.services.InternationalOrderInfo#shipper"/>
-        </eAnnotations>
-        <eParameters xmi:id="_6yqF-UNiEeqYivr_LKWYxQ" name="input" lowerBound="1" eType="_6zz8hkNiEeqYivr_LKWYxQ"/>
-      </eOperations>
-      <eOperations xmi:id="_6znvUUNiEeqYivr_LKWYxQ" name="_updateItems" lowerBound="1" eType="_6zz8iENiEeqYivr_LKWYxQ">
-        <eAnnotations xmi:id="_6y1sJENiEeqYivr_LKWYxQ" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/outputParameterName">
-          <details xmi:id="_625FuUNiEeqYivr_LKWYxQ" key="value" value="output"/>
-        </eAnnotations>
-        <eAnnotations xmi:id="_6zWphENiEeqYivr_LKWYxQ" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/stateful">
-          <details xmi:id="_625swENiEeqYivr_LKWYxQ" key="value" value="true"/>
-        </eAnnotations>
-        <eAnnotations xmi:id="_6zmhXENiEeqYivr_LKWYxQ" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/bound">
-          <details xmi:id="_625swUNiEeqYivr_LKWYxQ" key="value" value="true"/>
-        </eAnnotations>
-        <eAnnotations xmi:id="_625sw0NiEeqYivr_LKWYxQ" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/binding">
-          <details xmi:id="_625sxENiEeqYivr_LKWYxQ" key="value" value="_updateItemsFornorthwind_services_InternationalOrderInfo"/>
-        </eAnnotations>
-        <eAnnotations xmi:id="_6zsnwUNiEeqYivr_LKWYxQ" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/behaviour">
-          <details xmi:id="_625sxUNiEeqYivr_LKWYxQ" key="type" value="update"/>
-          <details xmi:id="_625sxkNiEeqYivr_LKWYxQ" key="owner" value="northwind.services.InternationalOrderInfo#items"/>
-        </eAnnotations>
-        <eParameters xmi:id="_6yqF-kNiEeqYivr_LKWYxQ" name="input" lowerBound="1" eType="_6zz8iENiEeqYivr_LKWYxQ"/>
-      </eOperations>
-      <eOperations xmi:id="_6znvUkNiEeqYivr_LKWYxQ" name="_updateShipper" lowerBound="1" eType="_6zz8hkNiEeqYivr_LKWYxQ">
-        <eAnnotations xmi:id="_6y1sJUNiEeqYivr_LKWYxQ" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/outputParameterName">
-          <details xmi:id="_625syENiEeqYivr_LKWYxQ" key="value" value="output"/>
-        </eAnnotations>
-        <eAnnotations xmi:id="_6zWphUNiEeqYivr_LKWYxQ" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/stateful">
-          <details xmi:id="_626T0ENiEeqYivr_LKWYxQ" key="value" value="true"/>
-        </eAnnotations>
-        <eAnnotations xmi:id="_6zmhXUNiEeqYivr_LKWYxQ" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/bound">
-          <details xmi:id="_626T0UNiEeqYivr_LKWYxQ" key="value" value="true"/>
-        </eAnnotations>
-        <eAnnotations xmi:id="_626T00NiEeqYivr_LKWYxQ" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/binding">
-          <details xmi:id="_626T1ENiEeqYivr_LKWYxQ" key="value" value="_updateShipperFornorthwind_services_InternationalOrderInfo"/>
-        </eAnnotations>
-        <eAnnotations xmi:id="_6zsnwkNiEeqYivr_LKWYxQ" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/behaviour">
-          <details xmi:id="_626T1UNiEeqYivr_LKWYxQ" key="type" value="update"/>
-          <details xmi:id="_626T1kNiEeqYivr_LKWYxQ" key="owner" value="northwind.services.InternationalOrderInfo#shipper"/>
-        </eAnnotations>
-        <eParameters xmi:id="_6yqF-0NiEeqYivr_LKWYxQ" name="input" lowerBound="1" eType="_6zz8hkNiEeqYivr_LKWYxQ"/>
-      </eOperations>
-      <eOperations xmi:id="_6znvU0NiEeqYivr_LKWYxQ" name="_deleteItems">
-        <eAnnotations xmi:id="_6zWphkNiEeqYivr_LKWYxQ" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/stateful">
-          <details xmi:id="_626T2ENiEeqYivr_LKWYxQ" key="value" value="true"/>
-        </eAnnotations>
-        <eAnnotations xmi:id="_6zmhXkNiEeqYivr_LKWYxQ" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/bound">
-          <details xmi:id="_62664ENiEeqYivr_LKWYxQ" key="value" value="true"/>
-        </eAnnotations>
-        <eAnnotations xmi:id="_62664UNiEeqYivr_LKWYxQ" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/binding">
-          <details xmi:id="_62664kNiEeqYivr_LKWYxQ" key="value" value="_deleteItemsFornorthwind_services_InternationalOrderInfo"/>
-        </eAnnotations>
-        <eAnnotations xmi:id="_6zsnw0NiEeqYivr_LKWYxQ" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/behaviour">
-          <details xmi:id="_626640NiEeqYivr_LKWYxQ" key="type" value="delete"/>
-          <details xmi:id="_62665ENiEeqYivr_LKWYxQ" key="owner" value="northwind.services.InternationalOrderInfo#items"/>
-        </eAnnotations>
-        <eParameters xmi:id="_6yqF_ENiEeqYivr_LKWYxQ" name="input" lowerBound="1" eType="_6zz8iENiEeqYivr_LKWYxQ"/>
-      </eOperations>
-      <eOperations xmi:id="_6znvVENiEeqYivr_LKWYxQ" name="_deleteShipper">
-        <eAnnotations xmi:id="_6zWph0NiEeqYivr_LKWYxQ" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/stateful">
-          <details xmi:id="_627h8UNiEeqYivr_LKWYxQ" key="value" value="true"/>
-        </eAnnotations>
-        <eAnnotations xmi:id="_6zmhX0NiEeqYivr_LKWYxQ" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/bound">
-          <details xmi:id="_627h8kNiEeqYivr_LKWYxQ" key="value" value="true"/>
-        </eAnnotations>
-        <eAnnotations xmi:id="_627h80NiEeqYivr_LKWYxQ" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/binding">
-          <details xmi:id="_627h9ENiEeqYivr_LKWYxQ" key="value" value="_deleteShipperFornorthwind_services_InternationalOrderInfo"/>
-        </eAnnotations>
-        <eAnnotations xmi:id="_6zsnxENiEeqYivr_LKWYxQ" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/behaviour">
-          <details xmi:id="_627h9UNiEeqYivr_LKWYxQ" key="type" value="delete"/>
-          <details xmi:id="_627h9kNiEeqYivr_LKWYxQ" key="owner" value="northwind.services.InternationalOrderInfo#shipper"/>
-        </eAnnotations>
-        <eParameters xmi:id="_6yqF_UNiEeqYivr_LKWYxQ" name="input" lowerBound="1" eType="_6zz8hkNiEeqYivr_LKWYxQ"/>
-      </eOperations>
-      <eOperations xmi:id="_6znvTUNiEeqYivr_LKWYxQ" name="_getItems" lowerBound="1" upperBound="-1" eType="_6zz8iENiEeqYivr_LKWYxQ">
-        <eAnnotations xmi:id="_6zWpgENiEeqYivr_LKWYxQ" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/stateful">
-          <details xmi:id="_6559cENiEeqYivr_LKWYxQ" key="value" value="false"/>
-        </eAnnotations>
-        <eAnnotations xmi:id="_6zmhWENiEeqYivr_LKWYxQ" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/bound">
-          <details xmi:id="_6559cUNiEeqYivr_LKWYxQ" key="value" value="true"/>
-        </eAnnotations>
-        <eAnnotations xmi:id="_6559c0NiEeqYivr_LKWYxQ" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/binding">
-          <details xmi:id="_6559dENiEeqYivr_LKWYxQ" key="value" value="_getItemsFornorthwind_services_InternationalOrderInfo"/>
-        </eAnnotations>
-        <eAnnotations xmi:id="_6zsAxENiEeqYivr_LKWYxQ" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/behaviour">
-          <details xmi:id="_6559dUNiEeqYivr_LKWYxQ" key="type" value="get"/>
-          <details xmi:id="_6559dkNiEeqYivr_LKWYxQ" key="owner" value="northwind.services.InternationalOrderInfo#items"/>
-        </eAnnotations>
-        <eAnnotations xmi:id="_6y1sIENiEeqYivr_LKWYxQ" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/outputParameterName">
-          <details xmi:id="_655Wa0NiEeqYivr_LKWYxQ" key="value" value="output"/>
-        </eAnnotations>
-      </eOperations>
-      <eOperations xmi:id="_6znvTkNiEeqYivr_LKWYxQ" name="_getShipper" eType="_6zz8hkNiEeqYivr_LKWYxQ">
-        <eAnnotations xmi:id="_6zWpgUNiEeqYivr_LKWYxQ" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/stateful">
-          <details xmi:id="_6559eENiEeqYivr_LKWYxQ" key="value" value="false"/>
-        </eAnnotations>
-        <eAnnotations xmi:id="_6zmhWUNiEeqYivr_LKWYxQ" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/bound">
-          <details xmi:id="_6559eUNiEeqYivr_LKWYxQ" key="value" value="true"/>
-        </eAnnotations>
-        <eAnnotations xmi:id="_6559e0NiEeqYivr_LKWYxQ" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/binding">
-          <details xmi:id="_6559fENiEeqYivr_LKWYxQ" key="value" value="_getShipperFornorthwind_services_InternationalOrderInfo"/>
-        </eAnnotations>
-        <eAnnotations xmi:id="_6zsAxUNiEeqYivr_LKWYxQ" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/behaviour">
-          <details xmi:id="_6559fUNiEeqYivr_LKWYxQ" key="type" value="get"/>
-          <details xmi:id="_656kgENiEeqYivr_LKWYxQ" key="owner" value="northwind.services.InternationalOrderInfo#shipper"/>
-        </eAnnotations>
-        <eAnnotations xmi:id="_6y1sIUNiEeqYivr_LKWYxQ" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/outputParameterName">
-          <details xmi:id="_6559d0NiEeqYivr_LKWYxQ" key="value" value="output"/>
-        </eAnnotations>
-      </eOperations>
-      <eStructuralFeatures xsi:type="ecore:EReference" xmi:id="_60FCQUNiEeqYivr_LKWYxQ" name="items" lowerBound="1" upperBound="-1" eType="_6zz8iENiEeqYivr_LKWYxQ">
-        <eAnnotations xmi:id="_60B-8UNiEeqYivr_LKWYxQ" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/binding">
-          <details xmi:id="_624eokNiEeqYivr_LKWYxQ" key="value" value="items"/>
-        </eAnnotations>
-      </eStructuralFeatures>
-      <eStructuralFeatures xsi:type="ecore:EReference" xmi:id="_60FCQkNiEeqYivr_LKWYxQ" name="shipper" eType="_6zz8hkNiEeqYivr_LKWYxQ">
-        <eAnnotations xmi:id="_60B-8kNiEeqYivr_LKWYxQ" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/binding">
-          <details xmi:id="_625FtUNiEeqYivr_LKWYxQ" key="value" value="shipper"/>
-        </eAnnotations>
-      </eStructuralFeatures>
-      <eStructuralFeatures xsi:type="ecore:EAttribute" xmi:id="_60DNEkNiEeqYivr_LKWYxQ" name="shipperName" eType="_60G3cENiEeqYivr_LKWYxQ" changeable="false" derived="true">
-        <eAnnotations xmi:id="_6z9tgkNiEeqYivr_LKWYxQ" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/binding">
-          <details xmi:id="_66Otk0NiEeqYivr_LKWYxQ" key="value" value="shipperName"/>
-        </eAnnotations>
-        <eAnnotations xmi:id="_6z1xsUNiEeqYivr_LKWYxQ" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/constraints">
-          <details xmi:id="_66OtlUNiEeqYivr_LKWYxQ" key="maxLength" value="255"/>
-        </eAnnotations>
-      </eStructuralFeatures>
       <eStructuralFeatures xsi:type="ecore:EAttribute" xmi:id="_60DNE0NiEeqYivr_LKWYxQ" name="customsDescription" lowerBound="1" eType="_60G3cENiEeqYivr_LKWYxQ">
         <eAnnotations xmi:id="_6z9tg0NiEeqYivr_LKWYxQ" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/binding">
           <details xmi:id="_66OtlkNiEeqYivr_LKWYxQ" key="value" value="customsDescription"/>
@@ -1823,11 +1661,6 @@
         <eAnnotations xmi:id="_6z41AENiEeqYivr_LKWYxQ" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/constraints">
           <details xmi:id="_66ZFokNiEeqYivr_LKWYxQ" key="precision" value="15"/>
           <details xmi:id="_66ZFo0NiEeqYivr_LKWYxQ" key="scale" value="4"/>
-        </eAnnotations>
-      </eStructuralFeatures>
-      <eStructuralFeatures xsi:type="ecore:EAttribute" xmi:id="_60DNEUNiEeqYivr_LKWYxQ" name="orderDate" lowerBound="1" eType="_60M-EENiEeqYivr_LKWYxQ">
-        <eAnnotations xmi:id="_6z9tgUNiEeqYivr_LKWYxQ" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/binding">
-          <details xmi:id="_66d-IUNiEeqYivr_LKWYxQ" key="value" value="orderDate"/>
         </eAnnotations>
       </eStructuralFeatures>
     </eClassifiers>
@@ -2969,6 +2802,34 @@
       <eAnnotations xmi:id="_qX1ZUHp4Eeqsaa9fkgO9fw" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/exposedBy">
         <details xmi:id="_sFsCQHp4Eeqsaa9fkgO9fw" key="value" value="northwind.InternalAP"/>
       </eAnnotations>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" xmi:id="_7ykQcPjgEeqR9ZTvEYjT1g" name="ProductInfoExt">
+      <eAnnotations xmi:id="_7ykQcfjgEeqR9ZTvEYjT1g" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/mappedEntityType">
+        <details xmi:id="_7ykQcvjgEeqR9ZTvEYjT1g" key="value" value="northwind.entities.Product"/>
+      </eAnnotations>
+      <eAnnotations xmi:id="_7ykQc_jgEeqR9ZTvEYjT1g" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/exposedBy">
+        <details xmi:id="_7ykQdPjgEeqR9ZTvEYjT1g" key="value" value="northwind.InternalAP"/>
+      </eAnnotations>
+      <eAnnotations xmi:id="_7ykQdfjgEeqR9ZTvEYjT1g" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/exposedBy">
+        <details xmi:id="_7ykQdvjgEeqR9ZTvEYjT1g" key="value" value="northwind.ExternalAP"/>
+      </eAnnotations>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" xmi:id="_7ykREvjgEeqR9ZTvEYjT1g" name="productName" lowerBound="1" eType="_60G3cENiEeqYivr_LKWYxQ">
+        <eAnnotations xmi:id="_7ykRE_jgEeqR9ZTvEYjT1g" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/binding">
+          <details xmi:id="_7ykRFPjgEeqR9ZTvEYjT1g" key="value" value="productName"/>
+        </eAnnotations>
+        <eAnnotations xmi:id="_7ykRFfjgEeqR9ZTvEYjT1g" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/constraints">
+          <details xmi:id="_7ykRFvjgEeqR9ZTvEYjT1g" key="maxLength" value="255"/>
+        </eAnnotations>
+      </eStructuralFeatures>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" xmi:id="_7ykRGPjgEeqR9ZTvEYjT1g" name="unitPrice" lowerBound="1" eType="_60IsoENiEeqYivr_LKWYxQ">
+        <eAnnotations xmi:id="_7ykRGfjgEeqR9ZTvEYjT1g" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/binding">
+          <details xmi:id="_7ykRGvjgEeqR9ZTvEYjT1g" key="value" value="unitPrice"/>
+        </eAnnotations>
+        <eAnnotations xmi:id="_7ykRG_jgEeqR9ZTvEYjT1g" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/constraints">
+          <details xmi:id="_7ykRHPjgEeqR9ZTvEYjT1g" key="precision" value="15"/>
+          <details xmi:id="_7ykRHfjgEeqR9ZTvEYjT1g" key="scale" value="4"/>
+        </eAnnotations>
+      </eStructuralFeatures>
     </eClassifiers>
   </eSubpackages>
   <eSubpackages xmi:id="_6zyuYENiEeqYivr_LKWYxQ" name="entities" nsURI="http://blackbelt.hu/judo/northwind-esm/northwind/entities" nsPrefix="runtimenorthwind-esmNorthwindEntities">

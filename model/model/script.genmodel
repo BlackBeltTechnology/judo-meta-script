@@ -121,6 +121,19 @@
       </genOperations>
       <genOperations ecoreOperation="script.ecore#//TypeReference/toString" body="return String.format(&quot;%s&quot;, getTypeName());"/>
     </genClasses>
+    <genClasses ecoreClass="script.ecore#//SpawnExpression">
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference script.ecore#//SpawnExpression/objectExpression"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference script.ecore#//SpawnExpression/typeName"/>
+      <genOperations ecoreOperation="script.ecore#//SpawnExpression/toString" body="return String.format(&quot;%s as %s&quot;, getObjectExpression(), getTypeName());"/>
+      <genOperations ecoreOperation="script.ecore#//SpawnExpression/getObjectType"
+          body="return getTypeName().get(modelAdapter);">
+        <genParameters ecoreParameter="script.ecore#//SpawnExpression/getObjectType/modelAdapter"/>
+      </genOperations>
+    </genClasses>
+    <genClasses ecoreClass="script.ecore#//IsAssignableExpression">
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference script.ecore#//IsAssignableExpression/objectExpression"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference script.ecore#//IsAssignableExpression/elementName"/>
+    </genClasses>
     <nestedGenPackages prefix="Operation" resource="XMI" disposableProviderFactory="true"
         dataTypeConverters="true" extensibleProviderFactory="true" childCreationExtenders="true"
         ecorePackage="script.ecore#//operation">
