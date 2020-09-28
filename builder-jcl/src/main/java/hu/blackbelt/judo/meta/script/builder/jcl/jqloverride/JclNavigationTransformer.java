@@ -36,7 +36,7 @@ public class JclNavigationTransformer<NE, P extends NE, E extends P, C extends N
             result = new JqlFeatureTransformResult<>(defaultResult.navigationBase, newBase);
         } else if (jqlExpression instanceof SpawnOperation) {
         	SpawnOperation spawn = (SpawnOperation) jqlExpression;
-        	TypeName typeName = jqlTransformers.buildTypeName(spawn.getType());
+        	TypeName typeName = jqlTransformers.getTypeNameFromResource(spawn.getType());
         	NE type = getModelAdapter().get(typeName).get();
         	result = new JqlFeatureTransformResult<>((C)type, jqlTransformers.transform(spawn, context));
         } else if (jqlExpression instanceof NavigationExpression) {
@@ -46,7 +46,7 @@ public class JclNavigationTransformer<NE, P extends NE, E extends P, C extends N
                 if (typeName != null) {
                     NE type = getModelAdapter().get(typeName).get();
                     if (getModelAdapter().getAllUnmappedTransferObjectTypes().contains(type)) {
-                        result = new JqlFeatureTransformResult<>((C) type, TypeReferenceBuilder.create().withTypeName(EcoreUtil.copy(typeName)).build());
+                        result = new JqlFeatureTransformResult<>((C) type, TypeReferenceBuilder.create().withTypeName(typeName).build());
                         result = getFeatureTransformer().transform(navigation.getFeatures(), result.baseExpression, result.navigationBase, context);
                     }
                 }

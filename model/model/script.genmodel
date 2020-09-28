@@ -134,6 +134,12 @@
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference script.ecore#//IsAssignableExpression/objectExpression"/>
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference script.ecore#//IsAssignableExpression/elementName"/>
     </genClasses>
+    <genClasses ecoreClass="script.ecore#//PrincipalExpression">
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference script.ecore#//PrincipalExpression/elementName"/>
+    </genClasses>
+    <genClasses ecoreClass="script.ecore#//IsCurrentActorExpression">
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference script.ecore#//IsCurrentActorExpression/elementName"/>
+    </genClasses>
     <nestedGenPackages prefix="Operation" resource="XMI" disposableProviderFactory="true"
         dataTypeConverters="true" extensibleProviderFactory="true" childCreationExtenders="true"
         ecorePackage="script.ecore#//operation">

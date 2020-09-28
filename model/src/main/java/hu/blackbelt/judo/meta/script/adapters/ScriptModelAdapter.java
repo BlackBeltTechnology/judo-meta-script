@@ -6,6 +6,8 @@ import hu.blackbelt.judo.meta.expression.adapters.ModelAdapter;
 import java.util.List;
 import java.util.Optional;
 
+import org.eclipse.emf.common.util.EList;
+
 public interface ScriptModelAdapter<NE, P extends NE, E extends P, C extends NE, PTE, RTE, TO extends NE, TA, TR, S, M, U, OP, OPP> {
 
     ModelAdapter<NE, P, E, C, PTE, RTE, TO, TA, TR, S, M, U> getExpressionModelAdapter();
@@ -44,4 +46,6 @@ public interface ScriptModelAdapter<NE, P extends NE, E extends P, C extends NE,
 
     Optional<String> getOperationReturnName(OP operation);
 
+    List<NE> getAllActorTypes();
+    
 }

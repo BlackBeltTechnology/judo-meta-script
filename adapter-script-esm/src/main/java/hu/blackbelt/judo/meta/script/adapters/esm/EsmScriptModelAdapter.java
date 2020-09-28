@@ -1,7 +1,13 @@
 package hu.blackbelt.judo.meta.script.adapters.esm;
 
-import hu.blackbelt.judo.meta.esm.measure.Measure;
-import hu.blackbelt.judo.meta.esm.measure.Unit;
+import static java.util.stream.Collectors.toList;
+
+import java.util.Collections;
+import java.util.List;
+import java.util.Optional;
+
+import org.eclipse.emf.common.util.ECollections;
+
 import hu.blackbelt.judo.meta.esm.namespace.NamespaceElement;
 import hu.blackbelt.judo.meta.esm.operation.Operation;
 import hu.blackbelt.judo.meta.esm.operation.OperationType;
@@ -16,13 +22,8 @@ import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
 import hu.blackbelt.judo.meta.esm.type.EnumerationType;
 import hu.blackbelt.judo.meta.esm.type.Primitive;
 import hu.blackbelt.judo.meta.expression.TypeName;
-import hu.blackbelt.judo.meta.expression.adapters.ModelAdapter;
 import hu.blackbelt.judo.meta.expression.adapters.esm.EsmModelAdapter;
 import hu.blackbelt.judo.meta.script.adapters.ScriptModelAdapter;
-
-import java.util.Collections;
-import java.util.List;
-import java.util.Optional;
 
 public class EsmScriptModelAdapter implements ScriptModelAdapter<NamespaceElement, Primitive, EnumerationType, Class, PrimitiveTypedElement, ReferenceTypedElement, TransferObjectType, PrimitiveTypedElement, ReferenceTypedElement, Sequence, hu.blackbelt.judo.meta.esm.measure.Measure, hu.blackbelt.judo.meta.esm.measure.Unit, Operation, Parameter> {
 
@@ -33,7 +34,7 @@ public class EsmScriptModelAdapter implements ScriptModelAdapter<NamespaceElemen
     }
 
     @Override
-    public ModelAdapter<NamespaceElement, Primitive, EnumerationType, Class, PrimitiveTypedElement, ReferenceTypedElement, TransferObjectType, PrimitiveTypedElement, ReferenceTypedElement, Sequence, Measure, Unit> getExpressionModelAdapter() {
+    public EsmModelAdapter getExpressionModelAdapter() {
         return esmModelAdapter;
     }
 
@@ -56,7 +57,7 @@ public class EsmScriptModelAdapter implements ScriptModelAdapter<NamespaceElemen
     	if (operation.getInput() != null) {
     		return Collections.singletonList(operation.getInput());	
     	} else {
-    		return Collections.EMPTY_LIST;
+    		return Collections.emptyList();
     	}
         
     }
@@ -142,4 +143,9 @@ public class EsmScriptModelAdapter implements ScriptModelAdapter<NamespaceElemen
             return Optional.of(operation.getOutput().getName());
         }
     }
+
+	@Override
+	public List<NamespaceElement> getAllActorTypes() {
+		return ECollections.asEList(getExpressionModelAdapter().getEsmElement(TransferObjectType.class).collect(toList()));
+	}
 }
