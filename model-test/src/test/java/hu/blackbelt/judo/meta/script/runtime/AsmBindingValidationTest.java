@@ -194,7 +194,7 @@ public class AsmBindingValidationTest {
 					+ "return new northwind::services::Tester()"
 					+ "} else if (true) {"
 						+ "if (true) { "
-						+ "return new northwind::services::childTester() }"
+						+ "return new northwind::services::Tester() }"
 					+ "}");
 
 		scriptModelResourceSupport.addContent(script);

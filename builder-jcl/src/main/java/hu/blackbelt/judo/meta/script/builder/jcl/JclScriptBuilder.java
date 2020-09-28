@@ -328,7 +328,7 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
 					throw new IllegalArgumentException("Cannot spawn immutable objects");
 				}
 				if (!jqlExpressionBuilder.isCompatibleTypes((TO)sourceType, (TO)targetType)) {
-					throw new IllegalStateException("Types are not compatible");
+					throw new IllegalStateException(String.format("Types are not compatible, source: %s, target: %s", sourceType, targetType));
 				}
 				result = newSpawnExpressionBuilder().withTypeName(targetTypeName.get())
 						.withObjectExpression(sourceObject).build();
