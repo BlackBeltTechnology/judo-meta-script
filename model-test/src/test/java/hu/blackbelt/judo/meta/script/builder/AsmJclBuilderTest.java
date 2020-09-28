@@ -150,9 +150,6 @@ public class AsmJclBuilderTest {
 
 	@AfterEach
 	void tearDown(final TestInfo testInfo) throws Exception {
-
-		runEpsilon();
-
 		asmResource = null;
 		measureResource = null;
 		scriptAdapter = null;
@@ -165,11 +162,14 @@ public class AsmJclBuilderTest {
 			Script script = scriptBuilder.createScript(scriptBody,
 					newTypeNameBuilder().withNamespace("northwind::services").withName("Tester").build(), "test");
 			System.out.println(script);
+			runEpsilon();
 			return script;
 		} catch (JclScriptBuildException e) {
 			e.getErrors().stream().forEach(error ->
 			System.out.println(error.getDescription()));
 			throw e;
+		} catch (Exception e) {
+			throw new RuntimeException(e);
 		}
 	}
 
@@ -212,8 +212,6 @@ public class AsmJclBuilderTest {
 						+ "(mutable c).categoryName = '22'");
 
 		scriptModelResourceSupport.addContent(script);
-
-		System.out.println(script);
 	}
 
 	@Test
@@ -230,9 +228,19 @@ public class AsmJclBuilderTest {
 		Script script = createScript(
 				"" + "var northwind::services::ProductInfo product = new northwind::services::ProductInfo()\n"
 						+ "var immutable northwind::services::ProductInfo p = immutable product");
-
 		scriptModelResourceSupport.addContent(script);
-
+	}
+	
+	@Test
+	void immutableReturn() {
+		assertThrows(JclScriptBuildException.class, () -> createScript(
+				"var northwind::services::ProductInfo product = new northwind::services::ProductInfo()\n" + 
+				"var immutable northwind::services::ProductInfo p = immutable product\n"
+				+ "return product"));
+		assertThrows(JclScriptBuildException.class, () -> createScript(
+				"var northwind::entities::Order order = new northwind::entities::Order()\n" + 
+				"var immutable northwind::entities::Order io = immutable order\n"
+				+ "return io"));				
 	}
 
 	@Test
@@ -321,6 +329,9 @@ public class AsmJclBuilderTest {
 		Script script2 = createScript(
 				"var northwind::services::CategoryInfo ci = new northwind::services::CategoryInfo()\n"
 						+ "var northwind::entities::Product[] products = ci._getProducts()");
+		assertThrows(JclScriptBuildException.class, () -> createScript(
+				"var immutable northwind::services::CategoryInfo ci = new immutable northwind::services::CategoryInfo()\n"
+						+ "var northwind::entities::Product[] products = ci._getProducts()"));		
 
 		scriptModelResourceSupport.addContent(script1);
 		scriptModelResourceSupport.addContent(script2);
@@ -580,5 +591,5 @@ public class AsmJclBuilderTest {
 				+ "var northwind::services::OrderInfo o2 = product as northwind::services::OrderInfo\n");
 		assertThrows(RuntimeException.class, () -> createScript(scriptBody.toString()));
 	}
-
+	
 }
