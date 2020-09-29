@@ -48,7 +48,11 @@ public class JclNavigationTransformer<NE, P extends NE, E extends P, C extends N
                     if (getModelAdapter().getAllUnmappedTransferObjectTypes().contains(type)) {
                         result = new JqlFeatureTransformResult<>((C) type, TypeReferenceBuilder.create().withTypeName(typeName).build());
                         result = getFeatureTransformer().transform(navigation.getFeatures(), result.baseExpression, result.navigationBase, context);
+                    } else if (getModelAdapter().getAllActorTypes().contains(type)) {
+                        result = new JqlFeatureTransformResult<>((C) type, TypeReferenceBuilder.create().withTypeName(typeName).build());
+                        result = getFeatureTransformer().transform(navigation.getFeatures(), result.baseExpression, result.navigationBase, context);
                     }
+
                 }
             }
         }
