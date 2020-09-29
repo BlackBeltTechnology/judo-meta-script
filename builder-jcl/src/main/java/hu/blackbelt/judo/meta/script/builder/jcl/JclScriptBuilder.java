@@ -182,7 +182,7 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
 						if (typeName == null) {
 							throw new IllegalArgumentException("Type not found: " + typeName);
 						}
-						return PrincipalExpressionBuilder.create().withElementName(typeName).build();
+						return PrincipalExpressionBuilder.create().withTypeName(typeName).build();
 					}
 				})
 				);
@@ -194,7 +194,7 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
 						if (typeName == null) {
 							throw new IllegalArgumentException("Type not found: " + typeName);
 						}
-						return IsCurrentActorExpressionBuilder.create().withElementName(typeName).build();
+						return IsCurrentActorExpressionBuilder.create().withTypeName(typeName).build();
 					}
 				})
 				);		

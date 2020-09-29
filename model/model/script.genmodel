@@ -111,7 +111,7 @@
       <genOperations ecoreOperation="script.ecore#//ScriptUnsetStatement/toString"
           body="return String.format(&quot;unset %s&quot;, getReference());"/>
     </genClasses>
-    <genClasses ecoreClass="script.ecore#//ReferenceActor">
+    <genClasses image="false" ecoreClass="script.ecore#//ReferenceActor">
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference script.ecore#//ReferenceActor/reference"/>
     </genClasses>
     <genClasses ecoreClass="script.ecore#//TypeReference">
@@ -135,10 +135,14 @@
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference script.ecore#//IsAssignableExpression/elementName"/>
     </genClasses>
     <genClasses ecoreClass="script.ecore#//PrincipalExpression">
-      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference script.ecore#//PrincipalExpression/elementName"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference script.ecore#//PrincipalExpression/typeName"/>
+      <genOperations ecoreOperation="script.ecore#//PrincipalExpression/getObjectType"
+          body="return modelAdapter.getPrincipal(getTypeName().get(modelAdapter));">
+        <genParameters ecoreParameter="script.ecore#//PrincipalExpression/getObjectType/modelAdapter"/>
+      </genOperations>
     </genClasses>
     <genClasses ecoreClass="script.ecore#//IsCurrentActorExpression">
-      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference script.ecore#//IsCurrentActorExpression/elementName"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference script.ecore#//IsCurrentActorExpression/typeName"/>
     </genClasses>
     <nestedGenPackages prefix="Operation" resource="XMI" disposableProviderFactory="true"
         dataTypeConverters="true" extensibleProviderFactory="true" childCreationExtenders="true"

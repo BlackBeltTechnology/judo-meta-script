@@ -138,8 +138,4 @@ public class AsmScriptModelAdapter implements ScriptModelAdapter<EClassifier, ED
         return AsmUtils.getOutputParameterName(operation);
     }
 
-	@Override
-	public List<EClassifier> getAllActorTypes() {
-		return new ArrayList<>(getExpressionModelAdapter().getAsmUtils().getAllActorTypes());
-	}
 }

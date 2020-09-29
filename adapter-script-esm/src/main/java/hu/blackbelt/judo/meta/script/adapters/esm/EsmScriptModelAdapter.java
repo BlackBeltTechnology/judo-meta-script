@@ -8,6 +8,7 @@ import java.util.Optional;
 
 import org.eclipse.emf.common.util.ECollections;
 
+import hu.blackbelt.judo.meta.esm.accesspoint.ActorType;
 import hu.blackbelt.judo.meta.esm.namespace.NamespaceElement;
 import hu.blackbelt.judo.meta.esm.operation.Operation;
 import hu.blackbelt.judo.meta.esm.operation.OperationType;
@@ -144,8 +145,4 @@ public class EsmScriptModelAdapter implements ScriptModelAdapter<NamespaceElemen
         }
     }
 
-	@Override
-	public List<NamespaceElement> getAllActorTypes() {
-		return ECollections.asEList(getExpressionModelAdapter().getEsmElement(TransferObjectType.class).collect(toList()));
-	}
 }
