@@ -74,6 +74,7 @@ import hu.blackbelt.judo.meta.expression.TypeName;
 import hu.blackbelt.judo.meta.expression.adapters.ModelAdapter;
 import hu.blackbelt.judo.meta.expression.builder.jql.ExpressionBuildingVariableResolver;
 import hu.blackbelt.judo.meta.expression.builder.jql.JqlExpressionBuilder;
+import hu.blackbelt.judo.meta.expression.builder.jql.function.JqlFunctionTransformer;
 import hu.blackbelt.judo.meta.expression.builder.jql.function.JqlParameterizedFunctionTransformer;
 import hu.blackbelt.judo.meta.expression.collection.CollectionNavigationFromCollectionExpression;
 import hu.blackbelt.judo.meta.expression.collection.CollectionNavigationFromObjectExpression;
@@ -112,6 +113,7 @@ import hu.blackbelt.judo.meta.jcl.jcldsl.UnsetStatement;
 import hu.blackbelt.judo.meta.jcl.jcldsl.WhileStatement;
 import hu.blackbelt.judo.meta.jcl.runtime.JclParser;
 import hu.blackbelt.judo.meta.jql.jqldsl.JqlExpression;
+import hu.blackbelt.judo.meta.jql.jqldsl.JqlFunction;
 import hu.blackbelt.judo.meta.jql.jqldsl.NavigationExpression;
 import hu.blackbelt.judo.meta.jql.jqldsl.QualifiedName;
 import hu.blackbelt.judo.meta.jql.jqldsl.SpawnOperation;
@@ -128,6 +130,7 @@ import hu.blackbelt.judo.meta.script.ScriptInput;
 import hu.blackbelt.judo.meta.script.ScriptReturnStatement;
 import hu.blackbelt.judo.meta.script.ScriptStatement;
 import hu.blackbelt.judo.meta.script.ScriptWhileStatement;
+import hu.blackbelt.judo.meta.script.TypeReference;
 import hu.blackbelt.judo.meta.script.adapters.ScriptModelAdapter;
 import hu.blackbelt.judo.meta.script.builder.jcl.jqloverride.JclNavigationTransformer;
 import hu.blackbelt.judo.meta.script.builder.jcl.jqloverride.JclSpawnOperationTransformer;
@@ -135,8 +138,10 @@ import hu.blackbelt.judo.meta.script.builder.jcl.jqloverride.JclUnaryOperationTr
 import hu.blackbelt.judo.meta.script.immutable.ImmutableAware;
 import hu.blackbelt.judo.meta.script.operation.ScriptOperationCall;
 import hu.blackbelt.judo.meta.script.util.builder.IsAssignableExpressionBuilder;
+import hu.blackbelt.judo.meta.script.util.builder.IsCurrentActorExpressionBuilder;
 import hu.blackbelt.judo.meta.script.util.builder.NewCollectionBuilder;
 import hu.blackbelt.judo.meta.script.util.builder.NewStatementBuilder;
+import hu.blackbelt.judo.meta.script.util.builder.PrincipalExpressionBuilder;
 import hu.blackbelt.judo.meta.script.util.builder.ScriptBlockBuilder;
 import hu.blackbelt.judo.meta.script.util.builder.ScriptBuilder;
 import hu.blackbelt.judo.meta.script.util.builder.ScriptForStatementBuilder;
@@ -169,6 +174,30 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
 							return IsAssignableExpressionBuilder.create().withObjectExpression(expression)
 									.withElementName(typeNameFromResource).build();
 						}, parameter -> ((NavigationExpression) parameter).getQName())));
+		this.jqlExpressionBuilder.addFunctionTransformer("principal", 
+				(jqlTransformers -> new JqlFunctionTransformer<TypeReference>() {
+					@Override
+					public Expression apply(TypeReference argument, JqlFunction functionCall, ExpressionBuildingVariableResolver context) {
+						TypeName typeName = argument.getTypeName();
+						if (typeName == null) {
+							throw new IllegalArgumentException("Type not found: " + typeName);
+						}
+						return PrincipalExpressionBuilder.create().withTypeName(typeName).build();
+					}
+				})
+				);
+		this.jqlExpressionBuilder.addFunctionTransformer("iscurrentactor", 
+				(jqlTransformers -> new JqlFunctionTransformer<TypeReference>() {
+					@Override
+					public Expression apply(TypeReference argument, JqlFunction functionCall, ExpressionBuildingVariableResolver context) {
+						TypeName typeName = argument.getTypeName();
+						if (typeName == null) {
+							throw new IllegalArgumentException("Type not found: " + typeName);
+						}
+						return IsCurrentActorExpressionBuilder.create().withTypeName(typeName).build();
+					}
+				})
+				);		
 		this.scriptModelAdapter = scriptModelAdapter;
 	}
 
