@@ -121,6 +121,14 @@
       </genOperations>
       <genOperations ecoreOperation="script.ecore#//TypeReference/toString" body="return String.format(&quot;%s&quot;, getTypeName());"/>
     </genClasses>
+    <genClasses ecoreClass="script.ecore#//ActorReference">
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference script.ecore#//ActorReference/typeName"/>
+      <genOperations ecoreOperation="script.ecore#//ActorReference/getObjectType"
+          body="return getTypeName().get(modelAdapter);">
+        <genParameters ecoreParameter="script.ecore#//ActorReference/getObjectType/modelAdapter"/>
+      </genOperations>
+      <genOperations ecoreOperation="script.ecore#//ActorReference/toString" body="return String.format(&quot;%s&quot;, getTypeName());"/>
+    </genClasses>
     <genClasses ecoreClass="script.ecore#//SpawnExpression">
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference script.ecore#//SpawnExpression/objectExpression"/>
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference script.ecore#//SpawnExpression/typeName"/>
