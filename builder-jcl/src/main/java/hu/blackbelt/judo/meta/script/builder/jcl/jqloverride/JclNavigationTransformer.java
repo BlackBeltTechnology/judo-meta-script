@@ -11,12 +11,9 @@ import hu.blackbelt.judo.meta.jql.jqldsl.JqlExpression;
 import hu.blackbelt.judo.meta.jql.jqldsl.NavigationExpression;
 import hu.blackbelt.judo.meta.jql.jqldsl.SpawnOperation;
 import hu.blackbelt.judo.meta.jql.jqldsl.UnaryOperation;
-import hu.blackbelt.judo.meta.script.SpawnExpression;
 import hu.blackbelt.judo.meta.script.builder.jcl.JclScriptBuilder;
+import hu.blackbelt.judo.meta.script.util.builder.ActorReferenceBuilder;
 import hu.blackbelt.judo.meta.script.util.builder.TypeReferenceBuilder;
-import org.eclipse.emf.ecore.util.EcoreUtil;
-
-import java.util.Optional;
 
 public class JclNavigationTransformer<NE, P extends NE, E extends P, C extends NE, PTE, RTE, TO extends NE, TA, TR, S, M, U, OP, OPP> extends JqlNavigationTransformer<NE, P, E, C, PTE, RTE, TO, TA, TR, S, M, U> {
 
@@ -45,9 +42,15 @@ public class JclNavigationTransformer<NE, P extends NE, E extends P, C extends N
                 TypeName typeName = this.jqlTransformers.getTypeNameFromResource(navigation.getQName());
                 if (typeName != null) {
                     NE type = getModelAdapter().get(typeName).get();
-                    if (getModelAdapter().getAllUnmappedTransferObjectTypes().contains(type) || getModelAdapter().getAllActorTypes().contains(type)) {
-                        result = new JqlFeatureTransformResult<>((C) type, TypeReferenceBuilder.create().withTypeName(typeName).build());
-                        result = getFeatureTransformer().transform(navigation.getFeatures(), result.baseExpression, result.navigationBase, context);
+                    if (getModelAdapter().getAllActorTypes().contains(type)) {
+                        result = new JqlFeatureTransformResult<>((C) type, ActorReferenceBuilder.create().withTypeName(typeName).build());
+                        result = getFeatureTransformer().transform(navigation.getFeatures(), result.baseExpression,
+                                result.navigationBase, context);                        
+                    } else if (getModelAdapter().getAllUnmappedTransferObjectTypes().contains(type)) {
+                        result = new JqlFeatureTransformResult<>((C) type,
+                                TypeReferenceBuilder.create().withTypeName(typeName).build());
+                        result = getFeatureTransformer().transform(navigation.getFeatures(), result.baseExpression,
+                                result.navigationBase, context);
                     }
                 }
             }

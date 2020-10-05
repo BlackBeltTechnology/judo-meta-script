@@ -118,6 +118,7 @@ import hu.blackbelt.judo.meta.jql.jqldsl.NavigationExpression;
 import hu.blackbelt.judo.meta.jql.jqldsl.QualifiedName;
 import hu.blackbelt.judo.meta.jql.jqldsl.SpawnOperation;
 import hu.blackbelt.judo.meta.jql.jqldsl.UnaryOperation;
+import hu.blackbelt.judo.meta.script.ActorReference;
 import hu.blackbelt.judo.meta.script.IsAssignableExpression;
 import hu.blackbelt.judo.meta.script.NewCollection;
 import hu.blackbelt.judo.meta.script.NewStatement;
@@ -175,9 +176,9 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
 									.withElementName(typeNameFromResource).build();
 						}, parameter -> ((NavigationExpression) parameter).getQName())));
 		this.jqlExpressionBuilder.addFunctionTransformer("principal", 
-				(jqlTransformers -> new JqlFunctionTransformer<TypeReference>() {
+				(jqlTransformers -> new JqlFunctionTransformer<ActorReference>() {
 					@Override
-					public Expression apply(TypeReference argument, JqlFunction functionCall, ExpressionBuildingVariableResolver context) {
+					public Expression apply(ActorReference argument, JqlFunction functionCall, ExpressionBuildingVariableResolver context) {
 						TypeName typeName = argument.getTypeName();
 						if (typeName == null) {
 							throw new IllegalArgumentException("Type not found: " + typeName);
@@ -187,9 +188,9 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
 				})
 				);
 		this.jqlExpressionBuilder.addFunctionTransformer("iscurrentactor", 
-				(jqlTransformers -> new JqlFunctionTransformer<TypeReference>() {
+				(jqlTransformers -> new JqlFunctionTransformer<ActorReference>() {
 					@Override
-					public Expression apply(TypeReference argument, JqlFunction functionCall, ExpressionBuildingVariableResolver context) {
+					public Expression apply(ActorReference argument, JqlFunction functionCall, ExpressionBuildingVariableResolver context) {
 						TypeName typeName = argument.getTypeName();
 						if (typeName == null) {
 							throw new IllegalArgumentException("Type not found: " + typeName);
