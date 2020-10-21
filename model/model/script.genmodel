@@ -9,6 +9,11 @@
   <genPackages prefix="Script" basePackage="hu.blackbelt.judo.meta" resource="XMI"
       disposableProviderFactory="true" dataTypeConverters="true" extensibleProviderFactory="true"
       childCreationExtenders="true" ecorePackage="script.ecore#/">
+    <genEnums typeSafeEnumCompatible="false" ecoreEnum="script.ecore#//ScriptObjectSelector">
+      <genEnumLiterals ecoreEnumLiteral="script.ecore#//ScriptObjectSelector/any"/>
+      <genEnumLiterals ecoreEnumLiteral="script.ecore#//ScriptObjectSelector/head"/>
+      <genEnumLiterals ecoreEnumLiteral="script.ecore#//ScriptObjectSelector/tail"/>
+    </genEnums>
     <genClasses ecoreClass="script.ecore#//Script">
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference script.ecore#//Script/blocks"/>
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference script.ecore#//Script/inputs"/>
@@ -151,6 +156,24 @@
     </genClasses>
     <genClasses ecoreClass="script.ecore#//IsCurrentActorExpression">
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference script.ecore#//IsCurrentActorExpression/typeName"/>
+    </genClasses>
+    <genClasses ecoreClass="script.ecore#//ScriptObjectsSelectorExpression">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute script.ecore#//ScriptObjectsSelectorExpression/selector"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference script.ecore#//ScriptObjectsSelectorExpression/collectionExpression"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference script.ecore#//ScriptObjectsSelectorExpression/orderBy"/>
+      <genOperations ecoreOperation="script.ecore#//ScriptObjectsSelectorExpression/getObjectType"
+          body="return getCollectionExpression().getObjectType(modelAdapter);">
+        <genParameters ecoreParameter="script.ecore#//ScriptObjectsSelectorExpression/getObjectType/modelAdapter"/>
+      </genOperations>
+    </genClasses>
+    <genClasses ecoreClass="script.ecore#//ScriptObjectSelectorExpression">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute script.ecore#//ScriptObjectSelectorExpression/selector"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference script.ecore#//ScriptObjectSelectorExpression/collectionExpression"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference script.ecore#//ScriptObjectSelectorExpression/orderBy"/>
+      <genOperations ecoreOperation="script.ecore#//ScriptObjectSelectorExpression/getObjectType"
+          body="return getCollectionExpression().getObjectType(modelAdapter);">
+        <genParameters ecoreParameter="script.ecore#//ScriptObjectSelectorExpression/getObjectType/modelAdapter"/>
+      </genOperations>
     </genClasses>
     <nestedGenPackages prefix="Operation" resource="XMI" disposableProviderFactory="true"
         dataTypeConverters="true" extensibleProviderFactory="true" childCreationExtenders="true"

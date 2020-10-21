@@ -267,6 +267,39 @@
     <eStructuralFeatures xsi:type="ecore:EReference" name="typeName" lowerBound="1"
         eType="ecore:EClass platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//TypeName"/>
   </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="ScriptObjectsSelectorExpression" eSuperTypes="platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//CollectionExpression">
+    <eOperations name="getObjectType" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EJavaObject">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
+        <details key="body" value="return getCollectionExpression().getObjectType(modelAdapter);"/>
+      </eAnnotations>
+      <eParameters name="modelAdapter" lowerBound="1" eType="ecore:EClass platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//ModelAdapter"/>
+    </eOperations>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="selector" eType="#//ScriptObjectSelector"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="collectionExpression" eType="ecore:EClass platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//CollectionExpression"
+        containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="orderBy" upperBound="-1"
+        eType="ecore:EClass platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//collection/OrderByItem"
+        containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="ScriptObjectSelectorExpression" eSuperTypes="platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//ObjectExpression">
+    <eOperations name="getObjectType" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EJavaObject">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
+        <details key="body" value="return getCollectionExpression().getObjectType(modelAdapter);"/>
+      </eAnnotations>
+      <eParameters name="modelAdapter" lowerBound="1" eType="ecore:EClass platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//ModelAdapter"/>
+    </eOperations>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="selector" eType="#//ScriptObjectSelector"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="collectionExpression" eType="ecore:EClass platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//CollectionExpression"
+        containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="orderBy" upperBound="-1"
+        eType="ecore:EClass platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//collection/OrderByItem"
+        containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EEnum" name="ScriptObjectSelector">
+    <eLiterals name="any" literal="any"/>
+    <eLiterals name="head" value="1" literal="head"/>
+    <eLiterals name="tail" value="2" literal="tail"/>
+  </eClassifiers>
   <eSubpackages name="operation" nsURI="http://blackbelt.hu/judo/meta/script/operation"
       nsPrefix="operation">
     <eClassifiers xsi:type="ecore:EClass" name="ScriptOperationCall" abstract="true"

@@ -150,7 +150,7 @@ public class AsmBindingValidationTest {
 
 		private ScriptBinder(String container, String operationName) {
 			EClass tester = findBase(container);
-			String operationFqName =  asmUtils.getClassifierFQName(tester) + OPERATION_SEPARATOR + operationName;
+			String operationFqName =  AsmUtils.getClassifierFQName(tester) + OPERATION_SEPARATOR + operationName;
 			operation = asmUtils.resolveOperation(operationFqName).get();
 			typeName = exprAdapter.buildTypeName(operation.getEContainingClass()).orElseThrow(() -> new IllegalStateException("Illegal type name"));
 		}
