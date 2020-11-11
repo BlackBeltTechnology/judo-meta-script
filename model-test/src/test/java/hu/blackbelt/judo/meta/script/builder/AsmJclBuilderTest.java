@@ -356,6 +356,10 @@ public class AsmJclBuilderTest {
 	void createStatementDefaultParam() {
 		Script script = createScript("new northwind::services::CategoryInfo('category')");
 		scriptModelResourceSupport.addContent(script);
+		Script script2 = createScript(
+		        "var northwind::types::String catName = 'category'\n"
+		        + "new northwind::services::CategoryInfo(catName)");
+	      scriptModelResourceSupport.addContent(script2);
 	}
 
 	@Test
