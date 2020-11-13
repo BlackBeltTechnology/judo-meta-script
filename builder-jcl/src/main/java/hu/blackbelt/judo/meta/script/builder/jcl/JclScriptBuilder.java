@@ -274,7 +274,7 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
 					throw new IllegalArgumentException("Cannot spawn immutable objects");
 				}
 				if (!jqlExpressionBuilder.isCompatibleTypes((TO)sourceType, (TO)targetType)) {
-					throw new IllegalStateException(String.format("Types are not compatible, source: %s, target: %s", sourceType, targetType));
+					throw new IllegalStateException(String.format("Types are not compatible, source: %s, target: %s", getExpressionModelAdapter().getName(sourceType).orElse(null), getExpressionModelAdapter().getName(targetType).orElse(null)));
 				}
 				result = newSpawnExpressionBuilder().withTypeName(targetTypeName.get())
 						.withObjectExpression(sourceObject).build();
@@ -533,14 +533,14 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
 		// correct
 		if (declaration.getRight() != null) {
 			ScriptExpressionReference assignable = createAssignable(declaration.getRight(), context,
-					Optional.of(jqlExpressionBuilder.buildTypeName(declaration.getType())));
+					Optional.of(jqlExpressionBuilder.buildTypeName(declaration.getType().getQName())));
 			ScriptExpressionReference variableReference = createDeclaredVariableReference(declaration, context, result);
 			createAssignment(variableReference, assignable, context, result, declaration);
 		} else {
 			ScriptExpressionReference variableReference = createDeclaredVariableReference(declaration, context, result);
 			if (declaration.isMulti()) {
 				// multi declaration without right side will create a collection implicitly
-				TypeName typeName = createTypeName(declaration.getType());
+				TypeName typeName = createTypeName(declaration.getType().getQName());
 				NewCollectionBuilder newCollectionBuilder = newNewCollectionBuilder().withName(typeName.getName())
 						.withNamespace(typeName.getNamespace());
 
@@ -621,7 +621,7 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
 
 	private ScriptExpressionReference createDeclaredVariableReference(Declaration declaration,
 			JclScriptBuildingContext<OP> context, List<ScriptStatement> result, EObject jclObject) {
-		TypeName declarationTypeName = createTypeName(declaration.getType());
+		TypeName declarationTypeName = createTypeName(declaration.getType().getQName());
 		Variable variable = createVariable(declaration.getName(), declarationTypeName, declaration.isMulti(),
 				declaration.isImmutable(), jclObject);
 		context.pushVariable(variable);
@@ -658,7 +658,7 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
 
 	private ScriptExpressionReference createDeclaredVariableReference(Declaration declaration,
 			JclScriptBuildingContext<OP> context, List<ScriptStatement> result) {
-		if (declaration.getType() == null) {
+		if (declaration.getType() == null || declaration.getType().getQName() == null) {
 			throw new JclScriptBuildException("No type in statement", declaration);
 		}
 		return createDeclaredVariableReference(declaration, context, result, declaration);
