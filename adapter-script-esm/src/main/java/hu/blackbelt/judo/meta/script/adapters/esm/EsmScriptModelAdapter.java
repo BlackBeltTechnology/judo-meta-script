@@ -138,7 +138,7 @@ public class EsmScriptModelAdapter implements ScriptModelAdapter<NamespaceElemen
 
     @Override
     public Optional<String> getOperationReturnName(Operation operation) {
-        if (operation.getOutput() == null) {
+        if (operation.getOutput() == null || operation.getOutput().getName() == null) {
             return Optional.empty();
         } else {
             return Optional.of(operation.getOutput().getName());
