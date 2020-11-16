@@ -1017,16 +1017,21 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
 					.withValue(assignable).withEmbedded(scriptModelAdapter.isContainment(reference)).build();
 			newStatementBuilder.withParameters(newStatementParameter);
 		} else {
-			CreateParameter param = createStatement.getAssignments().stream()
-					.filter(p -> p.getName().equals(attributeName)).findAny().get();
+		    EObject jclObject;
+		    if (createStatement.getValue() != null) {
+		        jclObject = createStatement.getValue(); 
+		    } else {
+		        jclObject = createStatement.getAssignments().stream()
+		                    .filter(p -> p.getName().equals(attributeName)).findAny().get();
+		    }
 			PTE attribute = getExpressionModelAdapter().getAttribute(createdType, attributeName).orElse(null);
 			if (attribute == null) {
-				addError(String.format("Unknown attribute '%s' for type '%s'", attributeName, newTypeName), param,
+				addError(String.format("Unknown attribute '%s' for type '%s'", attributeName, newTypeName), jclObject,
 						context);
 			} else {
 				P attributeType = getExpressionModelAdapter().getAttributeType(attribute).orElse(null);
 				if (attributeType == null) {
-					addError(String.format("Unknown attribute type for %s", attribute), param.getRight(), context);
+					addError(String.format("Unknown attribute type for %s", attribute), jclObject, context);
 					// TODO validate attribute type
 					ScriptExpressionReference assignable = createAssignable(jclAssignable, context, Optional.empty());
 					NewStatementParameter newStatementParameter = newNewStatementParameterBuilder()
