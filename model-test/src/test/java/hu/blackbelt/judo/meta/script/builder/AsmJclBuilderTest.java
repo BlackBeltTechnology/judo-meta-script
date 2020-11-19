@@ -598,6 +598,7 @@ public class AsmJclBuilderTest {
 	
 	@Test
 	void testEnvironmentVariableSupport() {
+	    createScript("var northwind::types::Integer i = northwind::types::Integer!getVariable('CATEGORY', 'value')");
 	    
 	}
 		
