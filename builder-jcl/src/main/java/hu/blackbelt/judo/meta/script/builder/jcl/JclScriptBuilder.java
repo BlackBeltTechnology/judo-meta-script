@@ -79,6 +79,7 @@ import hu.blackbelt.judo.meta.expression.adapters.ModelAdapter;
 import hu.blackbelt.judo.meta.expression.builder.jql.ExpressionBuildingVariableResolver;
 import hu.blackbelt.judo.meta.expression.builder.jql.JqlExpressionBuildException;
 import hu.blackbelt.judo.meta.expression.builder.jql.JqlExpressionBuilder;
+import hu.blackbelt.judo.meta.expression.builder.jql.JqlExpressionBuilder.MappedTransferObjectCompatibility;
 import hu.blackbelt.judo.meta.expression.builder.jql.function.JqlFunctionTransformer;
 import hu.blackbelt.judo.meta.expression.builder.jql.function.JqlParameterizedFunctionTransformer;
 import hu.blackbelt.judo.meta.expression.collection.CollectionNavigationFromCollectionExpression;
@@ -384,8 +385,14 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
 				if (JclScriptBuilder.isImmutable(sourceObject)) {
 					throw new IllegalArgumentException("Cannot spawn immutable objects");
 				}
-				if (!jqlExpressionBuilder.isCompatibleTypes((TO) sourceType, (TO) targetType)) {
+				MappedTransferObjectCompatibility compatibility =
+						jqlExpressionBuilder.getMappedTransferObjectTypeCompatibility((TO) sourceType, (TO) targetType);
+				if (compatibility == MappedTransferObjectCompatibility.NONE) {
 					addError(String.format("Types are not compatible, source: %s, target: %s",
+							getExpressionModelAdapter().getName(sourceType).orElse(null),
+							getExpressionModelAdapter().getName(targetType).orElse(null)), jclObject, context);
+				} else if (compatibility == MappedTransferObjectCompatibility.SUPERTYPE) {
+					addError(String.format("%s is not assignable to %s",
 							getExpressionModelAdapter().getName(sourceType).orElse(null),
 							getExpressionModelAdapter().getName(targetType).orElse(null)), jclObject, context);
 				} else {

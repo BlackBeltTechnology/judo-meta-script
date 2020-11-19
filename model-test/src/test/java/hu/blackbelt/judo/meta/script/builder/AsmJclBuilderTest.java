@@ -596,4 +596,9 @@ public class AsmJclBuilderTest {
 		assertThrows(RuntimeException.class, () -> createScript(scriptBody.toString()));
 	}
 	
+	@Test
+	void testEnvironmentVariableSupport() {
+	    
+	}
+		
 }

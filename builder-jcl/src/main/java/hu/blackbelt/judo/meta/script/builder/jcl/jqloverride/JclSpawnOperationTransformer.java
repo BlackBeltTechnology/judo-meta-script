@@ -4,6 +4,7 @@ import hu.blackbelt.judo.meta.expression.Expression;
 import hu.blackbelt.judo.meta.expression.ObjectExpression;
 import hu.blackbelt.judo.meta.expression.TypeName;
 import hu.blackbelt.judo.meta.expression.builder.jql.ExpressionBuildingVariableResolver;
+import hu.blackbelt.judo.meta.expression.builder.jql.JqlExpressionBuilder.MappedTransferObjectCompatibility;
 import hu.blackbelt.judo.meta.expression.builder.jql.JqlTransformers;
 import hu.blackbelt.judo.meta.expression.builder.jql.expression.AbstractJqlExpressionTransformer;
 import hu.blackbelt.judo.meta.jql.jqldsl.SpawnOperation;
@@ -28,8 +29,8 @@ public class JclSpawnOperationTransformer<NE, P extends NE, E extends P, C exten
     	TypeName typeName = jqlTransformers.buildTypeName(spawnOperation.getType());
     	TO sourceType = (TO) transformedOperand.getObjectType(getModelAdapter());
     	TO targetType = (TO) getModelAdapter().get(typeName).get();
-    	if (!jqlTransformers.isCompatibleType(sourceType, targetType)) {
-    		throw new IllegalArgumentException("Spawn types are not compatible.");
+    	if (jqlTransformers.getExpressionBuilder().getMappedTransferObjectTypeCompatibility(sourceType, targetType) == MappedTransferObjectCompatibility.NONE) {
+    		throw new IllegalArgumentException(String.format("%s is not assignable to %s", sourceType, targetType));
     	}
     	return SpawnExpressionBuilder.create()
     		.withObjectExpression(transformedOperand)
