@@ -1039,7 +1039,8 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
 				P attributeType = getExpressionModelAdapter().getAttributeType(attribute).orElse(null);
 				if (attributeType == null) {
 					addError(String.format("Unknown attribute type for %s", attribute), jclObject, context);
-					// TODO validate attribute type
+                   // TODO validate attribute type
+				} else {
 					ScriptExpressionReference assignable = createAssignable(jclAssignable, context, Optional.empty());
 					NewStatementParameter newStatementParameter = newNewStatementParameterBuilder()
 							.withName(attributeName).withValue(assignable).build();

@@ -348,7 +348,7 @@ public class AsmJclBuilderTest {
 	void createStatement() {
 		Script script = createScript("new northwind::services::OrderInfo()\n"
 				+ "new northwind::services::CategoryInfo(categoryName = 'category')");
-
+		assertThat(((NewStatement)script.getBlocks().get(0).getStatements().get(1)).getParameters().size(), is(1));
 		scriptModelResourceSupport.addContent(script);
 	}
 
