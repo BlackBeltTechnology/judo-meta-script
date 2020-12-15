@@ -46,6 +46,9 @@
     <genClasses ecoreClass="script.ecore#//AssignStatement">
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference script.ecore#//AssignStatement/value"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute script.ecore#//AssignStatement/embedded"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute script.ecore#//AssignStatement/unitDividend"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute script.ecore#//AssignStatement/unitDivisor"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute script.ecore#//AssignStatement/integerType"/>
       <genOperations ecoreOperation="script.ecore#//AssignStatement/toString" body="return String.format(&quot;%s = %s&quot;, getReference(), getValue());"/>
     </genClasses>
     <genClasses ecoreClass="script.ecore#//RemoveStatement">
@@ -68,6 +71,9 @@
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute script.ecore#//NewStatementParameter/name"/>
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference script.ecore#//NewStatementParameter/value"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute script.ecore#//NewStatementParameter/embedded"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute script.ecore#//NewStatementParameter/unitDividend"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute script.ecore#//NewStatementParameter/unitDivisor"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute script.ecore#//NewStatementParameter/integerType"/>
     </genClasses>
     <genClasses ecoreClass="script.ecore#//ScriptExpressionReference">
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference script.ecore#//ScriptExpressionReference/expression"/>

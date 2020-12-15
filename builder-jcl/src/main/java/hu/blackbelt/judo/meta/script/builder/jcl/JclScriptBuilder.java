@@ -1,80 +1,6 @@
 package hu.blackbelt.judo.meta.script.builder.jcl;
 
-import static hu.blackbelt.judo.meta.expression.collection.util.builder.CollectionBuilders.newCollectionVariableReferenceBuilder;
-import static hu.blackbelt.judo.meta.expression.custom.util.builder.CustomBuilders.newCustomVariableReferenceBuilder;
-import static hu.blackbelt.judo.meta.expression.enumeration.util.builder.EnumerationBuilders.newEnumerationVariableReferenceBuilder;
-import static hu.blackbelt.judo.meta.expression.logical.util.builder.LogicalBuilders.newBooleanVariableReferenceBuilder;
-import static hu.blackbelt.judo.meta.expression.numeric.util.builder.NumericBuilders.newDecimalVariableReferenceBuilder;
-import static hu.blackbelt.judo.meta.expression.numeric.util.builder.NumericBuilders.newIntegerVariableReferenceBuilder;
-import static hu.blackbelt.judo.meta.expression.object.util.builder.ObjectBuilders.newObjectVariableReferenceBuilder;
-import static hu.blackbelt.judo.meta.expression.string.util.builder.StringBuilders.newStringVariableReferenceBuilder;
-import static hu.blackbelt.judo.meta.expression.temporal.util.builder.TemporalBuilders.newDateVariableReferenceBuilder;
-import static hu.blackbelt.judo.meta.expression.temporal.util.builder.TemporalBuilders.newTimestampVariableReferenceBuilder;
-import static hu.blackbelt.judo.meta.expression.util.builder.ExpressionBuilders.newTypeNameBuilder;
-import static hu.blackbelt.judo.meta.expression.variable.util.builder.VariableBuilders.newBooleanVariableBuilder;
-import static hu.blackbelt.judo.meta.expression.variable.util.builder.VariableBuilders.newCustomVariableBuilder;
-import static hu.blackbelt.judo.meta.expression.variable.util.builder.VariableBuilders.newDateVariableBuilder;
-import static hu.blackbelt.judo.meta.expression.variable.util.builder.VariableBuilders.newDecimalVariableBuilder;
-import static hu.blackbelt.judo.meta.expression.variable.util.builder.VariableBuilders.newEnumerationVariableBuilder;
-import static hu.blackbelt.judo.meta.expression.variable.util.builder.VariableBuilders.newIntegerVariableBuilder;
-import static hu.blackbelt.judo.meta.expression.variable.util.builder.VariableBuilders.newStringVariableBuilder;
-import static hu.blackbelt.judo.meta.expression.variable.util.builder.VariableBuilders.newTimestampVariableBuilder;
-import static hu.blackbelt.judo.meta.expression.variable.util.builder.VariableBuilders.newTypedCollectionVariableBuilder;
-import static hu.blackbelt.judo.meta.expression.variable.util.builder.VariableBuilders.newTypedObjectVariableBuilder;
-import static hu.blackbelt.judo.meta.script.builder.jcl.jqloverride.JclObjectSelectorFunctionTransformer.ObjectSelector.HEAD;
-import static hu.blackbelt.judo.meta.script.builder.jcl.jqloverride.JclObjectSelectorFunctionTransformer.ObjectSelector.HEADS;
-import static hu.blackbelt.judo.meta.script.builder.jcl.jqloverride.JclObjectSelectorFunctionTransformer.ObjectSelector.TAIL;
-import static hu.blackbelt.judo.meta.script.builder.jcl.jqloverride.JclObjectSelectorFunctionTransformer.ObjectSelector.TAILS;
-import static hu.blackbelt.judo.meta.script.immutable.util.builder.ImmutableBuilders.newImmutableAwareCollectionVariableBuilder;
-import static hu.blackbelt.judo.meta.script.immutable.util.builder.ImmutableBuilders.newImmutableAwareObjectVariableBuilder;
-import static hu.blackbelt.judo.meta.script.util.builder.ScriptBuilders.newAddStatementBuilder;
-import static hu.blackbelt.judo.meta.script.util.builder.ScriptBuilders.newAssignStatementBuilder;
-import static hu.blackbelt.judo.meta.script.util.builder.ScriptBuilders.newCallStatementBuilder;
-import static hu.blackbelt.judo.meta.script.util.builder.ScriptBuilders.newNewCollectionBuilder;
-import static hu.blackbelt.judo.meta.script.util.builder.ScriptBuilders.newNewStatementBuilder;
-import static hu.blackbelt.judo.meta.script.util.builder.ScriptBuilders.newNewStatementParameterBuilder;
-import static hu.blackbelt.judo.meta.script.util.builder.ScriptBuilders.newRemoveStatementBuilder;
-import static hu.blackbelt.judo.meta.script.util.builder.ScriptBuilders.newScriptBlockBuilder;
-import static hu.blackbelt.judo.meta.script.util.builder.ScriptBuilders.newScriptBuilder;
-import static hu.blackbelt.judo.meta.script.util.builder.ScriptBuilders.newScriptDeclarationBuilder;
-import static hu.blackbelt.judo.meta.script.util.builder.ScriptBuilders.newScriptDeleteStatementBuilder;
-import static hu.blackbelt.judo.meta.script.util.builder.ScriptBuilders.newScriptExpressionReferenceBuilder;
-import static hu.blackbelt.judo.meta.script.util.builder.ScriptBuilders.newScriptForStatementBuilder;
-import static hu.blackbelt.judo.meta.script.util.builder.ScriptBuilders.newScriptIfStatementBuilder;
-import static hu.blackbelt.judo.meta.script.util.builder.ScriptBuilders.newScriptInputBuilder;
-import static hu.blackbelt.judo.meta.script.util.builder.ScriptBuilders.newScriptReturnStatementBuilder;
-import static hu.blackbelt.judo.meta.script.util.builder.ScriptBuilders.newScriptUnsetStatementBuilder;
-import static hu.blackbelt.judo.meta.script.util.builder.ScriptBuilders.newScriptWhileStatementBuilder;
-import static hu.blackbelt.judo.meta.script.util.builder.ScriptBuilders.newSpawnExpressionBuilder;
-
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Optional;
-import java.util.function.Function;
-
-import org.eclipse.emf.common.util.EList;
-import org.eclipse.emf.ecore.EObject;
-import org.eclipse.emf.ecore.util.EcoreUtil;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-
-import hu.blackbelt.judo.meta.expression.AttributeSelector;
-import hu.blackbelt.judo.meta.expression.CollectionExpression;
-import hu.blackbelt.judo.meta.expression.CustomExpression;
-import hu.blackbelt.judo.meta.expression.DateExpression;
-import hu.blackbelt.judo.meta.expression.DecimalExpression;
-import hu.blackbelt.judo.meta.expression.EnumerationExpression;
-import hu.blackbelt.judo.meta.expression.Expression;
-import hu.blackbelt.judo.meta.expression.IntegerExpression;
-import hu.blackbelt.judo.meta.expression.LogicalExpression;
-import hu.blackbelt.judo.meta.expression.ObjectExpression;
-import hu.blackbelt.judo.meta.expression.ReferenceExpression;
-import hu.blackbelt.judo.meta.expression.ReferenceSelector;
-import hu.blackbelt.judo.meta.expression.StringExpression;
-import hu.blackbelt.judo.meta.expression.TimestampExpression;
-import hu.blackbelt.judo.meta.expression.TypeName;
+import hu.blackbelt.judo.meta.expression.*;
 import hu.blackbelt.judo.meta.expression.adapters.ModelAdapter;
 import hu.blackbelt.judo.meta.expression.builder.jql.ExpressionBuildingVariableResolver;
 import hu.blackbelt.judo.meta.expression.builder.jql.JqlExpressionBuildException;
@@ -86,57 +12,16 @@ import hu.blackbelt.judo.meta.expression.collection.CollectionNavigationFromColl
 import hu.blackbelt.judo.meta.expression.collection.CollectionNavigationFromObjectExpression;
 import hu.blackbelt.judo.meta.expression.collection.CollectionVariableReference;
 import hu.blackbelt.judo.meta.expression.collection.ObjectNavigationFromCollectionExpression;
+import hu.blackbelt.judo.meta.expression.numeric.DecimalVariableReference;
+import hu.blackbelt.judo.meta.expression.numeric.IntegerVariableReference;
 import hu.blackbelt.judo.meta.expression.object.ObjectNavigationExpression;
 import hu.blackbelt.judo.meta.expression.object.ObjectVariableReference;
 import hu.blackbelt.judo.meta.expression.util.builder.TypeNameBuilder;
-import hu.blackbelt.judo.meta.expression.variable.BooleanVariable;
-import hu.blackbelt.judo.meta.expression.variable.CollectionVariable;
-import hu.blackbelt.judo.meta.expression.variable.CustomVariable;
-import hu.blackbelt.judo.meta.expression.variable.DateVariable;
-import hu.blackbelt.judo.meta.expression.variable.DecimalVariable;
-import hu.blackbelt.judo.meta.expression.variable.EnumerationVariable;
-import hu.blackbelt.judo.meta.expression.variable.IntegerVariable;
-import hu.blackbelt.judo.meta.expression.variable.ObjectVariable;
-import hu.blackbelt.judo.meta.expression.variable.StringVariable;
-import hu.blackbelt.judo.meta.expression.variable.TimestampVariable;
-import hu.blackbelt.judo.meta.expression.variable.TypedObjectVariable;
-import hu.blackbelt.judo.meta.expression.variable.Variable;
-import hu.blackbelt.judo.meta.jcl.jcldsl.Block;
-import hu.blackbelt.judo.meta.jcl.jcldsl.CreateParameter;
-import hu.blackbelt.judo.meta.jcl.jcldsl.CreateStatement;
-import hu.blackbelt.judo.meta.jcl.jcldsl.Declaration;
-import hu.blackbelt.judo.meta.jcl.jcldsl.DeleteStatement;
-import hu.blackbelt.judo.meta.jcl.jcldsl.ExtendedCall;
-import hu.blackbelt.judo.meta.jcl.jcldsl.ForStatement;
-import hu.blackbelt.judo.meta.jcl.jcldsl.IfStatement;
-import hu.blackbelt.judo.meta.jcl.jcldsl.JclAction;
-import hu.blackbelt.judo.meta.jcl.jcldsl.JclAssignable;
-import hu.blackbelt.judo.meta.jcl.jcldsl.JclExpression;
-import hu.blackbelt.judo.meta.jcl.jcldsl.MultiCreate;
-import hu.blackbelt.judo.meta.jcl.jcldsl.ReturnStatement;
-import hu.blackbelt.judo.meta.jcl.jcldsl.Statement;
-import hu.blackbelt.judo.meta.jcl.jcldsl.UnsetStatement;
-import hu.blackbelt.judo.meta.jcl.jcldsl.WhileStatement;
+import hu.blackbelt.judo.meta.expression.variable.*;
+import hu.blackbelt.judo.meta.jcl.jcldsl.*;
 import hu.blackbelt.judo.meta.jcl.runtime.JclParser;
-import hu.blackbelt.judo.meta.jql.jqldsl.JqlExpression;
-import hu.blackbelt.judo.meta.jql.jqldsl.JqlFunction;
-import hu.blackbelt.judo.meta.jql.jqldsl.NavigationExpression;
-import hu.blackbelt.judo.meta.jql.jqldsl.QualifiedName;
-import hu.blackbelt.judo.meta.jql.jqldsl.SpawnOperation;
-import hu.blackbelt.judo.meta.jql.jqldsl.UnaryOperation;
-import hu.blackbelt.judo.meta.script.ActorReference;
-import hu.blackbelt.judo.meta.script.IsAssignableExpression;
-import hu.blackbelt.judo.meta.script.NewCollection;
-import hu.blackbelt.judo.meta.script.NewStatement;
-import hu.blackbelt.judo.meta.script.NewStatementParameter;
-import hu.blackbelt.judo.meta.script.Script;
-import hu.blackbelt.judo.meta.script.ScriptBlock;
-import hu.blackbelt.judo.meta.script.ScriptDeleteStatement;
-import hu.blackbelt.judo.meta.script.ScriptExpressionReference;
-import hu.blackbelt.judo.meta.script.ScriptInput;
-import hu.blackbelt.judo.meta.script.ScriptReturnStatement;
-import hu.blackbelt.judo.meta.script.ScriptStatement;
-import hu.blackbelt.judo.meta.script.ScriptWhileStatement;
+import hu.blackbelt.judo.meta.jql.jqldsl.*;
+import hu.blackbelt.judo.meta.script.*;
 import hu.blackbelt.judo.meta.script.adapters.ScriptModelAdapter;
 import hu.blackbelt.judo.meta.script.builder.jcl.jqloverride.JclNavigationTransformer;
 import hu.blackbelt.judo.meta.script.builder.jcl.jqloverride.JclObjectSelectorFunctionTransformer;
@@ -144,16 +29,32 @@ import hu.blackbelt.judo.meta.script.builder.jcl.jqloverride.JclSpawnOperationTr
 import hu.blackbelt.judo.meta.script.builder.jcl.jqloverride.JclUnaryOperationTransformer;
 import hu.blackbelt.judo.meta.script.immutable.ImmutableAware;
 import hu.blackbelt.judo.meta.script.operation.ScriptOperationCall;
-import hu.blackbelt.judo.meta.script.util.builder.IsAssignableExpressionBuilder;
-import hu.blackbelt.judo.meta.script.util.builder.IsCurrentActorExpressionBuilder;
-import hu.blackbelt.judo.meta.script.util.builder.NewCollectionBuilder;
-import hu.blackbelt.judo.meta.script.util.builder.NewStatementBuilder;
-import hu.blackbelt.judo.meta.script.util.builder.PrincipalExpressionBuilder;
-import hu.blackbelt.judo.meta.script.util.builder.ScriptBlockBuilder;
-import hu.blackbelt.judo.meta.script.util.builder.ScriptBuilder;
-import hu.blackbelt.judo.meta.script.util.builder.ScriptForStatementBuilder;
-import hu.blackbelt.judo.meta.script.util.builder.ScriptIfStatementBuilder;
-import hu.blackbelt.judo.meta.script.util.builder.ScriptWhileStatementBuilder;
+import hu.blackbelt.judo.meta.script.util.builder.*;
+import org.eclipse.emf.common.util.EList;
+import org.eclipse.emf.ecore.EObject;
+import org.eclipse.emf.ecore.util.EcoreUtil;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import java.util.*;
+import java.util.function.Function;
+
+import static hu.blackbelt.judo.meta.expression.collection.util.builder.CollectionBuilders.newCollectionVariableReferenceBuilder;
+import static hu.blackbelt.judo.meta.expression.custom.util.builder.CustomBuilders.newCustomVariableReferenceBuilder;
+import static hu.blackbelt.judo.meta.expression.enumeration.util.builder.EnumerationBuilders.newEnumerationVariableReferenceBuilder;
+import static hu.blackbelt.judo.meta.expression.logical.util.builder.LogicalBuilders.newBooleanVariableReferenceBuilder;
+import static hu.blackbelt.judo.meta.expression.numeric.util.builder.NumericBuilders.newDecimalVariableReferenceBuilder;
+import static hu.blackbelt.judo.meta.expression.numeric.util.builder.NumericBuilders.newIntegerVariableReferenceBuilder;
+import static hu.blackbelt.judo.meta.expression.object.util.builder.ObjectBuilders.newObjectVariableReferenceBuilder;
+import static hu.blackbelt.judo.meta.expression.string.util.builder.StringBuilders.newStringVariableReferenceBuilder;
+import static hu.blackbelt.judo.meta.expression.temporal.util.builder.TemporalBuilders.newDateVariableReferenceBuilder;
+import static hu.blackbelt.judo.meta.expression.temporal.util.builder.TemporalBuilders.newTimestampVariableReferenceBuilder;
+import static hu.blackbelt.judo.meta.expression.util.builder.ExpressionBuilders.newTypeNameBuilder;
+import static hu.blackbelt.judo.meta.expression.variable.util.builder.VariableBuilders.*;
+import static hu.blackbelt.judo.meta.script.builder.jcl.jqloverride.JclObjectSelectorFunctionTransformer.ObjectSelector.*;
+import static hu.blackbelt.judo.meta.script.immutable.util.builder.ImmutableBuilders.newImmutableAwareCollectionVariableBuilder;
+import static hu.blackbelt.judo.meta.script.immutable.util.builder.ImmutableBuilders.newImmutableAwareObjectVariableBuilder;
+import static hu.blackbelt.judo.meta.script.util.builder.ScriptBuilders.*;
 
 public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, RTE, TO extends NE, TA, TR, S, M, U, OP, OPP> {
 
@@ -731,11 +632,35 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
 	private void createAssignment(ScriptExpressionReference left, ScriptExpressionReference right,
 			JclScriptBuildingContext<OP> context, List<ScriptStatement> result, EObject jclObject) {
 		validateAssignmentType(left, right, jclObject, context);
-		result.add(newAssignStatementBuilder().withValue(right).withReference(left).withEmbedded(isContainment(left))
-				.build());
+		AssignStatement assignment = newAssignStatementBuilder().withValue(right).withReference(left).withEmbedded(isContainment(left)).build();
+		if (left.getExpression() instanceof NumericExpression) {
+		    P type = resolvePrimitiveType((NumericExpression)left.getExpression());
+		    assignment.setIntegerType(getExpressionModelAdapter().isInteger(type));
+		    if (type != null && getExpressionModelAdapter().isMeasuredType(type)) {
+		        U unit = getExpressionModelAdapter().getUnitOfType(type).get();
+                ModelAdapter.UnitFraction unitRates = getExpressionModelAdapter().getUnitRates(unit);
+		        assignment.setUnitDividend(unitRates.getDividend());
+		        assignment.setUnitDivisor(unitRates.getDivisor());
+		    }
+		}
+		result.add(assignment);
 	}
 
-	private ScriptExpressionReference createExpressionReference(Expression expression) {
+	private P resolvePrimitiveType(NumericExpression expression) {
+	    P result;
+	    if (expression instanceof DecimalVariableReference) {
+            result = (P) ((DecimalVariableReference)expression).getVariable().getObjectType(getExpressionModelAdapter());
+	    } else if (expression instanceof IntegerVariableReference) {
+	        result = (P) ((IntegerVariableReference)expression).getVariable().getObjectType(getExpressionModelAdapter());
+	    } else if (expression instanceof AttributeSelector) {
+	        result = ((Optional<P>) ((AttributeSelector)expression).getAttributeType(getExpressionModelAdapter())).orElse(null);
+	    } else {
+	        result = null;
+	    }
+	    return result;
+    }
+
+    private ScriptExpressionReference createExpressionReference(Expression expression) {
 		return newScriptExpressionReferenceBuilder().withExpression(expression).build();
 	}
 
@@ -751,7 +676,11 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
 		if (!getExpressionModelAdapter().isObjectType(type)) {
 			P primitiveType = (P) type;
 			if (getExpressionModelAdapter().isInteger(primitiveType)) {
-				variable = newIntegerVariableBuilder().withTypeName(typeName).withName(name).build();
+			    if (getExpressionModelAdapter().isMeasuredType(primitiveType)) {
+			        variable = newDecimalVariableBuilder().withTypeName(typeName).withName(name).build();
+			    } else {
+			        variable = newIntegerVariableBuilder().withTypeName(typeName).withName(name).build();
+			    }
 			} else if (getExpressionModelAdapter().isString(primitiveType)) {
 				variable = newStringVariableBuilder().withTypeName(typeName).withName(name).build();
 			} else if (getExpressionModelAdapter().isEnumeration(primitiveType)) {
@@ -1044,6 +973,13 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
 					ScriptExpressionReference assignable = createAssignable(jclAssignable, context, Optional.empty());
 					NewStatementParameter newStatementParameter = newNewStatementParameterBuilder()
 							.withName(attributeName).withValue(assignable).build();
+					newStatementParameter.setIntegerType(getExpressionModelAdapter().isInteger(attributeType));
+                    if (getExpressionModelAdapter().isMeasuredType(attributeType)) {
+                        U unit = getExpressionModelAdapter().getUnitOfType(attributeType).get();
+                        ModelAdapter.UnitFraction unitRates = getExpressionModelAdapter().getUnitRates(unit);
+                        newStatementParameter.setUnitDividend(unitRates.getDividend());
+                        newStatementParameter.setUnitDivisor(unitRates.getDivisor());
+                    }					
 					newStatementBuilder.withParameters(newStatementParameter);
 				}
 			}

@@ -24,6 +24,7 @@ import org.eclipse.emf.ecore.EEnum;
 import org.eclipse.emf.ecore.EObject;
 import org.eclipse.emf.ecore.EReference;
 import org.eclipse.emf.ecore.resource.Resource;
+import org.hamcrest.Matchers;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -599,7 +600,12 @@ public class AsmJclBuilderTest {
 	@Test
 	void testEnvironmentVariableSupport() {
 	    createScript("var northwind::types::Integer i = northwind::types::Integer!getVariable('CATEGORY', 'value')");
-	    
 	}
-		
+	
+   @Test
+    void testMeasures() {
+        Script script = createScript("var northwind::types::measured::MassStoredInKilograms kg = 1[kg]");
+        assertThat(((AssignStatement)script.getBlocks().get(0).getStatements().get(1)).getUnitDividend(), Matchers.notNullValue());
+    }
+	
 }
