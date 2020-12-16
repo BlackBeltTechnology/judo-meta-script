@@ -7253,7 +7253,12 @@
     <eClassifiers xsi:type="ecore:EDataType" xmi:id="_60HegENiEeqYivr_LKWYxQ" name="Long" instanceClassName="java.lang.Long"/>
     <eClassifiers xsi:type="ecore:EDataType" xmi:id="_60IsoUNiEeqYivr_LKWYxQ" name="Float" instanceClassName="java.lang.Float"/>
     <eSubpackages xmi:id="_6zyuYkNiEeqYivr_LKWYxQ" name="measured" nsURI="http://blackbelt.hu/judo/northwind-esm/northwind/types/measured" nsPrefix="runtimenorthwind-esmNorthwindTypesMeasured">
-      <eClassifiers xsi:type="ecore:EDataType" xmi:id="_60IsokNiEeqYivr_LKWYxQ" name="MassStoredInKilograms" instanceClassName="java.lang.Double"/>
+      <eClassifiers xsi:type="ecore:EDataType" xmi:id="_60IsokNiEeqYivr_LKWYxQ" name="MassStoredInKilograms" instanceClassName="java.lang.Double">
+        <eAnnotations xmi:id="_kfpaXTvNEeuxIMXL2O0U7g" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/measured">
+          <details xmi:id="_kf6gEDvNEeuxIMXL2O0U7g" key="unit" value="gram"/>
+          <details xmi:id="_kf6gETvNEeuxIMXL2O0U7g" key="measure" value="demo.measures.Mass"/>
+        </eAnnotations>
+      </eClassifiers>
       <eClassifiers xsi:type="ecore:EDataType" xmi:id="_60IFkENiEeqYivr_LKWYxQ" name="TimeStoredInMonths" instanceClassName="java.lang.Integer"/>
       <eClassifiers xsi:type="ecore:EDataType" xmi:id="_60Iso0NiEeqYivr_LKWYxQ" name="TimeStoredInSeconds" instanceClassName="java.lang.Double"/>
       <eClassifiers xsi:type="ecore:EDataType" xmi:id="_60IspENiEeqYivr_LKWYxQ" name="AreaStoredInSquareMetre" instanceClassName="java.lang.Double"/>
