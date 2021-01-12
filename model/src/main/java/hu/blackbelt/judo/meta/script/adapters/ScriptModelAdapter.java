@@ -38,12 +38,16 @@ public interface ScriptModelAdapter<NE, P extends NE, E extends P, C extends NE,
 
     Optional<C> getOperationThisType(OP operation);
 
-    Optional<String> getDefaultConstructorReference(C clazz);
+    Optional<String> getDefaultConstructorReference(TO clazz);
 
-    Optional<String> getDefaultConstructorAttribute(C clazz);
+    Optional<String> getDefaultConstructorAttribute(TO clazz);
 
     Optional<? extends NE> getType(TypeName elementName, boolean resolveDefaultTransferObject);
 
     Optional<String> getOperationReturnName(OP operation);
+    
+    boolean isRequiredTransferAttribute(TA attribute);
+        
+    boolean isRequiredTransferRelation(TR relation);
 
 }

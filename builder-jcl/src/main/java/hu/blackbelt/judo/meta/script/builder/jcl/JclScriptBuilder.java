@@ -38,6 +38,7 @@ import org.slf4j.LoggerFactory;
 
 import java.util.*;
 import java.util.function.Function;
+import java.util.stream.Collectors;
 
 import static hu.blackbelt.judo.meta.expression.collection.util.builder.CollectionBuilders.newCollectionVariableReferenceBuilder;
 import static hu.blackbelt.judo.meta.expression.custom.util.builder.CustomBuilders.newCustomVariableReferenceBuilder;
@@ -271,6 +272,7 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
 		if (namespace != null) {
 			typeNameBuilder = typeNameBuilder.withNamespace(namespace);
 		}
+		// let the expression model adapter resolve to default transfer object before returning the type name
 		return scriptModelAdapter.getExpressionModelAdapter().buildTypeName(
 				scriptModelAdapter.getExpressionModelAdapter().get(typeNameBuilder.withName(name).build()).get()).get();
 	}
@@ -915,42 +917,58 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
 
 	private NewStatementBuilder createNewStatement(JclScriptBuildingContext<OP> context,
 			CreateStatement createStatement) {
+		// this will be a transfer object's type name
 		TypeName newTypeName = createTypeName(createStatement.getType());
-		NE createdType = getExpressionModelAdapter().get(newTypeName).orElseThrow(
+		TO createdType = (TO) getExpressionModelAdapter().get(newTypeName).orElseThrow(
 				() -> new JclScriptBuildException("Unknown type to create: " + newTypeName, createStatement));
 		NewStatementBuilder newStatementBuilder = newNewStatementBuilder().withName(newTypeName.getName())
 				.withNamespace(newTypeName.getNamespace()).withImmutable(createStatement.isImmutable());
+		Collection<String> requiredParams = new HashSet<>(); 
+		requiredParams.addAll(getExpressionModelAdapter().getTransferAttributes(createdType).stream()
+		        .filter(ta -> getScriptModelAdapter().isRequiredTransferAttribute(ta))
+		        .map(ta -> getExpressionModelAdapter().getName(ta).get())
+		        .collect(Collectors.toSet()));
+		        ;
+        requiredParams.addAll(getExpressionModelAdapter().getTransferRelations(createdType).stream()
+	              .filter(tr -> getScriptModelAdapter().isRequiredTransferRelation(tr))
+	                .map(tr -> getExpressionModelAdapter().getName(tr).get())
+	                .collect(Collectors.toSet()));
 		if (createStatement.getValue() != null) {
-			String defaultConstructorParam = scriptModelAdapter.getDefaultConstructorAttribute((C) createdType)
-					.orElseGet(() -> scriptModelAdapter.getDefaultConstructorReference((C) createdType).orElseThrow(
+			String defaultConstructorParam = scriptModelAdapter.getDefaultConstructorAttribute(createdType)
+					.orElseGet(() -> scriptModelAdapter.getDefaultConstructorReference(createdType).orElseThrow(
 							() -> new JclScriptBuildException("No single parameter constructor is possible",
 									createStatement)));
-			addCreateParameter(context, createStatement, newTypeName, (C) createdType, newStatementBuilder,
+			addCreateParameter(context, createStatement, newTypeName, createdType, newStatementBuilder,
 					defaultConstructorParam, createStatement.getValue());
+			requiredParams.remove(defaultConstructorParam);
 		} else if (!createStatement.getAssignments().isEmpty()) {
 			for (CreateParameter assignment : createStatement.getAssignments()) {
 				String attributeName = assignment.getName();
 				JclAssignable jclAssignable = assignment.getRight();
-				addCreateParameter(context, createStatement, newTypeName, (C) createdType, newStatementBuilder,
+				addCreateParameter(context, createStatement, newTypeName, createdType, newStatementBuilder,
 						attributeName, jclAssignable);
+				requiredParams.remove(attributeName);
 			}
+		}
+		if (!requiredParams.isEmpty()) {
+		    addError("Required parameters not defined: " + String.join(", ", requiredParams), createStatement, context);
 		}
 		return newStatementBuilder;
 	}
 
 	private void addCreateParameter(JclScriptBuildingContext<OP> context, CreateStatement createStatement,
-			TypeName newTypeName, C createdType, NewStatementBuilder newStatementBuilder, String attributeName,
+			TypeName newTypeName, TO createdType, NewStatementBuilder newStatementBuilder, String attributeName,
 			JclAssignable jclAssignable) {
-		Optional<? extends RTE> optionalReference = getExpressionModelAdapter().getReference(createdType,
-				attributeName);
+
+		Optional<? extends TR> optionalReference = getExpressionModelAdapter().getTransferRelation(createdType, attributeName);
 		if (optionalReference.isPresent()) {
 			// TODO validate reference type
-			RTE reference = optionalReference.get();
-			C referenceType = getExpressionModelAdapter().getTarget(reference);
+			TR reference = optionalReference.get();
+			TO referenceType = getExpressionModelAdapter().getTransferRelationTarget(reference);
 			ScriptExpressionReference assignable = createAssignable(jclAssignable, context,
 					getExpressionModelAdapter().buildTypeName(referenceType));
 			NewStatementParameter newStatementParameter = newNewStatementParameterBuilder().withName(attributeName)
-					.withValue(assignable).withEmbedded(scriptModelAdapter.isContainment(reference)).build();
+					.withValue(assignable).build();
 			newStatementBuilder.withParameters(newStatementParameter);
 		} else {
 		    EObject jclObject;
@@ -960,12 +978,12 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
 		        jclObject = createStatement.getAssignments().stream()
 		                    .filter(p -> p.getName().equals(attributeName)).findAny().get();
 		    }
-			PTE attribute = getExpressionModelAdapter().getAttribute(createdType, attributeName).orElse(null);
+			TA attribute = getExpressionModelAdapter().getTransferAttribute(createdType, attributeName).orElse(null);
 			if (attribute == null) {
 				addError(String.format("Unknown attribute '%s' for type '%s'", attributeName, newTypeName), jclObject,
 						context);
 			} else {
-				P attributeType = getExpressionModelAdapter().getAttributeType(attribute).orElse(null);
+				P attributeType = getExpressionModelAdapter().getTransferAttributeType(attribute);
 				if (attributeType == null) {
 					addError(String.format("Unknown attribute type for %s", attribute), jclObject, context);
                    // TODO validate attribute type

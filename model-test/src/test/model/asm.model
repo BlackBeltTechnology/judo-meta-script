@@ -957,7 +957,7 @@
           <details xmi:id="_BriCQ0NjEeqYivr_LKWYxQ" key="value" value="northwind.ExternalAP"/>
         </eAnnotations>
       </eOperations>
-      <eStructuralFeatures xsi:type="ecore:EReference" xmi:id="_60FCR0NiEeqYivr_LKWYxQ" name="category" lowerBound="1" eType="_6zz8gENiEeqYivr_LKWYxQ">
+      <eStructuralFeatures xsi:type="ecore:EReference" xmi:id="_60FCR0NiEeqYivr_LKWYxQ" name="category" eType="_6zz8gENiEeqYivr_LKWYxQ">
         <eAnnotations xmi:id="_60B-90NiEeqYivr_LKWYxQ" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/binding">
           <details xmi:id="_63FS8UNiEeqYivr_LKWYxQ" key="value" value="category"/>
         </eAnnotations>
@@ -970,7 +970,7 @@
           <details xmi:id="_66PUqUNiEeqYivr_LKWYxQ" key="maxLength" value="255"/>
         </eAnnotations>
       </eStructuralFeatures>
-      <eStructuralFeatures xsi:type="ecore:EAttribute" xmi:id="_60D0IUNiEeqYivr_LKWYxQ" name="unitPrice" lowerBound="1" eType="_60IsoENiEeqYivr_LKWYxQ">
+      <eStructuralFeatures xsi:type="ecore:EAttribute" xmi:id="_60D0IUNiEeqYivr_LKWYxQ" name="unitPrice" eType="_60IsoENiEeqYivr_LKWYxQ">
         <eAnnotations xmi:id="_6z9ti0NiEeqYivr_LKWYxQ" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/binding">
           <details xmi:id="_66ZsukNiEeqYivr_LKWYxQ" key="value" value="unitPrice"/>
         </eAnnotations>
@@ -2586,7 +2586,7 @@
           <details xmi:id="_65-O4ENiEeqYivr_LKWYxQ" key="value" value="output"/>
         </eAnnotations>
       </eOperations>
-      <eStructuralFeatures xsi:type="ecore:EReference" xmi:id="_60FCSkNiEeqYivr_LKWYxQ" name="items" lowerBound="1" upperBound="-1" eType="_6zz8iENiEeqYivr_LKWYxQ" containment="true">
+      <eStructuralFeatures xsi:type="ecore:EReference" xmi:id="_60FCSkNiEeqYivr_LKWYxQ" name="items" upperBound="-1" eType="_6zz8iENiEeqYivr_LKWYxQ" containment="true">
         <eAnnotations xmi:id="_60B--UNiEeqYivr_LKWYxQ" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/binding">
           <details xmi:id="_63RgMENiEeqYivr_LKWYxQ" key="value" value="items"/>
         </eAnnotations>
@@ -2614,7 +2614,7 @@
           <details xmi:id="_66P7uENiEeqYivr_LKWYxQ" key="maxLength" value="255"/>
         </eAnnotations>
       </eStructuralFeatures>
-      <eStructuralFeatures xsi:type="ecore:EAttribute" xmi:id="_60D0JkNiEeqYivr_LKWYxQ" name="orderDate" lowerBound="1" eType="_60M-EENiEeqYivr_LKWYxQ">
+      <eStructuralFeatures xsi:type="ecore:EAttribute" xmi:id="_60D0JkNiEeqYivr_LKWYxQ" name="orderDate" eType="_60M-EENiEeqYivr_LKWYxQ">
         <eAnnotations xmi:id="_6z-Uk0NiEeqYivr_LKWYxQ" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/binding">
           <details xmi:id="_66elMENiEeqYivr_LKWYxQ" key="value" value="orderDate"/>
         </eAnnotations>
@@ -14384,7 +14384,7 @@
             <details xmi:id="_630510NiEeqYivr_LKWYxQ" key="delete" value="true"/>
           </eAnnotations>
         </eStructuralFeatures>
-        <eStructuralFeatures xsi:type="ecore:EReference" xmi:id="_60FCXENiEeqYivr_LKWYxQ" name="items" lowerBound="1" upperBound="-1" eType="_6zz8mENiEeqYivr_LKWYxQ" containment="true">
+        <eStructuralFeatures xsi:type="ecore:EReference" xmi:id="_60FCXENiEeqYivr_LKWYxQ" name="items" upperBound="-1" eType="_6zz8mENiEeqYivr_LKWYxQ" containment="true">
           <eAnnotations xmi:id="_60B_C0NiEeqYivr_LKWYxQ" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/binding">
             <details xmi:id="_631g5UNiEeqYivr_LKWYxQ" key="value" value="items"/>
           </eAnnotations>
@@ -14429,7 +14429,7 @@
             <details xmi:id="_66aTyUNiEeqYivr_LKWYxQ" key="scale" value="4"/>
           </eAnnotations>
         </eStructuralFeatures>
-        <eStructuralFeatures xsi:type="ecore:EAttribute" xmi:id="_60D0SENiEeqYivr_LKWYxQ" name="orderDate" lowerBound="1" eType="_60M-EENiEeqYivr_LKWYxQ">
+        <eStructuralFeatures xsi:type="ecore:EAttribute" xmi:id="_60D0SENiEeqYivr_LKWYxQ" name="orderDate" eType="_60M-EENiEeqYivr_LKWYxQ">
           <eAnnotations xmi:id="_6z_itUNiEeqYivr_LKWYxQ" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/binding">
             <details xmi:id="_66fMQkNiEeqYivr_LKWYxQ" key="value" value="orderDate"/>
           </eAnnotations>
@@ -16971,17 +16971,17 @@
             <details xmi:id="__a6DcENiEeqYivr_LKWYxQ" key="value" value="northwind.ExternalAP"/>
           </eAnnotations>
         </eOperations>
-        <eStructuralFeatures xsi:type="ecore:EReference" xmi:id="_60FCYkNiEeqYivr_LKWYxQ" name="product" lowerBound="1" eType="_6zz8mkNiEeqYivr_LKWYxQ">
+        <eStructuralFeatures xsi:type="ecore:EReference" xmi:id="_60FCYkNiEeqYivr_LKWYxQ" name="product" eType="_6zz8mkNiEeqYivr_LKWYxQ">
           <eAnnotations xmi:id="_60CmAkNiEeqYivr_LKWYxQ" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/binding">
             <details xmi:id="_64oyJ0NiEeqYivr_LKWYxQ" key="value" value="product"/>
           </eAnnotations>
         </eStructuralFeatures>
-        <eStructuralFeatures xsi:type="ecore:EReference" xmi:id="_60FCY0NiEeqYivr_LKWYxQ" name="category" lowerBound="1" eType="_6zz8i0NiEeqYivr_LKWYxQ" changeable="false" derived="true">
+        <eStructuralFeatures xsi:type="ecore:EReference" xmi:id="_60FCY0NiEeqYivr_LKWYxQ" name="category" eType="_6zz8i0NiEeqYivr_LKWYxQ" changeable="false" derived="true">
           <eAnnotations xmi:id="_60CmA0NiEeqYivr_LKWYxQ" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/binding">
             <details xmi:id="_64qARUNiEeqYivr_LKWYxQ" key="value" value="category"/>
           </eAnnotations>
         </eStructuralFeatures>
-        <eStructuralFeatures xsi:type="ecore:EAttribute" xmi:id="_60EbMENiEeqYivr_LKWYxQ" name="productName" lowerBound="1" eType="_60G3cENiEeqYivr_LKWYxQ" changeable="false" derived="true">
+        <eStructuralFeatures xsi:type="ecore:EAttribute" xmi:id="_60EbMENiEeqYivr_LKWYxQ" name="productName" eType="_60G3cENiEeqYivr_LKWYxQ" changeable="false" derived="true">
           <eAnnotations xmi:id="_6z_iwkNiEeqYivr_LKWYxQ" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/binding">
             <details xmi:id="_66VbQUNiEeqYivr_LKWYxQ" key="value" value="productName"/>
           </eAnnotations>
@@ -16989,7 +16989,7 @@
             <details xmi:id="_66VbQ0NiEeqYivr_LKWYxQ" key="maxLength" value="255"/>
           </eAnnotations>
         </eStructuralFeatures>
-        <eStructuralFeatures xsi:type="ecore:EAttribute" xmi:id="_60EbMUNiEeqYivr_LKWYxQ" name="categoryName" lowerBound="1" eType="_60G3cENiEeqYivr_LKWYxQ" changeable="false" derived="true">
+        <eStructuralFeatures xsi:type="ecore:EAttribute" xmi:id="_60EbMUNiEeqYivr_LKWYxQ" name="categoryName" eType="_60G3cENiEeqYivr_LKWYxQ" changeable="false" derived="true">
           <eAnnotations xmi:id="_60AJwENiEeqYivr_LKWYxQ" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/binding">
             <details xmi:id="_66VbRENiEeqYivr_LKWYxQ" key="value" value="categoryName"/>
           </eAnnotations>
@@ -16997,7 +16997,7 @@
             <details xmi:id="_66VbRkNiEeqYivr_LKWYxQ" key="maxLength" value="255"/>
           </eAnnotations>
         </eStructuralFeatures>
-        <eStructuralFeatures xsi:type="ecore:EAttribute" xmi:id="_60D0UkNiEeqYivr_LKWYxQ" name="unitPrice" lowerBound="1" eType="_60IsoENiEeqYivr_LKWYxQ">
+        <eStructuralFeatures xsi:type="ecore:EAttribute" xmi:id="_60D0UkNiEeqYivr_LKWYxQ" name="unitPrice" eType="_60IsoENiEeqYivr_LKWYxQ">
           <eAnnotations xmi:id="_6z_iv0NiEeqYivr_LKWYxQ" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/binding">
             <details xmi:id="_66a60kNiEeqYivr_LKWYxQ" key="value" value="unitPrice"/>
           </eAnnotations>
@@ -17006,7 +17006,7 @@
             <details xmi:id="_66a61UNiEeqYivr_LKWYxQ" key="scale" value="4"/>
           </eAnnotations>
         </eStructuralFeatures>
-        <eStructuralFeatures xsi:type="ecore:EAttribute" xmi:id="_60D0U0NiEeqYivr_LKWYxQ" name="quantity" lowerBound="1" eType="_60HegUNiEeqYivr_LKWYxQ">
+        <eStructuralFeatures xsi:type="ecore:EAttribute" xmi:id="_60D0U0NiEeqYivr_LKWYxQ" name="quantity" eType="_60HegUNiEeqYivr_LKWYxQ">
           <eAnnotations xmi:id="_6z_iwENiEeqYivr_LKWYxQ" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/binding">
             <details xmi:id="_66a61kNiEeqYivr_LKWYxQ" key="value" value="quantity"/>
           </eAnnotations>
@@ -17015,7 +17015,7 @@
             <details xmi:id="_66a62UNiEeqYivr_LKWYxQ" key="scale" value="0"/>
           </eAnnotations>
         </eStructuralFeatures>
-        <eStructuralFeatures xsi:type="ecore:EAttribute" xmi:id="_60D0VENiEeqYivr_LKWYxQ" name="discount" lowerBound="1" eType="_60IsoENiEeqYivr_LKWYxQ">
+        <eStructuralFeatures xsi:type="ecore:EAttribute" xmi:id="_60D0VENiEeqYivr_LKWYxQ" name="discount" eType="_60IsoENiEeqYivr_LKWYxQ">
           <eAnnotations xmi:id="_6z_iwUNiEeqYivr_LKWYxQ" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/binding">
             <details xmi:id="_66a62kNiEeqYivr_LKWYxQ" key="value" value="discount"/>
           </eAnnotations>

@@ -138,4 +138,14 @@ public class AsmScriptModelAdapter implements ScriptModelAdapter<EClassifier, ED
         return AsmUtils.getOutputParameterName(operation);
     }
 
+    @Override
+    public boolean isRequiredTransferAttribute(EAttribute attribute) {
+        return attribute.isRequired();
+    }
+
+    @Override
+    public boolean isRequiredTransferRelation(EReference relation) {
+        return relation.isRequired();
+    }
+
 }

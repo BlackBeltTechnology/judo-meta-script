@@ -207,7 +207,7 @@ public class AsmJclBuilderTest {
 	@Test
 	void immutable() {
 		Script script = createScript(
-				"" + "var northwind::services::ProductInfo product = new northwind::services::ProductInfo()\n"
+				"" + "var northwind::services::ProductInfo product = new northwind::services::ProductInfo(productName='p')\n"
 						+ "var immutable northwind::services::ProductInfo p = immutable product\n"
 						+ "var immutable northwind::services::CategoryInfo c = immutable (mutable p).category\n"
 						+ "(mutable c).categoryName = '22'");
@@ -218,16 +218,16 @@ public class AsmJclBuilderTest {
 	@Test
 	void immutableReferenceSet() {
 		createScript(""
-				+ "var immutable northwind::services::CategoryInfo c = new immutable northwind::services::CategoryInfo()\n"
+				+ "var immutable northwind::services::CategoryInfo c = new immutable northwind::services::CategoryInfo(categoryName='cat')\n"
 				+ "(mutable c).categoryName= 'categoryName'\n"
-				+ "var immutable northwind::services::ProductInfo p = new immutable northwind::services::ProductInfo()\n"
+				+ "var immutable northwind::services::ProductInfo p = new immutable northwind::services::ProductInfo(productName='p')\n"
 				+ "(mutable (immutable (mutable p))).category = c");
 	}
 
 	@Test
 	void immutableAssignment() {
 		Script script = createScript(
-				"" + "var northwind::services::ProductInfo product = new northwind::services::ProductInfo()\n"
+				"" + "var northwind::services::ProductInfo product = new northwind::services::ProductInfo(productName='prod')\n"
 						+ "var immutable northwind::services::ProductInfo p = immutable product");
 		scriptModelResourceSupport.addContent(script);
 	}
@@ -328,7 +328,7 @@ public class AsmJclBuilderTest {
 				+ "var northwind::services::OrderItem createdItem3 = oi._createItems(createdItem)\n"
 				+ "oi._createItems()\n" + "oi._createItems(createdItem2)");
 		Script script2 = createScript(
-				"var northwind::services::CategoryInfo ci = new northwind::services::CategoryInfo()\n"
+				"var northwind::services::CategoryInfo ci = new northwind::services::CategoryInfo(categoryName='cat')\n"
 						+ "var northwind::entities::Product[] products = ci._getProducts()");
 		assertThrows(JclScriptBuildException.class, () -> createScript(
 				"var immutable northwind::services::CategoryInfo ci = new immutable northwind::services::CategoryInfo()\n"
@@ -402,7 +402,7 @@ public class AsmJclBuilderTest {
 
 	@Test
 	void returnNew() {
-		Script script = createScript("return new northwind::_default_transferobjecttypes::entities::Order()");
+		Script script = createScript("return new northwind::_default_transferobjecttypes::entities::Order(orderDate='2010-02-03')");
 		scriptModelResourceSupport.addContent(script);
 	}
 
@@ -434,7 +434,7 @@ public class AsmJclBuilderTest {
 	void createContainment() {
 		StringBuilder scriptBody = new StringBuilder();
 		scriptBody.append("var northwind::entities::Employee e = new northwind::entities::Employee("
-				+ "address = new northwind::entities::Address(address = 'addressValue'))");
+				+ "address = new northwind::entities::Address(address = 'addressValue', city='city', postalCode='1000'))");
 		Script script = createScript(scriptBody.toString());
 		scriptModelResourceSupport.addContent(script);
 	}
@@ -443,9 +443,9 @@ public class AsmJclBuilderTest {
 	void setContainment() {
 		StringBuilder scriptBody = new StringBuilder();
 		scriptBody.append("var northwind::entities::Employee e = new northwind::entities::Employee()\n"
-				+ "e.address = new northwind::entities::Address(address = 'addressValue')\n"
+				+ "e.address = new northwind::entities::Address(address = 'addressValue', city='Budapest', postalCode='1111')\n"
 				+ "e.category = new northwind::entities::Category(categoryName = 'categoryName')\n"
-				+ "var northwind::entities::Address address = new northwind::entities::Address(address = 'address2Value')\n"
+				+ "var northwind::entities::Address address = new northwind::entities::Address(city='Budapest', postalCode='1111', address = 'address2Value')\n"
 				+ "e.address = address\n" + "e.address = e.address\n" + "unset e.address\n" + "unset e.category");
 		Script script = createScript(scriptBody.toString());
 		ScriptStatement scriptStatement = script.getBlocks().get(0).getStatements().get(2);

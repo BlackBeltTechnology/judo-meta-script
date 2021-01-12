@@ -114,7 +114,7 @@ public class EsmScriptModelAdapter implements ScriptModelAdapter<NamespaceElemen
     }
 
     @Override
-    public Optional<String> getDefaultConstructorReference(Class clazz) {
+    public Optional<String> getDefaultConstructorReference(TransferObjectType clazz) {
         if (clazz.getRelations().size() == 1) {
             return Optional.of(clazz.getRelations().get(0).getName());
         } else {
@@ -123,7 +123,7 @@ public class EsmScriptModelAdapter implements ScriptModelAdapter<NamespaceElemen
     }
 
     @Override
-    public Optional<String> getDefaultConstructorAttribute(Class clazz) {
+    public Optional<String> getDefaultConstructorAttribute(TransferObjectType clazz) {
         if (clazz.getAttributes().size() == 1) {
             return Optional.of(clazz.getAttributes().get(0).getName());
         } else {
@@ -143,6 +143,16 @@ public class EsmScriptModelAdapter implements ScriptModelAdapter<NamespaceElemen
         } else {
             return Optional.of(operation.getOutput().getName());
         }
+    }
+
+    @Override
+    public boolean isRequiredTransferAttribute(PrimitiveTypedElement attribute) {
+        return attribute.isRequired();
+    }
+
+    @Override
+    public boolean isRequiredTransferRelation(ReferenceTypedElement relation) {
+        return relation.getLower() > 0;
     }
 
 }
