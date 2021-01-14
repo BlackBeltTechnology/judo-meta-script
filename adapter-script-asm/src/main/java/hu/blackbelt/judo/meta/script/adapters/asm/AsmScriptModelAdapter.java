@@ -21,6 +21,7 @@ import hu.blackbelt.judo.meta.script.adapters.ScriptModelAdapter;
 
 public class AsmScriptModelAdapter implements ScriptModelAdapter<EClassifier, EDataType, EEnum, EClass, EAttribute, EReference, EClass, EAttribute, EReference, EClassifier, Measure, Unit, EOperation, EParameter> {
 
+    private static final String DEFAULT_VALUE_ANNOTATION = "default";
     private AsmScriptExpressionModelAdapter asmModelAdapter;
 
     public AsmScriptModelAdapter(AsmScriptExpressionModelAdapter asmModelAdapter) {
@@ -140,12 +141,12 @@ public class AsmScriptModelAdapter implements ScriptModelAdapter<EClassifier, ED
 
     @Override
     public boolean isRequiredTransferAttribute(EAttribute attribute) {
-        return attribute.isRequired();
+        return attribute.isRequired() && !AsmUtils.getExtensionAnnotationByName(attribute, DEFAULT_VALUE_ANNOTATION, false).isPresent();
     }
 
     @Override
     public boolean isRequiredTransferRelation(EReference relation) {
-        return relation.isRequired();
+        return relation.isRequired() && !AsmUtils.getExtensionAnnotationByName(relation, DEFAULT_VALUE_ANNOTATION, false).isPresent();
     }
 
 }
