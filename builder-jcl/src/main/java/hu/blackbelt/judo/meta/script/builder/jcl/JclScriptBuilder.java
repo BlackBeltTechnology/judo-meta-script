@@ -69,6 +69,10 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
 	private final JqlExpressionBuilder<NE, P, E, C, PTE, RTE, TO, TA, TR, S, M, U> jqlExpressionBuilder;
 
 	private final JclParser jclParser = new JclParser();
+	
+	public static final String[] unsupportedFunctions = new String[] {
+            "TYPEOF", "KINDOF", "ASTYPE", "ASCOLLECTION", "CONTAINER"
+    };
 
 	public JclScriptBuilder(JqlExpressionBuilder<NE, P, E, C, PTE, RTE, TO, TA, TR, S, M, U> jqlExpressionBuilder,
 			ScriptModelAdapter<NE, P, E, C, PTE, RTE, TO, TA, TR, S, M, U, OP, OPP> scriptModelAdapter) {
@@ -121,6 +125,17 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
 						return IsCurrentActorExpressionBuilder.create().withTypeName(typeName).build();
 					}
 				}));
+
+		for (String unsupportedFunction : unsupportedFunctions) {
+	        this.jqlExpressionBuilder.addFunctionTransformer(unsupportedFunction.toLowerCase(), jqlTransformers -> new JqlFunctionTransformer<Expression>() {
+
+	            @Override
+	            public Expression apply(Expression argument, JqlFunction functionCall,
+	                    ExpressionBuildingVariableResolver context) {
+	                throw new UnsupportedOperationException(functionCall.getName() + " is not supported in scripts.");
+	            }
+	        });
+		}
 		this.scriptModelAdapter = scriptModelAdapter;
 	}
 
