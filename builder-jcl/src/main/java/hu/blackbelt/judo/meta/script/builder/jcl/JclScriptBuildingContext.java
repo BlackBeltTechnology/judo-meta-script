@@ -1,27 +1,65 @@
 package hu.blackbelt.judo.meta.script.builder.jcl;
 
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+
+import org.eclipse.emf.ecore.EObject;
+
 import hu.blackbelt.judo.meta.expression.Expression;
 import hu.blackbelt.judo.meta.expression.builder.jql.ExpressionBuildingVariableResolver;
 import hu.blackbelt.judo.meta.expression.builder.jql.JqlExpressionBuildingContext;
 import hu.blackbelt.judo.meta.expression.variable.Variable;
-import org.eclipse.emf.ecore.EObject;
-
-import java.util.*;
-import java.util.stream.Collectors;
-
-import static java.lang.Boolean.FALSE;
+import hu.blackbelt.judo.meta.script.builder.jcl.JclScriptBuildingContext.ContextGraphNode;
 
 public class JclScriptBuildingContext<OP> implements ExpressionBuildingVariableResolver {
 
 	private final List<JclScriptBuildingError> errors = new ArrayList<>();
-	private final Deque<ExpressionBuildingVariableResolver> expressionBuildingVariableResolvers = new ArrayDeque<>();
 	private OP operation;
 	private EObject lastBuiltPart;
+	private ContextGraphNode currentContext;
+	private Map<EObject, ContextGraphNode> contextCreatorMap = new HashMap<>();
 
+	public static class ContextGraphNode extends JqlExpressionBuildingContext {
+		private ContextGraphNode parent;
+		
+		public ContextGraphNode(ContextGraphNode parent, ExpressionBuildingVariableResolver value) {
+			this.parent = parent;
+		}
+
+		public Optional<Variable> resolveVariable(String name) {
+			Optional<Variable> optional = super.resolveVariable(name);
+			if (!optional.isPresent() && parent != null) {
+				optional = parent.resolveVariable(name);
+			}
+			return optional;
+		}
+
+		public Collection<Variable> getVariables() {
+			Collection<Variable> result = new ArrayList<>();
+			result.addAll(super.getVariables());
+			if (parent != null) {
+				result.addAll(parent.getVariables());
+			}
+			return result;
+		}
+
+		public ContextGraphNode getParent() {
+			return parent;
+		}
+	}
+	
 	public void addError(String description, EObject jclObject) {
 		errors.add(new JclScriptBuildingError(description, jclObject));
 	}
 
+	/**
+	 * @param jclPart The JCL part which yields in creating this new context.
+	 */
 	public JclScriptBuildingContext() {
 		pushContext();
 	}
@@ -30,16 +68,37 @@ public class JclScriptBuildingContext<OP> implements ExpressionBuildingVariableR
 		return Collections.unmodifiableList(errors);
 	}
 
-	public void pushContext() {
-		this.expressionBuildingVariableResolvers.push(new JqlExpressionBuildingContext());
+	private void pushContext() {
+		this.currentContext = new ContextGraphNode(currentContext, new JqlExpressionBuildingContext());
+	}
+	
+	/**
+	 * 
+	 * @param contextCreator The object which yields in creating the new context.
+	 */
+	public void pushContext(EObject contextCreator) {
+		pushContext();
+		contextCreatorMap.put(contextCreator, currentContext);
+	}
+	
+	public ContextGraphNode findContextForCreator(EObject contextCreator) {
+		EObject contextCreatorCandidate = contextCreator;
+		ContextGraphNode scopedContext = null;
+    	while (contextCreatorCandidate != null && scopedContext == null) {
+    		scopedContext = contextCreatorMap.get(contextCreatorCandidate);
+    		contextCreatorCandidate = contextCreatorCandidate.eContainer();
+    	}
+		return scopedContext != null ? scopedContext : currentContext;
 	}
 
 	public ExpressionBuildingVariableResolver popContext() {
-		return this.expressionBuildingVariableResolvers.pop();
+		ExpressionBuildingVariableResolver currentResolver = currentContext;
+		currentContext = currentContext.parent;
+		return currentResolver;
 	}
 
 	public ExpressionBuildingVariableResolver getCurrentContext() {
-		return this.expressionBuildingVariableResolvers.peek();
+		return currentContext;
 	}
 
 	@Override
@@ -72,7 +131,7 @@ public class JclScriptBuildingContext<OP> implements ExpressionBuildingVariableR
 
 	@Override
 	public Optional<Variable> resolveVariable(String name) {
-		return expressionBuildingVariableResolvers.stream().map(context -> context.resolveVariable(name)).filter(Optional::isPresent).findFirst().orElse(Optional.empty());
+		return this.currentContext.resolveVariable(name);
 	}
 
 	@Override
@@ -115,8 +174,7 @@ public class JclScriptBuildingContext<OP> implements ExpressionBuildingVariableR
 
 	@Override
 	public Collection<Variable> getVariables() {
-		return expressionBuildingVariableResolvers.stream().flatMap(context -> context.getVariables().stream()).collect(Collectors.toList());
-
+		return currentContext.getVariables();
 	}
 
 	public void setLastBuiltPart(EObject jclPart) {

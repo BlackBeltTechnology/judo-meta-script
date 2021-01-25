@@ -1,6 +1,85 @@
 package hu.blackbelt.judo.meta.script.builder.jcl;
 
-import hu.blackbelt.judo.meta.expression.*;
+import static hu.blackbelt.judo.meta.expression.collection.util.builder.CollectionBuilders.newCollectionVariableReferenceBuilder;
+import static hu.blackbelt.judo.meta.expression.custom.util.builder.CustomBuilders.newCustomVariableReferenceBuilder;
+import static hu.blackbelt.judo.meta.expression.enumeration.util.builder.EnumerationBuilders.newEnumerationVariableReferenceBuilder;
+import static hu.blackbelt.judo.meta.expression.logical.util.builder.LogicalBuilders.newBooleanVariableReferenceBuilder;
+import static hu.blackbelt.judo.meta.expression.numeric.util.builder.NumericBuilders.newDecimalVariableReferenceBuilder;
+import static hu.blackbelt.judo.meta.expression.numeric.util.builder.NumericBuilders.newIntegerVariableReferenceBuilder;
+import static hu.blackbelt.judo.meta.expression.object.util.builder.ObjectBuilders.newObjectVariableReferenceBuilder;
+import static hu.blackbelt.judo.meta.expression.string.util.builder.StringBuilders.newStringVariableReferenceBuilder;
+import static hu.blackbelt.judo.meta.expression.temporal.util.builder.TemporalBuilders.newDateVariableReferenceBuilder;
+import static hu.blackbelt.judo.meta.expression.temporal.util.builder.TemporalBuilders.newTimestampVariableReferenceBuilder;
+import static hu.blackbelt.judo.meta.expression.util.builder.ExpressionBuilders.newTypeNameBuilder;
+import static hu.blackbelt.judo.meta.expression.variable.util.builder.VariableBuilders.newBooleanVariableBuilder;
+import static hu.blackbelt.judo.meta.expression.variable.util.builder.VariableBuilders.newCustomVariableBuilder;
+import static hu.blackbelt.judo.meta.expression.variable.util.builder.VariableBuilders.newDateVariableBuilder;
+import static hu.blackbelt.judo.meta.expression.variable.util.builder.VariableBuilders.newDecimalVariableBuilder;
+import static hu.blackbelt.judo.meta.expression.variable.util.builder.VariableBuilders.newEnumerationVariableBuilder;
+import static hu.blackbelt.judo.meta.expression.variable.util.builder.VariableBuilders.newIntegerVariableBuilder;
+import static hu.blackbelt.judo.meta.expression.variable.util.builder.VariableBuilders.newStringVariableBuilder;
+import static hu.blackbelt.judo.meta.expression.variable.util.builder.VariableBuilders.newTimestampVariableBuilder;
+import static hu.blackbelt.judo.meta.expression.variable.util.builder.VariableBuilders.newTypedCollectionVariableBuilder;
+import static hu.blackbelt.judo.meta.expression.variable.util.builder.VariableBuilders.newTypedObjectVariableBuilder;
+import static hu.blackbelt.judo.meta.script.builder.jcl.jqloverride.JclObjectSelectorFunctionTransformer.ObjectSelector.HEAD;
+import static hu.blackbelt.judo.meta.script.builder.jcl.jqloverride.JclObjectSelectorFunctionTransformer.ObjectSelector.HEADS;
+import static hu.blackbelt.judo.meta.script.builder.jcl.jqloverride.JclObjectSelectorFunctionTransformer.ObjectSelector.TAIL;
+import static hu.blackbelt.judo.meta.script.builder.jcl.jqloverride.JclObjectSelectorFunctionTransformer.ObjectSelector.TAILS;
+import static hu.blackbelt.judo.meta.script.immutable.util.builder.ImmutableBuilders.newImmutableAwareCollectionVariableBuilder;
+import static hu.blackbelt.judo.meta.script.immutable.util.builder.ImmutableBuilders.newImmutableAwareObjectVariableBuilder;
+import static hu.blackbelt.judo.meta.script.util.builder.ScriptBuilders.newAddStatementBuilder;
+import static hu.blackbelt.judo.meta.script.util.builder.ScriptBuilders.newAssignStatementBuilder;
+import static hu.blackbelt.judo.meta.script.util.builder.ScriptBuilders.newCallStatementBuilder;
+import static hu.blackbelt.judo.meta.script.util.builder.ScriptBuilders.newNewCollectionBuilder;
+import static hu.blackbelt.judo.meta.script.util.builder.ScriptBuilders.newNewStatementBuilder;
+import static hu.blackbelt.judo.meta.script.util.builder.ScriptBuilders.newNewStatementParameterBuilder;
+import static hu.blackbelt.judo.meta.script.util.builder.ScriptBuilders.newRemoveStatementBuilder;
+import static hu.blackbelt.judo.meta.script.util.builder.ScriptBuilders.newScriptBlockBuilder;
+import static hu.blackbelt.judo.meta.script.util.builder.ScriptBuilders.newScriptBuilder;
+import static hu.blackbelt.judo.meta.script.util.builder.ScriptBuilders.newScriptDeclarationBuilder;
+import static hu.blackbelt.judo.meta.script.util.builder.ScriptBuilders.newScriptDeleteStatementBuilder;
+import static hu.blackbelt.judo.meta.script.util.builder.ScriptBuilders.newScriptExpressionReferenceBuilder;
+import static hu.blackbelt.judo.meta.script.util.builder.ScriptBuilders.newScriptForStatementBuilder;
+import static hu.blackbelt.judo.meta.script.util.builder.ScriptBuilders.newScriptIfStatementBuilder;
+import static hu.blackbelt.judo.meta.script.util.builder.ScriptBuilders.newScriptInputBuilder;
+import static hu.blackbelt.judo.meta.script.util.builder.ScriptBuilders.newScriptReturnStatementBuilder;
+import static hu.blackbelt.judo.meta.script.util.builder.ScriptBuilders.newScriptUnsetStatementBuilder;
+import static hu.blackbelt.judo.meta.script.util.builder.ScriptBuilders.newScriptWhileStatementBuilder;
+import static hu.blackbelt.judo.meta.script.util.builder.ScriptBuilders.newSpawnExpressionBuilder;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Optional;
+import java.util.Set;
+import java.util.function.Function;
+import java.util.stream.Collectors;
+
+import org.eclipse.emf.common.util.EList;
+import org.eclipse.emf.ecore.EObject;
+import org.eclipse.emf.ecore.util.EcoreUtil;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import hu.blackbelt.judo.meta.expression.AttributeSelector;
+import hu.blackbelt.judo.meta.expression.CollectionExpression;
+import hu.blackbelt.judo.meta.expression.CustomExpression;
+import hu.blackbelt.judo.meta.expression.DateExpression;
+import hu.blackbelt.judo.meta.expression.DecimalExpression;
+import hu.blackbelt.judo.meta.expression.EnumerationExpression;
+import hu.blackbelt.judo.meta.expression.Expression;
+import hu.blackbelt.judo.meta.expression.IntegerExpression;
+import hu.blackbelt.judo.meta.expression.LogicalExpression;
+import hu.blackbelt.judo.meta.expression.NumericExpression;
+import hu.blackbelt.judo.meta.expression.ObjectExpression;
+import hu.blackbelt.judo.meta.expression.ReferenceExpression;
+import hu.blackbelt.judo.meta.expression.ReferenceSelector;
+import hu.blackbelt.judo.meta.expression.StringExpression;
+import hu.blackbelt.judo.meta.expression.TimestampExpression;
+import hu.blackbelt.judo.meta.expression.TypeName;
 import hu.blackbelt.judo.meta.expression.adapters.ModelAdapter;
 import hu.blackbelt.judo.meta.expression.builder.jql.ExpressionBuildingVariableResolver;
 import hu.blackbelt.judo.meta.expression.builder.jql.JqlExpressionBuildException;
@@ -17,11 +96,55 @@ import hu.blackbelt.judo.meta.expression.numeric.IntegerVariableReference;
 import hu.blackbelt.judo.meta.expression.object.ObjectNavigationExpression;
 import hu.blackbelt.judo.meta.expression.object.ObjectVariableReference;
 import hu.blackbelt.judo.meta.expression.util.builder.TypeNameBuilder;
-import hu.blackbelt.judo.meta.expression.variable.*;
-import hu.blackbelt.judo.meta.jcl.jcldsl.*;
+import hu.blackbelt.judo.meta.expression.variable.BooleanVariable;
+import hu.blackbelt.judo.meta.expression.variable.CollectionVariable;
+import hu.blackbelt.judo.meta.expression.variable.CustomVariable;
+import hu.blackbelt.judo.meta.expression.variable.DateVariable;
+import hu.blackbelt.judo.meta.expression.variable.DecimalVariable;
+import hu.blackbelt.judo.meta.expression.variable.EnumerationVariable;
+import hu.blackbelt.judo.meta.expression.variable.IntegerVariable;
+import hu.blackbelt.judo.meta.expression.variable.ObjectVariable;
+import hu.blackbelt.judo.meta.expression.variable.StringVariable;
+import hu.blackbelt.judo.meta.expression.variable.TimestampVariable;
+import hu.blackbelt.judo.meta.expression.variable.TypedObjectVariable;
+import hu.blackbelt.judo.meta.expression.variable.Variable;
+import hu.blackbelt.judo.meta.jcl.jcldsl.Block;
+import hu.blackbelt.judo.meta.jcl.jcldsl.CreateParameter;
+import hu.blackbelt.judo.meta.jcl.jcldsl.CreateStatement;
+import hu.blackbelt.judo.meta.jcl.jcldsl.Declaration;
+import hu.blackbelt.judo.meta.jcl.jcldsl.DeleteStatement;
+import hu.blackbelt.judo.meta.jcl.jcldsl.ExtendedCall;
+import hu.blackbelt.judo.meta.jcl.jcldsl.ForStatement;
+import hu.blackbelt.judo.meta.jcl.jcldsl.IfStatement;
+import hu.blackbelt.judo.meta.jcl.jcldsl.JclAction;
+import hu.blackbelt.judo.meta.jcl.jcldsl.JclAssignable;
+import hu.blackbelt.judo.meta.jcl.jcldsl.JclExpression;
+import hu.blackbelt.judo.meta.jcl.jcldsl.MultiCreate;
+import hu.blackbelt.judo.meta.jcl.jcldsl.ReturnStatement;
+import hu.blackbelt.judo.meta.jcl.jcldsl.Statement;
+import hu.blackbelt.judo.meta.jcl.jcldsl.UnsetStatement;
+import hu.blackbelt.judo.meta.jcl.jcldsl.WhileStatement;
 import hu.blackbelt.judo.meta.jcl.runtime.JclParser;
-import hu.blackbelt.judo.meta.jql.jqldsl.*;
-import hu.blackbelt.judo.meta.script.*;
+import hu.blackbelt.judo.meta.jql.jqldsl.JqlExpression;
+import hu.blackbelt.judo.meta.jql.jqldsl.JqlFunction;
+import hu.blackbelt.judo.meta.jql.jqldsl.NavigationExpression;
+import hu.blackbelt.judo.meta.jql.jqldsl.QualifiedName;
+import hu.blackbelt.judo.meta.jql.jqldsl.SpawnOperation;
+import hu.blackbelt.judo.meta.jql.jqldsl.UnaryOperation;
+import hu.blackbelt.judo.meta.script.ActorReference;
+import hu.blackbelt.judo.meta.script.AssignStatement;
+import hu.blackbelt.judo.meta.script.IsAssignableExpression;
+import hu.blackbelt.judo.meta.script.NewCollection;
+import hu.blackbelt.judo.meta.script.NewStatement;
+import hu.blackbelt.judo.meta.script.NewStatementParameter;
+import hu.blackbelt.judo.meta.script.Script;
+import hu.blackbelt.judo.meta.script.ScriptBlock;
+import hu.blackbelt.judo.meta.script.ScriptDeleteStatement;
+import hu.blackbelt.judo.meta.script.ScriptExpressionReference;
+import hu.blackbelt.judo.meta.script.ScriptInput;
+import hu.blackbelt.judo.meta.script.ScriptReturnStatement;
+import hu.blackbelt.judo.meta.script.ScriptStatement;
+import hu.blackbelt.judo.meta.script.ScriptWhileStatement;
 import hu.blackbelt.judo.meta.script.adapters.ScriptModelAdapter;
 import hu.blackbelt.judo.meta.script.builder.jcl.jqloverride.JclNavigationTransformer;
 import hu.blackbelt.judo.meta.script.builder.jcl.jqloverride.JclObjectSelectorFunctionTransformer;
@@ -29,33 +152,16 @@ import hu.blackbelt.judo.meta.script.builder.jcl.jqloverride.JclSpawnOperationTr
 import hu.blackbelt.judo.meta.script.builder.jcl.jqloverride.JclUnaryOperationTransformer;
 import hu.blackbelt.judo.meta.script.immutable.ImmutableAware;
 import hu.blackbelt.judo.meta.script.operation.ScriptOperationCall;
-import hu.blackbelt.judo.meta.script.util.builder.*;
-import org.eclipse.emf.common.util.EList;
-import org.eclipse.emf.ecore.EObject;
-import org.eclipse.emf.ecore.util.EcoreUtil;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-
-import java.util.*;
-import java.util.function.Function;
-import java.util.stream.Collectors;
-
-import static hu.blackbelt.judo.meta.expression.collection.util.builder.CollectionBuilders.newCollectionVariableReferenceBuilder;
-import static hu.blackbelt.judo.meta.expression.custom.util.builder.CustomBuilders.newCustomVariableReferenceBuilder;
-import static hu.blackbelt.judo.meta.expression.enumeration.util.builder.EnumerationBuilders.newEnumerationVariableReferenceBuilder;
-import static hu.blackbelt.judo.meta.expression.logical.util.builder.LogicalBuilders.newBooleanVariableReferenceBuilder;
-import static hu.blackbelt.judo.meta.expression.numeric.util.builder.NumericBuilders.newDecimalVariableReferenceBuilder;
-import static hu.blackbelt.judo.meta.expression.numeric.util.builder.NumericBuilders.newIntegerVariableReferenceBuilder;
-import static hu.blackbelt.judo.meta.expression.object.util.builder.ObjectBuilders.newObjectVariableReferenceBuilder;
-import static hu.blackbelt.judo.meta.expression.string.util.builder.StringBuilders.newStringVariableReferenceBuilder;
-import static hu.blackbelt.judo.meta.expression.temporal.util.builder.TemporalBuilders.newDateVariableReferenceBuilder;
-import static hu.blackbelt.judo.meta.expression.temporal.util.builder.TemporalBuilders.newTimestampVariableReferenceBuilder;
-import static hu.blackbelt.judo.meta.expression.util.builder.ExpressionBuilders.newTypeNameBuilder;
-import static hu.blackbelt.judo.meta.expression.variable.util.builder.VariableBuilders.*;
-import static hu.blackbelt.judo.meta.script.builder.jcl.jqloverride.JclObjectSelectorFunctionTransformer.ObjectSelector.*;
-import static hu.blackbelt.judo.meta.script.immutable.util.builder.ImmutableBuilders.newImmutableAwareCollectionVariableBuilder;
-import static hu.blackbelt.judo.meta.script.immutable.util.builder.ImmutableBuilders.newImmutableAwareObjectVariableBuilder;
-import static hu.blackbelt.judo.meta.script.util.builder.ScriptBuilders.*;
+import hu.blackbelt.judo.meta.script.util.builder.IsAssignableExpressionBuilder;
+import hu.blackbelt.judo.meta.script.util.builder.IsCurrentActorExpressionBuilder;
+import hu.blackbelt.judo.meta.script.util.builder.NewCollectionBuilder;
+import hu.blackbelt.judo.meta.script.util.builder.NewStatementBuilder;
+import hu.blackbelt.judo.meta.script.util.builder.PrincipalExpressionBuilder;
+import hu.blackbelt.judo.meta.script.util.builder.ScriptBlockBuilder;
+import hu.blackbelt.judo.meta.script.util.builder.ScriptBuilder;
+import hu.blackbelt.judo.meta.script.util.builder.ScriptForStatementBuilder;
+import hu.blackbelt.judo.meta.script.util.builder.ScriptIfStatementBuilder;
+import hu.blackbelt.judo.meta.script.util.builder.ScriptWhileStatementBuilder;
 
 public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, RTE, TO extends NE, TA, TR, S, M, U, OP, OPP> {
 
@@ -69,10 +175,9 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
 	private final JqlExpressionBuilder<NE, P, E, C, PTE, RTE, TO, TA, TR, S, M, U> jqlExpressionBuilder;
 
 	private final JclParser jclParser = new JclParser();
-	
-	public static final String[] unsupportedFunctions = new String[] {
-            "TYPEOF", "KINDOF", "ASTYPE", "ASCOLLECTION", "CONTAINER"
-    };
+
+	public static final String[] unsupportedFunctions = new String[] { "TYPEOF", "KINDOF", "ASTYPE", "ASCOLLECTION",
+			"CONTAINER" };
 
 	public JclScriptBuilder(JqlExpressionBuilder<NE, P, E, C, PTE, RTE, TO, TA, TR, S, M, U> jqlExpressionBuilder,
 			ScriptModelAdapter<NE, P, E, C, PTE, RTE, TO, TA, TR, S, M, U, OP, OPP> scriptModelAdapter) {
@@ -127,14 +232,16 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
 				}));
 
 		for (String unsupportedFunction : unsupportedFunctions) {
-	        this.jqlExpressionBuilder.addFunctionTransformer(unsupportedFunction.toLowerCase(), jqlTransformers -> new JqlFunctionTransformer<Expression>() {
+			this.jqlExpressionBuilder.addFunctionTransformer(unsupportedFunction.toLowerCase(),
+					jqlTransformers -> new JqlFunctionTransformer<Expression>() {
 
-	            @Override
-	            public Expression apply(Expression argument, JqlFunction functionCall,
-	                    ExpressionBuildingVariableResolver context) {
-	                throw new UnsupportedOperationException(functionCall.getName() + " is not supported in scripts.");
-	            }
-	        });
+						@Override
+						public Expression apply(Expression argument, JqlFunction functionCall,
+								ExpressionBuildingVariableResolver context) {
+							throw new UnsupportedOperationException(
+									functionCall.getName() + " is not supported in scripts.");
+						}
+					});
 		}
 		this.scriptModelAdapter = scriptModelAdapter;
 	}
@@ -209,19 +316,29 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
 		}
 
 		List<ScriptStatement> statements = new ArrayList<>();
-		for (Statement statement : jclAction.getStatements()) {
-			try {
-				statements.addAll(transformStatement(statement, context));
-			} catch (JclScriptBuildException e) {
-				context.addError(e.getMessage(), e.getJclObject());
-				log.debug(e.getMessage(), e);
-			} catch (Exception e) {
-				context.addError("Error building model from statement. Cause: "
-						+ (e.getCause() == null ? e.getMessage() : e.getCause().getMessage()), statement);
-				log.debug(e.getMessage(), e);
-			} finally {
-				if (statement.equals(context.getLastBuiltPart())) {
-					break;
+		if (!jclAction.equals(context.getLastBuiltPart())) {
+			for (Statement statement : jclAction.getStatements()) {
+				try {
+					statements.addAll(transformStatement(statement, context));
+				} catch (JclScriptBuildException e) {
+					context.addError(e.getMessage(), e.getJclObject());
+					log.debug(e.getMessage(), e);
+				} catch (Exception e) {
+					context.addError("Error building model from statement. Cause: "
+							+ (e.getCause() == null ? e.getMessage() : e.getCause().getMessage()), statement);
+					log.debug(e.getMessage(), e);
+				} finally {
+					if (context.getLastBuiltPart() != null) {
+						Set<EObject> objects = new HashSet<>();
+						EObject obj = context.getLastBuiltPart();
+						while (obj != null) {
+							objects.add(obj);
+							obj = obj.eContainer();
+						}
+						if (objects.contains(statement)) {
+							break;
+						}
+					}
 				}
 			}
 		}
@@ -250,9 +367,7 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
 	public PartialScript<OP> createPartialScript(EObject jclPart, TypeName typeName, String operationName) {
 		Script script = null;
 		JclScriptBuildingContext<OP> context = new JclScriptBuildingContext<>();
-		if (!(jclPart instanceof JclAction)) {
-			context.setLastBuiltPart(jclPart);
-		}
+		context.setLastBuiltPart(jclPart);
 		JclAction jclAction = (JclAction) EcoreUtil.getRootContainer(jclPart);
 		try {
 			script = createScript(jclAction, typeName, operationName, context);
@@ -269,9 +384,24 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
 	private void transformBlock(Block block, JclScriptBuildingContext<OP> context, List<ScriptStatement> result) {
 		List<ScriptStatement> blockStatements = new ArrayList<>();
 		ScriptBlockBuilder builder = newScriptBlockBuilder().withName(block.getTitle());
-		context.pushContext();
+		if (block.equals(context.getLastBuiltPart())) {
+			return;
+		}
+		context.pushContext(block);
 		for (Statement statement : block.getAction().getStatements()) {
 			blockStatements.addAll(transformStatement(statement, context));
+			if (context.getLastBuiltPart() != null) {
+				Set<EObject> objects = new HashSet<>();
+				EObject obj = context.getLastBuiltPart();
+				while (obj != null) {
+					objects.add(obj);
+					obj = obj.eContainer();
+				}
+				if (objects.contains(statement)) {
+					break;
+				}
+			}
+
 		}
 		context.popContext();
 		builder.withStatements(blockStatements);
@@ -287,7 +417,8 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
 		if (namespace != null) {
 			typeNameBuilder = typeNameBuilder.withNamespace(namespace);
 		}
-		// let the expression model adapter resolve to default transfer object before returning the type name
+		// let the expression model adapter resolve to default transfer object before
+		// returning the type name
 		return scriptModelAdapter.getExpressionModelAdapter().buildTypeName(
 				scriptModelAdapter.getExpressionModelAdapter().get(typeNameBuilder.withName(name).build()).get()).get();
 	}
@@ -303,8 +434,8 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
 				if (JclScriptBuilder.isImmutable(sourceObject)) {
 					throw new IllegalArgumentException("Cannot spawn immutable objects");
 				}
-				MappedTransferObjectCompatibility compatibility =
-						jqlExpressionBuilder.getMappedTransferObjectTypeCompatibility((TO) sourceType, (TO) targetType);
+				MappedTransferObjectCompatibility compatibility = jqlExpressionBuilder
+						.getMappedTransferObjectTypeCompatibility((TO) sourceType, (TO) targetType);
 				if (compatibility == MappedTransferObjectCompatibility.NONE) {
 					addError(String.format("Types are not compatible, source: %s, target: %s",
 							getExpressionModelAdapter().getName(sourceType).orElse(null),
@@ -422,7 +553,7 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
 		JclAssignable jclCondition = statement.getExpression();
 		ScriptWhileStatementBuilder builder = newScriptWhileStatementBuilder()
 				.withCondition((ScriptExpressionReference) createAssignable(jclCondition, context, Optional.empty()));
-		context.pushContext();
+		context.pushContext(statement);
 		List<ScriptStatement> statements = transformStatement(statement.getStatement(), context);
 		context.popContext();
 		ScriptWhileStatement whileStatement = builder.withStatement(
@@ -436,13 +567,13 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
 		JclAssignable jclCondition = statement.getIf();
 		ScriptIfStatementBuilder builder = newScriptIfStatementBuilder()
 				.withCondition((ScriptExpressionReference) createAssignable(jclCondition, context, Optional.empty()));
-		context.pushContext();
+		context.pushContext(statement);
 		List<ScriptStatement> thenStatements = transformStatement(statement.getThen(), context);
 		context.popContext();
 		builder.withIfBranch(thenStatements.size() == 1 ? thenStatements.get(0)
 				: newScriptBlockBuilder().withStatements(thenStatements).build());
 		if (statement.getElse() != null) {
-			context.pushContext();
+			context.pushContext(statement);
 			List<ScriptStatement> elseStatements = transformStatement(statement.getElse(), context);
 			context.popContext();
 			builder.withElseBranch(elseStatements.size() == 1 ? elseStatements.get(0)
@@ -460,7 +591,7 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
 		ScriptForStatementBuilder builder = newScriptForStatementBuilder().withReference(collectionExpressionReference);
 		Variable variable = createVariable(jclFor.getVariable(), EcoreUtil.copy(typeName), false,
 				isImmutable(collectionExpression), jclFor, context);
-		context.pushContext();
+		context.pushContext(jclFor);
 		context.pushVariable(variable);
 		List<ScriptStatement> statements = transformStatement(jclFor.getStatement(), context);
 		context.popContext();
@@ -499,7 +630,7 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
 		Optional<? extends NE> optionalReturnType = scriptModelAdapter.getOperationReturnType(operation);
 		if (optionalReturnType.isPresent()) {
 			if (statement.getExpression() == null) {
-				if (scriptModelAdapter.getLowerBound(operation) == 0) { 
+				if (scriptModelAdapter.getLowerBound(operation) == 0) {
 					result.add(newScriptReturnStatementBuilder().build());
 				} else {
 					addError("Operation must return with value", statement, context);
@@ -507,22 +638,26 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
 			} else {
 				NE scriptOutputObjectType = scriptModelAdapter.getOperationReturnType(operation).get();
 				ScriptExpressionReference assignable = createAssignable(statement.getExpression(), context,
-					getExpressionModelAdapter().buildTypeName(scriptOutputObjectType));
+						getExpressionModelAdapter().buildTypeName(scriptOutputObjectType));
 				Expression outputExpression;
 				if (isMany(scriptModelAdapter.getUpperBound(operation))) {
 					// output is effectively a CollectionVariableReference
-					outputExpression = newCollectionVariableReferenceBuilder().withVariable(newTypedCollectionVariableBuilder()
-							.withTypeName(getExpressionModelAdapter().buildTypeName(scriptOutputObjectType).get()).build())
+					outputExpression = newCollectionVariableReferenceBuilder()
+							.withVariable(newTypedCollectionVariableBuilder()
+									.withTypeName(
+											getExpressionModelAdapter().buildTypeName(scriptOutputObjectType).get())
+									.build())
 							.build();
 				} else {
 					// or an ObjectVariableReference
 					outputExpression = newObjectVariableReferenceBuilder().withVariable(newTypedObjectVariableBuilder()
-							.withTypeName(getExpressionModelAdapter().buildTypeName(scriptOutputObjectType).get()).build())
-							.build();
+							.withTypeName(getExpressionModelAdapter().buildTypeName(scriptOutputObjectType).get())
+							.build()).build();
 				}
 				validateTypeCompatibility(outputExpression, assignable.getExpression(), statement);
 				if (!isImmutable(assignable.getExpression())) {
-					ScriptReturnStatement scriptReturn = newScriptReturnStatementBuilder().withValue(assignable).build();
+					ScriptReturnStatement scriptReturn = newScriptReturnStatementBuilder().withValue(assignable)
+							.build();
 					result.add(scriptReturn);
 				} else {
 					addError("Cannot return with immutable object.", statement, context);
@@ -649,35 +784,39 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
 	private void createAssignment(ScriptExpressionReference left, ScriptExpressionReference right,
 			JclScriptBuildingContext<OP> context, List<ScriptStatement> result, EObject jclObject) {
 		validateAssignmentType(left, right, jclObject, context);
-		AssignStatement assignment = newAssignStatementBuilder().withValue(right).withReference(left).withEmbedded(isContainment(left)).build();
+		AssignStatement assignment = newAssignStatementBuilder().withValue(right).withReference(left)
+				.withEmbedded(isContainment(left)).build();
 		if (left.getExpression() instanceof NumericExpression) {
-		    P type = resolvePrimitiveType((NumericExpression)left.getExpression());
-		    assignment.setIntegerType(getExpressionModelAdapter().isInteger(type));
-		    if (type != null && getExpressionModelAdapter().isMeasuredType(type)) {
-		        U unit = getExpressionModelAdapter().getUnitOfType(type).get();
-                ModelAdapter.UnitFraction unitRates = getExpressionModelAdapter().getUnitRates(unit);
-		        assignment.setUnitDividend(unitRates.getDividend());
-		        assignment.setUnitDivisor(unitRates.getDivisor());
-		    }
+			P type = resolvePrimitiveType((NumericExpression) left.getExpression());
+			assignment.setIntegerType(getExpressionModelAdapter().isInteger(type));
+			if (type != null && getExpressionModelAdapter().isMeasuredType(type)) {
+				U unit = getExpressionModelAdapter().getUnitOfType(type).get();
+				ModelAdapter.UnitFraction unitRates = getExpressionModelAdapter().getUnitRates(unit);
+				assignment.setUnitDividend(unitRates.getDividend());
+				assignment.setUnitDivisor(unitRates.getDivisor());
+			}
 		}
 		result.add(assignment);
 	}
 
 	private P resolvePrimitiveType(NumericExpression expression) {
-	    P result;
-	    if (expression instanceof DecimalVariableReference) {
-            result = (P) ((DecimalVariableReference)expression).getVariable().getObjectType(getExpressionModelAdapter());
-	    } else if (expression instanceof IntegerVariableReference) {
-	        result = (P) ((IntegerVariableReference)expression).getVariable().getObjectType(getExpressionModelAdapter());
-	    } else if (expression instanceof AttributeSelector) {
-	        result = ((Optional<P>) ((AttributeSelector)expression).getAttributeType(getExpressionModelAdapter())).orElse(null);
-	    } else {
-	        result = null;
-	    }
-	    return result;
-    }
+		P result;
+		if (expression instanceof DecimalVariableReference) {
+			result = (P) ((DecimalVariableReference) expression).getVariable()
+					.getObjectType(getExpressionModelAdapter());
+		} else if (expression instanceof IntegerVariableReference) {
+			result = (P) ((IntegerVariableReference) expression).getVariable()
+					.getObjectType(getExpressionModelAdapter());
+		} else if (expression instanceof AttributeSelector) {
+			result = ((Optional<P>) ((AttributeSelector) expression).getAttributeType(getExpressionModelAdapter()))
+					.orElse(null);
+		} else {
+			result = null;
+		}
+		return result;
+	}
 
-    private ScriptExpressionReference createExpressionReference(Expression expression) {
+	private ScriptExpressionReference createExpressionReference(Expression expression) {
 		return newScriptExpressionReferenceBuilder().withExpression(expression).build();
 	}
 
@@ -693,11 +832,11 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
 		if (!getExpressionModelAdapter().isObjectType(type)) {
 			P primitiveType = (P) type;
 			if (getExpressionModelAdapter().isInteger(primitiveType)) {
-			    if (getExpressionModelAdapter().isMeasuredType(primitiveType)) {
-			        variable = newDecimalVariableBuilder().withTypeName(typeName).withName(name).build();
-			    } else {
-			        variable = newIntegerVariableBuilder().withTypeName(typeName).withName(name).build();
-			    }
+				if (getExpressionModelAdapter().isMeasuredType(primitiveType)) {
+					variable = newDecimalVariableBuilder().withTypeName(typeName).withName(name).build();
+				} else {
+					variable = newIntegerVariableBuilder().withTypeName(typeName).withName(name).build();
+				}
 			} else if (getExpressionModelAdapter().isString(primitiveType)) {
 				variable = newStringVariableBuilder().withTypeName(typeName).withName(name).build();
 			} else if (getExpressionModelAdapter().isEnumeration(primitiveType)) {
@@ -938,16 +1077,14 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
 				() -> new JclScriptBuildException("Unknown type to create: " + newTypeName, createStatement));
 		NewStatementBuilder newStatementBuilder = newNewStatementBuilder().withName(newTypeName.getName())
 				.withNamespace(newTypeName.getNamespace()).withImmutable(createStatement.isImmutable());
-		Collection<String> requiredParams = new HashSet<>(); 
+		Collection<String> requiredParams = new HashSet<>();
 		requiredParams.addAll(getExpressionModelAdapter().getTransferAttributes(createdType).stream()
-		        .filter(ta -> getScriptModelAdapter().isRequiredTransferAttribute(ta))
-		        .map(ta -> getExpressionModelAdapter().getName(ta).get())
-		        .collect(Collectors.toSet()));
-		        ;
-        requiredParams.addAll(getExpressionModelAdapter().getTransferRelations(createdType).stream()
-	              .filter(tr -> getScriptModelAdapter().isRequiredTransferRelation(tr))
-	                .map(tr -> getExpressionModelAdapter().getName(tr).get())
-	                .collect(Collectors.toSet()));
+				.filter(ta -> getScriptModelAdapter().isRequiredTransferAttribute(ta))
+				.map(ta -> getExpressionModelAdapter().getName(ta).get()).collect(Collectors.toSet()));
+		;
+		requiredParams.addAll(getExpressionModelAdapter().getTransferRelations(createdType).stream()
+				.filter(tr -> getScriptModelAdapter().isRequiredTransferRelation(tr))
+				.map(tr -> getExpressionModelAdapter().getName(tr).get()).collect(Collectors.toSet()));
 		if (createStatement.getValue() != null) {
 			String defaultConstructorParam = scriptModelAdapter.getDefaultConstructorAttribute(createdType)
 					.orElseGet(() -> scriptModelAdapter.getDefaultConstructorReference(createdType).orElseThrow(
@@ -966,7 +1103,7 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
 			}
 		}
 		if (!requiredParams.isEmpty()) {
-		    addError("Required parameters not defined: " + String.join(", ", requiredParams), createStatement, context);
+			addError("Required parameters not defined: " + String.join(", ", requiredParams), createStatement, context);
 		}
 		return newStatementBuilder;
 	}
@@ -975,7 +1112,8 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
 			TypeName newTypeName, TO createdType, NewStatementBuilder newStatementBuilder, String attributeName,
 			JclAssignable jclAssignable) {
 
-		Optional<? extends TR> optionalReference = getExpressionModelAdapter().getTransferRelation(createdType, attributeName);
+		Optional<? extends TR> optionalReference = getExpressionModelAdapter().getTransferRelation(createdType,
+				attributeName);
 		if (optionalReference.isPresent()) {
 			// TODO validate reference type
 			TR reference = optionalReference.get();
@@ -986,13 +1124,13 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
 					.withValue(assignable).build();
 			newStatementBuilder.withParameters(newStatementParameter);
 		} else {
-		    EObject jclObject;
-		    if (createStatement.getValue() != null) {
-		        jclObject = createStatement.getValue(); 
-		    } else {
-		        jclObject = createStatement.getAssignments().stream()
-		                    .filter(p -> p.getName().equals(attributeName)).findAny().get();
-		    }
+			EObject jclObject;
+			if (createStatement.getValue() != null) {
+				jclObject = createStatement.getValue();
+			} else {
+				jclObject = createStatement.getAssignments().stream().filter(p -> p.getName().equals(attributeName))
+						.findAny().get();
+			}
 			TA attribute = getExpressionModelAdapter().getTransferAttribute(createdType, attributeName).orElse(null);
 			if (attribute == null) {
 				addError(String.format("Unknown attribute '%s' for type '%s'", attributeName, newTypeName), jclObject,
@@ -1001,18 +1139,18 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
 				P attributeType = getExpressionModelAdapter().getTransferAttributeType(attribute);
 				if (attributeType == null) {
 					addError(String.format("Unknown attribute type for %s", attribute), jclObject, context);
-                   // TODO validate attribute type
+					// TODO validate attribute type
 				} else {
 					ScriptExpressionReference assignable = createAssignable(jclAssignable, context, Optional.empty());
 					NewStatementParameter newStatementParameter = newNewStatementParameterBuilder()
 							.withName(attributeName).withValue(assignable).build();
 					newStatementParameter.setIntegerType(getExpressionModelAdapter().isInteger(attributeType));
-                    if (getExpressionModelAdapter().isMeasuredType(attributeType)) {
-                        U unit = getExpressionModelAdapter().getUnitOfType(attributeType).get();
-                        ModelAdapter.UnitFraction unitRates = getExpressionModelAdapter().getUnitRates(unit);
-                        newStatementParameter.setUnitDividend(unitRates.getDividend());
-                        newStatementParameter.setUnitDivisor(unitRates.getDivisor());
-                    }					
+					if (getExpressionModelAdapter().isMeasuredType(attributeType)) {
+						U unit = getExpressionModelAdapter().getUnitOfType(attributeType).get();
+						ModelAdapter.UnitFraction unitRates = getExpressionModelAdapter().getUnitRates(unit);
+						newStatementParameter.setUnitDividend(unitRates.getDividend());
+						newStatementParameter.setUnitDivisor(unitRates.getDivisor());
+					}
 					newStatementBuilder.withParameters(newStatementParameter);
 				}
 			}
