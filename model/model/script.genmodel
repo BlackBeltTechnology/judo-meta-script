@@ -249,6 +249,9 @@
       </genClasses>
     </nestedGenPackages>
     <nestedGenPackages prefix="Immutable" disposableProviderFactory="true" ecorePackage="script.ecore#//immutable">
+      <genClasses image="false" ecoreClass="script.ecore#//immutable/ImmutableAware">
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute script.ecore#//immutable/ImmutableAware/immutable"/>
+      </genClasses>
       <genClasses ecoreClass="script.ecore#//immutable/ImmutableAwareObjectExpression">
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
             ecoreFeature="ecore:EReference script.ecore#//immutable/ImmutableAwareObjectExpression/expression"/>
@@ -270,9 +273,6 @@
         </genOperations>
       </genClasses>
       <genClasses image="false" ecoreClass="script.ecore#//immutable/ImmutableAwareExpression"/>
-      <genClasses image="false" ecoreClass="script.ecore#//immutable/ImmutableAware">
-        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute script.ecore#//immutable/ImmutableAware/immutable"/>
-      </genClasses>
       <genClasses ecoreClass="script.ecore#//immutable/ImmutableAwareObjectVariable">
         <genOperations ecoreOperation="script.ecore#//immutable/ImmutableAwareObjectVariable/getObjectType"
             body="return getTypeName().get(modelAdapter);">
@@ -285,6 +285,12 @@
           <genParameters ecoreParameter="script.ecore#//immutable/ImmutableAwareCollectionVariable/getObjectType/modelAdapter"/>
         </genOperations>
       </genClasses>
+      <genClasses ecoreClass="script.ecore#//immutable/ImmutableAwareObjectVariableReference"/>
+      <genClasses ecoreClass="script.ecore#//immutable/ImmutableAwareCollectionVariableReference"/>
+      <genClasses ecoreClass="script.ecore#//immutable/ImmutableAwareCollectionNavigationFromCollectionExpression"/>
+      <genClasses ecoreClass="script.ecore#//immutable/ImmutableAwareCollectionNavigationFromObjectExpression"/>
+      <genClasses ecoreClass="script.ecore#//immutable/ImmutableAwareObjectNavigationExpression"/>
+      <genClasses ecoreClass="script.ecore#//immutable/ImmutableAwareObjectNavigationFromCollectionExpression"/>
     </nestedGenPackages>
   </genPackages>
 </genmodel:GenModel>

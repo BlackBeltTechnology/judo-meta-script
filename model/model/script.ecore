@@ -403,6 +403,9 @@
   </eSubpackages>
   <eSubpackages name="immutable" nsURI="http://blackbelt.hu/judo/meta/script/immutable"
       nsPrefix="immutable">
+    <eClassifiers xsi:type="ecore:EClass" name="ImmutableAware" abstract="true">
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="immutable" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+    </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="ImmutableAwareObjectExpression" eSuperTypes="platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//ObjectExpression #//immutable/ImmutableAwareExpression">
       <eOperations name="toString" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString">
         <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
@@ -436,9 +439,6 @@
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="ImmutableAwareExpression" abstract="true"
         eSuperTypes="platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//Expression #//immutable/ImmutableAware"/>
-    <eClassifiers xsi:type="ecore:EClass" name="ImmutableAware" abstract="true">
-      <eStructuralFeatures xsi:type="ecore:EAttribute" name="immutable" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
-    </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="ImmutableAwareObjectVariable" eSuperTypes="#//immutable/ImmutableAware platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//variable/TypedObjectVariable">
       <eOperations name="getObjectType" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EJavaObject">
         <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
@@ -456,5 +456,17 @@
         <eParameters name="modelAdapter" lowerBound="1" eType="ecore:EClass platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//ModelAdapter"/>
       </eOperations>
     </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="ImmutableAwareObjectVariableReference"
+        eSuperTypes="#//immutable/ImmutableAware platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//object/ObjectVariableReference"/>
+    <eClassifiers xsi:type="ecore:EClass" name="ImmutableAwareCollectionVariableReference"
+        eSuperTypes="#//immutable/ImmutableAware platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//collection/CollectionVariableReference"/>
+    <eClassifiers xsi:type="ecore:EClass" name="ImmutableAwareCollectionNavigationFromCollectionExpression"
+        eSuperTypes="platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//collection/CollectionNavigationFromCollectionExpression #//immutable/ImmutableAware"/>
+    <eClassifiers xsi:type="ecore:EClass" name="ImmutableAwareCollectionNavigationFromObjectExpression"
+        eSuperTypes="#//immutable/ImmutableAware platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//collection/CollectionNavigationFromObjectExpression"/>
+    <eClassifiers xsi:type="ecore:EClass" name="ImmutableAwareObjectNavigationExpression"
+        eSuperTypes="#//immutable/ImmutableAware platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//object/ObjectNavigationExpression"/>
+    <eClassifiers xsi:type="ecore:EClass" name="ImmutableAwareObjectNavigationFromCollectionExpression"
+        eSuperTypes="platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//collection/ObjectNavigationFromCollectionExpression #//immutable/ImmutableAware"/>
   </eSubpackages>
 </ecore:EPackage>

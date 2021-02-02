@@ -214,6 +214,16 @@ public class AsmJclBuilderTest {
 
 		scriptModelResourceSupport.addContent(script);
 	}
+	
+   @Test
+    void immutableNavigation() {
+        Script script = createScript(
+                "" + "var northwind::services::ProductInfo product = new northwind::services::ProductInfo(productName='p')\n"
+                    + "var immutable northwind::services::ProductInfo p = immutable product\n"
+                    + "var immutable northwind::services::CategoryInfo c = p.category\n");
+        scriptModelResourceSupport.addContent(script);
+    }
+
 
 	@Test
 	void immutableReferenceSet() {
@@ -221,7 +231,7 @@ public class AsmJclBuilderTest {
 				+ "var immutable northwind::services::CategoryInfo c = new immutable northwind::services::CategoryInfo(categoryName='cat')\n"
 				+ "(mutable c).categoryName= 'categoryName'\n"
 				+ "var immutable northwind::services::ProductInfo p = new immutable northwind::services::ProductInfo(productName='p')\n"
-				+ "(mutable (immutable (mutable p))).category = c");
+				+ "(mutable (immutable (mutable p))).category = mutable c");
 	}
 
 	@Test
@@ -408,14 +418,14 @@ public class AsmJclBuilderTest {
 
 	@Test
 	void useInput() {
-		Script script = createScript("var northwind::services::Tester holder = input");
+		Script script = createScript("var immutable northwind::services::Tester holder = input");
 		scriptModelResourceSupport.addContent(script);
 		System.out.println(script);
 	}
 
 	@Test
 	void testDefinedVariable() {
-		Script script = createScript("var northwind::services::Tester holder = input\n" +
+		Script script = createScript("var immutable northwind::services::Tester holder = input\n" +
 				"var northwind::types::Boolean b = holder!isDefined()");
 		scriptModelResourceSupport.addContent(script);
 	}

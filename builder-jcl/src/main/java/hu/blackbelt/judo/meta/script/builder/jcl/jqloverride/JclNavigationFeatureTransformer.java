@@ -1,7 +1,6 @@
 package hu.blackbelt.judo.meta.script.builder.jcl.jqloverride;
 
-import hu.blackbelt.judo.meta.expression.Expression;
-import hu.blackbelt.judo.meta.expression.TypeName;
+import hu.blackbelt.judo.meta.expression.*;
 import hu.blackbelt.judo.meta.expression.builder.jql.ExpressionBuildingVariableResolver;
 import hu.blackbelt.judo.meta.expression.builder.jql.JqlTransformers;
 import hu.blackbelt.judo.meta.expression.builder.jql.expression.JqlNavigationFeatureTransformer;
@@ -11,6 +10,8 @@ import hu.blackbelt.judo.meta.jql.jqldsl.Feature;
 import hu.blackbelt.judo.meta.script.ScriptExpressionReference;
 import hu.blackbelt.judo.meta.script.builder.jcl.JclScriptBuilder;
 import hu.blackbelt.judo.meta.script.builder.jcl.JclScriptBuildingContext;
+import hu.blackbelt.judo.meta.script.immutable.ImmutableAware;
+import hu.blackbelt.judo.meta.script.immutable.util.builder.ImmutableBuilders;
 import hu.blackbelt.judo.meta.script.operation.OperationCallParameter;
 import hu.blackbelt.judo.meta.script.operation.util.builder.*;
 
@@ -130,6 +131,45 @@ public class JclNavigationFeatureTransformer<NE, P extends NE, E extends P, C ex
         }
     }
 
+    @Override
+    protected ReferenceExpression createReferenceSelector(RTE reference, String referenceName, ReferenceExpression referenceExpression) {
+        if (referenceExpression instanceof ImmutableAware) {
+            boolean immutable = ((ImmutableAware) referenceExpression).isImmutable();
+            if (getModelAdapter().isCollectionReference(reference)) {
+                if (referenceExpression instanceof CollectionExpression) {
+                    return ImmutableBuilders.newImmutableAwareCollectionNavigationFromCollectionExpressionBuilder().withReferenceName(referenceName)
+                            .withCollectionExpression((CollectionExpression) referenceExpression)
+                            .withImmutable(immutable)
+                            .build();
+                } else if (referenceExpression instanceof ObjectExpression) {
+                    return ImmutableBuilders.newImmutableAwareCollectionNavigationFromObjectExpressionBuilder().withImmutable(immutable).withReferenceName(referenceName)
+                            .withObjectExpression((ObjectExpression) referenceExpression).build();
+                } else {
+                    throw new IllegalStateException("Reference expression must be object or collection");
+                }
+            } else {
+                if (referenceExpression instanceof CollectionExpression) {
+                    return ImmutableBuilders.newImmutableAwareObjectNavigationFromCollectionExpressionBuilder()
+                            .withReferenceName(referenceName)
+                            .withCollectionExpression((CollectionExpression) referenceExpression)
+                            .withImmutable(immutable)
+                            .build();
+                } else if (referenceExpression instanceof ObjectExpression) {
+                    return ImmutableBuilders.newImmutableAwareObjectNavigationExpressionBuilder()
+                            .withReferenceName(referenceName)
+                            .withObjectExpression((ObjectExpression) referenceExpression)
+                            .withImmutable(immutable)
+                            .build();
+                } else {
+                    throw new IllegalStateException("Reference expression must be object or collection");
+                }
+            }
+            
+        } else {
+            return super.createReferenceSelector(reference, referenceName, referenceExpression);
+        }
+    }
+    
     private OperationCallParameter createOperationCallParameter(ScriptExpressionReference assignable, OPP firstParam) {
         OperationCallParameter operationCallParameter = newOperationCallParameterBuilder()
                 .withValue(assignable)

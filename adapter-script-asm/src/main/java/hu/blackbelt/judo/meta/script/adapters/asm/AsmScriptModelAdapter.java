@@ -65,7 +65,7 @@ public class AsmScriptModelAdapter implements ScriptModelAdapter<EClassifier, ED
 
     @Override
     public boolean isImmutableParameter(EParameter parameter) {
-        return AsmUtils.annotatedAsTrue(parameter, "immutable");
+        return !AsmUtils.annotatedAsFalse(parameter, "immutable");
     }
 
     public Optional<? extends EClassifier> getOperationParameterType(EOperation operation) {

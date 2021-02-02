@@ -83,7 +83,7 @@ public class EsmScriptModelAdapter implements
 
 	@Override
 	public boolean isImmutableParameter(Parameter parameter) {
-		return false;
+		return true;
 	}
 
 	@Override
