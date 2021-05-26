@@ -14,20 +14,20 @@ import hu.blackbelt.judo.meta.expression.Expression;
 import hu.blackbelt.judo.meta.expression.builder.jql.ExpressionBuildingVariableResolver;
 import hu.blackbelt.judo.meta.expression.builder.jql.JqlExpressionBuildingContext;
 import hu.blackbelt.judo.meta.expression.variable.Variable;
-import hu.blackbelt.judo.meta.script.builder.jcl.JclScriptBuildingContext.ContextGraphNode;
+import hu.blackbelt.judo.meta.script.builder.jcl.JclScriptBuildingContext.JclContextGraphNode;
 
 public class JclScriptBuildingContext<OP> implements ExpressionBuildingVariableResolver {
 
 	private final List<JclScriptBuildingError> errors = new ArrayList<>();
 	private OP operation;
 	private EObject lastBuiltPart;
-	private ContextGraphNode currentContext;
-	private Map<EObject, ContextGraphNode> contextCreatorMap = new HashMap<>();
+	private JclContextGraphNode currentContext;
+	private Map<EObject, JclContextGraphNode> contextCreatorMap = new HashMap<>();
 
-	public static class ContextGraphNode extends JqlExpressionBuildingContext {
-		private ContextGraphNode parent;
+	public static class JclContextGraphNode extends JqlExpressionBuildingContext {
+		private JclContextGraphNode parent;
 		
-		public ContextGraphNode(ContextGraphNode parent, ExpressionBuildingVariableResolver value) {
+		public JclContextGraphNode(JclContextGraphNode parent) {
 			this.parent = parent;
 		}
 
@@ -48,8 +48,13 @@ public class JclScriptBuildingContext<OP> implements ExpressionBuildingVariableR
 			return result;
 		}
 
-		public ContextGraphNode getParent() {
+		public JclContextGraphNode getParent() {
 			return parent;
+		}
+		
+		@Override
+		public boolean resolveOnlyCurrentLambdaScope() {		    
+		    return false;
 		}
 	}
 	
@@ -69,7 +74,7 @@ public class JclScriptBuildingContext<OP> implements ExpressionBuildingVariableR
 	}
 
 	private void pushContext() {
-		this.currentContext = new ContextGraphNode(currentContext, new JqlExpressionBuildingContext());
+		this.currentContext = new JclContextGraphNode(currentContext);
 	}
 	
 	/**
@@ -81,9 +86,9 @@ public class JclScriptBuildingContext<OP> implements ExpressionBuildingVariableR
 		contextCreatorMap.put(contextCreator, currentContext);
 	}
 	
-	public ContextGraphNode findContextForCreator(EObject contextCreator) {
+	public JclContextGraphNode findContextForCreator(EObject contextCreator) {
 		EObject contextCreatorCandidate = contextCreator;
-		ContextGraphNode scopedContext = null;
+		JclContextGraphNode scopedContext = null;
     	while (contextCreatorCandidate != null && scopedContext == null) {
     		scopedContext = contextCreatorMap.get(contextCreatorCandidate);
     		contextCreatorCandidate = contextCreatorCandidate.eContainer();
@@ -119,7 +124,7 @@ public class JclScriptBuildingContext<OP> implements ExpressionBuildingVariableR
 	@Override
 	public void pushVariable(Variable variable) {
 		if (resolveVariable(variable.getName()).isPresent()) {
-			throw new IllegalStateException(String.format("Variable %s already defined", variable.getName()));
+			throw new IllegalStateException(String.format("Variable %s already defined", Optional.ofNullable(variable.getHumanName()).orElse(variable.getName())));
 		}
 		getCurrentContext().pushVariable(variable);
 	}
@@ -189,4 +194,21 @@ public class JclScriptBuildingContext<OP> implements ExpressionBuildingVariableR
 	public void removeVariable(Variable variable) {
 		getCurrentContext().removeVariable(variable);
 	}
+	
+	@Override
+	public boolean resolveOnlyCurrentLambdaScope() {
+	    return false;
+    }
+
+    @Override
+    public void pushVariableScope() {
+        getCurrentContext().pushVariableScope();
+    }
+
+    @Override
+    public void popVariableScope() {
+        getCurrentContext().popVariableScope();
+    }
+	
+	
 }

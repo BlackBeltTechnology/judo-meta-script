@@ -4,7 +4,7 @@ import org.eclipse.emf.ecore.EObject;
 
 import hu.blackbelt.judo.meta.expression.builder.jql.ExpressionBuildingVariableResolver;
 import hu.blackbelt.judo.meta.script.Script;
-import hu.blackbelt.judo.meta.script.builder.jcl.JclScriptBuildingContext.ContextGraphNode;
+import hu.blackbelt.judo.meta.script.builder.jcl.JclScriptBuildingContext.JclContextGraphNode;
 
 public class PartialScript<OP> {
 
