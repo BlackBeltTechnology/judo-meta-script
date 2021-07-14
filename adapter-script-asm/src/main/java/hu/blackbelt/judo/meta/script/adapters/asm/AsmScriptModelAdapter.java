@@ -1,17 +1,9 @@
 package hu.blackbelt.judo.meta.script.adapters.asm;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-import org.eclipse.emf.ecore.EAttribute;
-import org.eclipse.emf.ecore.EClass;
-import org.eclipse.emf.ecore.EClassifier;
-import org.eclipse.emf.ecore.EDataType;
-import org.eclipse.emf.ecore.EEnum;
-import org.eclipse.emf.ecore.EOperation;
-import org.eclipse.emf.ecore.EParameter;
-import org.eclipse.emf.ecore.EReference;
+import org.eclipse.emf.ecore.*;
 
 import hu.blackbelt.judo.meta.asm.runtime.AsmUtils;
 import hu.blackbelt.judo.meta.expression.TypeName;
@@ -19,7 +11,7 @@ import hu.blackbelt.judo.meta.measure.Measure;
 import hu.blackbelt.judo.meta.measure.Unit;
 import hu.blackbelt.judo.meta.script.adapters.ScriptModelAdapter;
 
-public class AsmScriptModelAdapter implements ScriptModelAdapter<EClassifier, EDataType, EEnum, EClass, EAttribute, EReference, EClass, EAttribute, EReference, EClassifier, Measure, Unit, EOperation, EParameter> {
+public class AsmScriptModelAdapter implements ScriptModelAdapter<EModelElement, EClassifier, EDataType, EEnum, EClass, EAttribute, EReference, EClass, EAttribute, EReference, EAnnotation, Measure, Unit, EOperation, EParameter> {
 
     private static final String DEFAULT_VALUE_ANNOTATION = "default";
     private AsmScriptExpressionModelAdapter asmModelAdapter;

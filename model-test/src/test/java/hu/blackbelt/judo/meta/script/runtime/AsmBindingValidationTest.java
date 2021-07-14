@@ -42,7 +42,7 @@ import static hu.blackbelt.judo.meta.script.util.builder.ScriptBuilders.*;
 
 public class AsmBindingValidationTest {
 
-	private JqlExpressionBuilder<EClassifier, EDataType, EEnum, EClass, EAttribute, EReference, EClass, EAttribute, EReference, EClassifier, Measure, Unit> expressionBuilder;
+	private JqlExpressionBuilder<EModelElement, EClassifier, EDataType, EEnum, EClass, EAttribute, EReference, EClass, EAttribute, EReference, EAnnotation, Measure, Unit> expressionBuilder;
 	private static final Log log = new Slf4jLog();
 	private static final Logger logger = LoggerFactory.getLogger(AsmBindingValidationTest.class.getName());
 

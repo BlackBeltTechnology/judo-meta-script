@@ -8,9 +8,9 @@ import java.util.Optional;
 
 import org.eclipse.emf.common.util.EList;
 
-public interface ScriptModelAdapter<NE, P extends NE, E extends P, C extends NE, PTE, RTE, TO extends NE, TA, TR, S, M, U, OP, OPP> {
+public interface ScriptModelAdapter<ME, NE extends ME, P extends NE, E extends P, C extends NE, PTE, RTE, TO extends NE, TA, TR, S extends ME, M, U, OP, OPP> {
 
-    ModelAdapter<NE, P, E, C, PTE, RTE, TO, TA, TR, S, M, U> getExpressionModelAdapter();
+    ModelAdapter<ME, NE, P, E, C, PTE, RTE, TO, TA, TR, S, M, U> getExpressionModelAdapter();
 
     Optional<? extends OP> getOperation(NE clazz, String operationName);
 

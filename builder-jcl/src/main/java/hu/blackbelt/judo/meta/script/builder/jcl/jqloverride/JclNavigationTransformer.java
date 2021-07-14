@@ -24,11 +24,11 @@ import static hu.blackbelt.judo.meta.expression.object.util.builder.ObjectBuilde
 import static hu.blackbelt.judo.meta.script.immutable.util.builder.ImmutableBuilders.newImmutableAwareCollectionVariableReferenceBuilder;
 import static hu.blackbelt.judo.meta.script.immutable.util.builder.ImmutableBuilders.newImmutableAwareObjectVariableReferenceBuilder;
 
-public class JclNavigationTransformer<NE, P extends NE, E extends P, C extends NE, PTE, RTE, TO extends NE, TA, TR, S, M, U, OP, OPP>
-        extends JqlNavigationTransformer<NE, P, E, C, PTE, RTE, TO, TA, TR, S, M, U> {
-    private final JclNavigationFeatureTransformer<NE, P, E, C, PTE, RTE, TO, TA, TR, S, M, U, OP, OPP> featureTransformer;
+public class JclNavigationTransformer<ME, NE extends ME, P extends NE, E extends P, C extends NE, PTE, RTE, TO extends NE, TA, TR, S extends ME, M, U, OP, OPP>
+        extends JqlNavigationTransformer<ME, NE, P, E, C, PTE, RTE, TO, TA, TR, S, M, U> {
+    private final JclNavigationFeatureTransformer<ME, NE, P, E, C, PTE, RTE, TO, TA, TR, S, M, U, OP, OPP> featureTransformer;
 
-    public JclNavigationTransformer(JclScriptBuilder<NE, P, E, C, PTE, RTE, TO, TA, TR, S, M, U, OP, OPP> jclScriptBuilder, JqlTransformers<NE, P, E, C, PTE, RTE, TO, TA, TR, S, M, U> jqlTransformers) {
+    public JclNavigationTransformer(JclScriptBuilder<ME, NE, P, E, C, PTE, RTE, TO, TA, TR, S, M, U, OP, OPP> jclScriptBuilder, JqlTransformers<ME, NE, P, E, C, PTE, RTE, TO, TA, TR, S, M, U> jqlTransformers) {
         super(jqlTransformers);
         featureTransformer = new JclNavigationFeatureTransformer<>(jqlTransformers, jclScriptBuilder);
     }
@@ -91,7 +91,7 @@ public class JclNavigationTransformer<NE, P extends NE, E extends P, C extends N
     }
 
     @Override
-    public JqlNavigationFeatureTransformer<NE, P, E, C, PTE, RTE, TO, TA, TR, S, M, U> getFeatureTransformer() {
+    public JqlNavigationFeatureTransformer<ME, NE, P, E, C, PTE, RTE, TO, TA, TR, S, M, U> getFeatureTransformer() {
         return featureTransformer;
     }
 }

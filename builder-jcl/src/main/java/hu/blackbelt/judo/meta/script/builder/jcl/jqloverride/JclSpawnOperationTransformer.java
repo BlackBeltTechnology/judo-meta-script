@@ -14,9 +14,9 @@ import hu.blackbelt.judo.meta.script.immutable.ImmutableAwareExpression;
 import hu.blackbelt.judo.meta.script.immutable.ImmutableAwareObjectVariable;
 import hu.blackbelt.judo.meta.script.util.builder.SpawnExpressionBuilder;
 
-public class JclSpawnOperationTransformer<NE, P extends NE, E extends P, C extends NE, PTE, RTE, TO extends NE, TA, TR, S, M, U> extends AbstractJqlExpressionTransformer<SpawnOperation, NE, P, E, C, PTE, RTE, TO, TA, TR, S, M, U> {
+public class JclSpawnOperationTransformer<ME, NE extends ME, P extends NE, E extends P, C extends NE, PTE, RTE, TO extends NE, TA, TR, S extends ME, M, U> extends AbstractJqlExpressionTransformer<SpawnOperation, ME, NE, P, E, C, PTE, RTE, TO, TA, TR, S, M, U> {
 
-    public JclSpawnOperationTransformer(JqlTransformers<NE, P, E, C, PTE, RTE, TO, TA, TR, S, M, U> jqlTransformers) {
+    public JclSpawnOperationTransformer(JqlTransformers<ME, NE, P, E, C, PTE, RTE, TO, TA, TR, S, M, U> jqlTransformers) {
         super(jqlTransformers);
     }
 

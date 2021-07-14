@@ -165,7 +165,7 @@ import hu.blackbelt.judo.meta.script.util.builder.ScriptForStatementBuilder;
 import hu.blackbelt.judo.meta.script.util.builder.ScriptIfStatementBuilder;
 import hu.blackbelt.judo.meta.script.util.builder.ScriptWhileStatementBuilder;
 
-public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, RTE, TO extends NE, TA, TR, S, M, U, OP, OPP> {
+public class JclScriptBuilder<ME, NE extends ME, P extends NE, E extends P, C extends NE, PTE, RTE, TO extends NE, TA, TR, S extends ME, M, U, OP, OPP> {
 
     private static final String INPUT = "input";
 
@@ -173,15 +173,15 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
 
     private final Logger log = LoggerFactory.getLogger(JclScriptBuilder.class);
 
-    private final ScriptModelAdapter<NE, P, E, C, PTE, RTE, TO, TA, TR, S, M, U, OP, OPP> scriptModelAdapter;
-    private final JqlExpressionBuilder<NE, P, E, C, PTE, RTE, TO, TA, TR, S, M, U> jqlExpressionBuilder;
+    private final ScriptModelAdapter<ME, NE, P, E, C, PTE, RTE, TO, TA, TR, S, M, U, OP, OPP> scriptModelAdapter;
+    private final JqlExpressionBuilder<ME, NE, P, E, C, PTE, RTE, TO, TA, TR, S, M, U> jqlExpressionBuilder;
 
     private final JclParser jclParser = new JclParser();
 
     public static final String[] unsupportedFunctions = new String[] { "TYPEOF", "KINDOF", "ASTYPE", "ASCOLLECTION",
             "CONTAINER" };
 
-    public JclScriptBuilder(JqlExpressionBuilder<NE, P, E, C, PTE, RTE, TO, TA, TR, S, M, U> jqlExpressionBuilder, ScriptModelAdapter<NE, P, E, C, PTE, RTE, TO, TA, TR, S, M, U, OP, OPP> scriptModelAdapter) {
+    public JclScriptBuilder(JqlExpressionBuilder<ME, NE, P, E, C, PTE, RTE, TO, TA, TR, S, M, U> jqlExpressionBuilder, ScriptModelAdapter<ME, NE, P, E, C, PTE, RTE, TO, TA, TR, S, M, U, OP, OPP> scriptModelAdapter) {
         this.jqlExpressionBuilder = jqlExpressionBuilder;
         this.jqlExpressionBuilder.overrideTransformer(NavigationExpression.class,
                 (jqlTransformers -> new JclNavigationTransformer<>(this, jqlTransformers)));
@@ -851,7 +851,7 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
         return variable;
     }
 
-    private ModelAdapter<NE, P, E, C, PTE, RTE, TO, TA, TR, S, M, U> getExpressionModelAdapter() {
+    private ModelAdapter<ME, NE, P, E, C, PTE, RTE, TO, TA, TR, S, M, U> getExpressionModelAdapter() {
         return scriptModelAdapter.getExpressionModelAdapter();
     }
 
@@ -1148,7 +1148,7 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
         }
     }
 
-    public ScriptModelAdapter<NE, P, E, C, PTE, RTE, TO, TA, TR, S, M, U, OP, OPP> getScriptModelAdapter() {
+    public ScriptModelAdapter<ME, NE, P, E, C, PTE, RTE, TO, TA, TR, S, M, U, OP, OPP> getScriptModelAdapter() {
         return scriptModelAdapter;
     }
 
