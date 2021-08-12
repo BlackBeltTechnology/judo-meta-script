@@ -1,26 +1,20 @@
 package hu.blackbelt.judo.meta.script.adapters.esm;
 
-import java.util.Collections;
-import java.util.List;
-import java.util.Optional;
-
 import hu.blackbelt.judo.meta.esm.namespace.NamespaceElement;
 import hu.blackbelt.judo.meta.esm.operation.Operation;
 import hu.blackbelt.judo.meta.esm.operation.OperationType;
 import hu.blackbelt.judo.meta.esm.operation.Parameter;
 import hu.blackbelt.judo.meta.esm.structure.Class;
-import hu.blackbelt.judo.meta.esm.structure.DataMember;
-import hu.blackbelt.judo.meta.esm.structure.EntityType;
-import hu.blackbelt.judo.meta.esm.structure.PrimitiveTypedElement;
-import hu.blackbelt.judo.meta.esm.structure.ReferenceTypedElement;
-import hu.blackbelt.judo.meta.esm.structure.RelationFeature;
-import hu.blackbelt.judo.meta.esm.structure.Sequence;
-import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
+import hu.blackbelt.judo.meta.esm.structure.*;
 import hu.blackbelt.judo.meta.esm.type.EnumerationType;
 import hu.blackbelt.judo.meta.esm.type.Primitive;
 import hu.blackbelt.judo.meta.expression.TypeName;
 import hu.blackbelt.judo.meta.expression.adapters.esm.EsmModelAdapter;
 import hu.blackbelt.judo.meta.script.adapters.ScriptModelAdapter;
+
+import java.util.Collections;
+import java.util.List;
+import java.util.Optional;
 
 public class EsmScriptModelAdapter implements
 		ScriptModelAdapter<NamespaceElement, Primitive, EnumerationType, Class, PrimitiveTypedElement, ReferenceTypedElement, TransferObjectType, PrimitiveTypedElement, ReferenceTypedElement, Sequence, hu.blackbelt.judo.meta.esm.measure.Measure, hu.blackbelt.judo.meta.esm.measure.Unit, Operation, Parameter> {
@@ -148,10 +142,8 @@ public class EsmScriptModelAdapter implements
 	public boolean isRequiredTransferAttribute(PrimitiveTypedElement attribute) {
 		boolean result = false;
 		if (attribute instanceof DataMember) {
-			boolean emptyDefault = ((DataMember) attribute).getDefaultExpression() == null
-					|| ((DataMember) attribute).getDefaultExpression().isEmpty()
-							&& !esmModelAdapter.isString(attribute.getDataType());
-			result = attribute.isRequired() && emptyDefault;
+			String defaultExpression = ((DataMember) attribute).getDefaultExpression();
+			result = attribute.isRequired() && (defaultExpression == null || defaultExpression.isEmpty());
 		}
 		return result;
 	}
