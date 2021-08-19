@@ -604,8 +604,8 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
                                            .build());
                     } else {
                         addError("Invalid subtraction", call, context);
-                        break;
                     }
+                    break;
                 }
             }
         } else {
