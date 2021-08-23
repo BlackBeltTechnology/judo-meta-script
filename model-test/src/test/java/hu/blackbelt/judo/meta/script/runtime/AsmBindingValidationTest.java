@@ -91,7 +91,7 @@ public class AsmBindingValidationTest {
 			
 			scriptAdapter = new AsmScriptModelAdapter(exprAdapter);
 			
-			expressionBuilder = new JqlExpressionBuilder<>(exprAdapter, scriptModelResourceSupport.getResource());
+			expressionBuilder = new JqlExpressionBuilder<>(exprAdapter, scriptModelResourceSupport.getResource(), false);
 			scriptBuilder = new JclScriptBuilder(expressionBuilder, scriptAdapter);
 			
 			scriptUtils = new ScriptUtils(scriptModelResourceSupport.getResourceSet(), false);

@@ -91,7 +91,7 @@ public class AsmJclBuilderTest {
 			exprAdapter = new AsmModelAdapter(asmModelResourceSupport.getResourceSet(),
 					measureModelResourceSupport.getResourceSet());
 			
-			expressionBuilder = new JqlExpressionBuilder<>(scriptAdapter, scriptModelResourceSupport.getResource());
+			expressionBuilder = new JqlExpressionBuilder<>(scriptAdapter, scriptModelResourceSupport.getResource(), false);
 			expressionBuilder.setResolveDerived(false);
 			scriptBuilder = new JclScriptBuilder(expressionBuilder, new AsmScriptModelAdapter(scriptAdapter));
 			
