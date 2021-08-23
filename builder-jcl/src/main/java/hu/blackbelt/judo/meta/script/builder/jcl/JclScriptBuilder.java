@@ -582,13 +582,13 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
                     }
                     ScriptExpressionReference left = createExpressionReference(leftExpression);
                     ScriptExpressionReference right = newScriptExpressionReferenceBuilder().withExpression(expression).build();
-                    if (!validateModelTypeCompatibility(left, right, call, context)) break;
-                    if (!validateCollectionChange(left, right, call, context)) break;
-                    result.add(newAddStatementBuilder()
-                                       .withReference(left)
-                                       .withEmbedded(isContainment(left))
-                                       .withValue(right)
-                                       .build());
+                    if (validateModelTypeCompatibility(left, right, call, context) && validateCollectionChange(left, right, call, context)) {
+                        result.add(newAddStatementBuilder()
+                                           .withReference(left)
+                                           .withEmbedded(isContainment(left))
+                                           .withValue(right)
+                                           .build());
+                    }
                     break;
                 }
                 case "-=": {
@@ -596,12 +596,13 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
                         Expression expression = createExpression(((JclExpression) call.getRight()).getExpression(), call, context);
                         ScriptExpressionReference left = createExpressionReference(leftExpression);
                         ScriptExpressionReference right = newScriptExpressionReferenceBuilder().withExpression(expression).build();
-                        if (!validateModelTypeCompatibility(left, right, call, context)) break;
-                        result.add(newRemoveStatementBuilder()
-                                           .withReference(left)
-                                           .withEmbedded(isContainment(left))
-                                           .withValue(right)
-                                           .build());
+                        if (validateModelTypeCompatibility(left, right, call, context) && validateCollectionChange(left, right, call, context)) {
+                            result.add(newRemoveStatementBuilder()
+                                               .withReference(left)
+                                               .withEmbedded(isContainment(left))
+                                               .withValue(right)
+                                               .build());
+                        }
                     } else {
                         addError("Invalid subtraction", call, context);
                     }

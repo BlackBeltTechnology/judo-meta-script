@@ -462,34 +462,27 @@ public class AsmJclBuilderTest {
 	}
 
 	@Test
-	@Disabled // TODO: category.products's type is Product, not ProductInfo
 	void testCollectionAdd() {
 		StringBuilder scriptBody = new StringBuilder();
-		scriptBody.append(
-				"var northwind::services::CategoryInfo category = new northwind::services::CategoryInfo(categoryName = 'Laptop')\n");
-		scriptBody.append(
-				"var northwind::services::ProductInfo product1 = new northwind::services::ProductInfo(productName = 'productName1')\n");
+		scriptBody.append("var northwind::services::CategoryInfo category = new northwind::services::CategoryInfo(categoryName = 'Laptop')\n");
+		scriptBody.append("var northwind::entities::Category c = new northwind::entities::Category(categoryName = 'Laptop')\n");
+		scriptBody.append("var northwind::entities::Product product1 = new northwind::entities::Product(productName = 'productName1', unitPrice = 10, category = c)\n");
 		scriptBody.append("category.products += product1\n");
-		scriptBody.append("category.products += new northwind::services::ProductInfo(productName = 'productName2')\n");
+		scriptBody.append("category.products += new northwind::entities::Product(productName = 'productName2', unitPrice = 20, category = c)\n");
 		Script script = createScript(scriptBody.toString());
 		scriptModelResourceSupport.addContent(script);
-		assertThat(script.getBlocks().get(0).getStatements().size(), is(6));
 	}
 
 	@Test
-	@Disabled // TODO: category.products's type is Product, not ProductInfo
 	void testCollectionAddAll() {
 		StringBuilder scriptBody = new StringBuilder();
-		scriptBody.append(
-				"var northwind::services::CategoryInfo category = new northwind::services::CategoryInfo(categoryName = 'Laptop')\n");
-		scriptBody.append(
-				"var northwind::services::ProductInfo product1 = new northwind::services::ProductInfo(productName = 'productName1')\n");
-		scriptBody.append(
-				"var northwind::services::ProductInfo product2 = new northwind::services::ProductInfo(productName = 'productName2')\n");
-		scriptBody.append("category.products += new northwind::services::ProductInfo[] { product1, product2 }\n");
-		scriptBody.append(
-				"var northwind::services::ProductInfo[] addedProducts = new northwind::services::ProductInfo[] { product1, product2 }\n");
-		scriptBody.append("category.products += addedProducts\n");
+		scriptBody.append("var northwind::services::CategoryInfo category = new northwind::services::CategoryInfo(categoryName = 'Laptop')\n");
+		scriptBody.append("var northwind::entities::Category c = new northwind::entities::Category(categoryName = 'Laptop')\n");
+		scriptBody.append("var northwind::entities::Product product1 = new northwind::entities::Product(productName = 'productName1', unitPrice = 10, category = c)\n");
+		scriptBody.append("var northwind::entities::Product product2 = new northwind::entities::Product(productName = 'productName2', unitPrice = 20, category = c)\n");
+		scriptBody.append("var northwind::entities::Product[] products = new northwind::entities::Product[] { product1, product2 }\n");
+		scriptBody.append("category.products += new northwind::entities::Product[] { product1, product2 }\n");
+		scriptBody.append("category.products += products\n");
 		Script script = createScript(scriptBody.toString());
 		scriptModelResourceSupport.addContent(script);
 	}
