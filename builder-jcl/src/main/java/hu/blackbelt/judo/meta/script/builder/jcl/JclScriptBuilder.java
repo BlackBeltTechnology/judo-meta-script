@@ -57,6 +57,7 @@ import java.util.Set;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
+import hu.blackbelt.judo.meta.expression.builder.jql.function.variable.GetVariableFunctionTransformer;
 import org.eclipse.emf.common.util.EList;
 import org.eclipse.emf.ecore.EObject;
 import org.eclipse.emf.ecore.util.EcoreUtil;
@@ -196,6 +197,10 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
                 jqlTransformers -> new JclObjectSelectorFunctionTransformer(jqlTransformers, HEADS));
         this.jqlExpressionBuilder.addFunctionTransformer("tails",
                 jqlTransformers -> new JclObjectSelectorFunctionTransformer(jqlTransformers, TAILS));
+
+        // functionTransformers.put("getvariable", new GetVariableFunctionTransformer(this, true));
+        this.jqlExpressionBuilder.addFunctionTransformer("getvariable",
+                jqlTransformers -> new GetVariableFunctionTransformer<>(jqlTransformers, false));
 
         this.jqlExpressionBuilder.addFunctionTransformer("isassignable",
                 (jqlTransformers -> new JqlParameterizedFunctionTransformer<ObjectExpression, QualifiedName, IsAssignableExpression>(

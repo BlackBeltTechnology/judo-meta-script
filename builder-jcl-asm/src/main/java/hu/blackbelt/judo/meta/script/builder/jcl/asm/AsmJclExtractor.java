@@ -50,7 +50,7 @@ public class AsmJclExtractor implements JclExtractor {
                 .build();
 
 
-        expressionBuilder = new JqlExpressionBuilder(modelAdapter, expressionModelResourceSupport.getResource(), false);
+        expressionBuilder = new JqlExpressionBuilder(modelAdapter, expressionModelResourceSupport.getResource());
         expressionBuilder.setResolveDerived(false);
         scriptBuilder = new JclScriptBuilder(expressionBuilder, new AsmScriptModelAdapter(modelAdapter));
     }
