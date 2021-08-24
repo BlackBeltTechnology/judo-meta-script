@@ -198,7 +198,6 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
         this.jqlExpressionBuilder.addFunctionTransformer("tails",
                 jqlTransformers -> new JclObjectSelectorFunctionTransformer(jqlTransformers, TAILS));
 
-        // functionTransformers.put("getvariable", new GetVariableFunctionTransformer(this, true));
         this.jqlExpressionBuilder.addFunctionTransformer("getvariable",
                 jqlTransformers -> new GetVariableFunctionTransformer<>(jqlTransformers, false));
 
