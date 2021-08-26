@@ -831,9 +831,12 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
                 getExpressionModelAdapter().getSuperTypes(rightObjectType).contains(leftObjectType) ||
                 mappedToSameEntityType(leftObjectType, rightObjectType);
         if (!compatibleModelTypes) {
-            String leftName = getExpressionModelAdapter().getName(leftObjectType).orElse(leftObjectType.toString());
-            String rightName = getExpressionModelAdapter().getName(rightObjectType).orElse(rightObjectType.toString());
-            addError(leftName + " and " + rightName + " are incompatible types", jclObject, context);
+            Function<C, String> getName = c -> {
+                Optional<TypeName> typeName = getExpressionModelAdapter().buildTypeName(c);
+                return typeName.isPresent() ? typeName.get().toString() : c.toString();
+            };
+            addError(getName.apply(leftObjectType) + " and " + getName.apply(rightObjectType) +
+                             " are incompatible types", jclObject, context);
             return false;
         }
         return true;

@@ -604,7 +604,7 @@ public class AsmJclBuilderTest {
 				"var northwind::services::CategoryInfo[] categories = northwind::services::CategoryInfo\n" +
 				"categories += new northwind::services::ProductInfo(productName = 'pen')";
 		JclScriptBuildException exception = assertThrows(JclScriptBuildException.class, () -> createScript(body));
-		assertTrue(exception.getMessage().contains("CategoryInfo and ProductInfo are incompatible types"));
+		assertTrue(exception.getMessage().contains("northwind::services::CategoryInfo and northwind::services::ProductInfo are incompatible types"));
 
 		// invalid expression
 		final String body2 = "" +
@@ -619,7 +619,7 @@ public class AsmJclBuilderTest {
 				"categories += new northwind::services::CategoryInfo(categoryName = 'fruits')";
 		assertDoesNotThrow(() -> createScript(body3));
 
-		// valid with spawn
+		// valid with common target entity
 		final String body4 = "" +
 				"var northwind::entities::Category[] categories = northwind::entities::Category\n" +
 				"categories += new northwind::services::CategoryInfo(categoryName = 'fruits')";
@@ -633,7 +633,7 @@ public class AsmJclBuilderTest {
 				"var northwind::services::CategoryInfo[] categories = northwind::services::CategoryInfo\n" +
 				"categories -= northwind::services::ProductInfo!any()";
 		JclScriptBuildException exception = assertThrows(JclScriptBuildException.class, () -> createScript(body));
-		assertTrue(exception.getMessage().contains("CategoryInfo and ProductInfo are incompatible types"));
+		assertTrue(exception.getMessage().contains("northwind::services::CategoryInfo and northwind::services::ProductInfo are incompatible types"));
 
 		// invalid expression
 		final String body2 = "" +
@@ -648,11 +648,37 @@ public class AsmJclBuilderTest {
 				"categories -= northwind::services::CategoryInfo!any()";
 		assertDoesNotThrow(() -> createScript(body3));
 
-		// valid with spawn
+		// valid with common target entity
 		final String body4 = "" +
 				"var northwind::entities::Category[] categories = northwind::entities::Category\n" +
 				"categories -= northwind::services::CategoryInfo!any()";
 		assertDoesNotThrow(() -> createScript(body4));
+	}
+
+	@Test
+	public void testAssignmentTypeValidations() {
+		String script = "" +
+				"var northwind::entities::Product[] products = new northwind::entities::Product[] {}\n" +
+				"var northwind::services::ProductInfo pi = new northwind::services::ProductInfo(productName = 'Laptop')\n" +
+				"\n" +
+				"products += pi\n" +
+				"products!any().unitPrice = 100\n" +
+				"products -= pi\n" +
+				"\n" +
+				"var northwind::services::ProductInfo[] pis = northwind::entities::Product\n" +
+				"var northwind::entities::Product[] ps = northwind::services::ProductInfo\n" +
+				"\n" +
+				"var northwind::entities::Product p = new northwind::entities::Product(\n" +
+				"	productName = 'Laptop', unitPrice = 500000, \n" +
+				"	category = new northwind::services::CategoryInfo(categoryName = 'IT')\n" +
+				")\n" +
+				"ps += p\n" +
+				"ps += new northwind::entities::Product(\n" +
+				"	productName = 'Laptop', unitPrice = 500000, \n" +
+				"	category = new northwind::services::CategoryInfo(categoryName = 'IT')\n" +
+				")\n" +
+				"ps -= p";
+		createScript(script);
 	}
 
 }
