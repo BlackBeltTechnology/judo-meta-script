@@ -149,6 +149,16 @@
         <genParameters ecoreParameter="script.ecore#//SpawnExpression/getObjectType/modelAdapter"/>
       </genOperations>
     </genClasses>
+    <genClasses ecoreClass="script.ecore#//SpawnCollectionExpression">
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference script.ecore#//SpawnCollectionExpression/collectionExpression"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference script.ecore#//SpawnCollectionExpression/typeName"/>
+      <genOperations ecoreOperation="script.ecore#//SpawnCollectionExpression/toString"
+          body="return String.format(&quot;%s as %s&quot;, getCollectionExpression(), getTypeName());"/>
+      <genOperations ecoreOperation="script.ecore#//SpawnCollectionExpression/getObjectType"
+          body="return getTypeName().get(modelAdapter);">
+        <genParameters ecoreParameter="script.ecore#//SpawnCollectionExpression/getObjectType/modelAdapter"/>
+      </genOperations>
+    </genClasses>
     <genClasses ecoreClass="script.ecore#//IsAssignableExpression">
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference script.ecore#//IsAssignableExpression/objectExpression"/>
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference script.ecore#//IsAssignableExpression/elementName"/>

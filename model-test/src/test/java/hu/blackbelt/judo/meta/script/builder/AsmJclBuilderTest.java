@@ -658,26 +658,30 @@ public class AsmJclBuilderTest {
 	@Test
 	public void testAssignmentTypeValidations() {
 		String script = "" +
-				"var northwind::entities::Product[] products = new northwind::entities::Product[] {}\n" +
-				"var northwind::services::ProductInfo pi = new northwind::services::ProductInfo(productName = 'Laptop')\n" +
-				"\n" +
-				"products += pi\n" +
-				"products!any().unitPrice = 100\n" +
-				"products -= pi\n" +
-				"\n" +
-				"var northwind::services::ProductInfo[] pis = northwind::entities::Product\n" +
-				"var northwind::entities::Product[] ps = northwind::services::ProductInfo\n" +
-				"\n" +
-				"var northwind::entities::Product p = new northwind::entities::Product(\n" +
-				"	productName = 'Laptop', unitPrice = 500000, \n" +
-				"	category = new northwind::services::CategoryInfo(categoryName = 'IT')\n" +
-				")\n" +
-				"ps += p\n" +
-				"ps += new northwind::entities::Product(\n" +
-				"	productName = 'Laptop', unitPrice = 500000, \n" +
-				"	category = new northwind::services::CategoryInfo(categoryName = 'IT')\n" +
-				")\n" +
-				"ps -= p";
+						"var northwind::entities::Product[] products = new northwind::entities::Product[] {}\n" +
+						"var northwind::services::ProductInfo pi = new northwind::services::ProductInfo(productName = 'MousePad')\n" +
+						"\n" +
+						"products += pi\n" +
+						"products!any().unitPrice = 100\n" +
+						"if (products!any().unitPrice == 100) {\n" +
+						"   var northwind::services::ProductInfo pi2 = new northwind::services::ProductInfo(productName = 'MousePadExtra')\n" +
+						"}\n" +
+						"products -= pi\n" +
+						"\n" +
+						"var northwind::services::ProductInfo[] pis = northwind::entities::Product\n" +
+						"var northwind::entities::Product[] ps = northwind::services::ProductInfo\n" +
+						"\n" +
+						"var northwind::entities::Product p = new northwind::entities::Product(\n" +
+						"	productName = 'Laptop', unitPrice = 500000, \n" +
+						"	category = new northwind::services::CategoryInfo(categoryName = 'IT')\n" +
+						")\n" +
+						"ps += p\n" +
+						"ps += new northwind::entities::Product(\n" +
+						"	productName = 'TV', unitPrice = 499000, \n" +
+						"	category = new northwind::services::CategoryInfo(categoryName = 'HOME')\n" +
+						")\n" +
+						"ps -= p\n" +
+						"\n";
 		createScript(script);
 	}
 
