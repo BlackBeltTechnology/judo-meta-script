@@ -51,7 +51,6 @@ import java.util.Collection;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
-import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 import java.util.function.Function;
@@ -128,7 +127,7 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
                     public Expression apply(ActorReference argument, JqlFunction functionCall, ExpressionBuildingVariableResolver context) {
                         TypeName typeName = argument.getTypeName();
                         if (typeName == null) {
-                            throw new IllegalArgumentException("Type not found: " + typeName);
+                            throw new IllegalArgumentException("Type not found: " + argument);
                         }
                         return PrincipalExpressionBuilder.create().withTypeName(typeName).build();
                     }
@@ -139,7 +138,7 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
                     public Expression apply(ActorReference argument, JqlFunction functionCall, ExpressionBuildingVariableResolver context) {
                         TypeName typeName = argument.getTypeName();
                         if (typeName == null) {
-                            throw new IllegalArgumentException("Type not found: " + typeName);
+                            throw new IllegalArgumentException("Type not found: " + argument);
                         }
                         return IsCurrentActorExpressionBuilder.create().withTypeName(typeName).build();
                     }
@@ -337,9 +336,8 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
 
     private Expression spawnIfNeeded(Expression source, Optional<TypeName> targetTypeName, EObject jclObject, JclScriptBuildingContext<OP> context) {
         Expression result = source;
-        boolean spawnAble = source instanceof ObjectExpression || source instanceof CollectionExpression;
-        if (spawnAble && targetTypeName.isPresent()) {
-            ReferenceExpression sourceObject = (ReferenceExpression) source;
+        if ((source instanceof ObjectExpression || source instanceof CollectionExpression) && targetTypeName.isPresent()) {
+            IterableExpression sourceObject = (IterableExpression) source;
             NE sourceType = (NE) sourceObject.getObjectType(getExpressionModelAdapter());
             NE targetType = getExpressionModelAdapter().get(targetTypeName.get()).get();
             if (!sourceType.equals(targetType)) {
@@ -585,8 +583,8 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
         if (call.getOperator() != null) {
             ScriptExpressionReference left = createExpressionReference(createExpression(call.getReference(), call, context));
             Optional<TypeName> targetType = Optional.of(left.getExpression())
-                    .filter(e -> e instanceof ReferenceExpression).map(e -> (ReferenceExpression) e)
-                    .map(e -> e.getObjectType(getExpressionModelAdapter()))
+                    .filter(e -> e instanceof ObjectExpression || e instanceof CollectionExpression)
+                    .map(e -> ((IterableExpression) e).getObjectType(getExpressionModelAdapter()))
                     .flatMap(o -> getExpressionModelAdapter().buildTypeName((NE) o));
             switch (call.getOperator()) {
                 case "=": {

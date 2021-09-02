@@ -13,12 +13,12 @@ function replacer () {
    
     replacement="platform:\/resource"
 
-    iterations=0
+    i=0
     while [ $(grep "$to_be_replaced" $file -c) -gt 0 ]; do
         sed -i "s/$to_be_replaced/$replacement/" $file
-        ((iterations=iterations+1))
+        ((i=i+1))
     done
-    echo "$iterations replace iterations ran on file $file"
+    echo "$i replace iterations ran on file $file"
 }
 
 replacer ".ecore"
