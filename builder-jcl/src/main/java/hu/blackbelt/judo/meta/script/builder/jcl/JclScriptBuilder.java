@@ -21,7 +21,12 @@ import hu.blackbelt.judo.meta.expression.util.builder.TypeNameBuilder;
 import hu.blackbelt.judo.meta.expression.variable.*;
 import hu.blackbelt.judo.meta.jcl.jcldsl.*;
 import hu.blackbelt.judo.meta.jcl.runtime.JclParser;
-import hu.blackbelt.judo.meta.jql.jqldsl.*;
+import hu.blackbelt.judo.meta.jql.jqldsl.JqlExpression;
+import hu.blackbelt.judo.meta.jql.jqldsl.JqlFunction;
+import hu.blackbelt.judo.meta.jql.jqldsl.NavigationExpression;
+import hu.blackbelt.judo.meta.jql.jqldsl.QualifiedName;
+import hu.blackbelt.judo.meta.jql.jqldsl.SpawnOperation;
+import hu.blackbelt.judo.meta.jql.jqldsl.UnaryOperation;
 import hu.blackbelt.judo.meta.script.*;
 import hu.blackbelt.judo.meta.script.adapters.ScriptModelAdapter;
 import hu.blackbelt.judo.meta.script.builder.jcl.jqloverride.JclNavigationTransformer;
@@ -40,7 +45,14 @@ import org.eclipse.emf.ecore.util.EcoreUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Optional;
+import java.util.Set;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
@@ -56,8 +68,13 @@ import static hu.blackbelt.judo.meta.expression.temporal.util.builder.TemporalBu
 import static hu.blackbelt.judo.meta.expression.temporal.util.builder.TemporalBuilders.newTimestampVariableReferenceBuilder;
 import static hu.blackbelt.judo.meta.expression.util.builder.ExpressionBuilders.newTypeNameBuilder;
 import static hu.blackbelt.judo.meta.expression.variable.util.builder.VariableBuilders.*;
-import static hu.blackbelt.judo.meta.script.builder.jcl.jqloverride.JclObjectSelectorFunctionTransformer.ObjectSelector.*;
-import static hu.blackbelt.judo.meta.script.immutable.util.builder.ImmutableBuilders.*;
+import static hu.blackbelt.judo.meta.script.builder.jcl.jqloverride.JclObjectSelectorFunctionTransformer.ObjectSelector.HEAD;
+import static hu.blackbelt.judo.meta.script.builder.jcl.jqloverride.JclObjectSelectorFunctionTransformer.ObjectSelector.HEADS;
+import static hu.blackbelt.judo.meta.script.builder.jcl.jqloverride.JclObjectSelectorFunctionTransformer.ObjectSelector.TAIL;
+import static hu.blackbelt.judo.meta.script.builder.jcl.jqloverride.JclObjectSelectorFunctionTransformer.ObjectSelector.TAILS;
+import static hu.blackbelt.judo.meta.script.immutable.util.builder.ImmutableBuilders.newImmutableAwareCollectionVariableBuilder;
+import static hu.blackbelt.judo.meta.script.immutable.util.builder.ImmutableBuilders.newImmutableAwareObjectVariableBuilder;
+import static hu.blackbelt.judo.meta.script.immutable.util.builder.ImmutableBuilders.newImmutableAwareObjectVariableReferenceBuilder;
 import static hu.blackbelt.judo.meta.script.util.builder.ScriptBuilders.*;
 
 public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, RTE, TO extends NE, TA, TR, S, M, U, OP, OPP> {
@@ -81,7 +98,6 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
         this.jqlExpressionBuilder.overrideTransformer(NavigationExpression.class,
                 (jqlTransformers -> new JclNavigationTransformer<>(this, jqlTransformers)));
         this.jqlExpressionBuilder.overrideTransformer(UnaryOperation.class, (JclUnaryOperationTransformer::new));
-        this.jqlExpressionBuilder.overrideTransformer(SpawnOperation.class, (JclSpawnOperationTransformer::new));
         this.jqlExpressionBuilder.overrideTransformer(SpawnOperation.class, (JclSpawnOperationTransformer::new));
         this.jqlExpressionBuilder.addFunctionTransformer("head",
                 jqlTransformers -> new JclObjectSelectorFunctionTransformer(jqlTransformers, HEAD));
@@ -111,7 +127,7 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
                     public Expression apply(ActorReference argument, JqlFunction functionCall, ExpressionBuildingVariableResolver context) {
                         TypeName typeName = argument.getTypeName();
                         if (typeName == null) {
-                            throw new IllegalArgumentException("Type not found: " + typeName);
+                            throw new IllegalArgumentException("Type not found: " + argument);
                         }
                         return PrincipalExpressionBuilder.create().withTypeName(typeName).build();
                     }
@@ -122,7 +138,7 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
                     public Expression apply(ActorReference argument, JqlFunction functionCall, ExpressionBuildingVariableResolver context) {
                         TypeName typeName = argument.getTypeName();
                         if (typeName == null) {
-                            throw new IllegalArgumentException("Type not found: " + typeName);
+                            throw new IllegalArgumentException("Type not found: " + argument);
                         }
                         return IsCurrentActorExpressionBuilder.create().withTypeName(typeName).build();
                     }
@@ -318,10 +334,10 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
                 scriptModelAdapter.getExpressionModelAdapter().get(typeNameBuilder.withName(name).build()).get()).get();
     }
 
-    private Expression spawnObjectIfNeeded(Expression source, Optional<TypeName> targetTypeName, EObject jclObject, JclScriptBuildingContext<OP> context) {
+    private Expression spawnIfNeeded(Expression source, Optional<TypeName> targetTypeName, EObject jclObject, JclScriptBuildingContext<OP> context) {
         Expression result = source;
-        if (source instanceof ObjectExpression && targetTypeName.isPresent()) {
-            ObjectExpression sourceObject = (ObjectExpression) source;
+        if ((source instanceof ObjectExpression || source instanceof CollectionExpression) && targetTypeName.isPresent()) {
+            IterableExpression sourceObject = (IterableExpression) source;
             NE sourceType = (NE) sourceObject.getObjectType(getExpressionModelAdapter());
             NE targetType = getExpressionModelAdapter().get(targetTypeName.get()).get();
             if (!sourceType.equals(targetType)) {
@@ -332,15 +348,26 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
                         .getMappedTransferObjectTypeCompatibility((TO) sourceType, (TO) targetType);
                 if (compatibility == MappedTransferObjectCompatibility.NONE) {
                     addError(String.format("Types are not compatible, source: %s, target: %s",
-                            getExpressionModelAdapter().getName(sourceType).orElse(null),
-                            getExpressionModelAdapter().getName(targetType).orElse(null)), jclObject, context);
+                                           getExpressionModelAdapter().getName(sourceType).orElse(sourceType.toString()),
+                                           getExpressionModelAdapter().getName(targetType).orElse(targetType.toString())),
+                             jclObject, context);
                 } else if (compatibility == MappedTransferObjectCompatibility.SUPERTYPE) {
                     addError(String.format("%s is not assignable to %s",
-                            getExpressionModelAdapter().getName(sourceType).orElse(null),
-                            getExpressionModelAdapter().getName(targetType).orElse(null)), jclObject, context);
+                                           getExpressionModelAdapter().getName(sourceType).orElse(sourceType.toString()),
+                                           getExpressionModelAdapter().getName(targetType).orElse(targetType.toString())),
+                             jclObject, context);
                 } else {
-                    result = newSpawnExpressionBuilder().withTypeName(targetTypeName.get())
-                            .withObjectExpression(sourceObject).build();
+                    if (source instanceof ObjectExpression) {
+                        result = newSpawnExpressionBuilder()
+                                .withTypeName(targetTypeName.get())
+                                .withObjectExpression((ObjectExpression) sourceObject)
+                                .build();
+                    } else {
+                        result = newSpawnCollectionExpressionBuilder()
+                                .withTypeName(targetTypeName.get())
+                                .withCollectionExpression((CollectionExpression) sourceObject)
+                                .build();
+                    }
                 }
             }
         }
@@ -348,38 +375,32 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
     }
 
     public ScriptExpressionReference createAssignable(EObject jclObject, JclScriptBuildingContext<OP> context, Optional<TypeName> targetType) {
+        ScriptExpressionReference expressionReference = null;
         if (jclObject instanceof JclExpression) {
-            JqlExpression jqlExpression = ((JclExpression) jclObject).getExpression();
             try {
-                if (jqlExpression instanceof NavigationExpression) {
-                    Expression exp = spawnObjectIfNeeded(createExpression(jqlExpression, jclObject, context),
-                            targetType, jclObject, context);
-                    ScriptExpressionReference assignable = newScriptExpressionReferenceBuilder().withExpression(exp)
-                            .build();
-                    return assignable;
-                } else {
-                    ScriptExpressionReference assignable = newScriptExpressionReferenceBuilder()
-                            .withExpression(spawnObjectIfNeeded(createExpression(jqlExpression, jclObject, context),
-                                    targetType, jclObject, context))
-                            .build();
-                    return assignable;
-                }
+                JqlExpression jqlExpression = ((JclExpression) jclObject).getExpression();
+                expressionReference = newScriptExpressionReferenceBuilder()
+                        .withExpression(spawnIfNeeded(createExpression(jqlExpression, jclObject, context),
+                                                      targetType, jclObject, context))
+                        .build();
             } catch (JqlExpressionBuildException e) {
                 addError(e.getMessage(), jclObject, context);
-                return null;
             }
         } else if (jclObject instanceof CreateStatement) {
             NewStatement newStatement = createNewStatement(context, (CreateStatement) jclObject).build();
-            return newScriptExpressionReferenceBuilder()
-                    .withExpression(spawnObjectIfNeeded(newStatement, targetType, jclObject, context)).build();
+            expressionReference = newScriptExpressionReferenceBuilder()
+                    .withExpression(spawnIfNeeded(newStatement, targetType, jclObject, context))
+                    .build();
         } else if (jclObject instanceof MultiCreate) {
             NewCollection newCollection = createNewCollectionStatement((MultiCreate) jclObject, context).build();
-            return newScriptExpressionReferenceBuilder().withExpression(newCollection).build();
+            expressionReference = newScriptExpressionReferenceBuilder()
+                    .withExpression(spawnIfNeeded(newCollection, targetType, jclObject, context))
+                    .build();
         } else {
             addError("Not supported object type for assignment: " + (jclObject == null ? "null" : jclObject.getClass()),
-                    jclObject, context);
-            return null;
+                     jclObject, context);
         }
+        return expressionReference;
     }
 
     private NewCollectionBuilder createNewCollectionStatement(MultiCreate multiCreate, JclScriptBuildingContext<OP> context) {
@@ -560,16 +581,15 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
 
     private void transformExtendedCall(ExtendedCall call, JclScriptBuildingContext<OP> context, List<ScriptStatement> result) {
         if (call.getOperator() != null) {
-            Expression leftExpression = createExpression(call.getReference(), call, context);
+            ScriptExpressionReference left = createExpressionReference(createExpression(call.getReference(), call, context));
+            Optional<TypeName> targetType = Optional.of(left.getExpression())
+                    .filter(e -> e instanceof ObjectExpression || e instanceof CollectionExpression)
+                    .map(e -> ((IterableExpression) e).getObjectType(getExpressionModelAdapter()))
+                    .flatMap(o -> getExpressionModelAdapter().buildTypeName((NE) o));
             switch (call.getOperator()) {
                 case "=": {
-                    ScriptExpressionReference reference = createExpressionReference(leftExpression);
-                    Optional<TypeName> targetType = Optional.of(reference.getExpression())
-                            .filter(e -> e instanceof ObjectExpression).map(e -> (ObjectExpression) e)
-                            .map(e -> e.getObjectType(getExpressionModelAdapter()))
-                            .flatMap(o -> getExpressionModelAdapter().buildTypeName((NE) o));
-                    ScriptExpressionReference assignable = createAssignable(call.getRight(), context, targetType);
-                    createAssignment(reference, assignable, context, result, call.getRight());
+                    ScriptExpressionReference right = createAssignable(call.getRight(), context, targetType);
+                    createAssignment(left, right, context, result, call.getRight());
                     break;
                 }
                 case "+=": {
@@ -584,9 +604,11 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
                         addError("Invalid addition", call, context);
                         break;
                     }
-                    ScriptExpressionReference left = createExpressionReference(leftExpression);
-                    ScriptExpressionReference right = newScriptExpressionReferenceBuilder().withExpression(expression).build();
-                    if (validateModelTypeCompatibility(left, right, call, context) && validateCollectionChange(left, right, call, context)) {
+                    ScriptExpressionReference right = newScriptExpressionReferenceBuilder()
+                            .withExpression(spawnIfNeeded(expression, targetType, call, context))
+                            .build();
+                    if (validateModelTypeCompatibility(left, right, call, context) &&
+                        validateCollectionChange(left, right, call, context)) {
                         result.add(newAddStatementBuilder()
                                            .withReference(left)
                                            .withEmbedded(isContainment(left))
@@ -598,9 +620,11 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
                 case "-=": {
                     if (call.getRight() instanceof JclExpression) {
                         Expression expression = createExpression(((JclExpression) call.getRight()).getExpression(), call, context);
-                        ScriptExpressionReference left = createExpressionReference(leftExpression);
-                        ScriptExpressionReference right = newScriptExpressionReferenceBuilder().withExpression(expression).build();
-                        if (validateModelTypeCompatibility(left, right, call, context) && validateCollectionChange(left, right, call, context)) {
+                        ScriptExpressionReference right = newScriptExpressionReferenceBuilder()
+                                .withExpression(spawnIfNeeded(expression, targetType, call, context))
+                                .build();
+                        if (validateModelTypeCompatibility(left, right, call, context) &&
+                            validateCollectionChange(left, right, call, context)) {
                             result.add(newRemoveStatementBuilder()
                                                .withReference(left)
                                                .withEmbedded(isContainment(left))
