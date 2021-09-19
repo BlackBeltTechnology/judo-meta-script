@@ -315,7 +315,7 @@ public class ScriptKarafFeatureProvider {
     public static Option[] getRuntimeFeaturesForMetamodel(Class clazz) throws FileNotFoundException {
         return combine(karafConfig(clazz),
 
-                features(karafStandardRepo()),
+                features(karafStandardRepo(), "(wrap)"),
 
                 features(blackbeltBouncCastle()),
 
