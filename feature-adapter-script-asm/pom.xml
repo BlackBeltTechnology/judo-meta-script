@@ -7,14 +7,13 @@
     <parent>
         <groupId>hu.blackbelt.judo.meta</groupId>
         <artifactId>hu.blackbelt.judo.meta.script</artifactId>
-        <version>1.0.1-SNAPSHOT</version>
-        <relativePath>../</relativePath>
+        <version>${revision}</version>
     </parent>
     
     <artifactId>hu.blackbelt.judo.meta.script.adapter.asm.feature</artifactId>
     <packaging>eclipse-feature</packaging>
 
-    <name>Judo :: Script :: Adapter :: ASM :: Eclipse feature</name>
-    <description>Judo Script ASM adapter feature</description>
+    <name>JUDO :: Script :: Adapter :: ASM :: Eclipse feature</name>
+    <description>JUDO Script ASM adapter feature</description>
     
 </project>

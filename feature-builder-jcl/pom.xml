@@ -7,14 +7,13 @@
     <parent>
         <groupId>hu.blackbelt.judo.meta</groupId>
         <artifactId>hu.blackbelt.judo.meta.script</artifactId>
-        <version>1.0.1-SNAPSHOT</version>
-        <relativePath>../</relativePath>
+        <version>${revision}</version>
     </parent>
     
     <artifactId>hu.blackbelt.judo.meta.script.builder.jcl.feature</artifactId>
     <packaging>eclipse-feature</packaging>
 
-    <name>Judo :: Script :: Model :: JCL Builder Eclipse feature</name>
-    <description>Judo Script Model JCL Builder Eclipse Feature</description>
+    <name>JUDO :: Script :: Model :: JCL Builder Eclipse feature</name>
+    <description>JUDO Script Model JCL Builder Eclipse Feature</description>
     
 </project>

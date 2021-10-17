@@ -7,33 +7,29 @@
     <parent>
         <groupId>hu.blackbelt.judo.meta</groupId>
         <artifactId>hu.blackbelt.judo.meta.script</artifactId>
-        <version>1.0.1-SNAPSHOT</version>
-        <relativePath>../pom.xml</relativePath>
+        <version>${revision}</version>
     </parent>
     
     <artifactId>hu.blackbelt.judo.meta.script.builder.jcl</artifactId>
     <packaging>eclipse-plugin</packaging>
     
-    <name>Judo :: Script :: Model :: JCL builder</name>
-    <description>Judo Script Model builder based on JCL</description>
+    <name>JUDO :: Script :: Model :: JCL builder</name>
+    <description>JUDO Script Model builder based on JCL</description>
 
     <dependencies>
         <dependency>
             <groupId>hu.blackbelt.judo.meta</groupId>
             <artifactId>hu.blackbelt.judo.meta.jcl.model</artifactId>
-            <version>${judo-meta-jcl-version}</version>
         </dependency>
 
         <dependency>
             <groupId>hu.blackbelt.judo.meta</groupId>
             <artifactId>hu.blackbelt.judo.meta.expression.model</artifactId>
-            <version>${judo-meta-expression-version}</version>
         </dependency>
 
         <dependency>
             <groupId>hu.blackbelt.judo.meta</groupId>
             <artifactId>hu.blackbelt.judo.meta.expression.builder.jql</artifactId>
-            <version>${judo-meta-expression-version}</version>
         </dependency>
 
         <dependency>

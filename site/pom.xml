@@ -6,14 +6,13 @@
     <parent>
         <groupId>hu.blackbelt.judo.meta</groupId>
         <artifactId>hu.blackbelt.judo.meta.script</artifactId>
-        <version>1.0.1-SNAPSHOT</version>
-        <relativePath>../</relativePath>
+        <version>${revision}</version>
     </parent>
 
     <artifactId>hu.blackbelt.judo.meta.script.site</artifactId>
     <packaging>eclipse-repository</packaging>
-    <name>Judo :: Script :: Model :: Eclipse update site</name>
-    <description>Judo Script model Update Site</description>
+    <name>JUDO :: Script :: Model :: Eclipse update site</name>
+    <description>JUDO Script model Update Site</description>
 
     <profiles>
         <profile>
@@ -38,6 +37,48 @@
                         <configuration>
                             <file>${project.basedir}/category.xml</file>
                             <replacements>
+                                <!-- EPP Common -->
+                                <replacement>
+                                    <token>(repository-reference\ location\=\")(.*?)(judo-epp-common\/)(.*?)(\")</token>
+                                    <value>repository-reference location="$2$3${judo-epp-common-version}"</value>
+                                </replacement>
+
+                                <!-- ASM -->
+                                <replacement>
+                                    <token>(repository-reference\ location\=\")(.*?)(judo-meta-asm\/)(.*?)(\")</token>
+                                    <value>repository-reference location="$2$3${judo-meta-asm-version}"</value>
+                                </replacement>
+
+                                <!-- ESM -->
+                                <replacement>
+                                    <token>(repository-reference\ location\=\")(.*?)(judo-meta-esm\/)(.*?)(\")</token>
+                                    <value>repository-reference location="$2$3${judo-meta-esm-version}"</value>
+                                </replacement>
+
+                                <!-- Measure -->
+                                <replacement>
+                                    <token>(repository-reference\ location\=\")(.*?)(judo-meta-measure\/)(.*?)(\")</token>
+                                    <value>repository-reference location="$2$3${judo-meta-measure-version}"</value>
+                                </replacement>
+
+                                <!-- JQL -->
+                                <replacement>
+                                    <token>(repository-reference\ location\=\")(.*?)(judo-meta-jql\/)(.*?)(\")</token>
+                                    <value>repository-reference location="$2$3${judo-meta-jql-version}"</value>
+                                </replacement>
+
+                                <!-- JCL -->
+                                <replacement>
+                                    <token>(repository-reference\ location\=\")(.*?)(judo-meta-jcl\/)(.*?)(\")</token>
+                                    <value>repository-reference location="$2$3${judo-meta-jcl-version}"</value>
+                                </replacement>
+
+                                <!-- Expression -->
+                                <replacement>
+                                    <token>(repository-reference\ location\=\")(.*?)(judo-meta-expression\/)(.*?)(\")</token>
+                                    <value>repository-reference location="$2$3${judo-meta-expression-version}"</value>
+                                </replacement>
+
                                 <!-- Epsilon Runtime -->
                                 <replacement>
                                     <token>(repository-reference\ location\=\")(.*?)(epsilon-runtime-eclipse\/)(.*?)(\")</token>
@@ -51,67 +92,4 @@
             </build>
         </profile>
     </profiles>
-    <build>
-        <pluginManagement>
-            <plugins>
-                <!--This plugin's configuration is used to store Eclipse m2e settings only. It has no influence on the Maven build itself.-->
-                <plugin>
-                    <groupId>org.eclipse.m2e</groupId>
-                    <artifactId>lifecycle-mapping</artifactId>
-                    <version>1.0.0</version>
-                    <configuration>
-                        <lifecycleMappingMetadata>
-                            <pluginExecutions>
-                                <pluginExecution>
-                                    <pluginExecutionFilter>
-                                        <groupId>
-                                            com.google.code.maven-replacer-plugin
-                                        </groupId>
-                                        <artifactId>
-                                            replacer
-                                        </artifactId>
-                                        <versionRange>
-                                            [1.5.3,)
-                                        </versionRange>
-                                        <goals>
-                                            <goal>replace</goal>
-                                        </goals>
-                                    </pluginExecutionFilter>
-                                    <action>
-                                        <ignore></ignore>
-                                    </action>
-                                </pluginExecution>
-                            </pluginExecutions>
-                        </lifecycleMappingMetadata>
-                    </configuration>
-                </plugin>
-            </plugins>
-        </pluginManagement>
-        <plugins>
-            <plugin>
-                <groupId>org.jboss.tools.tycho-plugins</groupId>
-                <artifactId>repository-utils</artifactId>
-                <version>${tycho-version}</version>
-                <executions>
-                    <execution>
-                        <id>generate-facade</id>
-                        <phase>package</phase>
-                        <goals>
-                            <goal>generate-repository-facade</goal>
-                        </goals>
-                        <configuration>
-                            <symbols>
-                                <update.site.name>${project.description} Update site</update.site.name>
-                                <update.site.description>Use this URL in Eclipse to install</update.site.description>
-                            </symbols>
-                            <associateSites>
-                                <site>https://download.eclipse.org/epsilon/updates/1.5/</site>
-                                <site>https://nexus.judo.technology/repository/p2/epsilon-runtime-eclipse/1.2.0.20191105_183445_4b0b2da_develop/</site>
-                            </associateSites>
-                        </configuration>
-                    </execution>
-                </executions>
-            </plugin>
-        </plugins>
-    </build>
 </project>
