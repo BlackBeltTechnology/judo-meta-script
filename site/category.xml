@@ -33,37 +33,45 @@
    <feature id="hu.blackbelt.judo.meta.script.builder.jcl.feature.source">
       <category name="builders_source"/>
    </feature>   
-   <category-def name="script" label="Judo Script">
+   <category-def name="script" label="JUDO Script">
       <description>
-         Judo Script: contains all features in this build.
+         JUDO Script: contains all features in this build.
       </description>
    </category-def>
-   <category-def name="script_source" label="Judo Script source">
+   <category-def name="script_source" label="JUDO Script source">
       <description>
-         Judo Script: source code.
+         JUDO Script: source code.
       </description>
    </category-def>
-   <category-def name="adapters" label="Judo Script">
+   <category-def name="adapters" label="JUDO Script">
       <description>
-         Judo Script adapters
+         JUDO Script adapters
       </description>
    </category-def>
-   <category-def name="adapters_source" label="Judo Script">
+   <category-def name="adapters_source" label="JUDO Script">
       <description>
-         Judo Script adapters sources
+         JUDO Script adapters sources
       </description>
    </category-def>
-   <category-def name="builders" label="Judo Script">
+   <category-def name="builders" label="JUDO Script">
       <description>
-         Judo Script builders
+         JUDO Script builders
       </description>
    </category-def>
-   <category-def name="builders_source" label="Judo Script">
+   <category-def name="builders_source" label="JUDO Script">
       <description>
-         Judo Script builders sources
+         JUDO Script builders sources
       </description>
    </category-def>
-   <!--
+
+   <repository-reference location="https://nexus.judo.technology/repository/p2/judo-epp-common/4.19.0.20210706_170220_0c21c18_develop" enabled="true" />
    <repository-reference location="https://nexus.judo.technology/repository/p2/epsilon-runtime-eclipse/1.4.0.20210919_133947_3330a32_develop" enabled="true" />
-   -->
+
+    <repository-reference location="https://nexus.judo.technology/repository/p2/judo-meta-asm/1.4.0.20210919_133947_3330a32_develop" enabled="true" />
+    <repository-reference location="https://nexus.judo.technology/repository/p2/judo-meta-esm/1.4.0.20210919_133947_3330a32_develop" enabled="true" />
+    <repository-reference location="https://nexus.judo.technology/repository/p2/judo-meta-measure/1.4.0.20210919_133947_3330a32_develop" enabled="true" />
+    <repository-reference location="https://nexus.judo.technology/repository/p2/judo-meta-jql/1.4.0.20210919_133947_3330a32_develop" enabled="true" />
+    <repository-reference location="https://nexus.judo.technology/repository/p2/judo-meta-jcl/1.4.0.20210919_133947_3330a32_develop" enabled="true" />
+    <repository-reference location="https://nexus.judo.technology/repository/p2/judo-meta-expression/1.4.0.20210919_133947_3330a32_develop" enabled="true" />
+
 </site>

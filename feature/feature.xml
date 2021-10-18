@@ -1,21 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <feature
       id="hu.blackbelt.judo.meta.script.feature"
-      label="Judo Script Model Feature"
+      label="JUDO Script Model Feature"
       version="1.0.1.qualifier"
       provider-name="BlackBelt Technology">
 
    <description url="http://www.blackbelt.hu">
-      This feature is the Judo Script model.
+      This feature is the JUDO Script model.
    </description>
 
    <copyright>
-      Copyright (c) 2019 BlackBelt Technology.\n\
+      Copyright (c) 2019-2021 BlackBelt Technology.\n\
       All rights reserved.
    </copyright>
 
    <license url="http://www.opensource.org/licenses/eclipse-1.0.txt">
-      Copyright BlackBelt Technology, 2019
+      Copyright BlackBelt Technology, 2019-2021
       Eclipse Public License - v 1.0
       THE ACCOMPANYING PROGRAM IS PROVIDED UNDER THE TERMS OF THIS
       ECLIPSE PUBLIC LICENSE (&quot;AGREEMENT&quot;). ANY USE, REPRODUCTION OR

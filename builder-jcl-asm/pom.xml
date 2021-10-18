@@ -7,51 +7,44 @@
     <parent>
         <groupId>hu.blackbelt.judo.meta</groupId>
         <artifactId>hu.blackbelt.judo.meta.script</artifactId>
-        <version>1.0.1-SNAPSHOT</version>
-        <relativePath>../</relativePath>
+        <version>${revision}</version>
     </parent>
 
     <artifactId>hu.blackbelt.judo.meta.script.builder.jcl.asm</artifactId>
     <packaging>eclipse-plugin</packaging>
 
-    <name>Judo :: Script :: Model :: JCL builder :: ASM</name>
-    <description>Judo JCL ASM Model builder based on JCL and ASM</description>
+    <name>JUDO :: Script :: Model :: JCL builder :: ASM</name>
+    <description>JUDO JCL ASM Model builder based on JCL and ASM</description>
 
     <dependencies>
         <dependency>
             <groupId>hu.blackbelt.judo.meta</groupId>
             <artifactId>hu.blackbelt.judo.meta.jcl.model</artifactId>
-            <version>${judo-meta-jcl-version}</version>
         </dependency>
 
         <dependency>
             <groupId>hu.blackbelt.judo.meta</groupId>
             <artifactId>hu.blackbelt.judo.meta.asm.model</artifactId>
-            <version>${judo-meta-asm-version}</version>
         </dependency>
 
         <dependency>
             <groupId>hu.blackbelt.judo.meta</groupId>
             <artifactId>hu.blackbelt.judo.meta.script.model</artifactId>
-            <version>${project.version}</version>
         </dependency>
 
         <dependency>
             <groupId>hu.blackbelt.judo.meta</groupId>
             <artifactId>hu.blackbelt.judo.meta.script.builder.jcl</artifactId>
-            <version>${project.version}</version>
         </dependency>
 
         <dependency>
             <groupId>hu.blackbelt.judo.meta</groupId>
             <artifactId>hu.blackbelt.judo.meta.script.model.adapter.asm</artifactId>
-            <version>${project.version}</version>
         </dependency>
 
         <dependency>
             <groupId>hu.blackbelt.judo.meta</groupId>
             <artifactId>hu.blackbelt.judo.meta.measure.model</artifactId>
-            <version>${judo-meta-measure-version}</version>
         </dependency>
     </dependencies>
 </project>
