@@ -62,9 +62,6 @@ public class JclScriptBuildingContext<OP> implements ExpressionBuildingVariableR
 		errors.add(new JclScriptBuildingError(description, jclObject));
 	}
 
-	/**
-	 * @param jclPart The JCL part which yields in creating this new context.
-	 */
 	public JclScriptBuildingContext() {
 		pushContext();
 	}
@@ -152,6 +149,11 @@ public class JclScriptBuildingContext<OP> implements ExpressionBuildingVariableR
 	@Override
 	public Object peekBase() {
 		return getCurrentContext().peekBase();
+	}
+
+	@Override
+	public Object getInputParameterType() {
+		throw new UnsupportedOperationException("Parameterized JCL expressions are not supported");
 	}
 
 	@Override
