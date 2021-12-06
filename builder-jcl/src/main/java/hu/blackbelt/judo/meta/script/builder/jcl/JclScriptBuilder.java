@@ -64,8 +64,7 @@ import static hu.blackbelt.judo.meta.expression.numeric.util.builder.NumericBuil
 import static hu.blackbelt.judo.meta.expression.numeric.util.builder.NumericBuilders.newIntegerVariableReferenceBuilder;
 import static hu.blackbelt.judo.meta.expression.object.util.builder.ObjectBuilders.newObjectVariableReferenceBuilder;
 import static hu.blackbelt.judo.meta.expression.string.util.builder.StringBuilders.newStringVariableReferenceBuilder;
-import static hu.blackbelt.judo.meta.expression.temporal.util.builder.TemporalBuilders.newDateVariableReferenceBuilder;
-import static hu.blackbelt.judo.meta.expression.temporal.util.builder.TemporalBuilders.newTimestampVariableReferenceBuilder;
+import static hu.blackbelt.judo.meta.expression.temporal.util.builder.TemporalBuilders.*;
 import static hu.blackbelt.judo.meta.expression.util.builder.ExpressionBuilders.newTypeNameBuilder;
 import static hu.blackbelt.judo.meta.expression.variable.util.builder.VariableBuilders.*;
 import static hu.blackbelt.judo.meta.script.builder.jcl.jqloverride.JclObjectSelectorFunctionTransformer.ObjectSelector.HEAD;
@@ -761,6 +760,8 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
                 variable = newDateVariableBuilder().withTypeName(typeName).withName(name).build();
             } else if (getExpressionModelAdapter().isTimestamp(primitiveType)) {
                 variable = newTimestampVariableBuilder().withTypeName(typeName).withName(name).build();
+            } else if (getExpressionModelAdapter().isTime(primitiveType)) {
+                variable = newTimeVariableBuilder().withTypeName(typeName).withName(name).build();
             } else if (getExpressionModelAdapter().isBoolean(primitiveType)) {
                 variable = newBooleanVariableBuilder().withTypeName(typeName).withName(name).build();
             } else if (getExpressionModelAdapter().isCustom(primitiveType)) {
@@ -806,6 +807,8 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
             return newDateVariableReferenceBuilder().withVariable((DateVariable) variable).build();
         } else if (variable instanceof TimestampVariable) {
             return newTimestampVariableReferenceBuilder().withVariable((TimestampVariable) variable).build();
+        } else if (variable instanceof TimeVariable) {
+            return newTimeVariableReferenceBuilder().withVariable((TimeVariable) variable).build();
         } else if (variable instanceof CustomVariable) {
             return newCustomVariableReferenceBuilder().withVariable((CustomVariable) variable).build();
         } else if (variable instanceof BooleanVariable) {
@@ -873,8 +876,8 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
         }
         List<Class<? extends Expression>> validatedTypes = Arrays.asList(LogicalExpression.class,
                 EnumerationExpression.class, CustomExpression.class, DateExpression.class, DecimalExpression.class,
-                IntegerExpression.class, StringExpression.class, TimestampExpression.class, ObjectExpression.class,
-                CollectionExpression.class);
+                IntegerExpression.class, StringExpression.class, TimestampExpression.class, TimeExpression.class,
+                ObjectExpression.class, CollectionExpression.class);
         for (Iterator<Class<? extends Expression>> iterator = validatedTypes.iterator(); iterator.hasNext()
                 && error == null;) {
             Class<? extends Expression> type = iterator.next();
