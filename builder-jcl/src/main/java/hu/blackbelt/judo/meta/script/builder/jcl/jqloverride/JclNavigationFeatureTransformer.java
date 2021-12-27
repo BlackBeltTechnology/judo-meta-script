@@ -1,6 +1,10 @@
 package hu.blackbelt.judo.meta.script.builder.jcl.jqloverride;
 
-import hu.blackbelt.judo.meta.expression.*;
+import hu.blackbelt.judo.meta.expression.CollectionExpression;
+import hu.blackbelt.judo.meta.expression.Expression;
+import hu.blackbelt.judo.meta.expression.ObjectExpression;
+import hu.blackbelt.judo.meta.expression.ReferenceExpression;
+import hu.blackbelt.judo.meta.expression.TypeName;
 import hu.blackbelt.judo.meta.expression.builder.jql.ExpressionBuildingVariableResolver;
 import hu.blackbelt.judo.meta.expression.builder.jql.JqlTransformers;
 import hu.blackbelt.judo.meta.expression.builder.jql.expression.JqlNavigationFeatureTransformer;
@@ -13,11 +17,24 @@ import hu.blackbelt.judo.meta.script.builder.jcl.JclScriptBuildingContext;
 import hu.blackbelt.judo.meta.script.immutable.ImmutableAware;
 import hu.blackbelt.judo.meta.script.immutable.util.builder.ImmutableBuilders;
 import hu.blackbelt.judo.meta.script.operation.OperationCallParameter;
-import hu.blackbelt.judo.meta.script.operation.util.builder.*;
+import hu.blackbelt.judo.meta.script.operation.util.builder.BoundCollectionOperationCallBuilder;
+import hu.blackbelt.judo.meta.script.operation.util.builder.BoundObjectOperationCallBuilder;
+import hu.blackbelt.judo.meta.script.operation.util.builder.BoundVoidOperationCallBuilder;
+import hu.blackbelt.judo.meta.script.operation.util.builder.UnboundCollectionOperationCallBuilder;
+import hu.blackbelt.judo.meta.script.operation.util.builder.UnboundObjectOperationCallBuilder;
+import hu.blackbelt.judo.meta.script.operation.util.builder.UnboundVoidOperationCallBuilder;
 
+import java.util.Collection;
+import java.util.Iterator;
 import java.util.Optional;
 
-import static hu.blackbelt.judo.meta.script.operation.util.builder.OperationBuilders.*;
+import static hu.blackbelt.judo.meta.script.operation.util.builder.OperationBuilders.newBoundCollectionOperationCallBuilder;
+import static hu.blackbelt.judo.meta.script.operation.util.builder.OperationBuilders.newBoundObjectOperationCallBuilder;
+import static hu.blackbelt.judo.meta.script.operation.util.builder.OperationBuilders.newBoundVoidOperationCallBuilder;
+import static hu.blackbelt.judo.meta.script.operation.util.builder.OperationBuilders.newOperationCallParameterBuilder;
+import static hu.blackbelt.judo.meta.script.operation.util.builder.OperationBuilders.newUnboundCollectionOperationCallBuilder;
+import static hu.blackbelt.judo.meta.script.operation.util.builder.OperationBuilders.newUnboundObjectOperationCallBuilder;
+import static hu.blackbelt.judo.meta.script.operation.util.builder.OperationBuilders.newUnboundVoidOperationCallBuilder;
 import static hu.blackbelt.judo.meta.script.util.builder.ScriptBuilders.newScriptExpressionReferenceBuilder;
 
 public class JclNavigationFeatureTransformer<NE, P extends NE, E extends P, C extends NE, PTE, RTE, TO extends NE, TA, TR, S, M, U, OP, OPP> extends JqlNavigationFeatureTransformer<NE, P, E, C, PTE, RTE, TO, TA, TR, S, M, U> {
@@ -35,13 +52,13 @@ public class JclNavigationFeatureTransformer<NE, P extends NE, E extends P, C ex
     }
 
     private Optional<OperationCallParameter> createParam(CallParameter param, JclScriptBuildingContext<OP> context, OP op) {
-    	return Optional.ofNullable(param).map( p -> {
-        	OPP firstParam = scriptBuilder.getScriptModelAdapter().getOperationParameters(op).get(0);
-			NE ne = scriptBuilder.getScriptModelAdapter().getOperationParameterType(firstParam).get();
-        	Optional<TypeName> operationTypeName = scriptBuilder.getScriptModelAdapter().getExpressionModelAdapter().buildTypeName(ne);
-            ScriptExpressionReference assignable = scriptBuilder.createAssignable(param.getParam(), context, operationTypeName);            
+        return Optional.ofNullable(param).map( p -> {
+            OPP firstParam = scriptBuilder.getScriptModelAdapter().getOperationParameters(op).get(0);
+            NE ne = scriptBuilder.getScriptModelAdapter().getOperationParameterType(firstParam).get();
+            Optional<TypeName> operationTypeName = scriptBuilder.getScriptModelAdapter().getExpressionModelAdapter().buildTypeName(ne);
+            ScriptExpressionReference assignable = scriptBuilder.createAssignable(param.getParam(), context, operationTypeName);
             return createOperationCallParameter(assignable, firstParam);
-    		});
+        });
     }
 
     @Override
@@ -49,7 +66,26 @@ public class JclNavigationFeatureTransformer<NE, P extends NE, E extends P, C ex
         JclFeature jclFeature = (JclFeature) jqlFeature;
         if (jclFeature.isCall()) {
             TypeName subjectTypeName = getSubjectTypeName(navigationBase);
-            OP op = scriptBuilder.getScriptModelAdapter().getOperation(navigationBase, jclFeature.getName()).orElseThrow(() -> new IllegalArgumentException(String.format("Unknown operation %s in type %s", jclFeature.getName(), navigationBase)));
+            OP op = null;
+            Optional<? extends OP> optOperation = scriptBuilder.getScriptModelAdapter()
+                    .getOperation(navigationBase, jclFeature.getName());
+            if (optOperation.isPresent()) {
+                op = optOperation.get();
+            } else {
+                Collection<? extends C> superTypes = getModelAdapter().getSuperTypes(navigationBase);
+                Iterator<? extends C> ite = superTypes.iterator();
+                while (op == null && ite.hasNext()) {
+                    optOperation = scriptBuilder.getScriptModelAdapter().getOperation(ite.next(), jclFeature.getName());
+                    if (optOperation.isPresent()) {
+                        op = optOperation.get();
+                    }
+                }
+            }
+            if (op == null) {
+                throw new IllegalArgumentException(String.format("Operation %s of type %s is unknown",
+                                                                 jclFeature.getName(),
+                                                                 getModelAdapter().getName(navigationBase).orElseGet(navigationBase::toString)));
+            }
             C resultNavigationBase = (C) scriptBuilder.getScriptModelAdapter().getOperationReturnType(op).orElse(null);
             Expression resultBaseExpression = null;
             if (resultNavigationBase != null) { // Not void
