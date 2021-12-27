@@ -74,9 +74,11 @@ public class JclNavigationFeatureTransformer<NE, P extends NE, E extends P, C ex
                 }
             }
             if (operation == null) {
-                throw new IllegalArgumentException(String.format("Operation %s of type %s is unknown",
-                                                                 jclFeature.getName(),
-                                                                 getModelAdapter().getName(navigationBase).orElseGet(navigationBase::toString)));
+                String fqName = getModelAdapter().getFqName(navigationBase);
+                if (fqName == null) {
+                    fqName = navigationBase.toString();
+                }
+                throw new IllegalArgumentException(String.format("Operation %s of type %s is unknown", jclFeature.getName(), fqName));
             }
             C resultNavigationBase = (C) scriptBuilder.getScriptModelAdapter().getOperationReturnType(operation).orElse(null);
             Expression resultBaseExpression = null;
