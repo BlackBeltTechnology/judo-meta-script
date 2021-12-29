@@ -21,12 +21,7 @@ import hu.blackbelt.judo.meta.expression.util.builder.TypeNameBuilder;
 import hu.blackbelt.judo.meta.expression.variable.*;
 import hu.blackbelt.judo.meta.jcl.jcldsl.*;
 import hu.blackbelt.judo.meta.jcl.runtime.JclParser;
-import hu.blackbelt.judo.meta.jql.jqldsl.JqlExpression;
-import hu.blackbelt.judo.meta.jql.jqldsl.JqlFunction;
-import hu.blackbelt.judo.meta.jql.jqldsl.NavigationExpression;
-import hu.blackbelt.judo.meta.jql.jqldsl.QualifiedName;
-import hu.blackbelt.judo.meta.jql.jqldsl.SpawnOperation;
-import hu.blackbelt.judo.meta.jql.jqldsl.UnaryOperation;
+import hu.blackbelt.judo.meta.jql.jqldsl.*;
 import hu.blackbelt.judo.meta.script.*;
 import hu.blackbelt.judo.meta.script.adapters.ScriptModelAdapter;
 import hu.blackbelt.judo.meta.script.builder.jcl.jqloverride.JclNavigationTransformer;
@@ -45,14 +40,7 @@ import org.eclipse.emf.ecore.util.EcoreUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Optional;
-import java.util.Set;
+import java.util.*;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
@@ -64,7 +52,9 @@ import static hu.blackbelt.judo.meta.expression.numeric.util.builder.NumericBuil
 import static hu.blackbelt.judo.meta.expression.numeric.util.builder.NumericBuilders.newIntegerVariableReferenceBuilder;
 import static hu.blackbelt.judo.meta.expression.object.util.builder.ObjectBuilders.newObjectVariableReferenceBuilder;
 import static hu.blackbelt.judo.meta.expression.string.util.builder.StringBuilders.newStringVariableReferenceBuilder;
-import static hu.blackbelt.judo.meta.expression.temporal.util.builder.TemporalBuilders.*;
+import static hu.blackbelt.judo.meta.expression.temporal.util.builder.TemporalBuilders.newDateVariableReferenceBuilder;
+import static hu.blackbelt.judo.meta.expression.temporal.util.builder.TemporalBuilders.newTimeVariableReferenceBuilder;
+import static hu.blackbelt.judo.meta.expression.temporal.util.builder.TemporalBuilders.newTimestampVariableReferenceBuilder;
 import static hu.blackbelt.judo.meta.expression.util.builder.ExpressionBuilders.newTypeNameBuilder;
 import static hu.blackbelt.judo.meta.expression.variable.util.builder.VariableBuilders.*;
 import static hu.blackbelt.judo.meta.script.builder.jcl.jqloverride.JclObjectSelectorFunctionTransformer.ObjectSelector.HEAD;
@@ -520,8 +510,14 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
     private void transformUnset(UnsetStatement statement, JclScriptBuildingContext<OP> context, List<ScriptStatement> result) {
         Expression exp = createExpression(statement.getExpression(), statement, context);
         ScriptExpressionReference scriptExpressionReference = createExpressionReference(exp);
-        result.add(newScriptUnsetStatementBuilder().withReference(scriptExpressionReference)
-                .withEmbedded(isContainment(scriptExpressionReference)).build());
+        Expression expression = scriptExpressionReference.getExpression();
+        if (!(expression instanceof ObjectNavigationExpression ||
+              expression instanceof CollectionNavigationFromObjectExpression)) {
+            addError("Object navigation or Collection navigation from object expected", statement, context);
+        } else {
+            result.add(newScriptUnsetStatementBuilder().withReference(scriptExpressionReference)
+                               .withEmbedded(isContainment(scriptExpressionReference)).build());
+        }
     }
 
     private void transformDelete(DeleteStatement statement, JclScriptBuildingContext<OP> context, List<ScriptStatement> result) {
