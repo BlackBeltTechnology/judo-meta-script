@@ -21,12 +21,7 @@ import hu.blackbelt.judo.meta.expression.util.builder.TypeNameBuilder;
 import hu.blackbelt.judo.meta.expression.variable.*;
 import hu.blackbelt.judo.meta.jcl.jcldsl.*;
 import hu.blackbelt.judo.meta.jcl.runtime.JclParser;
-import hu.blackbelt.judo.meta.jql.jqldsl.JqlExpression;
-import hu.blackbelt.judo.meta.jql.jqldsl.JqlFunction;
-import hu.blackbelt.judo.meta.jql.jqldsl.NavigationExpression;
-import hu.blackbelt.judo.meta.jql.jqldsl.QualifiedName;
-import hu.blackbelt.judo.meta.jql.jqldsl.SpawnOperation;
-import hu.blackbelt.judo.meta.jql.jqldsl.UnaryOperation;
+import hu.blackbelt.judo.meta.jql.jqldsl.*;
 import hu.blackbelt.judo.meta.script.*;
 import hu.blackbelt.judo.meta.script.adapters.ScriptModelAdapter;
 import hu.blackbelt.judo.meta.script.builder.jcl.jqloverride.JclNavigationTransformer;
@@ -45,14 +40,7 @@ import org.eclipse.emf.ecore.util.EcoreUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Optional;
-import java.util.Set;
+import java.util.*;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
@@ -64,7 +52,9 @@ import static hu.blackbelt.judo.meta.expression.numeric.util.builder.NumericBuil
 import static hu.blackbelt.judo.meta.expression.numeric.util.builder.NumericBuilders.newIntegerVariableReferenceBuilder;
 import static hu.blackbelt.judo.meta.expression.object.util.builder.ObjectBuilders.newObjectVariableReferenceBuilder;
 import static hu.blackbelt.judo.meta.expression.string.util.builder.StringBuilders.newStringVariableReferenceBuilder;
-import static hu.blackbelt.judo.meta.expression.temporal.util.builder.TemporalBuilders.*;
+import static hu.blackbelt.judo.meta.expression.temporal.util.builder.TemporalBuilders.newDateVariableReferenceBuilder;
+import static hu.blackbelt.judo.meta.expression.temporal.util.builder.TemporalBuilders.newTimeVariableReferenceBuilder;
+import static hu.blackbelt.judo.meta.expression.temporal.util.builder.TemporalBuilders.newTimestampVariableReferenceBuilder;
 import static hu.blackbelt.judo.meta.expression.util.builder.ExpressionBuilders.newTypeNameBuilder;
 import static hu.blackbelt.judo.meta.expression.variable.util.builder.VariableBuilders.*;
 import static hu.blackbelt.judo.meta.script.builder.jcl.jqloverride.JclObjectSelectorFunctionTransformer.ObjectSelector.HEAD;
@@ -271,13 +261,16 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
     }
 
     public Script createScript(JclAction jclAction, TypeName typeName, String operationName) {
-        return createScript(jclAction, typeName, operationName, new JclScriptBuildingContext<>());
+        JclScriptBuildingContext<OP> context = new JclScriptBuildingContext<>();
+        context.setContextNamespace(typeName.getNamespace());
+        return createScript(jclAction, typeName, operationName, context);
     }
 
     public PartialScript<OP> createPartialScript(EObject jclPart, TypeName typeName, String operationName) {
         Script script = null;
         JclScriptBuildingContext<OP> context = new JclScriptBuildingContext<>();
         context.setLastBuiltPart(jclPart);
+        context.setContextNamespace(typeName.getNamespace());
         JclAction jclAction = (JclAction) EcoreUtil.getRootContainer(jclPart);
         try {
             script = createScript(jclAction, typeName, operationName, context);
@@ -320,17 +313,26 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
     }
 
     private TypeName createTypeName(QualifiedName qName) {
-        String namespace = !qName.getNamespaceElements().isEmpty() ? String.join("::", qName.getNamespaceElements())
-                : null;
+        String namespace = qName.getNamespaceElements().isEmpty()
+                           ? null
+                           : String.join("::", qName.getNamespaceElements());
         String name = qName.getName();
-        TypeNameBuilder typeNameBuilder = newTypeNameBuilder();
+        return createTypeName(namespace, name);
+    }
+
+    private TypeName createTypeName(String namespace, String name) {
+        TypeNameBuilder typeNameBuilder = newTypeNameBuilder().withName(name);
         if (namespace != null) {
             typeNameBuilder = typeNameBuilder.withNamespace(namespace);
         }
+        TypeName typeName = typeNameBuilder.build();
         // let the expression model adapter resolve to default transfer object before
         // returning the type name
-        return scriptModelAdapter.getExpressionModelAdapter().buildTypeName(
-                scriptModelAdapter.getExpressionModelAdapter().get(typeNameBuilder.withName(name).build()).get()).get();
+        return scriptModelAdapter.getExpressionModelAdapter()
+                .buildTypeName(scriptModelAdapter.getExpressionModelAdapter()
+                                       .get(typeName)
+                                       .orElseThrow(() -> new RuntimeException(String.format("TypeName %s::%s cannot be found", namespace, name))))
+                .orElseThrow(() -> new RuntimeException(String.format("TypeName %s::%s cannot be constructed", namespace, name)));
     }
 
     private Expression spawnIfNeeded(Expression source, Optional<TypeName> targetTypeName, EObject jclObject, JclScriptBuildingContext<OP> context) {
@@ -403,12 +405,15 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
     }
 
     private NewCollectionBuilder createNewCollectionStatement(MultiCreate multiCreate, JclScriptBuildingContext<OP> context) {
-        TypeName typeName = createTypeName(multiCreate.getType());
+        QualifiedName qualifiedName = multiCreate.getType();
+        TypeName typeName = qualifiedName.getNamespaceElements().isEmpty() && context.getContextNamespace().isPresent()
+                            ? createTypeName(context.getContextNamespace().get(), qualifiedName.getName())
+                            : createTypeName(qualifiedName);
         NewCollectionBuilder newCollectionBuilder = newNewCollectionBuilder().withName(typeName.getName())
                 .withNamespace(typeName.getNamespace()).withImmutable(multiCreate.isImmutable());
         for (JclAssignable assignable : multiCreate.getCreates()) {
             ScriptExpressionReference element = createAssignable(assignable, context,
-                    Optional.of(jqlExpressionBuilder.getTypeNameFromResource(multiCreate.getType())));
+                    Optional.of(jqlExpressionBuilder.getTypeNameFromResource(qualifiedName)));
             if (multiCreate.isImmutable()) {
                 if (!isImmutable(element)) {
                     addError("Mutable element added to immutable collection", multiCreate, context);
@@ -512,7 +517,11 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
     }
 
     private void transformCreate(CreateStatement statement, JclScriptBuildingContext<OP> context, List<ScriptStatement> result) {
-        Optional<TypeName> typeName = Optional.of(jqlExpressionBuilder.buildTypeName(statement.getType()));
+        QualifiedName qualifiedName = statement.getType();
+        Optional<TypeName> typeName = Optional.of(
+                qualifiedName.getNamespaceElements().isEmpty() && context.getContextNamespace().isPresent()
+                ? jqlExpressionBuilder.buildTypeName(context.getContextNamespace().get(), qualifiedName.getName())
+                : jqlExpressionBuilder.buildTypeName(qualifiedName));
         ScriptExpressionReference assignable = createAssignable(statement, context, typeName);
         result.add((NewStatement) assignable.getExpression());
     }
@@ -657,27 +666,33 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
     }
 
     private void transformDeclaration(Declaration declaration, JclScriptBuildingContext<OP> context, List<ScriptStatement> result) {
-        // if right side is present, create declaration only if the right side is
-        // correct
+        // if right side is present, create declaration only if the right side is correct
+        QualifiedName qualifiedName = declaration.getType().getQName();
+        TypeName typeName;
         if (declaration.getRight() != null) {
-            ScriptExpressionReference assignable = createAssignable(declaration.getRight(), context,
-                    Optional.of(jqlExpressionBuilder.buildTypeName(declaration.getType().getQName())));
+            typeName = qualifiedName.getNamespaceElements().isEmpty() && context.getContextNamespace().isPresent()
+                       ? jqlExpressionBuilder.buildTypeName(context.getContextNamespace().get(), qualifiedName.getName())
+                       : jqlExpressionBuilder.buildTypeName(qualifiedName);
+            ScriptExpressionReference assignable = createAssignable(declaration.getRight(), context, Optional.of(typeName));
             if (assignable != null) {
-                ScriptExpressionReference variableReference = createDeclaredVariableReference(declaration, context,
-                        result);
+                ScriptExpressionReference variableReference = createDeclaredVariableReference(declaration, context, result);
                 createAssignment(variableReference, assignable, context, result, declaration);
             }
         } else {
             ScriptExpressionReference variableReference = createDeclaredVariableReference(declaration, context, result);
             if (declaration.isMulti()) {
                 // multi declaration without right side will create a collection implicitly
-                TypeName typeName = createTypeName(declaration.getType().getQName());
-                NewCollectionBuilder newCollectionBuilder = newNewCollectionBuilder().withName(typeName.getName())
-                        .withNamespace(typeName.getNamespace());
-
-                createAssignment(variableReference,
-                        newScriptExpressionReferenceBuilder().withExpression(newCollectionBuilder.build()).build(),
-                        context, result, declaration);
+                typeName = qualifiedName.getNamespaceElements().isEmpty() && context.getContextNamespace().isPresent()
+                           ? createTypeName(context.getContextNamespace().get(), qualifiedName.getName())
+                           : createTypeName(qualifiedName);
+                NewCollection newCollection = newNewCollectionBuilder()
+                        .withName(typeName.getName())
+                        .withNamespace(typeName.getNamespace())
+                        .build();
+                ScriptExpressionReference scriptExpressionReference = newScriptExpressionReferenceBuilder()
+                        .withExpression(newCollection)
+                        .build();
+                createAssignment(variableReference, scriptExpressionReference, context, result, declaration);
             }
         }
     }
@@ -787,7 +802,10 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
     }
 
     private ScriptExpressionReference createDeclaredVariableReference(Declaration declaration, JclScriptBuildingContext<OP> context, List<ScriptStatement> result, EObject jclObject) {
-        TypeName declarationTypeName = createTypeName(declaration.getType().getQName());
+        QualifiedName qualifiedName = declaration.getType().getQName();
+        TypeName declarationTypeName = qualifiedName.getNamespaceElements().isEmpty() && context.getContextNamespace().isPresent()
+                ? createTypeName(context.getContextNamespace().get(), qualifiedName.getName())
+                : createTypeName(qualifiedName);
         Variable variable = createVariable(declaration.getName(), declarationTypeName, declaration.isMulti(),
                 declaration.isImmutable(), jclObject, context);
         context.pushVariable(variable);
@@ -1024,7 +1042,10 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
 
     private NewStatementBuilder createNewStatement(JclScriptBuildingContext<OP> context, CreateStatement createStatement) {
         // this will be a transfer object's type name
-        TypeName newTypeName = createTypeName(createStatement.getType());
+        QualifiedName qualifiedName = createStatement.getType();
+        TypeName newTypeName = qualifiedName.getNamespaceElements().isEmpty() && context.getContextNamespace().isPresent()
+                               ? createTypeName(context.getContextNamespace().get(), qualifiedName.getName())
+                               : createTypeName(qualifiedName);
         TO createdType = (TO) getExpressionModelAdapter().get(newTypeName).orElseThrow(
                 () -> new JclScriptBuildException("Unknown type to create: " + newTypeName, createStatement));
         NewStatementBuilder newStatementBuilder = newNewStatementBuilder().withName(newTypeName.getName())
