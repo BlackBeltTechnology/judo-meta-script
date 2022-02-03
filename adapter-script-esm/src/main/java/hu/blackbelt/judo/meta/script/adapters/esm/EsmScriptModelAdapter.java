@@ -33,14 +33,16 @@ public class EsmScriptModelAdapter implements
 
 	@Override
 	public Optional<? extends Operation> getOperation(NamespaceElement clazz, String operationName) {
-		if (operationName == null || operationName.isEmpty()) {
+		if (!(clazz instanceof TransferObjectType) || operationName == null || operationName.isEmpty()) {
 			return Optional.empty();
 		}
 
 		TransferObjectType transferObject = (TransferObjectType) clazz;
-		Optional<Operation> optOperation = (transferObject).getOperations().stream()
-				.filter(operation -> operationName.equals(operation.getName())).findAny();
+		Optional<Operation> optOperation = transferObject.getOperations().stream()
+				.filter(operation -> operationName.equals(operation.getName()))
+				.findAny();
 
+		// if not present, operation is potentially in a super type
 		if (optOperation.isPresent()) {
 			return optOperation;
 		}
