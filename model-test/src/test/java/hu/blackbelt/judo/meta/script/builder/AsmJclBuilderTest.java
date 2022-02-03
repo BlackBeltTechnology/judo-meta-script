@@ -63,22 +63,19 @@ public class AsmJclBuilderTest {
 
 	@BeforeEach
 	public void setup() {
-		initResources(null);
+		initResources("src/test/model/asm.model", "src/test/model/measure.model");
 	}
 
-	private void initResources(EObject model) {
+	private void initResources(String asmModelPath, String measureModelPath) {
 		try {
 			AsmModelResourceSupport asmModelResourceSupport = AsmModelResourceSupport
 					.loadAsm(AsmModelResourceSupport.LoadArguments.asmLoadArgumentsBuilder()
-							.file(new File("src/test/model/asm.model")).uri(URI.createURI("urn:test.judo-meta-asm"))
+							.file(new File(asmModelPath)).uri(URI.createURI("urn:test.judo-meta-asm"))
 							.build());
 			asmResource = asmModelResourceSupport.getResource();
-			if (model != null) {
-				asmResource.getContents().add(model);
-			}
 			MeasureModelResourceSupport measureModelResourceSupport = MeasureModelResourceSupport
 					.loadMeasure(MeasureModelResourceSupport.LoadArguments.measureLoadArgumentsBuilder()
-							.file(new File("src/test/model/measure.model"))
+							.file(new File(measureModelPath))
 							.uri(URI.createURI("urn:test.judo-meta-measure")).build());
 			measureResource = measureModelResourceSupport.getResource();
 			
@@ -141,9 +138,13 @@ public class AsmJclBuilderTest {
 	}
 
 	private Script createScript(String scriptBody) {
+		return createScript(scriptBody, "northwind::services", "Tester");
+	}
+
+	private Script createScript(String scriptBody, String namespace, String name) {
 		try {
 			Script script = scriptBuilder.createScript(scriptBody,
-					newTypeNameBuilder().withNamespace("northwind::services").withName("Tester").build(), "test");
+					newTypeNameBuilder().withNamespace(namespace).withName(name).build(), "test");
 			System.out.println(script);
 			runEpsilon();
 			return script;
@@ -683,6 +684,15 @@ public class AsmJclBuilderTest {
 						"ps -= p\n" +
 						"\n";
 		createScript(script);
+	}
+
+	@Test
+	public void testInheritedOperationCall() throws Exception {
+		tearDown(null);
+		initResources("src/test/model/TestInheritedOperationCall-asm.model", "src/test/model/TestInheritedOperationCall-measure.model");
+		createScript("var TestInheritedOperationCall::Cashier c = new TestInheritedOperationCall::Cashier(name = 'c', cashierID = 'eid')\n" +
+					 "c.scheduleWork()\n",
+					 "TestInheritedOperationCall", "Tester");
 	}
 
 }
