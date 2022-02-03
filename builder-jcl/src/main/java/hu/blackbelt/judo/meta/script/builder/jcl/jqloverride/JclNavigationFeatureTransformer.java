@@ -58,26 +58,7 @@ public class JclNavigationFeatureTransformer<NE, P extends NE, E extends P, C ex
         JclFeature jclFeature = (JclFeature) jqlFeature;
         if (jclFeature.isCall()) {
             TypeName subjectTypeName = getSubjectTypeName(navigationBase);
-            OP operation = null;
-            Optional<? extends OP> optOperation = scriptBuilder.getScriptModelAdapter()
-                    .getOperation(navigationBase, jclFeature.getName());
-            if (optOperation.isPresent()) {
-                operation = optOperation.get();
-            } else {
-                Collection<? extends C> superTypes = getModelAdapter().getSuperTypes(navigationBase);
-                Iterator<? extends C> ite = superTypes.iterator();
-                while (operation == null && ite.hasNext()) {
-                    optOperation = scriptBuilder.getScriptModelAdapter().getOperation(ite.next(), jclFeature.getName());
-                    if (optOperation.isPresent()) {
-                        operation = optOperation.get();
-                    }
-                }
-            }
-            if (operation == null) {
-                String fqName = getModelAdapter().getFqName(navigationBase);
-                throw new IllegalArgumentException(String.format("Operation %s of type %s is unknown",
-                                                                 jclFeature.getName(), fqName != null ? fqName : navigationBase));
-            }
+            OP operation = scriptBuilder.getScriptModelAdapter().getOperation(navigationBase, jclFeature.getName()).orElseThrow(() -> new IllegalArgumentException(String.format("Unknown operation %s in type %s", jclFeature.getName(), navigationBase)));
             C resultNavigationBase = (C) scriptBuilder.getScriptModelAdapter().getOperationReturnType(operation).orElse(null);
             Expression resultBaseExpression = null;
             if (resultNavigationBase != null) { // Not void
