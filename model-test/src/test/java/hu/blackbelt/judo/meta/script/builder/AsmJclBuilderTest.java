@@ -729,7 +729,7 @@ public class AsmJclBuilderTest {
 
 	@ParameterizedTest
 	@MethodSource("testEqualsWithBooleanExpressionsSource")
-	public void testValidEqualsWithBooleanExpressions(String expression) {
+	public void testEqualsWithBooleanExpressions(String expression) {
 		assertDoesNotThrow(() -> createScript(expression));
 	}
 
