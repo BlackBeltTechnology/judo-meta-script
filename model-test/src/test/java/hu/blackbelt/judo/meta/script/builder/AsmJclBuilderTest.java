@@ -28,9 +28,14 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInfo;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
 
 import java.io.File;
+import java.util.ArrayList;
 import java.util.Collections;
+import java.util.List;
+import java.util.stream.Stream;
 
 import static hu.blackbelt.epsilon.runtime.execution.ExecutionContext.executionContextBuilder;
 import static hu.blackbelt.epsilon.runtime.execution.contexts.EvlExecutionContext.evlExecutionContextBuilder;
@@ -40,7 +45,10 @@ import static hu.blackbelt.judo.meta.script.support.ScriptModelResourceSupport.s
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.instanceOf;
 import static org.hamcrest.Matchers.is;
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class AsmJclBuilderTest {
 
@@ -693,6 +701,36 @@ public class AsmJclBuilderTest {
 		createScript("var TestInheritedOperationCall::Cashier c = new TestInheritedOperationCall::Cashier(name = 'c', cashierID = 'eid')\n" +
 					 "c.scheduleWork()\n",
 					 "TestInheritedOperationCall", "Tester");
+	}
+
+	private static Stream<String> testEqualsWithBooleanExpressionsSource() {
+		List<String> expressions = new ArrayList<>();
+
+		List<String> booleanExpressions = List.of("true", "(1 == 1)", "this!isDefined()");
+		List<String> operators = List.of("==", "!=");
+
+		for (String left : booleanExpressions) {
+			for (String right : booleanExpressions) {
+				for (String operator : operators) {
+					expressions.add(String.format("var northwind::types::Boolean b = %1$s %2$s %3$s\n" +
+												  "\n" +
+												  "if (%1$s %2$s %3$s) {\n" +
+												  "  var northwind::entities::Product[] ps = northwind::entities::Product\n" +
+												  "}" +
+												  "\n" +
+												  "var northwind::entities::Product[] ps1 = northwind::entities::Product!filter(p | %1$s %2$s %3$s)",
+												  left, operator, right));
+				}
+			}
+		}
+
+		return expressions.stream();
+	}
+
+	@ParameterizedTest
+	@MethodSource("testEqualsWithBooleanExpressionsSource")
+	public void testEqualsWithBooleanExpressions(String expression) {
+		assertDoesNotThrow(() -> createScript(expression));
 	}
 
 }
