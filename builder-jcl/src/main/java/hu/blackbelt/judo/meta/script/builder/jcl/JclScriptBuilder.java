@@ -154,6 +154,9 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
     private Script createScript(JclAction jclAction, TypeName typeName, String operationName, JclScriptBuildingContext<OP> context) {
         ScriptBuilder builder = newScriptBuilder();
         if (typeName != null) {
+            if (context.getContextNamespace().isEmpty()) {
+                context.setContextNamespace(typeName.getNamespace());
+            }
             NE type = scriptModelAdapter.getType(typeName, false)
                     .orElseThrow(() -> new IllegalStateException("Typename not found: " + typeName));
             OP operation = scriptModelAdapter.getOperation(type, operationName)
@@ -262,7 +265,6 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
 
     public Script createScript(JclAction jclAction, TypeName typeName, String operationName) {
         JclScriptBuildingContext<OP> context = new JclScriptBuildingContext<>();
-        context.setContextNamespace(typeName.getNamespace());
         return createScript(jclAction, typeName, operationName, context);
     }
 
@@ -270,7 +272,6 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
         Script script = null;
         JclScriptBuildingContext<OP> context = new JclScriptBuildingContext<>();
         context.setLastBuiltPart(jclPart);
-        context.setContextNamespace(typeName.getNamespace());
         JclAction jclAction = (JclAction) EcoreUtil.getRootContainer(jclPart);
         try {
             script = createScript(jclAction, typeName, operationName, context);
