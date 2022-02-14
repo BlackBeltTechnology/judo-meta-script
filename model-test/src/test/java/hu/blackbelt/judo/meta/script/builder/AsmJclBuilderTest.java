@@ -733,6 +733,16 @@ public class AsmJclBuilderTest {
 		createScript("var ProductInfo ProductInfo = new ProductInfo(productName = 'MousePad')\n" +
 					 "ProductInfo.productName = 'apple'\n" +
 					 "var ProductInfo pi = ProductInfo!filter(e | e.productName == ProductInfo.productName)");
+		createScript("var ProductInfo p");
+		createScript("var ProductInfo[] ps");
+		createScript("var ProductInfo p1 = new ProductInfo(productName = 'apple')");
+		createScript("var ProductInfo[] ps1 = new ProductInfo[] {}");
+		createScript("var ProductInfo[] ps1 = new ProductInfo[] {\n" +
+					 "  new ProductInfo(productName = 'apple'),\n" +
+					 "  new ProductInfo(productName = 'pear')\n" +
+					 "}");
+		createScript("var ProductInfo p1 = new ProductInfo(productName = 'apple')\n" +
+					 "var northwind::types::Boolean b = p1!isAssignable(ProductInfo)");
 
 		JclScriptBuildException exception = assertThrows(
 				JclScriptBuildException.class,
@@ -754,6 +764,18 @@ public class AsmJclBuilderTest {
 				() -> createScript("var ProductInfo ProductInfo = new ProductInfo(productName = 'MousePad')\n" +
 								   "productInfo.productName = 'apple'\n"));
 		assertThat(exception3.getMessage(), containsString("Unknown symbol: productInfo"));
+
+		JclScriptBuildException exception4 = assertThrows(
+				JclScriptBuildException.class,
+				() -> createScript("var ProductInfo p1 = new ProductInfo(productName = 'apple')\n" +
+								   "var northwind::types::Boolean b = p1!isAssignable(productInfo)"));
+		assertThat(exception4.getMessage(), containsString("No such element: northwind::services::productInfo"));
+
+		JclScriptBuildException exception5 = assertThrows(
+				JclScriptBuildException.class,
+				() -> createScript("var ProductInfo p1 = new ProductInfo(productName = 'apple')\n" +
+								   "var northwind::types::Boolean b = p1!isAssignable(northwind::services::productInfo)"));
+		assertThat(exception5.getMessage(), containsString("No such element: northwind::services::productInfo"));
 	}
 
 }

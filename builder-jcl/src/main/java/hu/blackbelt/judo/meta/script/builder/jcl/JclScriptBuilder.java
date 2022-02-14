@@ -2,7 +2,6 @@ package hu.blackbelt.judo.meta.script.builder.jcl;
 
 import hu.blackbelt.judo.meta.expression.*;
 import hu.blackbelt.judo.meta.expression.adapters.ModelAdapter;
-import hu.blackbelt.judo.meta.expression.builder.jql.ExpressionBuildingVariableResolver;
 import hu.blackbelt.judo.meta.expression.builder.jql.JqlExpressionBuildException;
 import hu.blackbelt.judo.meta.expression.builder.jql.JqlExpressionBuilder;
 import hu.blackbelt.judo.meta.expression.builder.jql.JqlExpressionBuilder.MappedTransferObjectCompatibility;
@@ -21,7 +20,11 @@ import hu.blackbelt.judo.meta.expression.util.builder.TypeNameBuilder;
 import hu.blackbelt.judo.meta.expression.variable.*;
 import hu.blackbelt.judo.meta.jcl.jcldsl.*;
 import hu.blackbelt.judo.meta.jcl.runtime.JclParser;
-import hu.blackbelt.judo.meta.jql.jqldsl.*;
+import hu.blackbelt.judo.meta.jql.jqldsl.JqlExpression;
+import hu.blackbelt.judo.meta.jql.jqldsl.NavigationExpression;
+import hu.blackbelt.judo.meta.jql.jqldsl.QualifiedName;
+import hu.blackbelt.judo.meta.jql.jqldsl.SpawnOperation;
+import hu.blackbelt.judo.meta.jql.jqldsl.UnaryOperation;
 import hu.blackbelt.judo.meta.script.*;
 import hu.blackbelt.judo.meta.script.adapters.ScriptModelAdapter;
 import hu.blackbelt.judo.meta.script.builder.jcl.jqloverride.JclNavigationTransformer;
@@ -100,48 +103,48 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
         this.jqlExpressionBuilder.addFunctionTransformer("getvariable",
                 jqlTransformers -> new GetVariableFunctionTransformer<>(jqlTransformers, false));
 
-        this.jqlExpressionBuilder.addFunctionTransformer("isassignable",
+        this.jqlExpressionBuilder.addFunctionTransformer(
+                "isassignable",
                 (jqlTransformers -> new JqlParameterizedFunctionTransformer<ObjectExpression, QualifiedName, IsAssignableExpression>(
                         jqlTransformers, (expression, qName) -> {
-                            TypeName typeNameFromResource = jqlExpressionBuilder.getTypeNameFromResource(qName);
-                            if (typeNameFromResource == null) {
-                                throw new IllegalArgumentException("Type not found: " + qName);
-                            }
-                            return IsAssignableExpressionBuilder.create().withObjectExpression(expression)
-                                    .withElementName(typeNameFromResource).build();
-                        }, parameter -> ((NavigationExpression) parameter).getQName())));
-        this.jqlExpressionBuilder.addFunctionTransformer("principal",
-                (jqlTransformers -> new JqlFunctionTransformer<ActorReference>() {
-                    @Override
-                    public Expression apply(ActorReference argument, JqlFunction functionCall, ExpressionBuildingVariableResolver context) {
-                        TypeName typeName = argument.getTypeName();
-                        if (typeName == null) {
-                            throw new IllegalArgumentException("Type not found: " + argument);
-                        }
-                        return PrincipalExpressionBuilder.create().withTypeName(typeName).build();
+                    TypeName typeNameFromResource;
+                    if (qName.getNamespaceElements().isEmpty()) {
+                        NE objectType = (NE) expression.getObjectType(getExpressionModelAdapter());
+                        String namespace = getExpressionModelAdapter().buildTypeName(objectType).orElseThrow(RuntimeException::new).getNamespace();
+                        typeNameFromResource = jqlExpressionBuilder.getTypeNameFromResource(namespace, qName.getName());
+                    } else {
+                        typeNameFromResource = jqlExpressionBuilder.getTypeNameFromResource(qName);
                     }
+                    return newIsAssignableExpressionBuilder()
+                            .withObjectExpression(expression)
+                            .withElementName(typeNameFromResource)
+                            .build();
+                }, parameter -> ((NavigationExpression) parameter).getQName())));
+        this.jqlExpressionBuilder.addFunctionTransformer(
+                "principal",
+                (jqlTransformers -> (JqlFunctionTransformer<ActorReference>) (argument, functionCall, context) -> {
+                    TypeName typeName = argument.getTypeName();
+                    if (typeName == null) {
+                        throw new IllegalArgumentException("Type not found: " + argument);
+                    }
+                    return newPrincipalExpressionBuilder().withTypeName(typeName).build();
                 }));
-        this.jqlExpressionBuilder.addFunctionTransformer("iscurrentactor",
-                (jqlTransformers -> new JqlFunctionTransformer<ActorReference>() {
-                    @Override
-                    public Expression apply(ActorReference argument, JqlFunction functionCall, ExpressionBuildingVariableResolver context) {
-                        TypeName typeName = argument.getTypeName();
-                        if (typeName == null) {
-                            throw new IllegalArgumentException("Type not found: " + argument);
-                        }
-                        return IsCurrentActorExpressionBuilder.create().withTypeName(typeName).build();
+        this.jqlExpressionBuilder.addFunctionTransformer(
+                "iscurrentactor",
+                (jqlTransformers -> (JqlFunctionTransformer<ActorReference>) (argument, functionCall, context) -> {
+                    TypeName typeName = argument.getTypeName();
+                    if (typeName == null) {
+                        throw new IllegalArgumentException("Type not found: " + argument);
                     }
+                    return newIsCurrentActorExpressionBuilder().withTypeName(typeName).build();
                 }));
 
         for (String unsupportedFunction : unsupportedFunctions) {
-            this.jqlExpressionBuilder.addFunctionTransformer(unsupportedFunction.toLowerCase(),
-                    jqlTransformers -> new JqlFunctionTransformer<Expression>() {
-
-                        @Override
-                        public Expression apply(Expression argument, JqlFunction functionCall, ExpressionBuildingVariableResolver context) {
-                            throw new UnsupportedOperationException(
-                                    functionCall.getName() + " is not supported in scripts.");
-                        }
+            this.jqlExpressionBuilder.addFunctionTransformer(
+                    unsupportedFunction.toLowerCase(),
+                    jqlTransformers -> (JqlFunctionTransformer<Expression>) (argument, functionCall, context) -> {
+                        throw new UnsupportedOperationException(
+                                functionCall.getName() + " is not supported in scripts.");
                     });
         }
         this.scriptModelAdapter = scriptModelAdapter;
@@ -264,8 +267,7 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
     }
 
     public Script createScript(JclAction jclAction, TypeName typeName, String operationName) {
-        JclScriptBuildingContext<OP> context = new JclScriptBuildingContext<>();
-        return createScript(jclAction, typeName, operationName, context);
+        return createScript(jclAction, typeName, operationName, new JclScriptBuildingContext<>());
     }
 
     public PartialScript<OP> createPartialScript(EObject jclPart, TypeName typeName, String operationName) {
@@ -413,8 +415,10 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
         NewCollectionBuilder newCollectionBuilder = newNewCollectionBuilder().withName(typeName.getName())
                 .withNamespace(typeName.getNamespace()).withImmutable(multiCreate.isImmutable());
         for (JclAssignable assignable : multiCreate.getCreates()) {
-            ScriptExpressionReference element = createAssignable(assignable, context,
-                    Optional.of(jqlExpressionBuilder.getTypeNameFromResource(qualifiedName)));
+            TypeName innerTypeName = qualifiedName.getNamespaceElements().isEmpty() && context.getContextNamespace().isPresent()
+                    ? jqlExpressionBuilder.getTypeNameFromResource(context.getContextNamespace().get(), qualifiedName.getName())
+                    : jqlExpressionBuilder.getTypeNameFromResource(qualifiedName);
+            ScriptExpressionReference element = createAssignable(assignable, context, Optional.of(innerTypeName));
             if (multiCreate.isImmutable()) {
                 if (!isImmutable(element)) {
                     addError("Mutable element added to immutable collection", multiCreate, context);
