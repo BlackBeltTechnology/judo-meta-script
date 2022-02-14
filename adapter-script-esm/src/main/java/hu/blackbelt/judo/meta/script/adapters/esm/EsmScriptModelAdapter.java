@@ -4,6 +4,7 @@ import hu.blackbelt.judo.meta.esm.namespace.NamespaceElement;
 import hu.blackbelt.judo.meta.esm.operation.Operation;
 import hu.blackbelt.judo.meta.esm.operation.OperationType;
 import hu.blackbelt.judo.meta.esm.operation.Parameter;
+import hu.blackbelt.judo.meta.esm.runtime.EsmUtils;
 import hu.blackbelt.judo.meta.esm.structure.Class;
 import hu.blackbelt.judo.meta.esm.structure.*;
 import hu.blackbelt.judo.meta.esm.type.EnumerationType;
@@ -32,8 +33,33 @@ public class EsmScriptModelAdapter implements
 
 	@Override
 	public Optional<? extends Operation> getOperation(NamespaceElement clazz, String operationName) {
-		return ((TransferObjectType) clazz).getOperations().stream()
-				.filter(operation -> operationName.equals(operation.getName())).findAny();
+		if (!(clazz instanceof TransferObjectType) || operationName == null || operationName.isEmpty()) {
+			return Optional.empty();
+		}
+
+		TransferObjectType transferObject = (TransferObjectType) clazz;
+		Optional<Operation> optOperation = transferObject.getOperations().stream()
+				.filter(operation -> operationName.equals(operation.getName()))
+				.findAny();
+
+		// if not present, operation is potentially in a super type
+		if (optOperation.isPresent()) {
+			return optOperation;
+		}
+
+		if (EsmUtils.getAllSuperTypes(transferObject).contains(transferObject)) {
+			throw new RuntimeException(String.format("Operation %s cannot be found because %s has recursive inheritance",
+													 operationName, transferObject.getFQName()));
+		}
+
+		if (!EsmUtils.getAllMultipleInheritedOperationsWithoutImplementation(transferObject).isEmpty()) {
+			throw new RuntimeException(String.format("Operation %1$s cannot be found because %2$s has multiple declarations for %1$s",
+													 operationName, transferObject.getFQName()));
+		}
+
+		return EsmUtils.getAllOperations(transferObject).stream()
+				.filter(o -> operationName.equals(o.getName()))
+				.findAny();
 	}
 
 	@Override
