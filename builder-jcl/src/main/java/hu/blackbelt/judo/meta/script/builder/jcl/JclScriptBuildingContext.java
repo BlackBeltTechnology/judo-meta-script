@@ -23,6 +23,7 @@ public class JclScriptBuildingContext<OP> implements ExpressionBuildingVariableR
 	private EObject lastBuiltPart;
 	private JclContextGraphNode currentContext;
 	private Map<EObject, JclContextGraphNode> contextCreatorMap = new HashMap<>();
+    private String contextNamespace;
 
 	public static class JclContextGraphNode extends JqlExpressionBuildingContext {
 		private JclContextGraphNode parent;
@@ -155,6 +156,16 @@ public class JclScriptBuildingContext<OP> implements ExpressionBuildingVariableR
 	public Object getInputParameterType() {
 		throw new UnsupportedOperationException("Parameterized JCL expressions are not supported");
 	}
+	
+    @Override
+    public Optional<String> getContextNamespace() {
+        return Optional.ofNullable(contextNamespace);
+    }
+
+    @Override
+    public void setContextNamespace(String contextNamespace) {
+        this.contextNamespace = contextNamespace;
+    }
 
 	@Override
 	public void pushBaseExpression(Expression baseExpression) {
