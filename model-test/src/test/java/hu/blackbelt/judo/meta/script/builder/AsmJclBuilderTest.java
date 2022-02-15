@@ -37,6 +37,8 @@ import java.io.File;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Map;
+import java.util.Map.Entry;
 import java.util.stream.Stream;
 
 import static hu.blackbelt.epsilon.runtime.execution.ExecutionContext.executionContextBuilder;
@@ -724,58 +726,63 @@ public class AsmJclBuilderTest {
 
 	@ParameterizedTest
 	@MethodSource("testEqualsWithBooleanExpressionsSource")
-	public void testEqualsWithBooleanExpressions(String expression) {
+	public void testEqualsWithBooleanExpressions(final String expression) {
 		assertDoesNotThrow(() -> createScript(expression));
 	}
 
-	@Test
-	public void testUsingNonFQNames() {
-		createScript("var ProductInfo ProductInfo = new ProductInfo(productName = 'MousePad')\n" +
-					 "ProductInfo.productName = 'apple'\n" +
-					 "var ProductInfo pi = ProductInfo!filter(e | e.productName == ProductInfo.productName)");
-		createScript("var ProductInfo p");
-		createScript("var ProductInfo[] ps");
-		createScript("var ProductInfo p1 = new ProductInfo(productName = 'apple')");
-		createScript("var ProductInfo[] ps1 = new ProductInfo[] {}");
-		createScript("var ProductInfo[] ps1 = new ProductInfo[] {\n" +
-					 "  new ProductInfo(productName = 'apple'),\n" +
-					 "  new ProductInfo(productName = 'pear')\n" +
-					 "}");
-		createScript("var ProductInfo p1 = new ProductInfo(productName = 'apple')\n" +
-					 "var northwind::types::Boolean b = p1!isAssignable(ProductInfo)");
+	private static Stream<String> testUsingNonFQNamesSource() {
+		return Stream.of(
+				"var ProductInfo ProductInfo = new ProductInfo(productName = 'MousePad')\n" +
+				"ProductInfo.productName = 'apple'\n" +
+				"var ProductInfo pi = ProductInfo!filter(e | e.productName == ProductInfo.productName)",
 
+				"var ProductInfo p",
+				"var ProductInfo[] ps",
+				"var ProductInfo p1 = new ProductInfo(productName = 'apple')",
+				"var ProductInfo[] ps1 = new ProductInfo[] {}",
+
+				"var ProductInfo[] ps1 = new ProductInfo[] {\n" +
+				"  new ProductInfo(productName = 'apple'),\n" +
+				"  new ProductInfo(productName = 'pear')\n" +
+				"}",
+
+				"var ProductInfo p1 = new ProductInfo(productName = 'apple')\n" +
+				"var northwind::types::Boolean b = p1!isAssignable(ProductInfo)"
+		);
+	}
+
+	@ParameterizedTest
+	@MethodSource("testUsingNonFQNamesSource")
+	public void testUsingNonFQNames(final String script) {
+		assertDoesNotThrow(() -> createScript(script));
+	}
+
+	private static Stream<Entry<String, String>> testInvalidUsingNonFQNamesSource() {
+		return Stream.of(
+				Map.entry("var northwind::types::String s = String!getVariable('SYSTEM', 'variable')",
+						  "Unknown symbol: String"),
+				Map.entry("var productInfo ProductInfo = new ProductInfo(productName = 'MousePad')",
+						  "No such element: northwind::services::productInfo"),
+				Map.entry("var ProductInfo ProductInfo = new productInfo(productName = 'MousePad')",
+						  "TypeName northwind::services::productInfo cannot be found"),
+				Map.entry("var ProductInfo ProductInfo = new ProductInfo(productName = 'MousePad')\n" +
+						  "productInfo.productName = 'apple'\n",
+						  "Unknown symbol: productInfo"),
+				Map.entry("var ProductInfo p1 = new ProductInfo(productName = 'apple')\n" +
+						  "var northwind::types::Boolean b = p1!isAssignable(productInfo)",
+						  "No such element: northwind::services::productInfo"),
+				Map.entry("var ProductInfo p1 = new ProductInfo(productName = 'apple')\n" +
+						  "var northwind::types::Boolean b = p1!isAssignable(northwind::services::productInfo)",
+						  "No such element: northwind::services::productInfo")
+		);
+	}
+
+	@ParameterizedTest
+	@MethodSource("testInvalidUsingNonFQNamesSource")
+	public void testInvalidUsingNonFQNames(final Entry<String, String> scriptEntry) {
 		JclScriptBuildException exception = assertThrows(
-				JclScriptBuildException.class,
-				() -> createScript("var northwind::types::String s = String!getVariable('SYSTEM', 'variable')"));
-		assertThat(exception.getMessage(), containsString("Unknown symbol: String"));
-
-		JclScriptBuildException exception1 = assertThrows(
-				JclScriptBuildException.class,
-				() -> createScript("var productInfo ProductInfo = new ProductInfo(productName = 'MousePad')"));
-		assertThat(exception1.getMessage(), containsString("No such element: northwind::services::productInfo"));
-
-		JclScriptBuildException exception2 = assertThrows(
-				JclScriptBuildException.class,
-				() -> createScript("var ProductInfo ProductInfo = new productInfo(productName = 'MousePad')"));
-		assertThat(exception2.getMessage(), containsString("TypeName northwind::services::productInfo cannot be found"));
-
-		JclScriptBuildException exception3 = assertThrows(
-				JclScriptBuildException.class,
-				() -> createScript("var ProductInfo ProductInfo = new ProductInfo(productName = 'MousePad')\n" +
-								   "productInfo.productName = 'apple'\n"));
-		assertThat(exception3.getMessage(), containsString("Unknown symbol: productInfo"));
-
-		JclScriptBuildException exception4 = assertThrows(
-				JclScriptBuildException.class,
-				() -> createScript("var ProductInfo p1 = new ProductInfo(productName = 'apple')\n" +
-								   "var northwind::types::Boolean b = p1!isAssignable(productInfo)"));
-		assertThat(exception4.getMessage(), containsString("No such element: northwind::services::productInfo"));
-
-		JclScriptBuildException exception5 = assertThrows(
-				JclScriptBuildException.class,
-				() -> createScript("var ProductInfo p1 = new ProductInfo(productName = 'apple')\n" +
-								   "var northwind::types::Boolean b = p1!isAssignable(northwind::services::productInfo)"));
-		assertThat(exception5.getMessage(), containsString("No such element: northwind::services::productInfo"));
+				JclScriptBuildException.class, () -> createScript(scriptEntry.getKey()));
+		assertThat(exception.getMessage(), containsString(scriptEntry.getValue()));
 	}
 
 }
