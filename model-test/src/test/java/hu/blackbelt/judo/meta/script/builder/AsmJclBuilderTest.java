@@ -734,20 +734,29 @@ public class AsmJclBuilderTest {
 		return Stream.of(
 				"var ProductInfo ProductInfo = new ProductInfo(productName = 'MousePad')\n" +
 				"ProductInfo.productName = 'apple'\n" +
-				"var ProductInfo pi = ProductInfo!filter(e | e.productName == ProductInfo.productName)",
+				"var ProductInfo p = ProductInfo!filter(e | e.productName == ProductInfo.productName)",
 
 				"var ProductInfo p",
 				"var ProductInfo[] ps",
-				"var ProductInfo p1 = new ProductInfo(productName = 'apple')",
-				"var ProductInfo[] ps1 = new ProductInfo[] {}",
+				"var ProductInfo p = new ProductInfo(productName = 'apple')",
+				"var ProductInfo[] ps = new ProductInfo[] {}",
 
-				"var ProductInfo[] ps1 = new ProductInfo[] {\n" +
+				"var ProductInfo[] ps = new ProductInfo[] {\n" +
 				"  new ProductInfo(productName = 'apple'),\n" +
 				"  new ProductInfo(productName = 'pear')\n" +
 				"}",
 
-				"var ProductInfo p1 = new ProductInfo(productName = 'apple')\n" +
-				"var northwind::types::Boolean b = p1!isAssignable(ProductInfo)"
+				"var ProductInfo p = new ProductInfo(productName = 'apple')\n" +
+				"var northwind::types::Boolean b = p!isAssignable(ProductInfo)",
+
+				"var ProductInfo[] ps = ProductInfo!filter(ProductInfo |\n" +
+				"  northwind::services::ProductInfo!any().productName == ProductInfo.productName\n" +
+				")",
+
+				"var ProductInfo ProductInfo = new ProductInfo(productName = 'apple')\n" +
+				"var ProductInfo[] ps = northwind::services::ProductInfo!filter(pi |\n" +
+				"  northwind::services::ProductInfo!any().productName == ProductInfo.productName\n" +
+				")"
 		);
 	}
 
@@ -773,7 +782,12 @@ public class AsmJclBuilderTest {
 						  "No such element: northwind::services::productInfo"),
 				Map.entry("var ProductInfo p1 = new ProductInfo(productName = 'apple')\n" +
 						  "var northwind::types::Boolean b = p1!isAssignable(northwind::services::productInfo)",
-						  "No such element: northwind::services::productInfo")
+						  "No such element: northwind::services::productInfo"),
+				Map.entry("var ProductInfo ProductInfo = new ProductInfo(productName = 'apple')\n" +
+						  "var ProductInfo[] ps = northwind::services::ProductInfo!filter(pi |\n" +
+						  "  ProductInfo!any().productName == ProductInfo.productName\n" +
+						  ")",
+						  /*[ ObjectVariableReference ]*/"cannot be cast to class hu.blackbelt.judo.meta.expression.CollectionExpression")
 		);
 	}
 
