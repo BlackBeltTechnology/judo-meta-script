@@ -20,6 +20,8 @@ import hu.blackbelt.judo.meta.script.builder.jcl.JclScriptBuildException;
 import hu.blackbelt.judo.meta.script.builder.jcl.JclScriptBuilder;
 import hu.blackbelt.judo.meta.script.runtime.ScriptUtils;
 import hu.blackbelt.judo.meta.script.support.ScriptModelResourceSupport;
+import lombok.SneakyThrows;
+import lombok.extern.slf4j.Slf4j;
 import org.eclipse.emf.common.util.URI;
 import org.eclipse.emf.ecore.*;
 import org.eclipse.emf.ecore.resource.Resource;
@@ -35,6 +37,8 @@ import java.io.File;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Map;
+import java.util.Map.Entry;
 import java.util.stream.Stream;
 
 import static hu.blackbelt.epsilon.runtime.execution.ExecutionContext.executionContextBuilder;
@@ -43,6 +47,7 @@ import static hu.blackbelt.epsilon.runtime.execution.model.emf.WrappedEmfModelCo
 import static hu.blackbelt.judo.meta.expression.util.builder.ExpressionBuilders.newTypeNameBuilder;
 import static hu.blackbelt.judo.meta.script.support.ScriptModelResourceSupport.scriptModelResourceSupportBuilder;
 import static org.hamcrest.MatcherAssert.assertThat;
+import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.instanceOf;
 import static org.hamcrest.Matchers.is;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
@@ -50,10 +55,10 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+@Slf4j
 public class AsmJclBuilderTest {
 
 	private JqlExpressionBuilder<EClassifier, EDataType, EEnum, EClass, EAttribute, EReference, EClass, EAttribute, EReference, EClassifier, Measure, Unit> expressionBuilder;
-	private static final Log log = new Slf4jLog();
 
 	private Resource asmResource;
 	private Resource measureResource;
@@ -63,11 +68,9 @@ public class AsmJclBuilderTest {
 
 	private JclScriptBuilder scriptBuilder;
 
-	private final String createdSourceModelName = "urn:Script.model";
 	private ExecutionContext executionContext;
 
 	private ScriptUtils scriptUtils;
-	private static final String TARGET_TEST_CLASSES = "target/test-classes";
 
 	@BeforeEach
 	public void setup() {
@@ -108,6 +111,7 @@ public class AsmJclBuilderTest {
 	}
 
 	private void runEpsilon() throws Exception {
+		Log log = new Slf4jLog();
 
 		// Execution context
 		executionContext = executionContextBuilder().log(log).resourceSet(scriptModelResourceSupport.getResourceSet())
@@ -149,20 +153,13 @@ public class AsmJclBuilderTest {
 		return createScript(scriptBody, "northwind::services", "Tester");
 	}
 
+	@SneakyThrows
 	private Script createScript(String scriptBody, String namespace, String name) {
-		try {
-			Script script = scriptBuilder.createScript(scriptBody,
-					newTypeNameBuilder().withNamespace(namespace).withName(name).build(), "test");
-			System.out.println(script);
-			runEpsilon();
-			return script;
-		} catch (JclScriptBuildException e) {
-			e.getErrors().stream().forEach(error ->
-			System.out.println(error.getDescription()));
-			throw e;
-		} catch (Exception e) {
-			throw new RuntimeException(e);
-		}
+		Script script = scriptBuilder.createScript(scriptBody,
+				newTypeNameBuilder().withNamespace(namespace).withName(name).build(), "test");
+		log.debug(script.toString());
+		runEpsilon();
+		return script;
 	}
 
 	@Test
@@ -391,14 +388,14 @@ public class AsmJclBuilderTest {
 		Script script = createScript(
 				"var northwind::services::OrderInfo oi\n" + "oi = new northwind::services::OrderInfo()");
 		scriptModelResourceSupport.addContent(script);
-		System.out.println(script);
+		log.debug(script.toString());
 	}
 
 	@Test
 	void returnThis() {
 		Script script = createScript("return this");
 		scriptModelResourceSupport.addContent(script);
-		System.out.println(script);
+		log.debug(script.toString());
 	}
 
 	@Test
@@ -411,7 +408,7 @@ public class AsmJclBuilderTest {
 	void useInput() {
 		Script script = createScript("var immutable northwind::services::Tester holder = input");
 		scriptModelResourceSupport.addContent(script);
-		System.out.println(script);
+		log.debug(script.toString());
 	}
 
 	@Test
@@ -729,8 +726,77 @@ public class AsmJclBuilderTest {
 
 	@ParameterizedTest
 	@MethodSource("testEqualsWithBooleanExpressionsSource")
-	public void testEqualsWithBooleanExpressions(String expression) {
+	public void testEqualsWithBooleanExpressions(final String expression) {
 		assertDoesNotThrow(() -> createScript(expression));
+	}
+
+	private static Stream<String> testUsingNonFQNamesSource() {
+		return Stream.of(
+				"var ProductInfo ProductInfo = new ProductInfo(productName = 'MousePad')\n" +
+				"ProductInfo.productName = 'apple'\n" +
+				"var ProductInfo p = ProductInfo!filter(e | e.productName == ProductInfo.productName)",
+
+				"var ProductInfo p",
+				"var ProductInfo[] ps",
+				"var ProductInfo p = new ProductInfo(productName = 'apple')",
+				"var ProductInfo[] ps = new ProductInfo[] {}",
+
+				"var ProductInfo[] ps = new ProductInfo[] {\n" +
+				"  new ProductInfo(productName = 'apple'),\n" +
+				"  new ProductInfo(productName = 'pear')\n" +
+				"}",
+
+				"var ProductInfo p = new ProductInfo(productName = 'apple')\n" +
+				"var northwind::types::Boolean b = p!isAssignable(ProductInfo)",
+
+				"var ProductInfo[] ps = ProductInfo!filter(ProductInfo |\n" +
+				"  northwind::services::ProductInfo!any().productName == ProductInfo.productName\n" +
+				")",
+
+				"var ProductInfo ProductInfo = new ProductInfo(productName = 'apple')\n" +
+				"var ProductInfo[] ps = northwind::services::ProductInfo!filter(pi |\n" +
+				"  northwind::services::ProductInfo!any().productName == ProductInfo.productName\n" +
+				")"
+		);
+	}
+
+	@ParameterizedTest
+	@MethodSource("testUsingNonFQNamesSource")
+	public void testUsingNonFQNames(final String script) {
+		assertDoesNotThrow(() -> createScript(script));
+	}
+
+	private static Stream<Entry<String, String>> testInvalidUsingNonFQNamesSource() {
+		return Stream.of(
+				Map.entry("var northwind::types::String s = String!getVariable('SYSTEM', 'variable')",
+						  "Unknown symbol: String"),
+				Map.entry("var productInfo ProductInfo = new ProductInfo(productName = 'MousePad')",
+						  "No such element: northwind::services::productInfo"),
+				Map.entry("var ProductInfo ProductInfo = new productInfo(productName = 'MousePad')",
+						  "TypeName northwind::services::productInfo cannot be found"),
+				Map.entry("var ProductInfo ProductInfo = new ProductInfo(productName = 'MousePad')\n" +
+						  "productInfo.productName = 'apple'\n",
+						  "Unknown symbol: productInfo"),
+				Map.entry("var ProductInfo p1 = new ProductInfo(productName = 'apple')\n" +
+						  "var northwind::types::Boolean b = p1!isAssignable(productInfo)",
+						  "No such element: northwind::services::productInfo"),
+				Map.entry("var ProductInfo p1 = new ProductInfo(productName = 'apple')\n" +
+						  "var northwind::types::Boolean b = p1!isAssignable(northwind::services::productInfo)",
+						  "No such element: northwind::services::productInfo"),
+				Map.entry("var ProductInfo ProductInfo = new ProductInfo(productName = 'apple')\n" +
+						  "var ProductInfo[] ps = northwind::services::ProductInfo!filter(pi |\n" +
+						  "  ProductInfo!any().productName == ProductInfo.productName\n" +
+						  ")",
+						  /*[ ObjectVariableReference ]*/"cannot be cast to class hu.blackbelt.judo.meta.expression.CollectionExpression")
+		);
+	}
+
+	@ParameterizedTest
+	@MethodSource("testInvalidUsingNonFQNamesSource")
+	public void testInvalidUsingNonFQNames(final Entry<String, String> scriptEntry) {
+		JclScriptBuildException exception = assertThrows(
+				JclScriptBuildException.class, () -> createScript(scriptEntry.getKey()));
+		assertThat(exception.getMessage(), containsString(scriptEntry.getValue()));
 	}
 
 }
