@@ -756,7 +756,10 @@ public class AsmJclBuilderTest {
 				"var ProductInfo ProductInfo = new ProductInfo(productName = 'apple')\n" +
 				"var ProductInfo[] ps = northwind::services::ProductInfo!filter(pi |\n" +
 				"  northwind::services::ProductInfo!any().productName == ProductInfo.productName\n" +
-				")"
+				")",
+
+				"var ProductInfo p = new ProductInfo(productName = 'apple')\n" +
+				"var ProductInfo pp = p as ProductInfo"
 		);
 	}
 
@@ -771,18 +774,18 @@ public class AsmJclBuilderTest {
 				Map.entry("var northwind::types::String s = String!getVariable('SYSTEM', 'variable')",
 						  "Unknown symbol: String"),
 				Map.entry("var productInfo ProductInfo = new ProductInfo(productName = 'MousePad')",
-						  "No such element: northwind::services::productInfo"),
+						  "Unknown symbol: productInfo"),
 				Map.entry("var ProductInfo ProductInfo = new productInfo(productName = 'MousePad')",
-						  "TypeName northwind::services::productInfo cannot be found"),
+						  "Unknown symbol: productInfo"),
 				Map.entry("var ProductInfo ProductInfo = new ProductInfo(productName = 'MousePad')\n" +
 						  "productInfo.productName = 'apple'\n",
 						  "Unknown symbol: productInfo"),
 				Map.entry("var ProductInfo p1 = new ProductInfo(productName = 'apple')\n" +
 						  "var northwind::types::Boolean b = p1!isAssignable(productInfo)",
-						  "No such element: northwind::services::productInfo"),
+						  "Type not found: northwind::services::productInfo"),
 				Map.entry("var ProductInfo p1 = new ProductInfo(productName = 'apple')\n" +
 						  "var northwind::types::Boolean b = p1!isAssignable(northwind::services::productInfo)",
-						  "No such element: northwind::services::productInfo"),
+						  "Type not found: northwind::services::productInfo"),
 				Map.entry("var ProductInfo ProductInfo = new ProductInfo(productName = 'apple')\n" +
 						  "var ProductInfo[] ps = northwind::services::ProductInfo!filter(pi |\n" +
 						  "  ProductInfo!any().productName == ProductInfo.productName\n" +
