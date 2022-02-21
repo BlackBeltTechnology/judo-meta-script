@@ -28,9 +28,14 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInfo;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
 
 import java.io.File;
+import java.util.ArrayList;
 import java.util.Collections;
+import java.util.List;
+import java.util.stream.Stream;
 
 import static hu.blackbelt.epsilon.runtime.execution.ExecutionContext.executionContextBuilder;
 import static hu.blackbelt.epsilon.runtime.execution.contexts.EvlExecutionContext.evlExecutionContextBuilder;
@@ -40,7 +45,10 @@ import static hu.blackbelt.judo.meta.script.support.ScriptModelResourceSupport.s
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.instanceOf;
 import static org.hamcrest.Matchers.is;
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class AsmJclBuilderTest {
 
@@ -63,22 +71,19 @@ public class AsmJclBuilderTest {
 
 	@BeforeEach
 	public void setup() {
-		initResources(null);
+		initResources("src/test/model/asm.model", "src/test/model/measure.model");
 	}
 
-	private void initResources(EObject model) {
+	private void initResources(String asmModelPath, String measureModelPath) {
 		try {
 			AsmModelResourceSupport asmModelResourceSupport = AsmModelResourceSupport
 					.loadAsm(AsmModelResourceSupport.LoadArguments.asmLoadArgumentsBuilder()
-							.file(new File("src/test/model/asm.model")).uri(URI.createURI("urn:test.judo-meta-asm"))
+							.file(new File(asmModelPath)).uri(URI.createURI("urn:test.judo-meta-asm"))
 							.build());
 			asmResource = asmModelResourceSupport.getResource();
-			if (model != null) {
-				asmResource.getContents().add(model);
-			}
 			MeasureModelResourceSupport measureModelResourceSupport = MeasureModelResourceSupport
 					.loadMeasure(MeasureModelResourceSupport.LoadArguments.measureLoadArgumentsBuilder()
-							.file(new File("src/test/model/measure.model"))
+							.file(new File(measureModelPath))
 							.uri(URI.createURI("urn:test.judo-meta-measure")).build());
 			measureResource = measureModelResourceSupport.getResource();
 			
@@ -141,9 +146,13 @@ public class AsmJclBuilderTest {
 	}
 
 	private Script createScript(String scriptBody) {
+		return createScript(scriptBody, "northwind::services", "Tester");
+	}
+
+	private Script createScript(String scriptBody, String namespace, String name) {
 		try {
 			Script script = scriptBuilder.createScript(scriptBody,
-					newTypeNameBuilder().withNamespace("northwind::services").withName("Tester").build(), "test");
+					newTypeNameBuilder().withNamespace(namespace).withName(name).build(), "test");
 			System.out.println(script);
 			runEpsilon();
 			return script;
@@ -683,6 +692,45 @@ public class AsmJclBuilderTest {
 						"ps -= p\n" +
 						"\n";
 		createScript(script);
+	}
+
+	@Test
+	public void testInheritedOperationCall() throws Exception {
+		tearDown(null);
+		initResources("src/test/model/TestInheritedOperationCall-asm.model", "src/test/model/TestInheritedOperationCall-measure.model");
+		createScript("var TestInheritedOperationCall::Cashier c = new TestInheritedOperationCall::Cashier(name = 'c', cashierID = 'eid')\n" +
+					 "c.scheduleWork()\n",
+					 "TestInheritedOperationCall", "Tester");
+	}
+
+	private static Stream<String> testEqualsWithBooleanExpressionsSource() {
+		List<String> expressions = new ArrayList<>();
+
+		List<String> booleanExpressions = List.of("true", "(1 == 1)", "this!isDefined()");
+		List<String> operators = List.of("==", "!=");
+
+		for (String left : booleanExpressions) {
+			for (String right : booleanExpressions) {
+				for (String operator : operators) {
+					expressions.add(String.format("var northwind::types::Boolean b = %1$s %2$s %3$s\n" +
+												  "\n" +
+												  "if (%1$s %2$s %3$s) {\n" +
+												  "  var northwind::entities::Product[] ps = northwind::entities::Product\n" +
+												  "}" +
+												  "\n" +
+												  "var northwind::entities::Product[] ps1 = northwind::entities::Product!filter(p | %1$s %2$s %3$s)",
+												  left, operator, right));
+				}
+			}
+		}
+
+		return expressions.stream();
+	}
+
+	@ParameterizedTest
+	@MethodSource("testEqualsWithBooleanExpressionsSource")
+	public void testEqualsWithBooleanExpressions(String expression) {
+		assertDoesNotThrow(() -> createScript(expression));
 	}
 
 }
