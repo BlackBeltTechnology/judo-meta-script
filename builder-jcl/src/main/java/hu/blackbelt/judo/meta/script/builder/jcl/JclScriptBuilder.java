@@ -2,17 +2,12 @@ package hu.blackbelt.judo.meta.script.builder.jcl;
 
 import hu.blackbelt.judo.meta.expression.*;
 import hu.blackbelt.judo.meta.expression.adapters.ModelAdapter;
-import hu.blackbelt.judo.meta.expression.builder.jql.ExpressionBuildingVariableResolver;
-import hu.blackbelt.judo.meta.expression.builder.jql.JqlExpressionBuildException;
-import hu.blackbelt.judo.meta.expression.builder.jql.JqlExpressionBuilder;
+import hu.blackbelt.judo.meta.expression.builder.jql.*;
 import hu.blackbelt.judo.meta.expression.builder.jql.JqlExpressionBuilder.MappedTransferObjectCompatibility;
 import hu.blackbelt.judo.meta.expression.builder.jql.function.JqlFunctionTransformer;
 import hu.blackbelt.judo.meta.expression.builder.jql.function.JqlParameterizedFunctionTransformer;
 import hu.blackbelt.judo.meta.expression.builder.jql.function.variable.GetVariableFunctionTransformer;
-import hu.blackbelt.judo.meta.expression.collection.CollectionNavigationFromCollectionExpression;
-import hu.blackbelt.judo.meta.expression.collection.CollectionNavigationFromObjectExpression;
-import hu.blackbelt.judo.meta.expression.collection.CollectionVariableReference;
-import hu.blackbelt.judo.meta.expression.collection.ObjectNavigationFromCollectionExpression;
+import hu.blackbelt.judo.meta.expression.collection.*;
 import hu.blackbelt.judo.meta.expression.numeric.DecimalVariableReference;
 import hu.blackbelt.judo.meta.expression.numeric.IntegerVariableReference;
 import hu.blackbelt.judo.meta.expression.object.ObjectNavigationExpression;
@@ -24,13 +19,8 @@ import hu.blackbelt.judo.meta.jcl.runtime.JclParser;
 import hu.blackbelt.judo.meta.jql.jqldsl.*;
 import hu.blackbelt.judo.meta.script.*;
 import hu.blackbelt.judo.meta.script.adapters.ScriptModelAdapter;
-import hu.blackbelt.judo.meta.script.builder.jcl.jqloverride.JclNavigationTransformer;
-import hu.blackbelt.judo.meta.script.builder.jcl.jqloverride.JclObjectSelectorFunctionTransformer;
-import hu.blackbelt.judo.meta.script.builder.jcl.jqloverride.JclSpawnOperationTransformer;
-import hu.blackbelt.judo.meta.script.builder.jcl.jqloverride.JclUnaryOperationTransformer;
-import hu.blackbelt.judo.meta.script.immutable.ImmutableAware;
-import hu.blackbelt.judo.meta.script.immutable.ImmutableAwareCollectionVariable;
-import hu.blackbelt.judo.meta.script.immutable.ImmutableAwareObjectVariable;
+import hu.blackbelt.judo.meta.script.builder.jcl.jqloverride.*;
+import hu.blackbelt.judo.meta.script.immutable.*;
 import hu.blackbelt.judo.meta.script.immutable.util.builder.ImmutableBuilders;
 import hu.blackbelt.judo.meta.script.operation.ScriptOperationCall;
 import hu.blackbelt.judo.meta.script.util.builder.*;
@@ -52,18 +42,11 @@ import static hu.blackbelt.judo.meta.expression.numeric.util.builder.NumericBuil
 import static hu.blackbelt.judo.meta.expression.numeric.util.builder.NumericBuilders.newIntegerVariableReferenceBuilder;
 import static hu.blackbelt.judo.meta.expression.object.util.builder.ObjectBuilders.newObjectVariableReferenceBuilder;
 import static hu.blackbelt.judo.meta.expression.string.util.builder.StringBuilders.newStringVariableReferenceBuilder;
-import static hu.blackbelt.judo.meta.expression.temporal.util.builder.TemporalBuilders.newDateVariableReferenceBuilder;
-import static hu.blackbelt.judo.meta.expression.temporal.util.builder.TemporalBuilders.newTimeVariableReferenceBuilder;
-import static hu.blackbelt.judo.meta.expression.temporal.util.builder.TemporalBuilders.newTimestampVariableReferenceBuilder;
+import static hu.blackbelt.judo.meta.expression.temporal.util.builder.TemporalBuilders.*;
 import static hu.blackbelt.judo.meta.expression.util.builder.ExpressionBuilders.newTypeNameBuilder;
 import static hu.blackbelt.judo.meta.expression.variable.util.builder.VariableBuilders.*;
-import static hu.blackbelt.judo.meta.script.builder.jcl.jqloverride.JclObjectSelectorFunctionTransformer.ObjectSelector.HEAD;
-import static hu.blackbelt.judo.meta.script.builder.jcl.jqloverride.JclObjectSelectorFunctionTransformer.ObjectSelector.HEADS;
-import static hu.blackbelt.judo.meta.script.builder.jcl.jqloverride.JclObjectSelectorFunctionTransformer.ObjectSelector.TAIL;
-import static hu.blackbelt.judo.meta.script.builder.jcl.jqloverride.JclObjectSelectorFunctionTransformer.ObjectSelector.TAILS;
-import static hu.blackbelt.judo.meta.script.immutable.util.builder.ImmutableBuilders.newImmutableAwareCollectionVariableBuilder;
-import static hu.blackbelt.judo.meta.script.immutable.util.builder.ImmutableBuilders.newImmutableAwareObjectVariableBuilder;
-import static hu.blackbelt.judo.meta.script.immutable.util.builder.ImmutableBuilders.newImmutableAwareObjectVariableReferenceBuilder;
+import static hu.blackbelt.judo.meta.script.builder.jcl.jqloverride.JclObjectSelectorFunctionTransformer.ObjectSelector.*;
+import static hu.blackbelt.judo.meta.script.immutable.util.builder.ImmutableBuilders.*;
 import static hu.blackbelt.judo.meta.script.util.builder.ScriptBuilders.*;
 
 public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, RTE, TO extends NE, TA, TR, S, M, U, OP, OPP> {
@@ -511,12 +494,17 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
         Expression exp = createExpression(statement.getExpression(), statement, context);
         ScriptExpressionReference scriptExpressionReference = createExpressionReference(exp);
         Expression expression = scriptExpressionReference.getExpression();
-        if (!(expression instanceof ObjectNavigationExpression ||
-              expression instanceof CollectionNavigationFromObjectExpression)) {
-            addError("Object navigation or Collection navigation from object expected", statement, context);
+        if (expression instanceof DataExpression ||
+            expression instanceof ObjectNavigationExpression ||
+            expression instanceof CollectionNavigationFromObjectExpression) {
+            result.add(newScriptUnsetStatementBuilder()
+                               .withReference(scriptExpressionReference)
+                               .withEmbedded(isContainment(scriptExpressionReference))
+                               .build());
         } else {
-            result.add(newScriptUnsetStatementBuilder().withReference(scriptExpressionReference)
-                               .withEmbedded(isContainment(scriptExpressionReference)).build());
+            addError("DataExpression, ObjectNavigationExpression or CollectionNavigationFromObjectExpression expected. Got: " +
+                     expression.getClass().getSimpleName(),
+                     statement, context);
         }
     }
 
