@@ -502,7 +502,7 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
                                .withEmbedded(isContainment(scriptExpressionReference))
                                .build());
         } else {
-            addError("DataExpression, ObjectNavigationExpression or CollectionNavigationFromObjectExpression expected. Got: " +
+            addError("DataExpression, ObjectNavigationExpression or CollectionNavigationFromObjectExpression expected. Got " +
                      expression.getClass().getSimpleName(),
                      statement, context);
         }
