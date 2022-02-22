@@ -52,7 +52,7 @@ import static hu.blackbelt.judo.meta.script.immutable.util.builder.ImmutableBuil
 import static hu.blackbelt.judo.meta.script.util.builder.ScriptBuilders.*;
 
 public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, RTE, TO extends NE, TA, TR, S, M, U, OP, OPP> {
-
+    public static final String INVALID_UNSET_CALL = "DataExpression, ObjectNavigationExpression or CollectionNavigationFromObjectExpression expected";
     public static final String[] unsupportedFunctions = new String[] { "TYPEOF", "KINDOF", "ASTYPE", "ASCOLLECTION", "CONTAINER" };
 
     private static final String INPUT = "input";
@@ -503,8 +503,17 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
     private void transformUnset(UnsetStatement statement, JclScriptBuildingContext<OP> context, List<ScriptStatement> result) {
         Expression exp = createExpression(statement.getExpression(), statement, context);
         ScriptExpressionReference scriptExpressionReference = createExpressionReference(exp);
-        result.add(newScriptUnsetStatementBuilder().withReference(scriptExpressionReference)
-                .withEmbedded(isContainment(scriptExpressionReference)).build());
+        Expression expression = scriptExpressionReference.getExpression();
+        if (expression instanceof DataExpression ||
+            expression instanceof ObjectNavigationExpression ||
+            expression instanceof CollectionNavigationFromObjectExpression) {
+            result.add(newScriptUnsetStatementBuilder()
+                               .withReference(scriptExpressionReference)
+                               .withEmbedded(isContainment(scriptExpressionReference))
+                               .build());
+        } else {
+            addError(String.format("%s. Got %s", INVALID_UNSET_CALL, expression.getClass().getSimpleName()), statement, context);
+        }
     }
 
     private void transformDelete(DeleteStatement statement, JclScriptBuildingContext<OP> context, List<ScriptStatement> result) {
