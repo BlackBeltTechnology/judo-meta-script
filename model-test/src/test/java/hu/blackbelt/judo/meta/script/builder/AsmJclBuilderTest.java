@@ -24,31 +24,23 @@ import org.eclipse.emf.common.util.URI;
 import org.eclipse.emf.ecore.*;
 import org.eclipse.emf.ecore.resource.Resource;
 import org.hamcrest.Matchers;
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.TestInfo;
+import org.junit.jupiter.api.*;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
 
 import java.io.File;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
+import java.util.*;
 import java.util.stream.Stream;
 
 import static hu.blackbelt.epsilon.runtime.execution.ExecutionContext.executionContextBuilder;
 import static hu.blackbelt.epsilon.runtime.execution.contexts.EvlExecutionContext.evlExecutionContextBuilder;
 import static hu.blackbelt.epsilon.runtime.execution.model.emf.WrappedEmfModelContext.wrappedEmfModelContextBuilder;
 import static hu.blackbelt.judo.meta.expression.util.builder.ExpressionBuilders.newTypeNameBuilder;
+import static hu.blackbelt.judo.meta.script.builder.jcl.JclScriptBuilder.INVALID_UNSET_CALL;
 import static hu.blackbelt.judo.meta.script.support.ScriptModelResourceSupport.scriptModelResourceSupportBuilder;
 import static org.hamcrest.MatcherAssert.assertThat;
-import static org.hamcrest.Matchers.instanceOf;
-import static org.hamcrest.Matchers.is;
-import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.hamcrest.Matchers.*;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class AsmJclBuilderTest {
 
@@ -549,6 +541,22 @@ public class AsmJclBuilderTest {
 		scriptBody.append("unset product2.category");
 		Script script = createScript(scriptBody.toString());
 		scriptModelResourceSupport.addContent(script);
+	}
+
+	private static Stream<String> testInvalidUnsetSource() {
+		return Stream.of(
+				"unset northwind::services::CategoryInfo",
+				"unset northwind::services::ProductInfo.category",
+				"unset northwind::services::ProductInfo.category.products",
+				"unset northwind::services::ProductInfo.category.products.category"
+		);
+	}
+
+	@ParameterizedTest
+	@MethodSource("testInvalidUnsetSource")
+	public void testInvalidUnset(String script) {
+		JclScriptBuildException exception = assertThrows(JclScriptBuildException.class, () -> createScript(script));
+		assertThat(exception.getMessage(), containsString(INVALID_UNSET_CALL));
 	}
 
 	@Test
