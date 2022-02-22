@@ -36,6 +36,7 @@ import static hu.blackbelt.epsilon.runtime.execution.ExecutionContext.executionC
 import static hu.blackbelt.epsilon.runtime.execution.contexts.EvlExecutionContext.evlExecutionContextBuilder;
 import static hu.blackbelt.epsilon.runtime.execution.model.emf.WrappedEmfModelContext.wrappedEmfModelContextBuilder;
 import static hu.blackbelt.judo.meta.expression.util.builder.ExpressionBuilders.newTypeNameBuilder;
+import static hu.blackbelt.judo.meta.script.builder.jcl.JclScriptBuilder.INVALID_UNSET_CALL;
 import static hu.blackbelt.judo.meta.script.support.ScriptModelResourceSupport.scriptModelResourceSupportBuilder;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.*;
@@ -555,8 +556,7 @@ public class AsmJclBuilderTest {
 	@MethodSource("testInvalidUnsetSource")
 	public void testInvalidUnset(String script) {
 		JclScriptBuildException exception = assertThrows(JclScriptBuildException.class, () -> createScript(script));
-		assertThat(exception.getMessage(), containsString("DataExpression, ObjectNavigationExpression or " +
-														  "CollectionNavigationFromObjectExpression expected."));
+		assertThat(exception.getMessage(), containsString(INVALID_UNSET_CALL));
 	}
 
 	@Test

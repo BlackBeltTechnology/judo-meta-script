@@ -51,8 +51,9 @@ import static hu.blackbelt.judo.meta.script.util.builder.ScriptBuilders.*;
 
 public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, RTE, TO extends NE, TA, TR, S, M, U, OP, OPP> {
 
-    private static final String INPUT = "input";
+    public static final String INVALID_UNSET_CALL = "DataExpression, ObjectNavigationExpression or CollectionNavigationFromObjectExpression expected";
 
+    private static final String INPUT = "input";
     private static final String OUTPUT = "output";
 
     private final Logger log = LoggerFactory.getLogger(JclScriptBuilder.class);
@@ -502,9 +503,7 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
                                .withEmbedded(isContainment(scriptExpressionReference))
                                .build());
         } else {
-            addError("DataExpression, ObjectNavigationExpression or CollectionNavigationFromObjectExpression expected. Got " +
-                     expression.getClass().getSimpleName(),
-                     statement, context);
+            addError(String.format("%s. Got %s", INVALID_UNSET_CALL, expression.getClass().getSimpleName()), statement, context);
         }
     }
 
