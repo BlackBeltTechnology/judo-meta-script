@@ -6,21 +6,19 @@ import hu.blackbelt.judo.meta.expression.builder.jql.ExpressionBuildingVariableR
 import hu.blackbelt.judo.meta.expression.builder.jql.JqlTransformers;
 import hu.blackbelt.judo.meta.expression.builder.jql.expression.JqlNavigationFeatureTransformer;
 import hu.blackbelt.judo.meta.expression.builder.jql.expression.JqlNavigationFeatureTransformer.JqlFeatureTransformResult;
-import hu.blackbelt.judo.meta.expression.variable.CollectionVariable;
-import hu.blackbelt.judo.meta.expression.variable.ObjectVariable;
-import hu.blackbelt.judo.meta.expression.variable.Variable;
 import hu.blackbelt.judo.meta.expression.builder.jql.expression.JqlNavigationTransformer;
-import hu.blackbelt.judo.meta.jql.jqldsl.JqlExpression;
-import hu.blackbelt.judo.meta.jql.jqldsl.NavigationExpression;
-import hu.blackbelt.judo.meta.jql.jqldsl.SpawnOperation;
-import hu.blackbelt.judo.meta.jql.jqldsl.UnaryOperation;
+import hu.blackbelt.judo.meta.expression.variable.*;
+import hu.blackbelt.judo.meta.jql.jqldsl.*;
 import hu.blackbelt.judo.meta.script.builder.jcl.JclScriptBuilder;
 import hu.blackbelt.judo.meta.script.immutable.ImmutableAwareCollectionVariable;
 import hu.blackbelt.judo.meta.script.immutable.ImmutableAwareObjectVariable;
 import hu.blackbelt.judo.meta.script.util.builder.ActorReferenceBuilder;
 import hu.blackbelt.judo.meta.script.util.builder.TypeReferenceBuilder;
 
-import static hu.blackbelt.judo.meta.expression.object.util.builder.ObjectBuilders.newObjectVariableReferenceBuilder;
+import java.util.NoSuchElementException;
+
+import static hu.blackbelt.judo.meta.expression.builder.jql.JqlExpressionBuilder.getTypeNameOf;
+import static hu.blackbelt.judo.meta.script.builder.jcl.jqloverride.JclUnaryOperationTransformer.wrapExpression;
 import static hu.blackbelt.judo.meta.script.immutable.util.builder.ImmutableBuilders.newImmutableAwareCollectionVariableReferenceBuilder;
 import static hu.blackbelt.judo.meta.script.immutable.util.builder.ImmutableBuilders.newImmutableAwareObjectVariableReferenceBuilder;
 
@@ -37,22 +35,35 @@ public class JclNavigationTransformer<NE, P extends NE, E extends P, C extends N
     protected JqlFeatureTransformResult<C> findBase(JqlExpression jqlExpression, ExpressionBuildingVariableResolver context) {
         JqlFeatureTransformResult<C> result = null;
         if (jqlExpression instanceof UnaryOperation) {
-            JqlFeatureTransformResult<C> defaultResult = findBase(((UnaryOperation) jqlExpression).getOperand(),
-                    context);
-            Expression newBase = JclUnaryOperationTransformer.wrapExpression((UnaryOperation) jqlExpression,
-                    defaultResult.baseExpression);
+            UnaryOperation operation = (UnaryOperation) jqlExpression;
+            JqlFeatureTransformResult<C> defaultResult = findBase(operation.getOperand(), context);
+            Expression newBase = wrapExpression(operation, defaultResult.baseExpression);
             result = new JqlFeatureTransformResult<>(defaultResult.navigationBase, newBase);
         } else if (jqlExpression instanceof SpawnOperation) {
             SpawnOperation spawn = (SpawnOperation) jqlExpression;
-            TypeName typeName = jqlTransformers.getTypeNameFromResource(spawn.getType());
-            NE type = getModelAdapter().get(typeName).get();
+            QualifiedName qualifiedName = spawn.getType();
+            TypeName typeName = getTypeNameOf(
+                    qualifiedName,
+                    () -> jqlTransformers.getTypeNameFromResource(context.getContextNamespace().get(), qualifiedName.getName()),
+                    () -> jqlTransformers.getTypeNameFromResource(qualifiedName));
+            NE type = getModelAdapter().get(typeName)
+                    .orElseThrow(() -> new NoSuchElementException("No such element: " + typeName));
             result = new JqlFeatureTransformResult<>((C) type, jqlTransformers.transform(spawn, context));
         } else if (jqlExpression instanceof NavigationExpression) {
             NavigationExpression navigation = (NavigationExpression) jqlExpression;
             if (navigation.getBase() == null) {
-                TypeName typeName = this.jqlTransformers.getTypeNameFromResource(navigation.getQName());
+                QualifiedName qualifiedName = navigation.getQName();
+                TypeName typeName = null;
+                try {
+                    typeName = getTypeNameOf(
+                            qualifiedName,
+                            () -> jqlTransformers.getTypeNameFromResource(context.getContextNamespace().get(), qualifiedName.getName()),
+                            () -> jqlTransformers.getTypeNameFromResource(qualifiedName));
+                } catch (Exception ignored) { } // probably can be found with jql findBase
                 if (typeName != null) {
-                    NE type = getModelAdapter().get(typeName).get();
+                    final TypeName usedTypeName = typeName;
+                    NE type = getModelAdapter().get(typeName)
+                            .orElseThrow(() -> new NoSuchElementException("No such element: " + usedTypeName));
                     if (getModelAdapter().getAllActorTypes().contains(type)) {
                         result = new JqlFeatureTransformResult<>((C) type,
                                 ActorReferenceBuilder.create().withTypeName(typeName).build());
