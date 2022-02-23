@@ -73,7 +73,7 @@
 
 		<maven.compiler.source>11</maven.compiler.source>
 		<maven.compiler.target>11</maven.compiler.target>
-		<tycho-version>2.5.0</tycho-version>
+		<tycho-version>2.6.0</tycho-version>
 
         <espilon-runtime-version>1.0.0.20191219_123313_2da89c5_develop</espilon-runtime-version>
 
