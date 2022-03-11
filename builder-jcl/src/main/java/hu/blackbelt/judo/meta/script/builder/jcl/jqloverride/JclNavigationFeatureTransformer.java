@@ -38,8 +38,8 @@ public class JclNavigationFeatureTransformer<NE, P extends NE, E extends P, C ex
     private Optional<OperationCallParameter> createParam(CallParameter param, JclScriptBuildingContext<OP> context, OP op) {
         return Optional.ofNullable(param).flatMap(p -> {
             List<OPP> operationParameters = scriptBuilder.getScriptModelAdapter().getOperationParameters(op);
-            // TODO: JNG-3608
-            if (operationParameters.isEmpty()) return Optional.empty();
+            // TODO: It works for now, but proper validation need to be added (JNG-3608)
+            if (operationParameters.isEmpty() || param.getParam() == null) return Optional.empty();
             OPP firstParam = operationParameters.get(0);
             NE ne = scriptBuilder.getScriptModelAdapter().getOperationParameterType(firstParam)
                     .orElseThrow(() -> new RuntimeException(String.format("Operation parameter type %s cannot be found", firstParam)));
