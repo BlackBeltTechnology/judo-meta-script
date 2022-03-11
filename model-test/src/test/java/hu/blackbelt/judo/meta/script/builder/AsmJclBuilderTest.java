@@ -449,6 +449,34 @@ public class AsmJclBuilderTest {
         scriptModelResourceSupport.addContent(script2);
     }
 
+    private static Stream<String> boundOperationWithSpacesInParametersSource() {
+        return Stream.of(
+                "createdItem",
+                "createdItem ",
+                "createdItem  ",
+                " createdItem",
+                " createdItem ",
+                " createdItem  ",
+                "  createdItem",
+                "  createdItem  ",
+                "  createdItem "
+        );
+    }
+
+    @ParameterizedTest
+    @MethodSource("boundOperationWithSpacesInParametersSource")
+    void boundOperationWithSpacesInParameters(String operationParameter) {
+        Script script1 = createScript(String.format("var northwind::services::OrderInfo oi = new northwind::services::OrderInfo()\n" +
+                                                    "var northwind::services::OrderItem createdItem = oi._createItems()\n" +
+                                                    "var northwind::services::OrderItem createdItem2 = \n" +
+                                                    "  oi._createItems(new northwind::services::OrderItem())\n" +
+                                                    "var northwind::services::OrderItem createdItem3 = oi._createItems(%1$s)\n" +
+                                                    "oi._createItems()\n" +
+                                                    "oi._createItems(createdItem)", operationParameter));
+
+        scriptModelResourceSupport.addContent(script1);
+    }
+
     @Test
     void boundOperationWithShortenedNames() {
         Script script1 = createScript("var OrderInfo oi = new OrderInfo()\n" +
