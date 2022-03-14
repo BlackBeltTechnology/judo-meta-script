@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <?pde?>
-<target includeMode="feature" name="hu.blackbelt.judo.meta.script.targetdefinition.target" sequenceNumber="1646823757832">
+<target includeMode="feature" name="hu.blackbelt.judo.meta.script.targetdefinition.target" sequenceNumber="1647262915779">
   <locations>
     <location includeAllPlatforms="false" includeConfigurePhase="true" includeMode="planner" includeSource="true" type="InstallableUnit">
       <repository location="https://nexus.judo.technology/repository/p2/judo-epp-common/4.22.0.20220301_152447_0053c071_develop"/>
@@ -48,7 +48,7 @@
       <unit id="hu.blackbelt.judo.meta.expression.builder.jql.asm.feature.feature.group" version="0.0.0"/>
     </location>
     <location includeAllPlatforms="false" includeConfigurePhase="true" includeMode="planner" includeSource="true" type="InstallableUnit">
-      <repository location="https://nexus.judo.technology/repository/p2/judo-meta-jcl/1.0.1.20220309_095840_3c447cc3_develop"/>
+      <repository location="https://nexus.judo.technology/repository/p2/judo-meta-jcl/1.0.1.20220309_141456_760764ea_feature_JNG_2934_Whitespace_should_be_allowed_in_operation_call_parameter"/>
       <unit id="hu.blackbelt.judo.meta.jcl.feature.feature.group" version="0.0.0"/>
     </location>
   </locations>
