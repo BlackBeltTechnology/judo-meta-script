@@ -472,7 +472,7 @@ public class AsmJclBuilderTest {
                                                     "  oi._createItems(new northwind::services::OrderItem())\n" +
                                                     "var northwind::services::OrderItem createdItem3 = oi._createItems(%1$s)\n" +
                                                     "oi._createItems()\n" +
-                                                    "oi._createItems(createdItem)", operationParameter));
+                                                    "oi._createItems(createdItem2)", operationParameter));
 
         scriptModelResourceSupport.addContent(script1);
     }
