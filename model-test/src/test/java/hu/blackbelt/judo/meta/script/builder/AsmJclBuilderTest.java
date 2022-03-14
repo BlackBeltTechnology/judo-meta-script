@@ -449,7 +449,7 @@ public class AsmJclBuilderTest {
         scriptModelResourceSupport.addContent(script2);
     }
 
-    private static Stream<String> boundOperationWithSpacesInParametersSource() {
+    private static Stream<String> boundOperationWithSpacesInParameters() {
         return Stream.of(
                 "createdItem",
                 "createdItem ",
@@ -463,8 +463,8 @@ public class AsmJclBuilderTest {
         );
     }
 
-    @ParameterizedTest
-    @MethodSource("boundOperationWithSpacesInParametersSource")
+    @ParameterizedTest(name = "[{index}] _createItems({0})")
+    @MethodSource
     void boundOperationWithSpacesInParameters(String operationParameter) {
         Script script1 = createScript(String.format("var northwind::services::OrderInfo oi = new northwind::services::OrderInfo()\n" +
                                                     "var northwind::services::OrderItem createdItem = oi._createItems()\n" +
