@@ -34,6 +34,16 @@ public class AsmScriptModelAdapter implements ScriptModelAdapter<EClassifier, ED
     }
 
     @Override
+    public Optional<? extends EAttribute> getPrimitiveQuery(EClassifier clazz, String queryName) {
+        throw new UnsupportedOperationException("TODO: implement");
+    }
+
+    @Override
+    public Optional<? extends EReference> getComplexQuery(EClassifier clazz, String queryName) {
+        throw new UnsupportedOperationException("TODO: implement");
+    }
+
+    @Override
     public Optional<? extends EOperation> getOperation(EClassifier clazz, String operationName) {
         return ((EClass)clazz).getEOperations().stream().filter(op -> operationName.equals(op.getName())).findAny();
     }

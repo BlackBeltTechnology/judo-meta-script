@@ -12,6 +12,10 @@ public interface ScriptModelAdapter<NE, P extends NE, E extends P, C extends NE,
 
     ModelAdapter<NE, P, E, C, PTE, RTE, TO, TA, TR, S, M, U> getExpressionModelAdapter();
 
+    Optional<? extends PTE> getPrimitiveQuery(NE clazz, String queryName);
+
+    Optional<? extends RTE> getComplexQuery(NE clazz, String queryName);
+
     Optional<? extends OP> getOperation(NE clazz, String operationName);
 
     Optional<? extends NE> getOperationReturnType(OP operation);

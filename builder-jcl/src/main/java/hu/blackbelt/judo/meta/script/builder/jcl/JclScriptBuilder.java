@@ -2,8 +2,7 @@ package hu.blackbelt.judo.meta.script.builder.jcl;
 
 import hu.blackbelt.judo.meta.expression.*;
 import hu.blackbelt.judo.meta.expression.adapters.ModelAdapter;
-import hu.blackbelt.judo.meta.expression.builder.jql.JqlExpressionBuildException;
-import hu.blackbelt.judo.meta.expression.builder.jql.JqlExpressionBuilder;
+import hu.blackbelt.judo.meta.expression.builder.jql.*;
 import hu.blackbelt.judo.meta.expression.builder.jql.JqlExpressionBuilder.MappedTransferObjectCompatibility;
 import hu.blackbelt.judo.meta.expression.builder.jql.function.JqlFunctionTransformer;
 import hu.blackbelt.judo.meta.expression.builder.jql.function.JqlParameterizedFunctionTransformer;
@@ -127,6 +126,10 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
         return createScript(jclParser.parseString(operationBody), typeName, operationName);
     }
 
+    public Script createScript(JclAction jclAction, TypeName typeName, String operationName) {
+        return createScript(jclAction, typeName, operationName, new JclScriptBuildingContext<>());
+    }
+
     private Script createScript(JclAction jclAction, TypeName typeName, String operationName, JclScriptBuildingContext<OP> context) {
         ScriptBuilder builder = newScriptBuilder();
         if (typeName != null) {
@@ -237,10 +240,6 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
 
     private boolean storeObject(Variable variable) {
         return jqlExpressionBuilder.getExpressionResource().getContents().add(variable);
-    }
-
-    public Script createScript(JclAction jclAction, TypeName typeName, String operationName) {
-        return createScript(jclAction, typeName, operationName, new JclScriptBuildingContext<>());
     }
 
     public PartialScript<OP> createPartialScript(EObject jclPart, TypeName typeName, String operationName) {
@@ -641,7 +640,10 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
 
     private Expression createExpression(JqlExpression jql, EObject jclObject, JclScriptBuildingContext<OP> context) {
         try {
-            return jqlExpressionBuilder.createExpression(jql, context);
+            return jqlExpressionBuilder.createExpression(CreateExpressionArguments.<C, TO, NE>builder()
+                                                                 .withJqlExpression(jql)
+                                                                 .withContext(context)
+                                                                 .build());
         } catch (Exception e) {
             addError(e.getMessage(), jclObject, context);
             return null;

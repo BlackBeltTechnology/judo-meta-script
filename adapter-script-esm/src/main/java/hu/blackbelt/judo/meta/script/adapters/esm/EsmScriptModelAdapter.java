@@ -17,8 +17,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 
-public class EsmScriptModelAdapter implements
-		ScriptModelAdapter<NamespaceElement, Primitive, EnumerationType, Class, PrimitiveTypedElement, ReferenceTypedElement, TransferObjectType, PrimitiveTypedElement, ReferenceTypedElement, Sequence, hu.blackbelt.judo.meta.esm.measure.Measure, hu.blackbelt.judo.meta.esm.measure.Unit, Operation, Parameter> {
+public class EsmScriptModelAdapter implements ScriptModelAdapter<NamespaceElement, Primitive, EnumerationType, Class, PrimitiveTypedElement, ReferenceTypedElement, TransferObjectType, PrimitiveTypedElement, ReferenceTypedElement, Sequence, hu.blackbelt.judo.meta.esm.measure.Measure, hu.blackbelt.judo.meta.esm.measure.Unit, Operation, Parameter> {
 
 	private EsmModelAdapter esmModelAdapter;
 
@@ -29,6 +28,32 @@ public class EsmScriptModelAdapter implements
 	@Override
 	public EsmModelAdapter getExpressionModelAdapter() {
 		return esmModelAdapter;
+	}
+
+	@Override
+	public Optional<? extends PrimitiveTypedElement> getPrimitiveQuery(NamespaceElement clazz, String queryName) {
+		if (!(clazz instanceof TransferObjectType) || queryName == null || queryName.isEmpty()) {
+			return Optional.empty();
+		}
+
+		TransferObjectType transferObjectType = (TransferObjectType) clazz;
+
+		return EsmUtils.getAllDataMembers(transferObjectType).stream()
+				.filter(r -> r.isIsQuery() && queryName.equals(r.getName()))
+				.findAny();
+	}
+
+	@Override
+	public Optional<? extends ReferenceTypedElement> getComplexQuery(NamespaceElement clazz, String queryName) {
+		if (!(clazz instanceof TransferObjectType) || queryName == null || queryName.isEmpty()) {
+			return Optional.empty();
+		}
+
+		TransferObjectType transferObjectType = (TransferObjectType) clazz;
+
+		return EsmUtils.getAllOneWayRelationMembers(transferObjectType).stream()
+				.filter(r -> r.isIsQuery() && queryName.equals(r.getName()))
+				.findAny();
 	}
 
 	@Override

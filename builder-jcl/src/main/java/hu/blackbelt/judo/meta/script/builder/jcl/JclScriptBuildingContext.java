@@ -1,20 +1,12 @@
 package hu.blackbelt.judo.meta.script.builder.jcl;
 
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Optional;
-
-import org.eclipse.emf.ecore.EObject;
-
 import hu.blackbelt.judo.meta.expression.Expression;
 import hu.blackbelt.judo.meta.expression.builder.jql.ExpressionBuildingVariableResolver;
 import hu.blackbelt.judo.meta.expression.builder.jql.JqlExpressionBuildingContext;
 import hu.blackbelt.judo.meta.expression.variable.Variable;
-import hu.blackbelt.judo.meta.script.builder.jcl.JclScriptBuildingContext.JclContextGraphNode;
+import org.eclipse.emf.ecore.EObject;
+
+import java.util.*;
 
 public class JclScriptBuildingContext<OP> implements ExpressionBuildingVariableResolver {
 
@@ -153,8 +145,13 @@ public class JclScriptBuildingContext<OP> implements ExpressionBuildingVariableR
 	}
 
 	@Override
+	public void setInputParameterType(Object inputParameterType) {
+		throw new UnsupportedOperationException("Not implemented yet");
+	}
+
+	@Override
 	public Object getInputParameterType() {
-		throw new UnsupportedOperationException("Parameterized JCL expressions are not supported");
+		throw new UnsupportedOperationException("Not implemented yet");
 	}
 	
     @Override
