@@ -35,12 +35,14 @@ public class AsmScriptModelAdapter implements ScriptModelAdapter<EClassifier, ED
 
     @Override
     public Optional<? extends EAttribute> getPrimitiveQuery(EClassifier clazz, String queryName) {
-        throw new UnsupportedOperationException("TODO: implement");
+        // TODO: how to check if an attribute is a query attribute?
+        throw new UnsupportedOperationException(); // TODO
     }
 
     @Override
     public Optional<? extends EReference> getComplexQuery(EClassifier clazz, String queryName) {
-        throw new UnsupportedOperationException("TODO: implement");
+        // TODO: how to check if a reference is a query reference?
+        throw new UnsupportedOperationException(); // TODO
     }
 
     @Override
