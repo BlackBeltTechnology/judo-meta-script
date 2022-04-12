@@ -250,6 +250,7 @@
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute script.ecore#//operation/ParameterizedQueryCall/queryName"/>
         <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference script.ecore#//operation/ParameterizedQueryCall/input"/>
         <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference script.ecore#//operation/ParameterizedQueryCall/subject"/>
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference script.ecore#//operation/ParameterizedQueryCall/typeName"/>
         <genOperations ecoreOperation="script.ecore#//operation/ParameterizedQueryCall/toString"
             body="return getNamespace() + &quot;::&quot; + getName() + &quot;.&quot; + getQueryName() + &quot;(&quot; + getInput().toString() + &quot;)&quot;;"/>
       </genClasses>

@@ -6,8 +6,6 @@ import hu.blackbelt.judo.meta.expression.adapters.ModelAdapter;
 import java.util.List;
 import java.util.Optional;
 
-import org.eclipse.emf.common.util.EList;
-
 public interface ScriptModelAdapter<NE, P extends NE, E extends P, C extends NE, PTE, RTE, TO extends NE, TA, TR, S, M, U, OP, OPP> {
 
     ModelAdapter<NE, P, E, C, PTE, RTE, TO, TA, TR, S, M, U> getExpressionModelAdapter();
@@ -26,9 +24,17 @@ public interface ScriptModelAdapter<NE, P extends NE, E extends P, C extends NE,
 
     String getOperationParameterName(OPP operationParameter);
 
+    String getPrimitiveQueryParameterName(PTE operationParameter);
+
+    String getComplexQueryParameterName(RTE operationParameter);
+
     int getParameterLowerBound(OPP parameter);
 
     int getParameterUpperBound(OPP parameter);
+
+    int getQueryParameterLowerBound(RTE parameter);
+
+    int getQueryParameterUpperBound(RTE parameter);
 
     boolean isImmutableParameter(OPP parameter);
 

@@ -35,14 +35,28 @@ public class AsmScriptModelAdapter implements ScriptModelAdapter<EClassifier, ED
 
     @Override
     public Optional<? extends EAttribute> getPrimitiveQuery(EClassifier clazz, String queryName) {
-        // TODO: how to check if an attribute is a query attribute?
-        throw new UnsupportedOperationException(); // TODO
+        if (!(clazz instanceof EClass) || queryName == null | queryName.isEmpty()) {
+            return Optional.empty();
+        }
+
+        return ((EClass) clazz).getEAllAttributes().stream()
+                .filter(a -> queryName.equals(a.getName()) &&
+                             /* this might be a bit overkill */
+                             AsmUtils.getExtensionAnnotationCustomValue(a, "expression", "getter.parameter", false).isPresent())
+                .findAny();
     }
 
     @Override
     public Optional<? extends EReference> getComplexQuery(EClassifier clazz, String queryName) {
-        // TODO: how to check if a reference is a query reference?
-        throw new UnsupportedOperationException(); // TODO
+        if (!(clazz instanceof EClass) || queryName == null | queryName.isEmpty()) {
+            return Optional.empty();
+        }
+
+        return ((EClass) clazz).getEAllReferences().stream()
+                .filter(a -> queryName.equals(a.getName()) &&
+                             /* this might be a bit overkill */
+                             AsmUtils.getExtensionAnnotationCustomValue(a, "expression", "getter.parameter", false).isPresent())
+                .findAny();
     }
 
     @Override
@@ -66,12 +80,32 @@ public class AsmScriptModelAdapter implements ScriptModelAdapter<EClassifier, ED
     }
 
     @Override
+    public String getComplexQueryParameterName(EReference operationParameter) {
+        return "input";
+    }
+
+    @Override
+    public String getPrimitiveQueryParameterName(EAttribute operationParameter) {
+        return "input";
+    }
+
+    @Override
     public int getParameterLowerBound(EParameter parameter) {
         return parameter.getLowerBound();
     }
 
     @Override
     public int getParameterUpperBound(EParameter parameter) {
+        return parameter.getUpperBound();
+    }
+
+    @Override
+    public int getQueryParameterLowerBound(EReference parameter) {
+        return parameter.getLowerBound();
+    }
+
+    @Override
+    public int getQueryParameterUpperBound(EReference parameter) {
         return parameter.getUpperBound();
     }
 

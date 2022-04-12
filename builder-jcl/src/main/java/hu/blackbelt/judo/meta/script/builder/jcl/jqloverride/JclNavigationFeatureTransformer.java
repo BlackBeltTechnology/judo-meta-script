@@ -11,6 +11,7 @@ import hu.blackbelt.judo.meta.script.ScriptExpressionReference;
 import hu.blackbelt.judo.meta.script.builder.jcl.JclScriptBuilder;
 import hu.blackbelt.judo.meta.script.builder.jcl.JclScriptBuildingContext;
 import hu.blackbelt.judo.meta.script.immutable.ImmutableAware;
+import hu.blackbelt.judo.meta.script.operation.ComplexQueryCall;
 import hu.blackbelt.judo.meta.script.operation.OperationCallParameter;
 import hu.blackbelt.judo.meta.script.operation.util.builder.*;
 
@@ -48,6 +49,16 @@ public class JclNavigationFeatureTransformer<NE, P extends NE, E extends P, C ex
         });
     }
 
+    private Optional<OperationCallParameter> createQueryParam(CallParameter param, JclScriptBuildingContext<OP> context, RTE queryReference) {
+        return Optional.ofNullable(param).flatMap(p -> {
+            NE parameter = getModelAdapter().getReferenceParameterType(queryReference).orElseThrow(() -> new IllegalStateException("Query input type cannot be null"));
+            // TODO: It works for now, but proper validation will be needed in the future (JNG-3608)
+            Optional<TypeName> operationTypeName = scriptBuilder.getScriptModelAdapter().getExpressionModelAdapter().buildTypeName(parameter);
+            ScriptExpressionReference assignable = scriptBuilder.createAssignable(param.getParam(), context, operationTypeName);
+            return Optional.of(createComplexQueryCallParameter(assignable, queryReference));
+        });
+    }
+
     @Override
     protected JqlFeatureTransformResult<C> transformExtendedFeature(Feature jqlFeature, ExpressionBuildingVariableResolver context, Expression baseExpression, C navigationBase) {
         JclFeature jclFeature = (JclFeature) jqlFeature;
@@ -57,11 +68,10 @@ public class JclNavigationFeatureTransformer<NE, P extends NE, E extends P, C ex
             }
             TypeName subjectTypeName = getModelAdapter().buildTypeName(navigationBase).orElseThrow(() -> new IllegalArgumentException("Subject type name cannot be null"));
             JclScriptBuildingContext<OP> jclContext = (JclScriptBuildingContext<OP>) context;
-            Optional<? extends OP> operationOpt = scriptBuilder.getScriptModelAdapter().getOperation(navigationBase, jclFeature.getName());
-            Optional<? extends PTE> primitiveQueryOpt = Optional.empty();
-//            primitiveQueryOpt = scriptBuilder.getScriptModelAdapter().getPrimitiveQuery(navigationBase, jclFeature.getName());
-            Optional<? extends RTE> complexQueryOpt = Optional.empty();
-//            complexQueryOpt = scriptBuilder.getScriptModelAdapter().getComplexQuery(navigationBase, jclFeature.getName());
+            String jclFeatureName = jclFeature.getName();
+            Optional<? extends OP> operationOpt = scriptBuilder.getScriptModelAdapter().getOperation(navigationBase, jclFeatureName);
+            Optional<? extends PTE> primitiveQueryOpt = scriptBuilder.getScriptModelAdapter().getPrimitiveQuery(navigationBase, jclFeatureName);
+            Optional<? extends RTE> complexQueryOpt = scriptBuilder.getScriptModelAdapter().getComplexQuery(navigationBase, jclFeatureName);
             Expression resultBaseExpression;
             C resultNavigationBase;
             if (operationOpt.isPresent()) {
@@ -69,16 +79,30 @@ public class JclNavigationFeatureTransformer<NE, P extends NE, E extends P, C ex
                 resultNavigationBase = (C) scriptBuilder.getScriptModelAdapter().getOperationReturnType(operation).orElse(null);
                 resultBaseExpression = getOperationExpression(baseExpression, jclFeature, subjectTypeName, jclContext, resultNavigationBase, operation);
             } else if (primitiveQueryOpt.isPresent()) {
+                // TODO: Currently operation cannot return primitive type
                 throw new UnsupportedOperationException(); // TODO
             } else if (complexQueryOpt.isPresent()) {
-                throw new UnsupportedOperationException(); // TODO
+                RTE complexQuery = complexQueryOpt.get();
+                resultNavigationBase = getModelAdapter().getTarget(complexQuery);
+                resultBaseExpression = getComplexQueryExpression(baseExpression, jclFeature, subjectTypeName, jclContext, jclFeatureName, complexQuery);
             } else {
-                throw new NoSuchElementException(String.format("Callable feature named %s cannot be found.", jclFeature.getName()));
+                throw new NoSuchElementException(String.format("Callable feature %s cannot be found: %s", getModelAdapter().getFqName(navigationBase), jclFeatureName));
             }
             return new JqlFeatureTransformResult<>(resultNavigationBase, resultBaseExpression);
         } else {
             return super.transformExtendedFeature(jqlFeature, context, baseExpression, navigationBase);
         }
+    }
+
+    private ComplexQueryCall getComplexQueryExpression(Expression baseExpression, JclFeature jclFeature, TypeName subjectTypeName, JclScriptBuildingContext<OP> jclContext, String jclFeatureName, RTE complexQuery) {
+        return newComplexQueryCallBuilder()
+                .withName(subjectTypeName.getName())
+                .withNamespace(subjectTypeName.getNamespace())
+                .withQueryName(jclFeatureName)
+                .withInput(createQueryParam(jclFeature.getCall(), jclContext, complexQuery).orElseThrow())
+                .withSubject(newScriptExpressionReferenceBuilder().withExpression(baseExpression).build())
+                // TODO: typename
+                .build();
     }
 
     private Expression getOperationExpression(Expression baseExpression, JclFeature jclFeature, TypeName subjectTypeName, JclScriptBuildingContext<OP> jclContext, C resultNavigationBase, OP operation) {
@@ -220,16 +244,30 @@ public class JclNavigationFeatureTransformer<NE, P extends NE, E extends P, C ex
         }
     }
     
-    private OperationCallParameter createOperationCallParameter(ScriptExpressionReference assignable, OPP firstParam) {
+    private OperationCallParameter createOperationCallParameter(ScriptExpressionReference assignable, OPP param) {
         return newOperationCallParameterBuilder()
                 .withValue(assignable)
-                .withLowerBound(scriptBuilder.getScriptModelAdapter().getParameterLowerBound(firstParam))
-                .withUpperBound(scriptBuilder.getScriptModelAdapter().getParameterUpperBound(firstParam))
-                .withName(scriptBuilder.getScriptModelAdapter().getOperationParameterName(firstParam))
+                .withLowerBound(scriptBuilder.getScriptModelAdapter().getParameterLowerBound(param))
+                .withUpperBound(scriptBuilder.getScriptModelAdapter().getParameterUpperBound(param))
+                .withName(scriptBuilder.getScriptModelAdapter().getOperationParameterName(param))
                 .withTypeName(
                         scriptBuilder.getScriptModelAdapter()
                                 .getExpressionModelAdapter()
-                                .buildTypeName(scriptBuilder.getScriptModelAdapter().getOperationParameterType(firstParam).get())
+                                .buildTypeName(scriptBuilder.getScriptModelAdapter().getOperationParameterType(param).get())
+                                .get())
+                .build();
+    }
+
+    private OperationCallParameter createComplexQueryCallParameter(ScriptExpressionReference assignable, RTE query) {
+        return newOperationCallParameterBuilder()
+                .withValue(assignable)
+                .withLowerBound(scriptBuilder.getScriptModelAdapter().getQueryParameterLowerBound(query))
+                .withUpperBound(scriptBuilder.getScriptModelAdapter().getQueryParameterUpperBound(query))
+                .withName(scriptBuilder.getScriptModelAdapter().getComplexQueryParameterName(query))
+                .withTypeName(
+                        scriptBuilder.getScriptModelAdapter()
+                                .getExpressionModelAdapter()
+                                .buildTypeName(getModelAdapter().getReferenceParameterType(query).get())
                                 .get())
                 .build();
     }
