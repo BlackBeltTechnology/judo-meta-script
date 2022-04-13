@@ -83,10 +83,14 @@ public class JclNavigationFeatureTransformer<NE, P extends NE, E extends P, C ex
                 throw new UnsupportedOperationException(); // TODO
             } else if (complexQueryOpt.isPresent()) {
                 RTE complexQuery = complexQueryOpt.get();
+                // this might be not needed (?)
+                context.setInputParameterType(getModelAdapter().getReferenceParameterType(complexQuery).orElseThrow());
                 resultNavigationBase = getModelAdapter().getTarget(complexQuery);
-                resultBaseExpression = getComplexQueryExpression(baseExpression, jclFeature, subjectTypeName, jclContext, jclFeatureName, complexQuery);
+                resultBaseExpression = getComplexQueryExpression(baseExpression, jclFeature, subjectTypeName, jclContext, resultNavigationBase, jclFeatureName, complexQuery);
             } else {
-                throw new NoSuchElementException(String.format("Callable feature %s cannot be found: %s", getModelAdapter().getFqName(navigationBase), jclFeatureName));
+                throw new NoSuchElementException(String.format("Callable feature of %s (%s) cannot be found: %s",
+                                                               getModelAdapter().getName(navigationBase).orElseThrow(),
+                                                               getModelAdapter().getFqName(navigationBase), jclFeatureName));
             }
             return new JqlFeatureTransformResult<>(resultNavigationBase, resultBaseExpression);
         } else {
@@ -94,14 +98,14 @@ public class JclNavigationFeatureTransformer<NE, P extends NE, E extends P, C ex
         }
     }
 
-    private ComplexQueryCall getComplexQueryExpression(Expression baseExpression, JclFeature jclFeature, TypeName subjectTypeName, JclScriptBuildingContext<OP> jclContext, String jclFeatureName, RTE complexQuery) {
+    private ComplexQueryCall getComplexQueryExpression(Expression baseExpression, JclFeature jclFeature, TypeName subjectTypeName, JclScriptBuildingContext<OP> jclContext, C resultNavigationBase, String jclFeatureName, RTE complexQuery) {
         return newComplexQueryCallBuilder()
                 .withName(subjectTypeName.getName())
                 .withNamespace(subjectTypeName.getNamespace())
                 .withQueryName(jclFeatureName)
                 .withInput(createQueryParam(jclFeature.getCall(), jclContext, complexQuery).orElseThrow())
                 .withSubject(newScriptExpressionReferenceBuilder().withExpression(baseExpression).build())
-                // TODO: typename
+                .withTypeName(getModelAdapter().buildTypeName(resultNavigationBase).orElseThrow())
                 .build();
     }
 
