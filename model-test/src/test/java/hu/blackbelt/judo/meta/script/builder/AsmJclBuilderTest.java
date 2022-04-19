@@ -151,7 +151,11 @@ public class AsmJclBuilderTest {
     @SneakyThrows
     private Script createScript(String scriptBody, String namespace, String name) {
         Script script = scriptBuilder.createScript(scriptBody,
-                                                   newTypeNameBuilder().withNamespace(namespace).withName(name).build(), "test");
+                                                   newTypeNameBuilder()
+                                                           .withNamespace(namespace)
+                                                           .withName(name)
+                                                           .build(),
+                                                   "test");
         log.debug(script.toString());
         runEpsilon();
         return script;
@@ -1263,7 +1267,7 @@ public class AsmJclBuilderTest {
     @Test
     public void testInheritedOperationCall() {
         initResources("TestInheritedOperationCall-asm.model", "TestInheritedOperationCall-measure.model");
-        
+
         createScript("var TestInheritedOperationCall::Cashier c = new TestInheritedOperationCall::Cashier(name = 'c', cashierID = 'eid')\n" +
                      "c.scheduleWork()\n",
                      "TestInheritedOperationCall", "Tester");
@@ -1297,7 +1301,7 @@ public class AsmJclBuilderTest {
     @MethodSource("testEqualsWithBooleanExpressionsSource")
     public void testEqualsWithBooleanExpressions(final String expression) {
         defaultInitialization();
-        
+
         assertDoesNotThrow(() -> createScript(expression));
     }
 
@@ -1338,7 +1342,7 @@ public class AsmJclBuilderTest {
     @MethodSource("testUsingNonFQNamesSource")
     public void testUsingNonFQNames(final String script) {
         defaultInitialization();
-        
+
         assertDoesNotThrow(() -> createScript(script));
     }
 
@@ -1375,6 +1379,16 @@ public class AsmJclBuilderTest {
         JclScriptBuildException exception = assertThrows(
                 JclScriptBuildException.class, () -> createScript(scriptEntry.getKey()));
         assertThat(exception.getMessage(), containsString(scriptEntry.getValue()));
+    }
+
+    @Test
+    public void testParameterizedQueryCall() {
+        initResources("ParameterizedQueryTest-asm.model", "ParameterizedQueryTest-measure.model");
+
+        Script script = createScript("var Tester t = new Tester(name = 'T')\n" +
+                                     "var Tester[] ts = t.cq(new QueryInput(attribute = 'T'))",
+//                                     "var Tester[] ts = t.test()",
+                                     "ParameterizedQueryTest", "Tester");
     }
 
 }
