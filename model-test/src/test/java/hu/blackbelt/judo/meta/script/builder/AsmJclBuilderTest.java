@@ -62,20 +62,26 @@ public class AsmJclBuilderTest {
 
     private ScriptUtils scriptUtils;
 
-    public void defaultInitialization() {
-        initResources("src/test/model/asm.model", "src/test/model/measure.model");
+    private void defaultInitialization() {
+        initResources("asm.model", "measure.model");
     }
 
     private void initResources(String asmModelPath, String measureModelPath) {
+        String usedAsmModelPath = !asmModelPath.contains("src/test/model/") && asmModelPath.matches("[^/\\\\]+\\.model")
+                ? "src/test/model/" + asmModelPath
+                : asmModelPath;
+        String usedMeasureModelPath = !measureModelPath.contains("src/test/model/") && measureModelPath.matches("[^/\\\\]+\\.model")
+                ? "src/test/model/" + measureModelPath
+                : measureModelPath;
         try {
             AsmModelResourceSupport asmModelResourceSupport = AsmModelResourceSupport
                     .loadAsm(AsmModelResourceSupport.LoadArguments.asmLoadArgumentsBuilder()
-                                     .file(new File(asmModelPath)).uri(URI.createURI("urn:test.judo-meta-asm"))
+                                     .file(new File(usedAsmModelPath)).uri(URI.createURI("urn:test.judo-meta-asm"))
                                      .build());
             asmResource = asmModelResourceSupport.getResource();
             MeasureModelResourceSupport measureModelResourceSupport = MeasureModelResourceSupport
                     .loadMeasure(MeasureModelResourceSupport.LoadArguments.measureLoadArgumentsBuilder()
-                                         .file(new File(measureModelPath))
+                                         .file(new File(usedMeasureModelPath))
                                          .uri(URI.createURI("urn:test.judo-meta-measure")).build());
             measureResource = measureModelResourceSupport.getResource();
 
@@ -517,14 +523,16 @@ public class AsmJclBuilderTest {
                 " createdItem ",
                 " createdItem  ",
                 "  createdItem",
-                "  createdItem  ",
-                "  createdItem "
+                "  createdItem ",
+                "  createdItem  "
         );
     }
 
     @ParameterizedTest(name = "[{index}] _createItems({0})")
     @MethodSource
     void boundOperationWithSpacesInParameters(String operationParameter) {
+        defaultInitialization();
+
         Script script1 = createScript(String.format("var northwind::services::OrderInfo oi = new northwind::services::OrderInfo()\n" +
                                                     "var northwind::services::OrderItem createdItem = oi._createItems()\n" +
                                                     "var northwind::services::OrderItem createdItem2 = \n" +
@@ -981,6 +989,8 @@ public class AsmJclBuilderTest {
     @ParameterizedTest
     @MethodSource("testInvalidUnsetSource")
     public void testInvalidUnset(String script) {
+        defaultInitialization();
+
         JclScriptBuildException exception = assertThrows(JclScriptBuildException.class, () -> createScript(script));
         assertThat(exception.getMessage(), containsString(INVALID_UNSET_CALL));
     }
@@ -1252,7 +1262,7 @@ public class AsmJclBuilderTest {
 
     @Test
     public void testInheritedOperationCall() {
-        initResources("src/test/model/TestInheritedOperationCall-asm.model", "src/test/model/TestInheritedOperationCall-measure.model");
+        initResources("TestInheritedOperationCall-asm.model", "TestInheritedOperationCall-measure.model");
         
         createScript("var TestInheritedOperationCall::Cashier c = new TestInheritedOperationCall::Cashier(name = 'c', cashierID = 'eid')\n" +
                      "c.scheduleWork()\n",
