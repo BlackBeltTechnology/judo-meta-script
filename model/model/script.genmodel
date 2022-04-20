@@ -254,8 +254,22 @@
         <genOperations ecoreOperation="script.ecore#//operation/ParameterizedQueryCall/toString"
             body="return getNamespace() + &quot;::&quot; + getName() + &quot;.&quot; + getQueryName() + &quot;(&quot; + getInput().toString() + &quot;)&quot;;"/>
       </genClasses>
-      <genClasses ecoreClass="script.ecore#//operation/ComplexQueryCall"/>
-      <genClasses ecoreClass="script.ecore#//operation/PrimitiveQueryCall"/>
+      <genClasses ecoreClass="script.ecore#//operation/ComplexQueryCall">
+        <genOperations ecoreOperation="script.ecore#//operation/ComplexQueryCall/getObjectType"
+            body="return modelAdapter.get(getTypeName()).orElse(null);">
+          <genParameters ecoreParameter="script.ecore#//operation/ComplexQueryCall/getObjectType/modelAdapter"/>
+        </genOperations>
+        <genOperations ecoreOperation="script.ecore#//operation/ComplexQueryCall/toString"
+            body="return getNamespace() + &quot;::&quot; + getName() + &quot;.&quot; + getQueryName() + &quot;(&quot; + getInput().toString() + &quot;)&quot;;"/>
+      </genClasses>
+      <genClasses ecoreClass="script.ecore#//operation/PrimitiveQueryCall">
+        <genOperations ecoreOperation="script.ecore#//operation/PrimitiveQueryCall/getObjectType"
+            body="return modelAdapter.get(getTypeName()).orElse(null);">
+          <genParameters ecoreParameter="script.ecore#//operation/PrimitiveQueryCall/getObjectType/modelAdapter"/>
+        </genOperations>
+        <genOperations ecoreOperation="script.ecore#//operation/PrimitiveQueryCall/toString"
+            body="return getNamespace() + &quot;::&quot; + getName() + &quot;.&quot; + getQueryName() + &quot;(&quot; + getInput().toString() + &quot;)&quot;;"/>
+      </genClasses>
     </nestedGenPackages>
     <nestedGenPackages prefix="Binding" resource="XMI" disposableProviderFactory="true"
         dataTypeConverters="true" extensibleProviderFactory="true" childCreationExtenders="true"

@@ -423,8 +423,32 @@
           eType="ecore:EClass platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//TypeName"
           containment="true"/>
     </eClassifiers>
-    <eClassifiers xsi:type="ecore:EClass" name="ComplexQueryCall" eSuperTypes="#//operation/ParameterizedQueryCall"/>
-    <eClassifiers xsi:type="ecore:EClass" name="PrimitiveQueryCall" eSuperTypes="#//operation/ParameterizedQueryCall"/>
+    <eClassifiers xsi:type="ecore:EClass" name="ComplexQueryCall" eSuperTypes="#//operation/ParameterizedQueryCall platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//CollectionExpression">
+      <eOperations name="getObjectType" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EJavaObject">
+        <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
+          <details key="body" value="return modelAdapter.get(getTypeName()).orElse(null);"/>
+        </eAnnotations>
+        <eParameters name="modelAdapter" lowerBound="1" eType="ecore:EClass platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//ModelAdapter"/>
+      </eOperations>
+      <eOperations name="toString" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString">
+        <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
+          <details key="body" value="return getNamespace() + &quot;::&quot; + getName() + &quot;.&quot; + getQueryName() + &quot;(&quot; + getInput().toString() + &quot;)&quot;;"/>
+        </eAnnotations>
+      </eOperations>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="PrimitiveQueryCall" eSuperTypes="#//operation/ParameterizedQueryCall platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//ObjectExpression">
+      <eOperations name="getObjectType" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EJavaObject">
+        <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
+          <details key="body" value="return modelAdapter.get(getTypeName()).orElse(null);"/>
+        </eAnnotations>
+        <eParameters name="modelAdapter" lowerBound="1" eType="ecore:EClass platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//ModelAdapter"/>
+      </eOperations>
+      <eOperations name="toString" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString">
+        <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
+          <details key="body" value="return getNamespace() + &quot;::&quot; + getName() + &quot;.&quot; + getQueryName() + &quot;(&quot; + getInput().toString() + &quot;)&quot;;"/>
+        </eAnnotations>
+      </eOperations>
+    </eClassifiers>
   </eSubpackages>
   <eSubpackages name="binding" nsURI="http://blackbelt.hu/judo/meta/script/binding"
       nsPrefix="binding">

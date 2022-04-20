@@ -1,23 +1,14 @@
 package hu.blackbelt.judo.meta.script.adapters.asm;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Optional;
-
-import org.eclipse.emf.ecore.EAttribute;
-import org.eclipse.emf.ecore.EClass;
-import org.eclipse.emf.ecore.EClassifier;
-import org.eclipse.emf.ecore.EDataType;
-import org.eclipse.emf.ecore.EEnum;
-import org.eclipse.emf.ecore.EOperation;
-import org.eclipse.emf.ecore.EParameter;
-import org.eclipse.emf.ecore.EReference;
-
 import hu.blackbelt.judo.meta.asm.runtime.AsmUtils;
 import hu.blackbelt.judo.meta.expression.TypeName;
 import hu.blackbelt.judo.meta.measure.Measure;
 import hu.blackbelt.judo.meta.measure.Unit;
 import hu.blackbelt.judo.meta.script.adapters.ScriptModelAdapter;
+import org.eclipse.emf.ecore.*;
+
+import java.util.List;
+import java.util.Optional;
 
 public class AsmScriptModelAdapter implements ScriptModelAdapter<EClassifier, EDataType, EEnum, EClass, EAttribute, EReference, EClass, EAttribute, EReference, EClassifier, Measure, Unit, EOperation, EParameter> {
 
@@ -35,33 +26,32 @@ public class AsmScriptModelAdapter implements ScriptModelAdapter<EClassifier, ED
 
     @Override
     public Optional<? extends EAttribute> getPrimitiveQuery(EClassifier clazz, String queryName) {
-        if (!(clazz instanceof EClass) || queryName == null | queryName.isEmpty()) {
-            return Optional.empty();
-        }
-
-        return ((EClass) clazz).getEAllAttributes().stream()
-                .filter(a -> queryName.equals(a.getName()) &&
-                             /* this might be a bit overkill */
-                             AsmUtils.getExtensionAnnotationCustomValue(a, "expression", "getter.parameter", false).isPresent())
-                .findAny();
+        return !(clazz instanceof EClass) || queryName == null || queryName.isEmpty()
+                ? Optional.empty()
+                : ((EClass) clazz).getEAllAttributes().stream()
+                                  .filter(r -> queryName.equals(r.getName())).findAny()
+                                  .filter(AsmScriptModelAdapter::isParameterizedFeature);
     }
 
     @Override
     public Optional<? extends EReference> getComplexQuery(EClassifier clazz, String queryName) {
-        if (!(clazz instanceof EClass) || queryName == null | queryName.isEmpty()) {
-            return Optional.empty();
-        }
+        return !(clazz instanceof EClass) || queryName == null || queryName.isEmpty()
+                ? Optional.empty()
+                : ((EClass) clazz).getEAllReferences().stream()
+                                  .filter(r -> queryName.equals(r.getName())).findAny()
+                                  .filter(AsmScriptModelAdapter::isParameterizedFeature);
+    }
 
-        return ((EClass) clazz).getEAllReferences().stream()
-                .filter(a -> queryName.equals(a.getName()) &&
-                             /* this might be a bit overkill */
-                             AsmUtils.getExtensionAnnotationCustomValue(a, "expression", "getter.parameter", false).isPresent())
-                .findAny();
+    public static boolean isParameterizedFeature(EStructuralFeature feature) {
+        return feature.getEAnnotations().stream()
+                      .anyMatch(a -> a.getSource() != null &&
+                                     a.getSource().endsWith("parameterized") &&
+                                     "true".equals(a.getDetails().get("value")));
     }
 
     @Override
     public Optional<? extends EOperation> getOperation(EClassifier clazz, String operationName) {
-        return ((EClass)clazz).getEOperations().stream().filter(op -> operationName.equals(op.getName())).findAny();
+        return ((EClass) clazz).getEOperations().stream().filter(op -> operationName.equals(op.getName())).findAny();
     }
 
     @Override
@@ -145,7 +135,7 @@ public class AsmScriptModelAdapter implements ScriptModelAdapter<EClassifier, ED
     @Override
     public Optional<EClass> getOperationThisType(EOperation operation) {
         return AsmUtils.getExtensionAnnotationValue(operation, "instanceRepresentation", false)
-                .map(fqName -> (EClass) asmModelAdapter.getAsmUtils().resolve(fqName).get());
+                       .map(fqName -> (EClass) asmModelAdapter.getAsmUtils().resolve(fqName).get());
     }
 
     @Override
@@ -159,7 +149,7 @@ public class AsmScriptModelAdapter implements ScriptModelAdapter<EClassifier, ED
 
     @Override
     public Optional<String> getDefaultConstructorAttribute(EClass clazz) {
-        if (clazz.getEAllAttributes().size() ==1) {
+        if (clazz.getEAllAttributes().size() == 1) {
             return Optional.of(clazz.getEAllAttributes().get(0).getName());
         } else {
             return Optional.empty();

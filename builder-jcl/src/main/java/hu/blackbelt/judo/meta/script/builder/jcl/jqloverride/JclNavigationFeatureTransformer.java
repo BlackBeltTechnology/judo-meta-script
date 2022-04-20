@@ -25,7 +25,7 @@ public class JclNavigationFeatureTransformer<NE, P extends NE, E extends P, C ex
 
     private final JclScriptBuilder<NE, P, E, C, PTE, RTE, TO, TA, TR, S, M, U, OP, OPP> scriptBuilder;
 
-    public JclNavigationFeatureTransformer(JqlTransformers<NE, P, E, C, PTE, RTE, TO, TA, TR, S, M, U>  jqlTransformers, JclScriptBuilder<NE, P, E, C, PTE, RTE, TO, TA, TR, S, M, U, OP, OPP> scriptBuilder) {
+    public JclNavigationFeatureTransformer(JqlTransformers<NE, P, E, C, PTE, RTE, TO, TA, TR, S, M, U> jqlTransformers, JclScriptBuilder<NE, P, E, C, PTE, RTE, TO, TA, TR, S, M, U, OP, OPP> scriptBuilder) {
         super(jqlTransformers);
         this.scriptBuilder = scriptBuilder;
     }
@@ -42,7 +42,7 @@ public class JclNavigationFeatureTransformer<NE, P extends NE, E extends P, C ex
             if (operationParameters.isEmpty() || param.getParam() == null) return Optional.empty();
             OPP firstParam = operationParameters.get(0);
             NE ne = scriptBuilder.getScriptModelAdapter().getOperationParameterType(firstParam)
-                    .orElseThrow(() -> new RuntimeException(String.format("Operation parameter type %s cannot be found", firstParam)));
+                                 .orElseThrow(() -> new RuntimeException(String.format("Operation parameter type %s cannot be found", firstParam)));
             Optional<TypeName> operationTypeName = scriptBuilder.getScriptModelAdapter().getExpressionModelAdapter().buildTypeName(ne);
             ScriptExpressionReference assignable = scriptBuilder.createAssignable(param.getParam(), context, operationTypeName);
             return Optional.of(createOperationCallParameter(assignable, firstParam));
@@ -82,11 +82,8 @@ public class JclNavigationFeatureTransformer<NE, P extends NE, E extends P, C ex
                 // TODO: Currently operation cannot return primitive type
                 throw new UnsupportedOperationException(); // TODO
             } else if (complexQueryOpt.isPresent()) {
-                RTE complexQuery = complexQueryOpt.get();
-                // this might be not needed (?)
-                context.setInputParameterType(getModelAdapter().getReferenceParameterType(complexQuery).orElseThrow());
-                resultNavigationBase = getModelAdapter().getTarget(complexQuery);
-                resultBaseExpression = getComplexQueryExpression(baseExpression, jclFeature, subjectTypeName, jclContext, resultNavigationBase, jclFeatureName, complexQuery);
+                resultNavigationBase = getModelAdapter().getTarget(complexQueryOpt.get());
+                resultBaseExpression = getComplexQueryExpression(baseExpression, jclFeature, subjectTypeName, jclContext, resultNavigationBase, jclFeatureName, complexQueryOpt.get());
             } else {
                 throw new NoSuchElementException(String.format("Callable feature of %s (%s) cannot be found: %s",
                                                                getModelAdapter().getName(navigationBase).orElseThrow(),
@@ -242,12 +239,12 @@ public class JclNavigationFeatureTransformer<NE, P extends NE, E extends P, C ex
                     throw new IllegalStateException("Reference expression must be object or collection");
                 }
             }
-            
+
         } else {
             return super.createReferenceSelector(reference, referenceName, referenceExpression);
         }
     }
-    
+
     private OperationCallParameter createOperationCallParameter(ScriptExpressionReference assignable, OPP param) {
         return newOperationCallParameterBuilder()
                 .withValue(assignable)
@@ -256,9 +253,9 @@ public class JclNavigationFeatureTransformer<NE, P extends NE, E extends P, C ex
                 .withName(scriptBuilder.getScriptModelAdapter().getOperationParameterName(param))
                 .withTypeName(
                         scriptBuilder.getScriptModelAdapter()
-                                .getExpressionModelAdapter()
-                                .buildTypeName(scriptBuilder.getScriptModelAdapter().getOperationParameterType(param).get())
-                                .get())
+                                     .getExpressionModelAdapter()
+                                     .buildTypeName(scriptBuilder.getScriptModelAdapter().getOperationParameterType(param).orElseThrow())
+                                     .orElseThrow())
                 .build();
     }
 
@@ -270,9 +267,9 @@ public class JclNavigationFeatureTransformer<NE, P extends NE, E extends P, C ex
                 .withName(scriptBuilder.getScriptModelAdapter().getComplexQueryParameterName(query))
                 .withTypeName(
                         scriptBuilder.getScriptModelAdapter()
-                                .getExpressionModelAdapter()
-                                .buildTypeName(getModelAdapter().getReferenceParameterType(query).get())
-                                .get())
+                                     .getExpressionModelAdapter()
+                                     .buildTypeName(getModelAdapter().getReferenceParameterType(query).orElseThrow())
+                                     .orElseThrow())
                 .build();
     }
 }

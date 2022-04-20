@@ -1385,10 +1385,9 @@ public class AsmJclBuilderTest {
     public void testParameterizedQueryCall() {
         initResources("ParameterizedQueryTest-asm.model", "ParameterizedQueryTest-measure.model");
 
-        Script script = createScript("var Tester t = new Tester(name = 'T')\n" +
-                                     "var Tester[] ts = t.cq(new QueryInput(attribute = 'T'))",
-//                                     "var Tester[] ts = t.test()",
-                                     "ParameterizedQueryTest", "Tester");
+        assertDoesNotThrow(() -> createScript("var Tester t = new Tester(name = 'T')\n" +
+                                              "var Tester[] ts = t.cq(new QueryInput(attribute = 'T'))",
+                                              "ParameterizedQueryTest", "Tester"));
     }
 
 }

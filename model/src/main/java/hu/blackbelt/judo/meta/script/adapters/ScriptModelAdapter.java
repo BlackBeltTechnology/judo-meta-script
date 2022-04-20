@@ -55,9 +55,9 @@ public interface ScriptModelAdapter<NE, P extends NE, E extends P, C extends NE,
     Optional<? extends NE> getType(TypeName elementName, boolean resolveDefaultTransferObject);
 
     Optional<String> getOperationReturnName(OP operation);
-    
+
     boolean isRequiredTransferAttribute(TA attribute);
-        
+
     boolean isRequiredTransferRelation(TR relation);
 
 }
