@@ -26,7 +26,8 @@ import org.eclipse.emf.common.util.URI;
 import org.eclipse.emf.ecore.*;
 import org.eclipse.emf.ecore.resource.Resource;
 import org.hamcrest.Matchers;
-import org.junit.jupiter.api.*;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
 
@@ -38,7 +39,9 @@ import java.util.stream.Stream;
 import static hu.blackbelt.epsilon.runtime.execution.ExecutionContext.executionContextBuilder;
 import static hu.blackbelt.epsilon.runtime.execution.contexts.EvlExecutionContext.evlExecutionContextBuilder;
 import static hu.blackbelt.epsilon.runtime.execution.model.emf.WrappedEmfModelContext.wrappedEmfModelContextBuilder;
+import static hu.blackbelt.judo.meta.asm.support.AsmModelResourceSupport.LoadArguments.asmLoadArgumentsBuilder;
 import static hu.blackbelt.judo.meta.expression.util.builder.ExpressionBuilders.newTypeNameBuilder;
+import static hu.blackbelt.judo.meta.measure.support.MeasureModelResourceSupport.LoadArguments.measureLoadArgumentsBuilder;
 import static hu.blackbelt.judo.meta.script.builder.jcl.JclScriptBuilder.INVALID_UNSET_CALL;
 import static hu.blackbelt.judo.meta.script.support.ScriptModelResourceSupport.scriptModelResourceSupportBuilder;
 import static org.hamcrest.MatcherAssert.assertThat;
@@ -75,14 +78,16 @@ public class AsmJclBuilderTest {
                 : measureModelPath;
         try {
             AsmModelResourceSupport asmModelResourceSupport = AsmModelResourceSupport
-                    .loadAsm(AsmModelResourceSupport.LoadArguments.asmLoadArgumentsBuilder()
-                                     .file(new File(usedAsmModelPath)).uri(URI.createURI("urn:test.judo-meta-asm"))
+                    .loadAsm(asmLoadArgumentsBuilder()
+                                     .file(new File(usedAsmModelPath))
+                                     .uri(URI.createURI("urn:test.judo-meta-asm"))
                                      .build());
             asmResource = asmModelResourceSupport.getResource();
             MeasureModelResourceSupport measureModelResourceSupport = MeasureModelResourceSupport
-                    .loadMeasure(MeasureModelResourceSupport.LoadArguments.measureLoadArgumentsBuilder()
+                    .loadMeasure(measureLoadArgumentsBuilder()
                                          .file(new File(usedMeasureModelPath))
-                                         .uri(URI.createURI("urn:test.judo-meta-measure")).build());
+                                         .uri(URI.createURI("urn:test.judo-meta-measure"))
+                                         .build());
             measureResource = measureModelResourceSupport.getResource();
 
             scriptModelResourceSupport = scriptModelResourceSupportBuilder()
@@ -109,19 +114,33 @@ public class AsmJclBuilderTest {
         Log log = new Slf4jLog();
 
         // Execution context
-        executionContext = executionContextBuilder().log(log).resourceSet(scriptModelResourceSupport.getResourceSet())
+        executionContext = executionContextBuilder()
+                .log(log)
+                .resourceSet(scriptModelResourceSupport.getResourceSet())
                 .metaModels(Collections.emptyList())
                 .modelContexts(ImmutableList.of(
-                        wrappedEmfModelContextBuilder().log(log).name("NORTHWIND").validateModel(false)
-                                .aliases(ImmutableList.of("ASM")).resource(asmResource).build(),
-                        wrappedEmfModelContextBuilder().log(log).name("NORTHWIND_MEASURES").validateModel(false)
-                                .aliases(ImmutableList.of("MEASURES")).resource(measureResource).build(),
-                        wrappedEmfModelContextBuilder().log(log).name("SCRIPT").validateModel(true)
-                                .aliases(ImmutableList.of("SCRIPT"))
-                                .resource(scriptModelResourceSupport.getResource()).build()))
+                        wrappedEmfModelContextBuilder().log(log)
+                                                       .name("NORTHWIND")
+                                                       .validateModel(false)
+                                                       .resource(asmResource)
+                                                       .aliases(ImmutableList.of("ASM"))
+                                                       .build(),
+                        wrappedEmfModelContextBuilder().log(log)
+                                                       .name("NORTHWIND_MEASURES")
+                                                       .validateModel(false)
+                                                       .resource(measureResource)
+                                                       .aliases(ImmutableList.of("MEASURES"))
+                                                       .build(),
+                        wrappedEmfModelContextBuilder().log(log)
+                                                       .name("SCRIPT")
+                                                       .validateModel(true)
+                                                       .aliases(ImmutableList.of("SCRIPT"))
+                                                       .resource(scriptModelResourceSupport.getResource())
+                                                       .build()))
                 .injectContexts(ImmutableMap.of("scriptAdapter", scriptAdapter,
                                                 "scriptUtils", scriptUtils,
-                                                "exprAdapter", exprAdapter)).build();
+                                                "exprAdapter", exprAdapter))
+                .build();
 
         // run the model / metadata loading
         executionContext.load();
@@ -129,14 +148,16 @@ public class AsmJclBuilderTest {
         // Transformation script
         executionContext.executeProgram(evlExecutionContextBuilder()
                                                 .source(new File("../model/src/main/epsilon/validations/script.evl").toURI())
-                                                .expectedErrors(Collections.emptyList()).expectedWarnings(Collections.emptyList()).build());
+                                                .expectedErrors(Collections.emptyList())
+                                                .expectedWarnings(Collections.emptyList())
+                                                .build());
 
         executionContext.commit();
         executionContext.close();
     }
 
     @AfterEach
-    void tearDown(final TestInfo testInfo) throws Exception {
+    void tearDown() {
         asmResource = null;
         measureResource = null;
         scriptAdapter = null;
@@ -1391,16 +1412,12 @@ public class AsmJclBuilderTest {
     }
 
     @Test
-    @Disabled
     public void testPrimitiveQueryCall() {
         initResources("ParameterizedQueryTest-asm.model", "ParameterizedQueryTest-measure.model");
 
-        assertDoesNotThrow(() -> {
-            Script script = createScript("var Tester t = new Tester(name = 'T')\n" +
-                                         "var Tester tnew = new Tester(name = t.pq(new QueryInput(attribute = 'T')))",
-                                         "ParameterizedQueryTest", "Tester");
-            return script;
-        });
+        assertDoesNotThrow(() -> createScript("var Tester t = new Tester(name = 'T')\n" +
+                                              "var Tester tnew = new Tester(name = t.pq(new QueryInput(attribute = 'T')))",
+                                              "ParameterizedQueryTest", "Tester"));
     }
 
 }

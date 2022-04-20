@@ -1,537 +1,588 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<ecore:EPackage xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" xmi:id="(psm/(esm/_jQ2TcL_REeyKo--giI1wiw)/Model)/Package" name="ParameterizedQueryTest" nsURI="http://blackbelt.hu/judo/ParameterizedQueryTest/ParameterizedQueryTest" nsPrefix="runtimeParameterizedQueryTestParameterizedQueryTest">
-  <eClassifiers xsi:type="ecore:EClass" xmi:id="(psm/(esm/_q8nsUL_REeyKo--giI1wiw)/UnmappedTransferObjectType)/UnmappedTransferObject" name="QueryInput">
-    <eAnnotations xmi:id="(psm/(esm/_q8nsUL_REeyKo--giI1wiw)/UnmappedTransferObjectType)/TransferObjectTypeAnnotationClass" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/transferObjectType">
-      <details xmi:id="(psm/(esm/_q8nsUL_REeyKo--giI1wiw)/UnmappedTransferObjectType)/TransferObjectTypeAnnotationClass/TransferObject" key="value" value="true"/>
+<ecore:EPackage xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" xmi:id="(psm/(esm/_GYpkkMCLEeymX5-FvH_ZQQ)/Model)/Package" name="ParameterizedQueryTest" nsURI="http://blackbelt.hu/judo/ParameterizedQueryTest/ParameterizedQueryTest" nsPrefix="runtimeParameterizedQueryTestParameterizedQueryTest">
+  <eClassifiers xsi:type="ecore:EClass" xmi:id="(psm/(esm/_dMBOsMCLEeymX5-FvH_ZQQ)/UnmappedTransferObjectType)/UnmappedTransferObject" name="QueryInput">
+    <eAnnotations xmi:id="(psm/(esm/_dMBOsMCLEeymX5-FvH_ZQQ)/UnmappedTransferObjectType)/TransferObjectTypeAnnotationClass" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/transferObjectType">
+      <details xmi:id="(psm/(esm/_dMBOsMCLEeymX5-FvH_ZQQ)/UnmappedTransferObjectType)/TransferObjectTypeAnnotationClass/TransferObject" key="value" value="true"/>
     </eAnnotations>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" xmi:id="(psm/(esm/_sKoXkL_REeyKo--giI1wiw)/TransferAttributeFromAttribute)/TransferObjectAttribute" name="attribute" lowerBound="1" eType="(psm/(esm/_jQ2Tcr_REeyKo--giI1wiw)/StringType)/StringType">
-      <eAnnotations xmi:id="(psm/(esm/_sKoXkL_REeyKo--giI1wiw)/TransferAttributeFromAttribute)/StringTransferAttributeConstraints" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/constraints">
-        <details xmi:id="(psm/(esm/_sKoXkL_REeyKo--giI1wiw)/TransferAttributeFromAttribute)/StringTransferAttributeConstraints/MaxLength" key="maxLength" value="255"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" xmi:id="(psm/(esm/_ebboIMCLEeymX5-FvH_ZQQ)/TransferAttributeFromAttribute)/TransferObjectAttribute" name="attribute" lowerBound="1" eType="(psm/(esm/_GYpkksCLEeymX5-FvH_ZQQ)/StringType)/StringType">
+      <eAnnotations xmi:id="(psm/(esm/_ebboIMCLEeymX5-FvH_ZQQ)/TransferAttributeFromAttribute)/StringTransferAttributeConstraints" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/constraints">
+        <details xmi:id="(psm/(esm/_ebboIMCLEeymX5-FvH_ZQQ)/TransferAttributeFromAttribute)/StringTransferAttributeConstraints/MaxLength" key="maxLength" value="255"/>
       </eAnnotations>
-      <eAnnotations xmi:id="(psm/(esm/_sKoXkL_REeyKo--giI1wiw)/TransferAttributeFromAttribute)/TransientAnnotationToTransferAttribute" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/transient">
-        <details xmi:id="(psm/(esm/_sKoXkL_REeyKo--giI1wiw)/TransferAttributeFromAttribute)/TransientAnnotationToTransferAttribute/Entry" key="value" value="true"/>
+      <eAnnotations xmi:id="(psm/(esm/_ebboIMCLEeymX5-FvH_ZQQ)/TransferAttributeFromAttribute)/TransientAnnotationToTransferAttribute" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/transient">
+        <details xmi:id="(psm/(esm/_ebboIMCLEeymX5-FvH_ZQQ)/TransferAttributeFromAttribute)/TransientAnnotationToTransferAttribute/Entry" key="value" value="true"/>
       </eAnnotations>
     </eStructuralFeatures>
   </eClassifiers>
-  <eClassifiers xsi:type="ecore:EClass" xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/EntityType)/EntityClass" name="Tester">
-    <eAnnotations xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/EntityType)/EntityAnnotationClass" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/entity">
-      <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/EntityType)/EntityAnnotationClass/Entity" key="value" value="true"/>
+  <eClassifiers xsi:type="ecore:EClass" xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/EntityType)/EntityClass" name="Tester">
+    <eAnnotations xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/EntityType)/EntityAnnotationClass" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/entity">
+      <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/EntityType)/EntityAnnotationClass/Entity" key="value" value="true"/>
     </eAnnotations>
-    <eAnnotations xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/EntityType)/EntityDefaultRepresentationAnnotation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/defaultRepresentation">
-      <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/EntityType)/EntityDefaultRepresentationAnnotation/DefaultRepresentation" key="value" value="ParameterizedQueryTest._default_transferobjecttypes.Tester"/>
+    <eAnnotations xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/EntityType)/EntityDefaultRepresentationAnnotation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/defaultRepresentation">
+      <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/EntityType)/EntityDefaultRepresentationAnnotation/DefaultRepresentation" key="value" value="ParameterizedQueryTest._default_transferobjecttypes.Tester"/>
     </eAnnotations>
-    <eOperations xmi:id="(psm/(esm/_u0n4oL_REeyKo--giI1wiw)/ListOperationForRelation)/BoundOperation" name="_listCqForParameterizedQueryTest_Tester" upperBound="-1" eType="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/DefaultMappedTransferObjectTypeForEntity)/MappedTransferObject">
-      <eAnnotations xmi:id="(psm/(esm/_u0n4oL_REeyKo--giI1wiw)/ListOperationForRelation)/OutputParameterName" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/outputParameterName">
-        <details xmi:id="(psm/(esm/_u0n4oL_REeyKo--giI1wiw)/ListOperationForRelation)/OutputParameterName/Name" key="value" value="output"/>
+    <eOperations xmi:id="(psm/(esm/_LAH-oMCOEeymX5-FvH_ZQQ)/ListOperationForRelation)/BoundOperation" name="_listCqForParameterizedQueryTest_Tester" upperBound="-1" eType="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/DefaultMappedTransferObjectTypeForEntity)/MappedTransferObject">
+      <eAnnotations xmi:id="(psm/(esm/_LAH-oMCOEeymX5-FvH_ZQQ)/ListOperationForRelation)/OutputParameterName" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/outputParameterName">
+        <details xmi:id="(psm/(esm/_LAH-oMCOEeymX5-FvH_ZQQ)/ListOperationForRelation)/OutputParameterName/Name" key="value" value="output"/>
       </eAnnotations>
-      <eAnnotations xmi:id="(psm/(esm/_u0n4oL_REeyKo--giI1wiw)/ListOperationForRelation)/InstanceRepresentationOfBoundOperation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/instanceRepresentation">
-        <details xmi:id="(psm/(esm/_u0n4oL_REeyKo--giI1wiw)/ListOperationForRelation)/InstanceRepresentationOfBoundOperation/InstanceRepresentation" key="value" value="ParameterizedQueryTest._default_transferobjecttypes.Tester"/>
+      <eAnnotations xmi:id="(psm/(esm/_LAH-oMCOEeymX5-FvH_ZQQ)/ListOperationForRelation)/InstanceRepresentationOfBoundOperation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/instanceRepresentation">
+        <details xmi:id="(psm/(esm/_LAH-oMCOEeymX5-FvH_ZQQ)/ListOperationForRelation)/InstanceRepresentationOfBoundOperation/InstanceRepresentation" key="value" value="ParameterizedQueryTest._default_transferobjecttypes.Tester"/>
       </eAnnotations>
-      <eAnnotations xmi:id="(psm/(esm/_u0n4oL_REeyKo--giI1wiw)/ListOperationForRelation)/BoundOperationAnnotation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/bound">
-        <details xmi:id="(psm/(esm/_u0n4oL_REeyKo--giI1wiw)/ListOperationForRelation)/BoundOperationAnnotation/Bound" key="value" value="true"/>
+      <eAnnotations xmi:id="(psm/(esm/_LAH-oMCOEeymX5-FvH_ZQQ)/ListOperationForRelation)/BoundOperationAnnotation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/bound">
+        <details xmi:id="(psm/(esm/_LAH-oMCOEeymX5-FvH_ZQQ)/ListOperationForRelation)/BoundOperationAnnotation/Bound" key="value" value="true"/>
       </eAnnotations>
-      <eAnnotations xmi:id="(psm/(esm/_u0n4oL_REeyKo--giI1wiw)/ListTransferOperationForRelation)/BehaviourAnnotation/BindingAnnotation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/behaviour">
-        <details xmi:id="(psm/(esm/_u0n4oL_REeyKo--giI1wiw)/ListTransferOperationForRelation)/BehaviourAnnotation/BindingAnnotation/BindingType" key="type" value="list"/>
-        <details xmi:id="(psm/(esm/_u0n4oL_REeyKo--giI1wiw)/ListTransferOperationForRelation)/BehaviourAnnotation/BindingAnnotation/BindingOwner" key="owner" value="ParameterizedQueryTest._default_transferobjecttypes.Tester#cq"/>
+      <eAnnotations xmi:id="(psm/(esm/_LAH-oMCOEeymX5-FvH_ZQQ)/ListTransferOperationForRelation)/BehaviourAnnotation/BindingAnnotation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/behaviour">
+        <details xmi:id="(psm/(esm/_LAH-oMCOEeymX5-FvH_ZQQ)/ListTransferOperationForRelation)/BehaviourAnnotation/BindingAnnotation/BindingType" key="type" value="list"/>
+        <details xmi:id="(psm/(esm/_LAH-oMCOEeymX5-FvH_ZQQ)/ListTransferOperationForRelation)/BehaviourAnnotation/BindingAnnotation/BindingOwner" key="owner" value="ParameterizedQueryTest._default_transferobjecttypes.Tester#cq"/>
       </eAnnotations>
-      <eParameters xmi:id="(psm/(esm/_u0n4oL_REeyKo--giI1wiw)/ListOperationForRelation/Input)/InputParameter" name="input" eType="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/QueryCustomizerType)/UnmappedTransferObject"/>
+      <eParameters xmi:id="(psm/(esm/_LAH-oMCOEeymX5-FvH_ZQQ)/ListOperationForRelation/Input)/InputParameter" name="input" eType="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/QueryCustomizerType)/UnmappedTransferObject"/>
     </eOperations>
-    <eOperations xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/RefreshOperationForTransferObjectType)/BoundOperation" name="_refreshInstanceForParameterizedQueryTest_Tester" lowerBound="1" eType="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/DefaultMappedTransferObjectTypeForEntity)/MappedTransferObject">
-      <eAnnotations xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/RefreshOperationForTransferObjectType)/OutputParameterName" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/outputParameterName">
-        <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/RefreshOperationForTransferObjectType)/OutputParameterName/Name" key="value" value="output"/>
+    <eOperations xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/RefreshOperationForTransferObjectType)/BoundOperation" name="_refreshInstanceForParameterizedQueryTest_Tester" lowerBound="1" eType="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/DefaultMappedTransferObjectTypeForEntity)/MappedTransferObject">
+      <eAnnotations xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/RefreshOperationForTransferObjectType)/OutputParameterName" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/outputParameterName">
+        <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/RefreshOperationForTransferObjectType)/OutputParameterName/Name" key="value" value="output"/>
       </eAnnotations>
-      <eAnnotations xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/RefreshOperationForTransferObjectType)/InstanceRepresentationOfBoundOperation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/instanceRepresentation">
-        <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/RefreshOperationForTransferObjectType)/InstanceRepresentationOfBoundOperation/InstanceRepresentation" key="value" value="ParameterizedQueryTest._default_transferobjecttypes.Tester"/>
+      <eAnnotations xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/RefreshOperationForTransferObjectType)/InstanceRepresentationOfBoundOperation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/instanceRepresentation">
+        <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/RefreshOperationForTransferObjectType)/InstanceRepresentationOfBoundOperation/InstanceRepresentation" key="value" value="ParameterizedQueryTest._default_transferobjecttypes.Tester"/>
       </eAnnotations>
-      <eAnnotations xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/RefreshOperationForTransferObjectType)/BoundOperationAnnotation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/bound">
-        <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/RefreshOperationForTransferObjectType)/BoundOperationAnnotation/Bound" key="value" value="true"/>
+      <eAnnotations xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/RefreshOperationForTransferObjectType)/BoundOperationAnnotation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/bound">
+        <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/RefreshOperationForTransferObjectType)/BoundOperationAnnotation/Bound" key="value" value="true"/>
       </eAnnotations>
-      <eAnnotations xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/RefreshTransferOperationForTransferObjectType)/BehaviourAnnotation/BindingAnnotation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/behaviour">
-        <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/RefreshTransferOperationForTransferObjectType)/BehaviourAnnotation/BindingAnnotation/BindingType" key="type" value="refresh"/>
-        <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/RefreshTransferOperationForTransferObjectType)/BehaviourAnnotation/BindingAnnotation/BindingOwner" key="owner" value="ParameterizedQueryTest._default_transferobjecttypes.Tester"/>
+      <eAnnotations xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/RefreshTransferOperationForTransferObjectType)/BehaviourAnnotation/BindingAnnotation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/behaviour">
+        <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/RefreshTransferOperationForTransferObjectType)/BehaviourAnnotation/BindingAnnotation/BindingType" key="type" value="refresh"/>
+        <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/RefreshTransferOperationForTransferObjectType)/BehaviourAnnotation/BindingAnnotation/BindingOwner" key="owner" value="ParameterizedQueryTest._default_transferobjecttypes.Tester"/>
       </eAnnotations>
-      <eParameters xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/RefreshOperationForTransferObjectType/Input)/InputParameter" name="input" eType="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/QueryCustomizerType)/UnmappedTransferObject"/>
+      <eParameters xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/RefreshOperationForTransferObjectType/Input)/InputParameter" name="input" eType="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/QueryCustomizerType)/UnmappedTransferObject"/>
     </eOperations>
-    <eOperations xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/UpdateOperationForTransferObjectType)/BoundOperation" name="_updateInstanceForParameterizedQueryTest_Tester" lowerBound="1" eType="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/DefaultMappedTransferObjectTypeForEntity)/MappedTransferObject">
-      <eAnnotations xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/UpdateOperationForTransferObjectType)/OutputParameterName" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/outputParameterName">
-        <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/UpdateOperationForTransferObjectType)/OutputParameterName/Name" key="value" value="output"/>
+    <eOperations xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/UpdateOperationForTransferObjectType)/BoundOperation" name="_updateInstanceForParameterizedQueryTest_Tester" lowerBound="1" eType="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/DefaultMappedTransferObjectTypeForEntity)/MappedTransferObject">
+      <eAnnotations xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/UpdateOperationForTransferObjectType)/OutputParameterName" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/outputParameterName">
+        <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/UpdateOperationForTransferObjectType)/OutputParameterName/Name" key="value" value="output"/>
       </eAnnotations>
-      <eAnnotations xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/UpdateOperationForTransferObjectType)/InstanceRepresentationOfBoundOperation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/instanceRepresentation">
-        <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/UpdateOperationForTransferObjectType)/InstanceRepresentationOfBoundOperation/InstanceRepresentation" key="value" value="ParameterizedQueryTest._default_transferobjecttypes.Tester"/>
+      <eAnnotations xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/UpdateOperationForTransferObjectType)/InstanceRepresentationOfBoundOperation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/instanceRepresentation">
+        <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/UpdateOperationForTransferObjectType)/InstanceRepresentationOfBoundOperation/InstanceRepresentation" key="value" value="ParameterizedQueryTest._default_transferobjecttypes.Tester"/>
       </eAnnotations>
-      <eAnnotations xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/UpdateOperationForTransferObjectType)/BoundOperationAnnotation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/bound">
-        <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/UpdateOperationForTransferObjectType)/BoundOperationAnnotation/Bound" key="value" value="true"/>
+      <eAnnotations xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/UpdateOperationForTransferObjectType)/BoundOperationAnnotation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/bound">
+        <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/UpdateOperationForTransferObjectType)/BoundOperationAnnotation/Bound" key="value" value="true"/>
       </eAnnotations>
-      <eAnnotations xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/UpdateTransferOperationForTransferObjectType)/BehaviourAnnotation/BindingAnnotation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/behaviour">
-        <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/UpdateTransferOperationForTransferObjectType)/BehaviourAnnotation/BindingAnnotation/BindingType" key="type" value="updateInstance"/>
-        <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/UpdateTransferOperationForTransferObjectType)/BehaviourAnnotation/BindingAnnotation/BindingOwner" key="owner" value="ParameterizedQueryTest._default_transferobjecttypes.Tester"/>
+      <eAnnotations xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/UpdateTransferOperationForTransferObjectType)/BehaviourAnnotation/BindingAnnotation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/behaviour">
+        <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/UpdateTransferOperationForTransferObjectType)/BehaviourAnnotation/BindingAnnotation/BindingType" key="type" value="updateInstance"/>
+        <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/UpdateTransferOperationForTransferObjectType)/BehaviourAnnotation/BindingAnnotation/BindingOwner" key="owner" value="ParameterizedQueryTest._default_transferobjecttypes.Tester"/>
       </eAnnotations>
-      <eParameters xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/UpdateOperationForTransferObjectType/Input)/InputParameter" name="input" lowerBound="1" eType="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/DefaultMappedTransferObjectTypeForEntity)/MappedTransferObject"/>
+      <eParameters xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/UpdateOperationForTransferObjectType/Input)/InputParameter" name="input" lowerBound="1" eType="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/DefaultMappedTransferObjectTypeForEntity)/MappedTransferObject"/>
     </eOperations>
-    <eOperations xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/ValidateUpdateOperationForTransferObjectType)/BoundOperation" name="_validateUpdateInstanceForParameterizedQueryTest_Tester" lowerBound="1" eType="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/DefaultMappedTransferObjectTypeForEntity)/MappedTransferObject">
-      <eAnnotations xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/ValidateUpdateOperationForTransferObjectType)/OutputParameterName" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/outputParameterName">
-        <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/ValidateUpdateOperationForTransferObjectType)/OutputParameterName/Name" key="value" value="output"/>
+    <eOperations xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/ValidateUpdateOperationForTransferObjectType)/BoundOperation" name="_validateUpdateInstanceForParameterizedQueryTest_Tester" lowerBound="1" eType="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/DefaultMappedTransferObjectTypeForEntity)/MappedTransferObject">
+      <eAnnotations xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/ValidateUpdateOperationForTransferObjectType)/OutputParameterName" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/outputParameterName">
+        <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/ValidateUpdateOperationForTransferObjectType)/OutputParameterName/Name" key="value" value="output"/>
       </eAnnotations>
-      <eAnnotations xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/ValidateUpdateOperationForTransferObjectType)/InstanceRepresentationOfBoundOperation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/instanceRepresentation">
-        <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/ValidateUpdateOperationForTransferObjectType)/InstanceRepresentationOfBoundOperation/InstanceRepresentation" key="value" value="ParameterizedQueryTest._default_transferobjecttypes.Tester"/>
+      <eAnnotations xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/ValidateUpdateOperationForTransferObjectType)/InstanceRepresentationOfBoundOperation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/instanceRepresentation">
+        <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/ValidateUpdateOperationForTransferObjectType)/InstanceRepresentationOfBoundOperation/InstanceRepresentation" key="value" value="ParameterizedQueryTest._default_transferobjecttypes.Tester"/>
       </eAnnotations>
-      <eAnnotations xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/ValidateUpdateOperationForTransferObjectType)/BoundOperationAnnotation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/bound">
-        <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/ValidateUpdateOperationForTransferObjectType)/BoundOperationAnnotation/Bound" key="value" value="true"/>
+      <eAnnotations xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/ValidateUpdateOperationForTransferObjectType)/BoundOperationAnnotation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/bound">
+        <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/ValidateUpdateOperationForTransferObjectType)/BoundOperationAnnotation/Bound" key="value" value="true"/>
       </eAnnotations>
-      <eAnnotations xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/ValidateUpdateTransferOperationForTransferObjectType)/BehaviourAnnotation/BindingAnnotation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/behaviour">
-        <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/ValidateUpdateTransferOperationForTransferObjectType)/BehaviourAnnotation/BindingAnnotation/BindingType" key="type" value="validateUpdate"/>
-        <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/ValidateUpdateTransferOperationForTransferObjectType)/BehaviourAnnotation/BindingAnnotation/BindingOwner" key="owner" value="ParameterizedQueryTest._default_transferobjecttypes.Tester"/>
+      <eAnnotations xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/ValidateUpdateTransferOperationForTransferObjectType)/BehaviourAnnotation/BindingAnnotation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/behaviour">
+        <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/ValidateUpdateTransferOperationForTransferObjectType)/BehaviourAnnotation/BindingAnnotation/BindingType" key="type" value="validateUpdate"/>
+        <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/ValidateUpdateTransferOperationForTransferObjectType)/BehaviourAnnotation/BindingAnnotation/BindingOwner" key="owner" value="ParameterizedQueryTest._default_transferobjecttypes.Tester"/>
       </eAnnotations>
-      <eParameters xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/ValidateUpdateOperationForTransferObjectType/Input)/InputParameter" name="input" lowerBound="1" eType="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/DefaultMappedTransferObjectTypeForEntity)/MappedTransferObject"/>
+      <eParameters xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/ValidateUpdateOperationForTransferObjectType/Input)/InputParameter" name="input" lowerBound="1" eType="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/DefaultMappedTransferObjectTypeForEntity)/MappedTransferObject"/>
     </eOperations>
-    <eOperations xmi:id="(psm/(esm/_yeyRsL_bEeyKo--giI1wiw)/BoundOperation)/BoundOperation" name="test">
-      <eAnnotations xmi:id="(psm/(esm/_yeyRsL_bEeyKo--giI1wiw)/BoundOperation)/InstanceRepresentationOfBoundOperation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/instanceRepresentation">
-        <details xmi:id="(psm/(esm/_yeyRsL_bEeyKo--giI1wiw)/BoundOperation)/InstanceRepresentationOfBoundOperation/InstanceRepresentation" key="value" value="ParameterizedQueryTest._default_transferobjecttypes.Tester"/>
+    <eOperations xmi:id="(psm/(esm/_CQEjoMChEeymX5-FvH_ZQQ)/BoundOperation)/BoundOperation" name="test">
+      <eAnnotations xmi:id="(psm/(esm/_CQEjoMChEeymX5-FvH_ZQQ)/BoundOperation)/InstanceRepresentationOfBoundOperation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/instanceRepresentation">
+        <details xmi:id="(psm/(esm/_CQEjoMChEeymX5-FvH_ZQQ)/BoundOperation)/InstanceRepresentationOfBoundOperation/InstanceRepresentation" key="value" value="ParameterizedQueryTest._default_transferobjecttypes.Tester"/>
       </eAnnotations>
-      <eAnnotations xmi:id="(psm/(esm/_yeyRsL_bEeyKo--giI1wiw)/BoundOperation)/BoundOperationAnnotation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/bound">
-        <details xmi:id="(psm/(esm/_yeyRsL_bEeyKo--giI1wiw)/BoundOperation)/BoundOperationAnnotation/Bound" key="value" value="true"/>
+      <eAnnotations xmi:id="(psm/(esm/_CQEjoMChEeymX5-FvH_ZQQ)/BoundOperation)/BoundOperationAnnotation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/bound">
+        <details xmi:id="(psm/(esm/_CQEjoMChEeymX5-FvH_ZQQ)/BoundOperation)/BoundOperationAnnotation/Bound" key="value" value="true"/>
       </eAnnotations>
-      <eAnnotations xmi:id="(psm/(esm/_yeyRsL_bEeyKo--giI1wiw)/BoundOperation)/ScriptBodyAnnotationForBoundOperation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/script">
-        <details xmi:id="(psm/(esm/_yeyRsL_bEeyKo--giI1wiw)/BoundOperation)/ScriptBodyAnnotation/Body" key="body" value="// This will be overriden in script test&#xA;"/>
+      <eAnnotations xmi:id="(psm/(esm/_CQEjoMChEeymX5-FvH_ZQQ)/BoundOperation)/ScriptBodyAnnotationForBoundOperation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/script">
+        <details xmi:id="(psm/(esm/_CQEjoMChEeymX5-FvH_ZQQ)/BoundOperation)/ScriptBodyAnnotation/Body" key="body" value="// This operation will be implemented in script test&#xA;"/>
       </eAnnotations>
-      <eAnnotations xmi:id="(psm/(esm/_yeyRsL_bEeyKo--giI1wiw)/BoundOperation)/CustomImplementationAnnotationOnBoundOperation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/customImplementation">
-        <details xmi:id="(psm/(esm/_yeyRsL_bEeyKo--giI1wiw)/BoundOperation)/CustomImplementationAnnotationOnBoundOperation/CustomImplementation" key="value" value="false"/>
-      </eAnnotations>
-    </eOperations>
-    <eOperations xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/DeleteOperationForTransferObjectType)/BoundOperation" name="_deleteInstanceForParameterizedQueryTest_Tester">
-      <eAnnotations xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/DeleteOperationForTransferObjectType)/InstanceRepresentationOfBoundOperation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/instanceRepresentation">
-        <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/DeleteOperationForTransferObjectType)/InstanceRepresentationOfBoundOperation/InstanceRepresentation" key="value" value="ParameterizedQueryTest._default_transferobjecttypes.Tester"/>
-      </eAnnotations>
-      <eAnnotations xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/DeleteOperationForTransferObjectType)/BoundOperationAnnotation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/bound">
-        <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/DeleteOperationForTransferObjectType)/BoundOperationAnnotation/Bound" key="value" value="true"/>
-      </eAnnotations>
-      <eAnnotations xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/DeleteTransferOperationForTransferObjectType)/BehaviourAnnotation/BindingAnnotation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/behaviour">
-        <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/DeleteTransferOperationForTransferObjectType)/BehaviourAnnotation/BindingAnnotation/BindingType" key="type" value="deleteInstance"/>
-        <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/DeleteTransferOperationForTransferObjectType)/BehaviourAnnotation/BindingAnnotation/BindingOwner" key="owner" value="ParameterizedQueryTest._default_transferobjecttypes.Tester"/>
+      <eAnnotations xmi:id="(psm/(esm/_CQEjoMChEeymX5-FvH_ZQQ)/BoundOperation)/CustomImplementationAnnotationOnBoundOperation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/customImplementation">
+        <details xmi:id="(psm/(esm/_CQEjoMChEeymX5-FvH_ZQQ)/BoundOperation)/CustomImplementationAnnotationOnBoundOperation/CustomImplementation" key="value" value="false"/>
       </eAnnotations>
     </eOperations>
-    <eStructuralFeatures xsi:type="ecore:EReference" xmi:id="(psm/(esm/_u0n4oL_REeyKo--giI1wiw)/NavigationProperty)/NavigationProperty" name="cq" upperBound="-1" eType="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/EntityType)/EntityClass" changeable="false" volatile="true" derived="true">
-      <eAnnotations xmi:id="(psm/(esm/_u0n4oL_REeyKo--giI1wiw)/NavigationProperty)/ReferenceAccessorExpressionAnnotation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/expression">
-        <details xmi:id="(psm/(esm/_u0n4oL_REeyKo--giI1wiw)/NavigationProperty)/ReferenceAccessorExpressionAnnotation/Getter" key="getter" value="Tester!filter(t | t.name == input.attribute)"/>
-        <details xmi:id="(psm/(esm/_u0n4oL_REeyKo--giI1wiw)/NavigationProperty)/ReferenceAccessorExpressionAnnotation/GetterDialect" key="getter.dialect" value="JQL"/>
-        <details xmi:id="(psm/(esm/_u0n4oL_REeyKo--giI1wiw)/NavigationProperty)/ReferenceAccessorExpressionAnnotation/GetterParameterType" key="getter.parameter" value="ParameterizedQueryTest.QueryInput"/>
+    <eOperations xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/DeleteOperationForTransferObjectType)/BoundOperation" name="_deleteInstanceForParameterizedQueryTest_Tester">
+      <eAnnotations xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/DeleteOperationForTransferObjectType)/InstanceRepresentationOfBoundOperation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/instanceRepresentation">
+        <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/DeleteOperationForTransferObjectType)/InstanceRepresentationOfBoundOperation/InstanceRepresentation" key="value" value="ParameterizedQueryTest._default_transferobjecttypes.Tester"/>
+      </eAnnotations>
+      <eAnnotations xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/DeleteOperationForTransferObjectType)/BoundOperationAnnotation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/bound">
+        <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/DeleteOperationForTransferObjectType)/BoundOperationAnnotation/Bound" key="value" value="true"/>
+      </eAnnotations>
+      <eAnnotations xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/DeleteTransferOperationForTransferObjectType)/BehaviourAnnotation/BindingAnnotation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/behaviour">
+        <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/DeleteTransferOperationForTransferObjectType)/BehaviourAnnotation/BindingAnnotation/BindingType" key="type" value="deleteInstance"/>
+        <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/DeleteTransferOperationForTransferObjectType)/BehaviourAnnotation/BindingAnnotation/BindingOwner" key="owner" value="ParameterizedQueryTest._default_transferobjecttypes.Tester"/>
+      </eAnnotations>
+    </eOperations>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" xmi:id="(psm/(esm/_OtxUEMCZEeymX5-FvH_ZQQ)/DataProperty)/DataProperty" name="pq" eType="(psm/(esm/_GYpkksCLEeymX5-FvH_ZQQ)/StringType)/StringType" changeable="false" volatile="true" derived="true">
+      <eAnnotations xmi:id="(psm/(esm/_OtxUEMCZEeymX5-FvH_ZQQ)/DataProperty)/PrimitiveAccessorExpressionAnnotation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/expression">
+        <details xmi:id="(psm/(esm/_OtxUEMCZEeymX5-FvH_ZQQ)/DataProperty)/PrimitiveAccessorExpressionAnnotation/Getter" key="getter" value="Tester!filter(t | t.name == input.attribute)!any().name"/>
+        <details xmi:id="(psm/(esm/_OtxUEMCZEeymX5-FvH_ZQQ)/DataProperty)/PrimitiveAccessorExpressionAnnotation/GetterDialect" key="getter.dialect" value="JQL"/>
+        <details xmi:id="(psm/(esm/_OtxUEMCZEeymX5-FvH_ZQQ)/DataProperty)/PrimitiveAccessorExpressionAnnotation/GetterParameterType" key="getter.parameter" value="ParameterizedQueryTest.QueryInput"/>
+      </eAnnotations>
+      <eAnnotations xmi:id="(psm/(esm/_OtxUEMCZEeymX5-FvH_ZQQ)/DataProperty)/StringPrimitiveAccessorConstraints" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/constraints">
+        <details xmi:id="(psm/(esm/_OtxUEMCZEeymX5-FvH_ZQQ)/DataProperty)/StringPrimitiveAccessorConstraints/MaxLength" key="maxLength" value="255"/>
       </eAnnotations>
     </eStructuralFeatures>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" xmi:id="(psm/(esm/_8GxEIL_REeyKo--giI1wiw)/Attribute)/Attribute" name="name" eType="(psm/(esm/_jQ2Tcr_REeyKo--giI1wiw)/StringType)/StringType">
-      <eAnnotations xmi:id="(psm/(esm/_8GxEIL_REeyKo--giI1wiw)/Attribute)/StringAttributeConstraints" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/constraints">
-        <details xmi:id="(psm/(esm/_8GxEIL_REeyKo--giI1wiw)/Attribute)/StringAttributeConstraints/MaxLength" key="maxLength" value="255"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" xmi:id="(psm/(esm/_LAH-oMCOEeymX5-FvH_ZQQ)/NavigationProperty)/NavigationProperty" name="cq" upperBound="-1" eType="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/EntityType)/EntityClass" changeable="false" volatile="true" derived="true">
+      <eAnnotations xmi:id="(psm/(esm/_LAH-oMCOEeymX5-FvH_ZQQ)/NavigationProperty)/ReferenceAccessorExpressionAnnotation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/expression">
+        <details xmi:id="(psm/(esm/_LAH-oMCOEeymX5-FvH_ZQQ)/NavigationProperty)/ReferenceAccessorExpressionAnnotation/Getter" key="getter" value="Tester!filter(t | t.name == input.attribute)"/>
+        <details xmi:id="(psm/(esm/_LAH-oMCOEeymX5-FvH_ZQQ)/NavigationProperty)/ReferenceAccessorExpressionAnnotation/GetterDialect" key="getter.dialect" value="JQL"/>
+        <details xmi:id="(psm/(esm/_LAH-oMCOEeymX5-FvH_ZQQ)/NavigationProperty)/ReferenceAccessorExpressionAnnotation/GetterParameterType" key="getter.parameter" value="ParameterizedQueryTest.QueryInput"/>
+      </eAnnotations>
+    </eStructuralFeatures>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" xmi:id="(psm/(esm/_ap2M4MCLEeymX5-FvH_ZQQ)/Attribute)/Attribute" name="name" lowerBound="1" eType="(psm/(esm/_GYpkksCLEeymX5-FvH_ZQQ)/StringType)/StringType">
+      <eAnnotations xmi:id="(psm/(esm/_ap2M4MCLEeymX5-FvH_ZQQ)/Attribute)/StringAttributeConstraints" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/constraints">
+        <details xmi:id="(psm/(esm/_ap2M4MCLEeymX5-FvH_ZQQ)/Attribute)/StringAttributeConstraints/MaxLength" key="maxLength" value="255"/>
       </eAnnotations>
     </eStructuralFeatures>
   </eClassifiers>
-  <eClassifiers xsi:type="ecore:EClass" xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/EntityType)/ReferenceClassForEntityType" name="Tester__Reference">
-    <eAnnotations xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/EntityType)/TransferObjectTypeAnnotationClassForReferenceClass" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/transferObjectType">
-      <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/EntityType)/TransferObjectTypeAnnotationClassForReferenceClass/TransferObject" key="value" value="true"/>
+  <eClassifiers xsi:type="ecore:EClass" xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/EntityType)/ReferenceClassForEntityType" name="Tester__Reference">
+    <eAnnotations xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/EntityType)/TransferObjectTypeAnnotationClassForReferenceClass" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/transferObjectType">
+      <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/EntityType)/TransferObjectTypeAnnotationClassForReferenceClass/TransferObject" key="value" value="true"/>
     </eAnnotations>
-    <eAnnotations xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/EntityType)/MappedEntityTypeAnnotationOnReferenceClassForEntityType" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/mappedEntityType">
-      <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/EntityType)/MappedEntityTypeAnnotationOnReferenceClassForEntityType/MappedEntityType" key="value" value="ParameterizedQueryTest.Tester"/>
+    <eAnnotations xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/EntityType)/MappedEntityTypeAnnotationOnReferenceClassForEntityType" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/mappedEntityType">
+      <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/EntityType)/MappedEntityTypeAnnotationOnReferenceClassForEntityType/MappedEntityType" key="value" value="ParameterizedQueryTest.Tester"/>
     </eAnnotations>
-    <eAnnotations xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/EntityType)/AnnotationOnReferenceClassForEntityType" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/referenceHolder">
-      <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/EntityType)/AnnotationOnReferenceClassForEntityType/ReferenceHolder" key="value" value="true"/>
+    <eAnnotations xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/EntityType)/AnnotationOnReferenceClassForEntityType" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/referenceHolder">
+      <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/EntityType)/AnnotationOnReferenceClassForEntityType/ReferenceHolder" key="value" value="true"/>
     </eAnnotations>
   </eClassifiers>
-  <eSubpackages xmi:id="(psm/(esm/_jQ2Tcb_REeyKo--giI1wiw)/Package)/Package" name="types" nsURI="http://blackbelt.hu/judo/ParameterizedQueryTest/ParameterizedQueryTest/types" nsPrefix="runtimeParameterizedQueryTestParameterizedQueryTestTypes">
-    <eClassifiers xsi:type="ecore:EDataType" xmi:id="(psm/(esm/_jQ2Tcr_REeyKo--giI1wiw)/StringType)/StringType" name="String" instanceClassName="java.lang.String"/>
-    <eClassifiers xsi:type="ecore:EDataType" xmi:id="(psm/(esm/_jQ2Te7_REeyKo--giI1wiw)/StringType)/StringType" name="Phone" instanceClassName="java.lang.String"/>
-    <eClassifiers xsi:type="ecore:EDataType" xmi:id="(psm/(esm/_jQ2TfL_REeyKo--giI1wiw)/StringType)/StringType" name="Text" instanceClassName="java.lang.String"/>
-    <eClassifiers xsi:type="ecore:EDataType" xmi:id="(psm/(esm/_jQ2Tfb_REeyKo--giI1wiw)/StringType)/StringType" name="URL" instanceClassName="java.lang.String"/>
-    <eClassifiers xsi:type="ecore:EDataType" xmi:id="(psm/(esm/_jQ2Tfr_REeyKo--giI1wiw)/StringType)/StringType" name="Email" instanceClassName="java.lang.String"/>
-    <eClassifiers xsi:type="ecore:EDataType" xmi:id="(psm/(esm/_jQ2Tc7_REeyKo--giI1wiw)/NumericType)/IntegerType" name="Long" instanceClassName="java.lang.Long"/>
-    <eClassifiers xsi:type="ecore:EDataType" xmi:id="(psm/(esm/_jQ2TdL_REeyKo--giI1wiw)/NumericType)/IntegerType" name="Integer" instanceClassName="java.lang.Integer"/>
-    <eClassifiers xsi:type="ecore:EDataType" xmi:id="(psm/(esm/_jQ2Tdb_REeyKo--giI1wiw)/NumericType)/DecimalType" name="Double" instanceClassName="java.lang.Double"/>
-    <eClassifiers xsi:type="ecore:EDataType" xmi:id="(psm/(esm/_jQ2Tdr_REeyKo--giI1wiw)/NumericType)/DecimalType" name="Float" instanceClassName="java.lang.Float"/>
-    <eClassifiers xsi:type="ecore:EDataType" xmi:id="(psm/(esm/_jQ2Td7_REeyKo--giI1wiw)/BooleanType)/BooleanType" name="Boolean" instanceClassName="java.lang.Boolean"/>
-    <eClassifiers xsi:type="ecore:EDataType" xmi:id="(psm/(esm/_jQ2TeL_REeyKo--giI1wiw)/DateType)/DateType" name="Date" instanceClassName="java.time.LocalDate"/>
-    <eClassifiers xsi:type="ecore:EDataType" xmi:id="(psm/(esm/_jQ2Teb_REeyKo--giI1wiw)/TimestampType)/TimestampType" name="Timestamp" instanceClassName="java.time.OffsetDateTime"/>
-    <eClassifiers xsi:type="ecore:EDataType" xmi:id="(psm/(esm/_jQ2Ter_REeyKo--giI1wiw)/TimeType)/TimeType" name="Time" instanceClassName="java.time.LocalTime"/>
+  <eSubpackages xmi:id="(psm/(esm/_GYpkkcCLEeymX5-FvH_ZQQ)/Package)/Package" name="types" nsURI="http://blackbelt.hu/judo/ParameterizedQueryTest/ParameterizedQueryTest/types" nsPrefix="runtimeParameterizedQueryTestParameterizedQueryTestTypes">
+    <eClassifiers xsi:type="ecore:EDataType" xmi:id="(psm/(esm/_GYpkksCLEeymX5-FvH_ZQQ)/StringType)/StringType" name="String" instanceClassName="java.lang.String"/>
+    <eClassifiers xsi:type="ecore:EDataType" xmi:id="(psm/(esm/_GYpkm8CLEeymX5-FvH_ZQQ)/StringType)/StringType" name="Phone" instanceClassName="java.lang.String"/>
+    <eClassifiers xsi:type="ecore:EDataType" xmi:id="(psm/(esm/_GYpknMCLEeymX5-FvH_ZQQ)/StringType)/StringType" name="Text" instanceClassName="java.lang.String"/>
+    <eClassifiers xsi:type="ecore:EDataType" xmi:id="(psm/(esm/_GYpkncCLEeymX5-FvH_ZQQ)/StringType)/StringType" name="URL" instanceClassName="java.lang.String"/>
+    <eClassifiers xsi:type="ecore:EDataType" xmi:id="(psm/(esm/_GYpknsCLEeymX5-FvH_ZQQ)/StringType)/StringType" name="Email" instanceClassName="java.lang.String"/>
+    <eClassifiers xsi:type="ecore:EDataType" xmi:id="(psm/(esm/_GYpkk8CLEeymX5-FvH_ZQQ)/NumericType)/IntegerType" name="Long" instanceClassName="java.lang.Long"/>
+    <eClassifiers xsi:type="ecore:EDataType" xmi:id="(psm/(esm/_GYpklMCLEeymX5-FvH_ZQQ)/NumericType)/IntegerType" name="Integer" instanceClassName="java.lang.Integer"/>
+    <eClassifiers xsi:type="ecore:EDataType" xmi:id="(psm/(esm/_GYpklcCLEeymX5-FvH_ZQQ)/NumericType)/DecimalType" name="Double" instanceClassName="java.lang.Double"/>
+    <eClassifiers xsi:type="ecore:EDataType" xmi:id="(psm/(esm/_GYpklsCLEeymX5-FvH_ZQQ)/NumericType)/DecimalType" name="Float" instanceClassName="java.lang.Float"/>
+    <eClassifiers xsi:type="ecore:EDataType" xmi:id="(psm/(esm/_GYpkl8CLEeymX5-FvH_ZQQ)/BooleanType)/BooleanType" name="Boolean" instanceClassName="java.lang.Boolean"/>
+    <eClassifiers xsi:type="ecore:EDataType" xmi:id="(psm/(esm/_GYpkmMCLEeymX5-FvH_ZQQ)/DateType)/DateType" name="Date" instanceClassName="java.time.LocalDate"/>
+    <eClassifiers xsi:type="ecore:EDataType" xmi:id="(psm/(esm/_GYpkmcCLEeymX5-FvH_ZQQ)/TimestampType)/TimestampType" name="Timestamp" instanceClassName="java.time.OffsetDateTime"/>
+    <eClassifiers xsi:type="ecore:EDataType" xmi:id="(psm/(esm/_GYpkmsCLEeymX5-FvH_ZQQ)/TimeType)/TimeType" name="Time" instanceClassName="java.time.LocalTime"/>
   </eSubpackages>
-  <eSubpackages xmi:id="(psm/(esm/_jQ2TcL_REeyKo--giI1wiw)/ExtensionPackage)/Package" name="_extension" nsURI="http://blackbelt.hu/judo/ParameterizedQueryTest/ParameterizedQueryTest/_extension" nsPrefix="runtimeParameterizedQueryTestParameterizedQueryTest_extension">
-    <eClassifiers xsi:type="ecore:EClass" xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/QueryCustomizerType)/UnmappedTransferObject" name="_QueryCustomizerTester">
-      <eAnnotations xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/QueryCustomizerType)/TransferObjectTypeAnnotationClass" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/transferObjectType">
-        <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/QueryCustomizerType)/TransferObjectTypeAnnotationClass/TransferObject" key="value" value="true"/>
+  <eSubpackages xmi:id="(psm/(esm/_GYpkkMCLEeymX5-FvH_ZQQ)/ExtensionPackage)/Package" name="_extension" nsURI="http://blackbelt.hu/judo/ParameterizedQueryTest/ParameterizedQueryTest/_extension" nsPrefix="runtimeParameterizedQueryTestParameterizedQueryTest_extension">
+    <eClassifiers xsi:type="ecore:EClass" xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/QueryCustomizerType)/UnmappedTransferObject" name="_QueryCustomizerTester">
+      <eAnnotations xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/QueryCustomizerType)/TransferObjectTypeAnnotationClass" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/transferObjectType">
+        <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/QueryCustomizerType)/TransferObjectTypeAnnotationClass/TransferObject" key="value" value="true"/>
       </eAnnotations>
-      <eAnnotations xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/QueryCustomizerType)/QueryCustomizerAnnotationForQueryCustomizerClass" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/queryCustomizer">
-        <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/QueryCustomizerType)/QueryCustomizerAnnotationForQueryCustomizerClass/QueryCustomizer" key="value" value="true"/>
+      <eAnnotations xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/QueryCustomizerType)/QueryCustomizerAnnotationForQueryCustomizerClass" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/queryCustomizer">
+        <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/QueryCustomizerType)/QueryCustomizerAnnotationForQueryCustomizerClass/QueryCustomizer" key="value" value="true"/>
       </eAnnotations>
-      <eStructuralFeatures xsi:type="ecore:EAttribute" xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/QueryCustomizerType/Mask)/TransferObjectAttribute" name="_mask" eType="(psm/(esm/_jQ2TcL_REeyKo--giI1wiw)/AutoGeneratedStringType)/StringType">
-        <eAnnotations xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/QueryCustomizerType/Mask)/StringTransferAttributeConstraints" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/constraints">
-          <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/QueryCustomizerType/Mask)/StringTransferAttributeConstraints/MaxLength" key="maxLength" value="2048"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/QueryCustomizerType/Mask)/TransferObjectAttribute" name="_mask" eType="(psm/(esm/_GYpkkMCLEeymX5-FvH_ZQQ)/AutoGeneratedStringType)/StringType">
+        <eAnnotations xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/QueryCustomizerType/Mask)/StringTransferAttributeConstraints" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/constraints">
+          <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/QueryCustomizerType/Mask)/StringTransferAttributeConstraints/MaxLength" key="maxLength" value="2048"/>
         </eAnnotations>
-        <eAnnotations xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/QueryCustomizerType/Mask)/TransientAnnotationToTransferAttribute" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/transient">
-          <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/QueryCustomizerType/Mask)/TransientAnnotationToTransferAttribute/Entry" key="value" value="true"/>
-        </eAnnotations>
-      </eStructuralFeatures>
-      <eStructuralFeatures xsi:type="ecore:EAttribute" xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/QueryCustomizerType/InstanceId)/TransferObjectAttribute" name="_identifier" eType="(psm/(esm/_jQ2TcL_REeyKo--giI1wiw)/AutoGeneratedStringType)/StringType">
-        <eAnnotations xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/QueryCustomizerType/InstanceId)/StringTransferAttributeConstraints" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/constraints">
-          <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/QueryCustomizerType/InstanceId)/StringTransferAttributeConstraints/MaxLength" key="maxLength" value="2048"/>
-        </eAnnotations>
-        <eAnnotations xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/QueryCustomizerType/InstanceId)/TransientAnnotationToTransferAttribute" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/transient">
-          <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/QueryCustomizerType/InstanceId)/TransientAnnotationToTransferAttribute/Entry" key="value" value="true"/>
+        <eAnnotations xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/QueryCustomizerType/Mask)/TransientAnnotationToTransferAttribute" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/transient">
+          <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/QueryCustomizerType/Mask)/TransientAnnotationToTransferAttribute/Entry" key="value" value="true"/>
         </eAnnotations>
       </eStructuralFeatures>
-      <eStructuralFeatures xsi:type="ecore:EReference" xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/QueryCustomizerType/OrderBy)/TransferObjectRelation" name="_orderBy" upperBound="-1" eType="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/QueryOrderingType)/UnmappedTransferObject" containment="true">
-        <eAnnotations xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/QueryCustomizerType/OrderBy)/TransferObjectRelationEmbeddedFlags" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/embedded">
-          <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/QueryCustomizerType/OrderBy)/TransferObjectRelationEmbeddedFlags/Flag" key="value" value="true"/>
-          <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/QueryCustomizerType/OrderBy)/TransferObjectRelationEmbeddedFlags/Create" key="create" value="false"/>
-          <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/QueryCustomizerType/OrderBy)/TransferObjectRelationEmbeddedFlags/Update" key="update" value="false"/>
-          <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/QueryCustomizerType/OrderBy)/TransferObjectRelationEmbeddedFlags/Delete" key="delete" value="false"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/QueryCustomizerType/InstanceId)/TransferObjectAttribute" name="_identifier" eType="(psm/(esm/_GYpkkMCLEeymX5-FvH_ZQQ)/AutoGeneratedStringType)/StringType">
+        <eAnnotations xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/QueryCustomizerType/InstanceId)/StringTransferAttributeConstraints" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/constraints">
+          <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/QueryCustomizerType/InstanceId)/StringTransferAttributeConstraints/MaxLength" key="maxLength" value="2048"/>
         </eAnnotations>
-        <eAnnotations xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/QueryCustomizerType/OrderBy)/TransferObjectRelationPermissions" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/permissions">
-          <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/QueryCustomizerType/OrderBy)/TransferObjectRelationPermissions/Create" key="create" value="false"/>
-          <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/QueryCustomizerType/OrderBy)/TransferObjectRelationPermissions/Update" key="update" value="false"/>
-          <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/QueryCustomizerType/OrderBy)/TransferObjectRelationPermissions/Delete" key="delete" value="false"/>
-        </eAnnotations>
-        <eAnnotations xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/QueryCustomizerType/OrderBy)/TransientAnnotationToTransferObjectRelation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/transient">
-          <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/QueryCustomizerType/OrderBy)/TransientAnnotationToTransferObjectRelation/Entry" key="value" value="true"/>
+        <eAnnotations xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/QueryCustomizerType/InstanceId)/TransientAnnotationToTransferAttribute" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/transient">
+          <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/QueryCustomizerType/InstanceId)/TransientAnnotationToTransferAttribute/Entry" key="value" value="true"/>
         </eAnnotations>
       </eStructuralFeatures>
-      <eStructuralFeatures xsi:type="ecore:EReference" xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/QueryCustomizerType/Seek)/TransferObjectRelation" name="_seek" eType="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/QuerySeekingType)/UnmappedTransferObject" containment="true">
-        <eAnnotations xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/QueryCustomizerType/Seek)/TransferObjectRelationEmbeddedFlags" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/embedded">
-          <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/QueryCustomizerType/Seek)/TransferObjectRelationEmbeddedFlags/Flag" key="value" value="true"/>
-          <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/QueryCustomizerType/Seek)/TransferObjectRelationEmbeddedFlags/Create" key="create" value="false"/>
-          <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/QueryCustomizerType/Seek)/TransferObjectRelationEmbeddedFlags/Update" key="update" value="false"/>
-          <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/QueryCustomizerType/Seek)/TransferObjectRelationEmbeddedFlags/Delete" key="delete" value="false"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/QueryCustomizerType/OrderBy)/TransferObjectRelation" name="_orderBy" upperBound="-1" eType="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/QueryOrderingType)/UnmappedTransferObject" containment="true">
+        <eAnnotations xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/QueryCustomizerType/OrderBy)/TransferObjectRelationEmbeddedFlags" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/embedded">
+          <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/QueryCustomizerType/OrderBy)/TransferObjectRelationEmbeddedFlags/Flag" key="value" value="true"/>
+          <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/QueryCustomizerType/OrderBy)/TransferObjectRelationEmbeddedFlags/Create" key="create" value="false"/>
+          <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/QueryCustomizerType/OrderBy)/TransferObjectRelationEmbeddedFlags/Update" key="update" value="false"/>
+          <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/QueryCustomizerType/OrderBy)/TransferObjectRelationEmbeddedFlags/Delete" key="delete" value="false"/>
         </eAnnotations>
-        <eAnnotations xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/QueryCustomizerType/Seek)/TransferObjectRelationPermissions" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/permissions">
-          <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/QueryCustomizerType/Seek)/TransferObjectRelationPermissions/Create" key="create" value="false"/>
-          <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/QueryCustomizerType/Seek)/TransferObjectRelationPermissions/Update" key="update" value="false"/>
-          <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/QueryCustomizerType/Seek)/TransferObjectRelationPermissions/Delete" key="delete" value="false"/>
+        <eAnnotations xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/QueryCustomizerType/OrderBy)/TransferObjectRelationPermissions" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/permissions">
+          <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/QueryCustomizerType/OrderBy)/TransferObjectRelationPermissions/Create" key="create" value="false"/>
+          <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/QueryCustomizerType/OrderBy)/TransferObjectRelationPermissions/Update" key="update" value="false"/>
+          <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/QueryCustomizerType/OrderBy)/TransferObjectRelationPermissions/Delete" key="delete" value="false"/>
         </eAnnotations>
-        <eAnnotations xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/QueryCustomizerType/Seek)/TransientAnnotationToTransferObjectRelation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/transient">
-          <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/QueryCustomizerType/Seek)/TransientAnnotationToTransferObjectRelation/Entry" key="value" value="true"/>
+        <eAnnotations xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/QueryCustomizerType/OrderBy)/TransientAnnotationToTransferObjectRelation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/transient">
+          <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/QueryCustomizerType/OrderBy)/TransientAnnotationToTransferObjectRelation/Entry" key="value" value="true"/>
         </eAnnotations>
       </eStructuralFeatures>
-      <eStructuralFeatures xsi:type="ecore:EReference" xmi:id="(psm/(esm/_8GxEIL_REeyKo--giI1wiw)/QueryCustomizerAttribute)/TransferObjectRelation" name="name" upperBound="-1" eType="(psm/(esm/_jQ2Tcr_REeyKo--giI1wiw)/QueryFilterType)/UnmappedTransferObject" containment="true">
-        <eAnnotations xmi:id="(psm/(esm/_8GxEIL_REeyKo--giI1wiw)/QueryCustomizerAttribute)/TransferObjectRelationEmbeddedFlags" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/embedded">
-          <details xmi:id="(psm/(esm/_8GxEIL_REeyKo--giI1wiw)/QueryCustomizerAttribute)/TransferObjectRelationEmbeddedFlags/Flag" key="value" value="true"/>
-          <details xmi:id="(psm/(esm/_8GxEIL_REeyKo--giI1wiw)/QueryCustomizerAttribute)/TransferObjectRelationEmbeddedFlags/Create" key="create" value="false"/>
-          <details xmi:id="(psm/(esm/_8GxEIL_REeyKo--giI1wiw)/QueryCustomizerAttribute)/TransferObjectRelationEmbeddedFlags/Update" key="update" value="false"/>
-          <details xmi:id="(psm/(esm/_8GxEIL_REeyKo--giI1wiw)/QueryCustomizerAttribute)/TransferObjectRelationEmbeddedFlags/Delete" key="delete" value="false"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/QueryCustomizerType/Seek)/TransferObjectRelation" name="_seek" eType="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/QuerySeekingType)/UnmappedTransferObject" containment="true">
+        <eAnnotations xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/QueryCustomizerType/Seek)/TransferObjectRelationEmbeddedFlags" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/embedded">
+          <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/QueryCustomizerType/Seek)/TransferObjectRelationEmbeddedFlags/Flag" key="value" value="true"/>
+          <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/QueryCustomizerType/Seek)/TransferObjectRelationEmbeddedFlags/Create" key="create" value="false"/>
+          <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/QueryCustomizerType/Seek)/TransferObjectRelationEmbeddedFlags/Update" key="update" value="false"/>
+          <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/QueryCustomizerType/Seek)/TransferObjectRelationEmbeddedFlags/Delete" key="delete" value="false"/>
         </eAnnotations>
-        <eAnnotations xmi:id="(psm/(esm/_8GxEIL_REeyKo--giI1wiw)/QueryCustomizerAttribute)/TransferObjectRelationPermissions" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/permissions">
-          <details xmi:id="(psm/(esm/_8GxEIL_REeyKo--giI1wiw)/QueryCustomizerAttribute)/TransferObjectRelationPermissions/Create" key="create" value="false"/>
-          <details xmi:id="(psm/(esm/_8GxEIL_REeyKo--giI1wiw)/QueryCustomizerAttribute)/TransferObjectRelationPermissions/Update" key="update" value="false"/>
-          <details xmi:id="(psm/(esm/_8GxEIL_REeyKo--giI1wiw)/QueryCustomizerAttribute)/TransferObjectRelationPermissions/Delete" key="delete" value="false"/>
+        <eAnnotations xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/QueryCustomizerType/Seek)/TransferObjectRelationPermissions" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/permissions">
+          <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/QueryCustomizerType/Seek)/TransferObjectRelationPermissions/Create" key="create" value="false"/>
+          <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/QueryCustomizerType/Seek)/TransferObjectRelationPermissions/Update" key="update" value="false"/>
+          <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/QueryCustomizerType/Seek)/TransferObjectRelationPermissions/Delete" key="delete" value="false"/>
         </eAnnotations>
-        <eAnnotations xmi:id="(psm/(esm/_8GxEIL_REeyKo--giI1wiw)/QueryCustomizerAttribute)/TransientAnnotationToTransferObjectRelation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/transient">
-          <details xmi:id="(psm/(esm/_8GxEIL_REeyKo--giI1wiw)/QueryCustomizerAttribute)/TransientAnnotationToTransferObjectRelation/Entry" key="value" value="true"/>
+        <eAnnotations xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/QueryCustomizerType/Seek)/TransientAnnotationToTransferObjectRelation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/transient">
+          <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/QueryCustomizerType/Seek)/TransientAnnotationToTransferObjectRelation/Entry" key="value" value="true"/>
+        </eAnnotations>
+      </eStructuralFeatures>
+      <eStructuralFeatures xsi:type="ecore:EReference" xmi:id="(psm/(esm/_ap2M4MCLEeymX5-FvH_ZQQ)/QueryCustomizerAttribute)/TransferObjectRelation" name="name" upperBound="-1" eType="(psm/(esm/_GYpkksCLEeymX5-FvH_ZQQ)/QueryFilterType)/UnmappedTransferObject" containment="true">
+        <eAnnotations xmi:id="(psm/(esm/_ap2M4MCLEeymX5-FvH_ZQQ)/QueryCustomizerAttribute)/TransferObjectRelationEmbeddedFlags" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/embedded">
+          <details xmi:id="(psm/(esm/_ap2M4MCLEeymX5-FvH_ZQQ)/QueryCustomizerAttribute)/TransferObjectRelationEmbeddedFlags/Flag" key="value" value="true"/>
+          <details xmi:id="(psm/(esm/_ap2M4MCLEeymX5-FvH_ZQQ)/QueryCustomizerAttribute)/TransferObjectRelationEmbeddedFlags/Create" key="create" value="false"/>
+          <details xmi:id="(psm/(esm/_ap2M4MCLEeymX5-FvH_ZQQ)/QueryCustomizerAttribute)/TransferObjectRelationEmbeddedFlags/Update" key="update" value="false"/>
+          <details xmi:id="(psm/(esm/_ap2M4MCLEeymX5-FvH_ZQQ)/QueryCustomizerAttribute)/TransferObjectRelationEmbeddedFlags/Delete" key="delete" value="false"/>
+        </eAnnotations>
+        <eAnnotations xmi:id="(psm/(esm/_ap2M4MCLEeymX5-FvH_ZQQ)/QueryCustomizerAttribute)/TransferObjectRelationPermissions" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/permissions">
+          <details xmi:id="(psm/(esm/_ap2M4MCLEeymX5-FvH_ZQQ)/QueryCustomizerAttribute)/TransferObjectRelationPermissions/Create" key="create" value="false"/>
+          <details xmi:id="(psm/(esm/_ap2M4MCLEeymX5-FvH_ZQQ)/QueryCustomizerAttribute)/TransferObjectRelationPermissions/Update" key="update" value="false"/>
+          <details xmi:id="(psm/(esm/_ap2M4MCLEeymX5-FvH_ZQQ)/QueryCustomizerAttribute)/TransferObjectRelationPermissions/Delete" key="delete" value="false"/>
+        </eAnnotations>
+        <eAnnotations xmi:id="(psm/(esm/_ap2M4MCLEeymX5-FvH_ZQQ)/QueryCustomizerAttribute)/TransientAnnotationToTransferObjectRelation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/transient">
+          <details xmi:id="(psm/(esm/_ap2M4MCLEeymX5-FvH_ZQQ)/QueryCustomizerAttribute)/TransientAnnotationToTransferObjectRelation/Entry" key="value" value="true"/>
+        </eAnnotations>
+      </eStructuralFeatures>
+      <eStructuralFeatures xsi:type="ecore:EReference" xmi:id="(psm/(esm/_OtxUEMCZEeymX5-FvH_ZQQ)/QueryCustomizerAttribute)/TransferObjectRelation" name="pq" upperBound="-1" eType="(psm/(esm/_GYpkksCLEeymX5-FvH_ZQQ)/QueryFilterType)/UnmappedTransferObject" containment="true">
+        <eAnnotations xmi:id="(psm/(esm/_OtxUEMCZEeymX5-FvH_ZQQ)/QueryCustomizerAttribute)/TransferObjectRelationEmbeddedFlags" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/embedded">
+          <details xmi:id="(psm/(esm/_OtxUEMCZEeymX5-FvH_ZQQ)/QueryCustomizerAttribute)/TransferObjectRelationEmbeddedFlags/Flag" key="value" value="true"/>
+          <details xmi:id="(psm/(esm/_OtxUEMCZEeymX5-FvH_ZQQ)/QueryCustomizerAttribute)/TransferObjectRelationEmbeddedFlags/Create" key="create" value="false"/>
+          <details xmi:id="(psm/(esm/_OtxUEMCZEeymX5-FvH_ZQQ)/QueryCustomizerAttribute)/TransferObjectRelationEmbeddedFlags/Update" key="update" value="false"/>
+          <details xmi:id="(psm/(esm/_OtxUEMCZEeymX5-FvH_ZQQ)/QueryCustomizerAttribute)/TransferObjectRelationEmbeddedFlags/Delete" key="delete" value="false"/>
+        </eAnnotations>
+        <eAnnotations xmi:id="(psm/(esm/_OtxUEMCZEeymX5-FvH_ZQQ)/QueryCustomizerAttribute)/TransferObjectRelationPermissions" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/permissions">
+          <details xmi:id="(psm/(esm/_OtxUEMCZEeymX5-FvH_ZQQ)/QueryCustomizerAttribute)/TransferObjectRelationPermissions/Create" key="create" value="false"/>
+          <details xmi:id="(psm/(esm/_OtxUEMCZEeymX5-FvH_ZQQ)/QueryCustomizerAttribute)/TransferObjectRelationPermissions/Update" key="update" value="false"/>
+          <details xmi:id="(psm/(esm/_OtxUEMCZEeymX5-FvH_ZQQ)/QueryCustomizerAttribute)/TransferObjectRelationPermissions/Delete" key="delete" value="false"/>
+        </eAnnotations>
+        <eAnnotations xmi:id="(psm/(esm/_OtxUEMCZEeymX5-FvH_ZQQ)/QueryCustomizerAttribute)/TransientAnnotationToTransferObjectRelation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/transient">
+          <details xmi:id="(psm/(esm/_OtxUEMCZEeymX5-FvH_ZQQ)/QueryCustomizerAttribute)/TransientAnnotationToTransferObjectRelation/Entry" key="value" value="true"/>
         </eAnnotations>
       </eStructuralFeatures>
     </eClassifiers>
-    <eClassifiers xsi:type="ecore:EClass" xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/QueryOrderingType)/UnmappedTransferObject" name="_OrderingTypeTester">
-      <eAnnotations xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/QueryOrderingType)/QueryCustomizerAnnotationForQueryCustomizerClass" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/queryCustomizer">
-        <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/QueryOrderingType)/QueryCustomizerAnnotationForQueryCustomizerClass/QueryCustomizer" key="value" value="true"/>
+    <eClassifiers xsi:type="ecore:EClass" xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/QueryOrderingType)/UnmappedTransferObject" name="_OrderingTypeTester">
+      <eAnnotations xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/QueryOrderingType)/QueryCustomizerAnnotationForQueryCustomizerClass" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/queryCustomizer">
+        <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/QueryOrderingType)/QueryCustomizerAnnotationForQueryCustomizerClass/QueryCustomizer" key="value" value="true"/>
       </eAnnotations>
-      <eAnnotations xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/QueryOrderingType)/TransferObjectTypeAnnotationClass" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/transferObjectType">
-        <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/QueryOrderingType)/TransferObjectTypeAnnotationClass/TransferObject" key="value" value="true"/>
+      <eAnnotations xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/QueryOrderingType)/TransferObjectTypeAnnotationClass" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/transferObjectType">
+        <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/QueryOrderingType)/TransferObjectTypeAnnotationClass/TransferObject" key="value" value="true"/>
       </eAnnotations>
-      <eStructuralFeatures xsi:type="ecore:EAttribute" xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/QueryOrderingType/Attribute)/TransferObjectAttribute" name="attribute" lowerBound="1" eType="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/QueryOrderingEnumeration)/Enumeration">
-        <eAnnotations xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/QueryOrderingType/Attribute)/TransientAnnotationToTransferAttribute" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/transient">
-          <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/QueryOrderingType/Attribute)/TransientAnnotationToTransferAttribute/Entry" key="value" value="true"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/QueryOrderingType/Attribute)/TransferObjectAttribute" name="attribute" lowerBound="1" eType="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/QueryOrderingEnumeration)/Enumeration">
+        <eAnnotations xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/QueryOrderingType/Attribute)/TransientAnnotationToTransferAttribute" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/transient">
+          <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/QueryOrderingType/Attribute)/TransientAnnotationToTransferAttribute/Entry" key="value" value="true"/>
         </eAnnotations>
       </eStructuralFeatures>
-      <eStructuralFeatures xsi:type="ecore:EAttribute" xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/QueryOrderingType/Descending)/TransferObjectAttribute" name="descending" eType="(psm/(esm/_jQ2TcL_REeyKo--giI1wiw)/AutoGeneratedBooleanType)/BooleanType">
-        <eAnnotations xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/QueryOrderingType/Descending)/TransientAnnotationToTransferAttribute" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/transient">
-          <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/QueryOrderingType/Descending)/TransientAnnotationToTransferAttribute/Entry" key="value" value="true"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/QueryOrderingType/Descending)/TransferObjectAttribute" name="descending" eType="(psm/(esm/_GYpkkMCLEeymX5-FvH_ZQQ)/AutoGeneratedBooleanType)/BooleanType">
+        <eAnnotations xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/QueryOrderingType/Descending)/TransientAnnotationToTransferAttribute" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/transient">
+          <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/QueryOrderingType/Descending)/TransientAnnotationToTransferAttribute/Entry" key="value" value="true"/>
         </eAnnotations>
       </eStructuralFeatures>
     </eClassifiers>
-    <eClassifiers xsi:type="ecore:EClass" xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/QuerySeekingType)/UnmappedTransferObject" name="_SeekTester">
-      <eAnnotations xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/QuerySeekingType)/QueryCustomizerAnnotationForQueryCustomizerClass" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/queryCustomizer">
-        <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/QuerySeekingType)/QueryCustomizerAnnotationForQueryCustomizerClass/QueryCustomizer" key="value" value="true"/>
+    <eClassifiers xsi:type="ecore:EClass" xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/QuerySeekingType)/UnmappedTransferObject" name="_SeekTester">
+      <eAnnotations xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/QuerySeekingType)/QueryCustomizerAnnotationForQueryCustomizerClass" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/queryCustomizer">
+        <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/QuerySeekingType)/QueryCustomizerAnnotationForQueryCustomizerClass/QueryCustomizer" key="value" value="true"/>
       </eAnnotations>
-      <eAnnotations xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/QuerySeekingType)/TransferObjectTypeAnnotationClass" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/transferObjectType">
-        <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/QuerySeekingType)/TransferObjectTypeAnnotationClass/TransferObject" key="value" value="true"/>
+      <eAnnotations xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/QuerySeekingType)/TransferObjectTypeAnnotationClass" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/transferObjectType">
+        <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/QuerySeekingType)/TransferObjectTypeAnnotationClass/TransferObject" key="value" value="true"/>
       </eAnnotations>
-      <eStructuralFeatures xsi:type="ecore:EAttribute" xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/QuerySeekingType/Limit)/TransferObjectAttribute" name="limit" lowerBound="1" eType="(psm/(esm/_jQ2TcL_REeyKo--giI1wiw)/AutoGeneratedIntegerType)/IntegerType">
-        <eAnnotations xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/QuerySeekingType/Limit)/NumericTransferAttributeConstraints" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/constraints">
-          <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/QuerySeekingType/Limit)/AbstractNumericTransferAttributeConstraints/Precision" key="precision" value="9"/>
-          <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/QuerySeekingType/Limit)/AbstractNumericTransferAttributeConstraints/Scale" key="scale" value="0"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/QuerySeekingType/Limit)/TransferObjectAttribute" name="limit" lowerBound="1" eType="(psm/(esm/_GYpkkMCLEeymX5-FvH_ZQQ)/AutoGeneratedIntegerType)/IntegerType">
+        <eAnnotations xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/QuerySeekingType/Limit)/NumericTransferAttributeConstraints" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/constraints">
+          <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/QuerySeekingType/Limit)/AbstractNumericTransferAttributeConstraints/Precision" key="precision" value="9"/>
+          <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/QuerySeekingType/Limit)/AbstractNumericTransferAttributeConstraints/Scale" key="scale" value="0"/>
         </eAnnotations>
-        <eAnnotations xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/QuerySeekingType/Limit)/TransientAnnotationToTransferAttribute" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/transient">
-          <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/QuerySeekingType/Limit)/TransientAnnotationToTransferAttribute/Entry" key="value" value="true"/>
+        <eAnnotations xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/QuerySeekingType/Limit)/TransientAnnotationToTransferAttribute" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/transient">
+          <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/QuerySeekingType/Limit)/TransientAnnotationToTransferAttribute/Entry" key="value" value="true"/>
         </eAnnotations>
       </eStructuralFeatures>
-      <eStructuralFeatures xsi:type="ecore:EAttribute" xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/QuerySeekingType/Reverse)/TransferObjectAttribute" name="reverse" eType="(psm/(esm/_jQ2TcL_REeyKo--giI1wiw)/AutoGeneratedBooleanType)/BooleanType">
-        <eAnnotations xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/QuerySeekingType/Reverse)/TransientAnnotationToTransferAttribute" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/transient">
-          <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/QuerySeekingType/Reverse)/TransientAnnotationToTransferAttribute/Entry" key="value" value="true"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/QuerySeekingType/Reverse)/TransferObjectAttribute" name="reverse" eType="(psm/(esm/_GYpkkMCLEeymX5-FvH_ZQQ)/AutoGeneratedBooleanType)/BooleanType">
+        <eAnnotations xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/QuerySeekingType/Reverse)/TransientAnnotationToTransferAttribute" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/transient">
+          <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/QuerySeekingType/Reverse)/TransientAnnotationToTransferAttribute/Entry" key="value" value="true"/>
         </eAnnotations>
       </eStructuralFeatures>
-      <eStructuralFeatures xsi:type="ecore:EReference" xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/QuerySeekingType/LastItem)/TransferObjectRelation" name="lastItem" eType="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/OptionalMappedTransferObjectType)/MappedTransferObject" containment="true">
-        <eAnnotations xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/QuerySeekingType/LastItem)/TransferObjectRelationEmbeddedFlags" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/embedded">
-          <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/QuerySeekingType/LastItem)/TransferObjectRelationEmbeddedFlags/Flag" key="value" value="true"/>
-          <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/QuerySeekingType/LastItem)/TransferObjectRelationEmbeddedFlags/Create" key="create" value="false"/>
-          <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/QuerySeekingType/LastItem)/TransferObjectRelationEmbeddedFlags/Update" key="update" value="false"/>
-          <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/QuerySeekingType/LastItem)/TransferObjectRelationEmbeddedFlags/Delete" key="delete" value="false"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/QuerySeekingType/LastItem)/TransferObjectRelation" name="lastItem" eType="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/OptionalMappedTransferObjectType)/MappedTransferObject" containment="true">
+        <eAnnotations xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/QuerySeekingType/LastItem)/TransferObjectRelationEmbeddedFlags" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/embedded">
+          <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/QuerySeekingType/LastItem)/TransferObjectRelationEmbeddedFlags/Flag" key="value" value="true"/>
+          <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/QuerySeekingType/LastItem)/TransferObjectRelationEmbeddedFlags/Create" key="create" value="false"/>
+          <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/QuerySeekingType/LastItem)/TransferObjectRelationEmbeddedFlags/Update" key="update" value="false"/>
+          <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/QuerySeekingType/LastItem)/TransferObjectRelationEmbeddedFlags/Delete" key="delete" value="false"/>
         </eAnnotations>
-        <eAnnotations xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/QuerySeekingType/LastItem)/TransferObjectRelationPermissions" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/permissions">
-          <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/QuerySeekingType/LastItem)/TransferObjectRelationPermissions/Create" key="create" value="false"/>
-          <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/QuerySeekingType/LastItem)/TransferObjectRelationPermissions/Update" key="update" value="false"/>
-          <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/QuerySeekingType/LastItem)/TransferObjectRelationPermissions/Delete" key="delete" value="false"/>
+        <eAnnotations xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/QuerySeekingType/LastItem)/TransferObjectRelationPermissions" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/permissions">
+          <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/QuerySeekingType/LastItem)/TransferObjectRelationPermissions/Create" key="create" value="false"/>
+          <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/QuerySeekingType/LastItem)/TransferObjectRelationPermissions/Update" key="update" value="false"/>
+          <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/QuerySeekingType/LastItem)/TransferObjectRelationPermissions/Delete" key="delete" value="false"/>
         </eAnnotations>
-        <eAnnotations xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/QuerySeekingType/LastItem)/TransientAnnotationToTransferObjectRelation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/transient">
-          <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/QuerySeekingType/LastItem)/TransientAnnotationToTransferObjectRelation/Entry" key="value" value="true"/>
+        <eAnnotations xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/QuerySeekingType/LastItem)/TransientAnnotationToTransferObjectRelation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/transient">
+          <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/QuerySeekingType/LastItem)/TransientAnnotationToTransferObjectRelation/Entry" key="value" value="true"/>
         </eAnnotations>
       </eStructuralFeatures>
     </eClassifiers>
-    <eClassifiers xsi:type="ecore:EClass" xmi:id="(psm/(esm/_jQ2Tcr_REeyKo--giI1wiw)/QueryFilterType)/UnmappedTransferObject" name="_FilterByString">
-      <eAnnotations xmi:id="(psm/(esm/_jQ2Tcr_REeyKo--giI1wiw)/QueryFilterType)/QueryCustomizerAnnotationForQueryCustomizerClass" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/queryCustomizer">
-        <details xmi:id="(psm/(esm/_jQ2Tcr_REeyKo--giI1wiw)/QueryFilterType)/QueryCustomizerAnnotationForQueryCustomizerClass/QueryCustomizer" key="value" value="true"/>
+    <eClassifiers xsi:type="ecore:EClass" xmi:id="(psm/(esm/_GYpkksCLEeymX5-FvH_ZQQ)/QueryFilterType)/UnmappedTransferObject" name="_FilterByString">
+      <eAnnotations xmi:id="(psm/(esm/_GYpkksCLEeymX5-FvH_ZQQ)/QueryFilterType)/QueryCustomizerAnnotationForQueryCustomizerClass" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/queryCustomizer">
+        <details xmi:id="(psm/(esm/_GYpkksCLEeymX5-FvH_ZQQ)/QueryFilterType)/QueryCustomizerAnnotationForQueryCustomizerClass/QueryCustomizer" key="value" value="true"/>
       </eAnnotations>
-      <eAnnotations xmi:id="(psm/(esm/_jQ2Tcr_REeyKo--giI1wiw)/QueryFilterType)/TransferObjectTypeAnnotationClass" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/transferObjectType">
-        <details xmi:id="(psm/(esm/_jQ2Tcr_REeyKo--giI1wiw)/QueryFilterType)/TransferObjectTypeAnnotationClass/TransferObject" key="value" value="true"/>
+      <eAnnotations xmi:id="(psm/(esm/_GYpkksCLEeymX5-FvH_ZQQ)/QueryFilterType)/TransferObjectTypeAnnotationClass" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/transferObjectType">
+        <details xmi:id="(psm/(esm/_GYpkksCLEeymX5-FvH_ZQQ)/QueryFilterType)/TransferObjectTypeAnnotationClass/TransferObject" key="value" value="true"/>
       </eAnnotations>
-      <eStructuralFeatures xsi:type="ecore:EAttribute" xmi:id="(psm/(esm/_jQ2Tcr_REeyKo--giI1wiw)/QueryFilterType/Operator)/TransferObjectAttribute" name="operator" lowerBound="1" eType="(psm/(esm/_jQ2TcL_REeyKo--giI1wiw)/StringOperationEnumeration)/Enumeration">
-        <eAnnotations xmi:id="(psm/(esm/_jQ2Tcr_REeyKo--giI1wiw)/QueryFilterType/Operator)/TransientAnnotationToTransferAttribute" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/transient">
-          <details xmi:id="(psm/(esm/_jQ2Tcr_REeyKo--giI1wiw)/QueryFilterType/Operator)/TransientAnnotationToTransferAttribute/Entry" key="value" value="true"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" xmi:id="(psm/(esm/_GYpkksCLEeymX5-FvH_ZQQ)/QueryFilterType/Operator)/TransferObjectAttribute" name="operator" lowerBound="1" eType="(psm/(esm/_GYpkkMCLEeymX5-FvH_ZQQ)/StringOperationEnumeration)/Enumeration">
+        <eAnnotations xmi:id="(psm/(esm/_GYpkksCLEeymX5-FvH_ZQQ)/QueryFilterType/Operator)/TransientAnnotationToTransferAttribute" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/transient">
+          <details xmi:id="(psm/(esm/_GYpkksCLEeymX5-FvH_ZQQ)/QueryFilterType/Operator)/TransientAnnotationToTransferAttribute/Entry" key="value" value="true"/>
         </eAnnotations>
       </eStructuralFeatures>
-      <eStructuralFeatures xsi:type="ecore:EAttribute" xmi:id="(psm/(esm/_jQ2Tcr_REeyKo--giI1wiw)/QueryFilterType/Value)/TransferObjectAttribute" name="value" lowerBound="1" eType="(psm/(esm/_jQ2Tcr_REeyKo--giI1wiw)/StringType)/StringType">
-        <eAnnotations xmi:id="(psm/(esm/_jQ2Tcr_REeyKo--giI1wiw)/QueryFilterType/Value)/StringTransferAttributeConstraints" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/constraints">
-          <details xmi:id="(psm/(esm/_jQ2Tcr_REeyKo--giI1wiw)/QueryFilterType/Value)/StringTransferAttributeConstraints/MaxLength" key="maxLength" value="255"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" xmi:id="(psm/(esm/_GYpkksCLEeymX5-FvH_ZQQ)/QueryFilterType/Value)/TransferObjectAttribute" name="value" lowerBound="1" eType="(psm/(esm/_GYpkksCLEeymX5-FvH_ZQQ)/StringType)/StringType">
+        <eAnnotations xmi:id="(psm/(esm/_GYpkksCLEeymX5-FvH_ZQQ)/QueryFilterType/Value)/StringTransferAttributeConstraints" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/constraints">
+          <details xmi:id="(psm/(esm/_GYpkksCLEeymX5-FvH_ZQQ)/QueryFilterType/Value)/StringTransferAttributeConstraints/MaxLength" key="maxLength" value="255"/>
         </eAnnotations>
-        <eAnnotations xmi:id="(psm/(esm/_jQ2Tcr_REeyKo--giI1wiw)/QueryFilterType/Value)/TransientAnnotationToTransferAttribute" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/transient">
-          <details xmi:id="(psm/(esm/_jQ2Tcr_REeyKo--giI1wiw)/QueryFilterType/Value)/TransientAnnotationToTransferAttribute/Entry" key="value" value="true"/>
+        <eAnnotations xmi:id="(psm/(esm/_GYpkksCLEeymX5-FvH_ZQQ)/QueryFilterType/Value)/TransientAnnotationToTransferAttribute" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/transient">
+          <details xmi:id="(psm/(esm/_GYpkksCLEeymX5-FvH_ZQQ)/QueryFilterType/Value)/TransientAnnotationToTransferAttribute/Entry" key="value" value="true"/>
         </eAnnotations>
       </eStructuralFeatures>
     </eClassifiers>
-    <eClassifiers xsi:type="ecore:EEnum" xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/QueryOrderingEnumeration)/Enumeration" name="_OrderingAttributeTester">
-      <eLiterals xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/QueryOrderingEnumeration)/Enumeration/Literal1" name="name" literal="name"/>
+    <eClassifiers xsi:type="ecore:EEnum" xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/QueryOrderingEnumeration)/Enumeration" name="_OrderingAttributeTester">
+      <eLiterals xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/QueryOrderingEnumeration)/Enumeration/Literal1" name="name" literal="name"/>
+      <eLiterals xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/QueryOrderingEnumeration)/Enumeration/Literal2" name="pq" value="1" literal="pq"/>
     </eClassifiers>
-    <eClassifiers xsi:type="ecore:EDataType" xmi:id="(psm/(esm/_jQ2TcL_REeyKo--giI1wiw)/AutoGeneratedBooleanType)/BooleanType" name="_BooleanType" instanceClassName="java.lang.Boolean"/>
-    <eClassifiers xsi:type="ecore:EDataType" xmi:id="(psm/(esm/_jQ2TcL_REeyKo--giI1wiw)/AutoGeneratedIntegerType)/IntegerType" name="_IntegerType" instanceClassName="java.lang.Integer"/>
-    <eClassifiers xsi:type="ecore:EDataType" xmi:id="(psm/(esm/_jQ2TcL_REeyKo--giI1wiw)/AutoGeneratedStringType)/StringType" name="_StringType" instanceClassName="java.lang.String"/>
-    <eClassifiers xsi:type="ecore:EEnum" xmi:id="(psm/(esm/_jQ2TcL_REeyKo--giI1wiw)/StringOperationEnumeration)/Enumeration" name="_StringOperation">
-      <eLiterals xmi:id="(psm/(esm/_jQ2TcL_REeyKo--giI1wiw)/StringOperationEnumeration)/Enumeration/Literal1" name="lessThan" literal="lessThan"/>
-      <eLiterals xmi:id="(psm/(esm/_jQ2TcL_REeyKo--giI1wiw)/StringOperationEnumeration)/Enumeration/Literal2" name="greaterThan" value="1" literal="greaterThan"/>
-      <eLiterals xmi:id="(psm/(esm/_jQ2TcL_REeyKo--giI1wiw)/StringOperationEnumeration)/Enumeration/Literal3" name="lessOrEqual" value="2" literal="lessOrEqual"/>
-      <eLiterals xmi:id="(psm/(esm/_jQ2TcL_REeyKo--giI1wiw)/StringOperationEnumeration)/Enumeration/Literal4" name="greaterOrEqual" value="3" literal="greaterOrEqual"/>
-      <eLiterals xmi:id="(psm/(esm/_jQ2TcL_REeyKo--giI1wiw)/StringOperationEnumeration)/Enumeration/Literal5" name="equal" value="4" literal="equal"/>
-      <eLiterals xmi:id="(psm/(esm/_jQ2TcL_REeyKo--giI1wiw)/StringOperationEnumeration)/Enumeration/Literal6" name="notEqual" value="5" literal="notEqual"/>
-      <eLiterals xmi:id="(psm/(esm/_jQ2TcL_REeyKo--giI1wiw)/StringOperationEnumeration)/Enumeration/Literal7" name="matches" value="6" literal="matches"/>
-      <eLiterals xmi:id="(psm/(esm/_jQ2TcL_REeyKo--giI1wiw)/StringOperationEnumeration)/Enumeration/Literal8" name="like" value="7" literal="like"/>
-    </eClassifiers>
-  </eSubpackages>
-  <eSubpackages xmi:id="(psm/(esm/_jQ2TcL_REeyKo--giI1wiw)/_default_transferobjecttypes)/Package" name="_default_transferobjecttypes" nsURI="http://blackbelt.hu/judo/ParameterizedQueryTest/ParameterizedQueryTest/_default_transferobjecttypes" nsPrefix="runtimeParameterizedQueryTestParameterizedQueryTest_default_transferobjecttypes">
-    <eClassifiers xsi:type="ecore:EClass" xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/DefaultMappedTransferObjectTypeForEntity)/MappedTransferObject" name="Tester">
-      <eAnnotations xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/DefaultMappedTransferObjectTypeForEntity)/TransferObjectTypeAnnotationClass" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/transferObjectType">
-        <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/DefaultMappedTransferObjectTypeForEntity)/TransferObjectTypeAnnotationClass/TransferObject" key="value" value="true"/>
-      </eAnnotations>
-      <eAnnotations xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/DefaultMappedTransferObjectTypeForEntity)/MappedEntityTypeAnnotationOnMappedTransferObject" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/mappedEntityType">
-        <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/DefaultMappedTransferObjectTypeForEntity)/MappedEntityTypeAnnotationOnMappedTransferObject/MappedEntityType" key="value" value="ParameterizedQueryTest.Tester"/>
-      </eAnnotations>
-      <eOperations xmi:id="(psm/(esm/_u0n4oL_REeyKo--giI1wiw)/ListTransferOperationForRelation)/BoundTransferOperation" name="_listCq" upperBound="-1" eType="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/DefaultMappedTransferObjectTypeForEntity)/MappedTransferObject">
-        <eAnnotations xmi:id="(psm/(esm/_u0n4oL_REeyKo--giI1wiw)/ListTransferOperationForRelation)/OutputParameterName" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/outputParameterName">
-          <details xmi:id="(psm/(esm/_u0n4oL_REeyKo--giI1wiw)/ListTransferOperationForRelation)/OutputParameterName/Name" key="value" value="output"/>
-        </eAnnotations>
-        <eAnnotations xmi:id="(psm/(esm/_u0n4oL_REeyKo--giI1wiw)/ListTransferOperationForRelation)/StatefulAnnotationOnOperationWithBehaviour" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/stateful">
-          <details xmi:id="(psm/(esm/_u0n4oL_REeyKo--giI1wiw)/ListTransferOperationForRelation)/StatefulAnnotationOnOperationWithBehaviour/Stateful" key="value" value="false"/>
-        </eAnnotations>
-        <eAnnotations xmi:id="(psm/(esm/_u0n4oL_REeyKo--giI1wiw)/ListTransferOperationForRelation)/BoundOperationAnnotation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/bound">
-          <details xmi:id="(psm/(esm/_u0n4oL_REeyKo--giI1wiw)/ListTransferOperationForRelation)/BoundOperationAnnotation/Bound" key="value" value="true"/>
-        </eAnnotations>
-        <eAnnotations xmi:id="(psm/(esm/_u0n4oL_REeyKo--giI1wiw)/ListTransferOperationForRelation)/BoundTransferOperation/BindingAnnotation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/binding">
-          <details xmi:id="(psm/(esm/_u0n4oL_REeyKo--giI1wiw)/ListTransferOperationForRelation)/BoundTransferOperation/BindingAnnotation/Binding" key="value" value="_listCqForParameterizedQueryTest_Tester"/>
-        </eAnnotations>
-        <eAnnotations xmi:id="(psm/(esm/_u0n4oL_REeyKo--giI1wiw)/ListTransferOperationForRelation)/BehaviourAnnotation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/behaviour">
-          <details xmi:id="(psm/(esm/_u0n4oL_REeyKo--giI1wiw)/ListTransferOperationForRelation)/BehaviourAnnotation/Type" key="type" value="list"/>
-          <details xmi:id="(psm/(esm/_u0n4oL_REeyKo--giI1wiw)/ListTransferOperationForRelation)/BehaviourAnnotation/Owner" key="owner" value="ParameterizedQueryTest._default_transferobjecttypes.Tester#cq"/>
-        </eAnnotations>
-        <eAnnotations xmi:id="(psm/(esm/_u0n4oL_REeyKo--giI1wiw)/ListTransferOperationForRelation)/OperationPermissions" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/permissions">
-          <details xmi:id="(psm/(esm/_u0n4oL_REeyKo--giI1wiw)/ListTransferOperationForRelation)/OperationPermissions/Update" key="update" value="true"/>
-          <details xmi:id="(psm/(esm/_u0n4oL_REeyKo--giI1wiw)/ListTransferOperationForRelation)/OperationPermissions/Delete" key="delete" value="true"/>
-        </eAnnotations>
-        <eAnnotations xmi:id="(psm/(esm/_u0n4oL_REeyKo--giI1wiw)/ListTransferOperationForRelation)/ImmutableAnnotationOnOperation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/immutable">
-          <details xmi:id="(psm/(esm/_u0n4oL_REeyKo--giI1wiw)/ListTransferOperationForRelation)/ImmutableAnnotationOnOperation/Immutable" key="value" value="false"/>
-        </eAnnotations>
-        <eParameters xmi:id="(psm/(esm/_u0n4oL_REeyKo--giI1wiw)/ListTransferOperationForRelation/Input)/InputParameter" name="input" eType="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/QueryCustomizerType)/UnmappedTransferObject"/>
-      </eOperations>
-      <eOperations xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/RefreshTransferOperationForTransferObjectType)/BoundTransferOperation" name="_refreshInstanceParameterizedQueryTest_Tester" lowerBound="1" eType="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/DefaultMappedTransferObjectTypeForEntity)/MappedTransferObject">
-        <eAnnotations xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/RefreshTransferOperationForTransferObjectType)/OutputParameterName" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/outputParameterName">
-          <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/RefreshTransferOperationForTransferObjectType)/OutputParameterName/Name" key="value" value="output"/>
-        </eAnnotations>
-        <eAnnotations xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/RefreshTransferOperationForTransferObjectType)/StatefulAnnotationOnOperationWithBehaviour" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/stateful">
-          <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/RefreshTransferOperationForTransferObjectType)/StatefulAnnotationOnOperationWithBehaviour/Stateful" key="value" value="true"/>
-        </eAnnotations>
-        <eAnnotations xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/RefreshTransferOperationForTransferObjectType)/BoundOperationAnnotation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/bound">
-          <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/RefreshTransferOperationForTransferObjectType)/BoundOperationAnnotation/Bound" key="value" value="true"/>
-        </eAnnotations>
-        <eAnnotations xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/RefreshTransferOperationForTransferObjectType)/BoundTransferOperation/BindingAnnotation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/binding">
-          <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/RefreshTransferOperationForTransferObjectType)/BoundTransferOperation/BindingAnnotation/Binding" key="value" value="_refreshInstanceForParameterizedQueryTest_Tester"/>
-        </eAnnotations>
-        <eAnnotations xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/RefreshTransferOperationForTransferObjectType)/BehaviourAnnotation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/behaviour">
-          <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/RefreshTransferOperationForTransferObjectType)/BehaviourAnnotation/Type" key="type" value="refresh"/>
-          <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/RefreshTransferOperationForTransferObjectType)/BehaviourAnnotation/Owner" key="owner" value="ParameterizedQueryTest._default_transferobjecttypes.Tester"/>
-        </eAnnotations>
-        <eAnnotations xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/RefreshTransferOperationForTransferObjectType)/OperationPermissions" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/permissions">
-          <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/RefreshTransferOperationForTransferObjectType)/OperationPermissions/Update" key="update" value="false"/>
-          <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/RefreshTransferOperationForTransferObjectType)/OperationPermissions/Delete" key="delete" value="false"/>
-        </eAnnotations>
-        <eAnnotations xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/RefreshTransferOperationForTransferObjectType)/ImmutableAnnotationOnOperation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/immutable">
-          <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/RefreshTransferOperationForTransferObjectType)/ImmutableAnnotationOnOperation/Immutable" key="value" value="false"/>
-        </eAnnotations>
-        <eParameters xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/RefreshTransferOperationForTransferObjectType/Input)/InputParameter" name="input" eType="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/QueryCustomizerType)/UnmappedTransferObject"/>
-      </eOperations>
-      <eOperations xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/UpdateTransferOperationForTransferObjectType)/BoundTransferOperation" name="_updateInstanceParameterizedQueryTest_Tester" lowerBound="1" eType="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/DefaultMappedTransferObjectTypeForEntity)/MappedTransferObject">
-        <eAnnotations xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/UpdateTransferOperationForTransferObjectType)/OutputParameterName" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/outputParameterName">
-          <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/UpdateTransferOperationForTransferObjectType)/OutputParameterName/Name" key="value" value="output"/>
-        </eAnnotations>
-        <eAnnotations xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/UpdateTransferOperationForTransferObjectType)/StatefulAnnotationOnOperationWithBehaviour" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/stateful">
-          <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/UpdateTransferOperationForTransferObjectType)/StatefulAnnotationOnOperationWithBehaviour/Stateful" key="value" value="true"/>
-        </eAnnotations>
-        <eAnnotations xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/UpdateTransferOperationForTransferObjectType)/BoundOperationAnnotation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/bound">
-          <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/UpdateTransferOperationForTransferObjectType)/BoundOperationAnnotation/Bound" key="value" value="true"/>
-        </eAnnotations>
-        <eAnnotations xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/UpdateTransferOperationForTransferObjectType)/BoundTransferOperation/BindingAnnotation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/binding">
-          <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/UpdateTransferOperationForTransferObjectType)/BoundTransferOperation/BindingAnnotation/Binding" key="value" value="_updateInstanceForParameterizedQueryTest_Tester"/>
-        </eAnnotations>
-        <eAnnotations xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/UpdateTransferOperationForTransferObjectType)/BehaviourAnnotation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/behaviour">
-          <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/UpdateTransferOperationForTransferObjectType)/BehaviourAnnotation/Type" key="type" value="updateInstance"/>
-          <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/UpdateTransferOperationForTransferObjectType)/BehaviourAnnotation/Owner" key="owner" value="ParameterizedQueryTest._default_transferobjecttypes.Tester"/>
-        </eAnnotations>
-        <eAnnotations xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/UpdateTransferOperationForTransferObjectType)/OperationPermissions" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/permissions">
-          <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/UpdateTransferOperationForTransferObjectType)/OperationPermissions/Update" key="update" value="false"/>
-          <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/UpdateTransferOperationForTransferObjectType)/OperationPermissions/Delete" key="delete" value="false"/>
-        </eAnnotations>
-        <eAnnotations xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/UpdateTransferOperationForTransferObjectType)/ImmutableAnnotationOnOperation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/immutable">
-          <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/UpdateTransferOperationForTransferObjectType)/ImmutableAnnotationOnOperation/Immutable" key="value" value="false"/>
-        </eAnnotations>
-        <eParameters xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/UpdateTransferOperationForTransferObjectType/Input)/InputParameter" name="input" lowerBound="1" eType="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/DefaultMappedTransferObjectTypeForEntity)/MappedTransferObject"/>
-      </eOperations>
-      <eOperations xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/ValidateUpdateTransferOperationForTransferObjectType)/BoundTransferOperation" name="_validateUpdateInstanceParameterizedQueryTest_Tester" lowerBound="1" eType="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/DefaultMappedTransferObjectTypeForEntity)/MappedTransferObject">
-        <eAnnotations xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/ValidateUpdateTransferOperationForTransferObjectType)/OutputParameterName" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/outputParameterName">
-          <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/ValidateUpdateTransferOperationForTransferObjectType)/OutputParameterName/Name" key="value" value="output"/>
-        </eAnnotations>
-        <eAnnotations xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/ValidateUpdateTransferOperationForTransferObjectType)/StatefulAnnotationOnOperationWithBehaviour" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/stateful">
-          <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/ValidateUpdateTransferOperationForTransferObjectType)/StatefulAnnotationOnOperationWithBehaviour/Stateful" key="value" value="false"/>
-        </eAnnotations>
-        <eAnnotations xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/ValidateUpdateTransferOperationForTransferObjectType)/BoundOperationAnnotation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/bound">
-          <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/ValidateUpdateTransferOperationForTransferObjectType)/BoundOperationAnnotation/Bound" key="value" value="true"/>
-        </eAnnotations>
-        <eAnnotations xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/ValidateUpdateTransferOperationForTransferObjectType)/BoundTransferOperation/BindingAnnotation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/binding">
-          <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/ValidateUpdateTransferOperationForTransferObjectType)/BoundTransferOperation/BindingAnnotation/Binding" key="value" value="_validateUpdateInstanceForParameterizedQueryTest_Tester"/>
-        </eAnnotations>
-        <eAnnotations xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/ValidateUpdateTransferOperationForTransferObjectType)/BehaviourAnnotation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/behaviour">
-          <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/ValidateUpdateTransferOperationForTransferObjectType)/BehaviourAnnotation/Type" key="type" value="validateUpdate"/>
-          <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/ValidateUpdateTransferOperationForTransferObjectType)/BehaviourAnnotation/Owner" key="owner" value="ParameterizedQueryTest._default_transferobjecttypes.Tester"/>
-        </eAnnotations>
-        <eAnnotations xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/ValidateUpdateTransferOperationForTransferObjectType)/OperationPermissions" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/permissions">
-          <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/ValidateUpdateTransferOperationForTransferObjectType)/OperationPermissions/Update" key="update" value="false"/>
-          <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/ValidateUpdateTransferOperationForTransferObjectType)/OperationPermissions/Delete" key="delete" value="false"/>
-        </eAnnotations>
-        <eAnnotations xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/ValidateUpdateTransferOperationForTransferObjectType)/ImmutableAnnotationOnOperation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/immutable">
-          <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/ValidateUpdateTransferOperationForTransferObjectType)/ImmutableAnnotationOnOperation/Immutable" key="value" value="false"/>
-        </eAnnotations>
-        <eParameters xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/ValidateUpdateTransferOperationForTransferObjectType/Input)/InputParameter" name="input" lowerBound="1" eType="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/DefaultMappedTransferObjectTypeForEntity)/MappedTransferObject"/>
-      </eOperations>
-      <eOperations xmi:id="(psm/(esm/_yeyRsL_bEeyKo--giI1wiw)/BoundTransferOperationInDefaultTransferObjectType)/BoundTransferOperation" name="test">
-        <eAnnotations xmi:id="(psm/(esm/_yeyRsL_bEeyKo--giI1wiw)/BoundTransferOperationInDefaultTransferObjectType)/BoundOperationAnnotation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/bound">
-          <details xmi:id="(psm/(esm/_yeyRsL_bEeyKo--giI1wiw)/BoundTransferOperationInDefaultTransferObjectType)/BoundOperationAnnotation/Bound" key="value" value="true"/>
-        </eAnnotations>
-        <eAnnotations xmi:id="(psm/(esm/_yeyRsL_bEeyKo--giI1wiw)/BoundTransferOperationInDefaultTransferObjectType)/BoundTransferOperation/BindingAnnotation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/binding">
-          <details xmi:id="(psm/(esm/_yeyRsL_bEeyKo--giI1wiw)/BoundTransferOperationInDefaultTransferObjectType)/BoundTransferOperation/BindingAnnotation/Binding" key="value" value="test"/>
-        </eAnnotations>
-        <eAnnotations xmi:id="(psm/(esm/_yeyRsL_bEeyKo--giI1wiw)/BoundTransferOperationInDefaultTransferObjectType)/OperationPermissions" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/permissions">
-          <details xmi:id="(psm/(esm/_yeyRsL_bEeyKo--giI1wiw)/BoundTransferOperationInDefaultTransferObjectType)/OperationPermissions/Update" key="update" value="false"/>
-          <details xmi:id="(psm/(esm/_yeyRsL_bEeyKo--giI1wiw)/BoundTransferOperationInDefaultTransferObjectType)/OperationPermissions/Delete" key="delete" value="false"/>
-        </eAnnotations>
-        <eAnnotations xmi:id="(psm/(esm/_yeyRsL_bEeyKo--giI1wiw)/BoundTransferOperationInDefaultTransferObjectType)/ImmutableAnnotationOnOperation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/immutable">
-          <details xmi:id="(psm/(esm/_yeyRsL_bEeyKo--giI1wiw)/BoundTransferOperationInDefaultTransferObjectType)/ImmutableAnnotationOnOperation/Immutable" key="value" value="false"/>
-        </eAnnotations>
-        <eAnnotations xmi:id="(psm/(esm/_yeyRsL_bEeyKo--giI1wiw)/BoundTransferOperationInDefaultTransferObjectType)/StatefulAnnotationOnOperation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/stateful">
-          <details xmi:id="(psm/(esm/_yeyRsL_bEeyKo--giI1wiw)/BoundTransferOperationInDefaultTransferObjectType)/StatefulAnnotationOnOperation/Stateful" key="value" value="true"/>
-        </eAnnotations>
-      </eOperations>
-      <eOperations xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/DeleteTransferOperationForTransferObjectType)/BoundTransferOperation" name="_deleteInstanceParameterizedQueryTest_Tester">
-        <eAnnotations xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/DeleteTransferOperationForTransferObjectType)/BoundOperationAnnotation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/bound">
-          <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/DeleteTransferOperationForTransferObjectType)/BoundOperationAnnotation/Bound" key="value" value="true"/>
-        </eAnnotations>
-        <eAnnotations xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/DeleteTransferOperationForTransferObjectType)/BoundTransferOperation/BindingAnnotation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/binding">
-          <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/DeleteTransferOperationForTransferObjectType)/BoundTransferOperation/BindingAnnotation/Binding" key="value" value="_deleteInstanceForParameterizedQueryTest_Tester"/>
-        </eAnnotations>
-        <eAnnotations xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/DeleteTransferOperationForTransferObjectType)/BehaviourAnnotation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/behaviour">
-          <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/DeleteTransferOperationForTransferObjectType)/BehaviourAnnotation/Type" key="type" value="deleteInstance"/>
-          <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/DeleteTransferOperationForTransferObjectType)/BehaviourAnnotation/Owner" key="owner" value="ParameterizedQueryTest._default_transferobjecttypes.Tester"/>
-        </eAnnotations>
-        <eAnnotations xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/DeleteTransferOperationForTransferObjectType)/OperationPermissions" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/permissions">
-          <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/DeleteTransferOperationForTransferObjectType)/OperationPermissions/Update" key="update" value="false"/>
-          <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/DeleteTransferOperationForTransferObjectType)/OperationPermissions/Delete" key="delete" value="false"/>
-        </eAnnotations>
-        <eAnnotations xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/DeleteTransferOperationForTransferObjectType)/ImmutableAnnotationOnOperation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/immutable">
-          <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/DeleteTransferOperationForTransferObjectType)/ImmutableAnnotationOnOperation/Immutable" key="value" value="false"/>
-        </eAnnotations>
-        <eAnnotations xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/DeleteTransferOperationForTransferObjectType)/StatefulAnnotationOnOperationWithBehaviour" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/stateful">
-          <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/DeleteTransferOperationForTransferObjectType)/StatefulAnnotationOnOperationWithBehaviour/Stateful" key="value" value="true"/>
-        </eAnnotations>
-      </eOperations>
-      <eStructuralFeatures xsi:type="ecore:EReference" xmi:id="(psm/(esm/_u0n4oL_REeyKo--giI1wiw)/TransferObjectRelationForDefaultTransferObjectTypeFromOneWayRelationMemberProperty)/TransferObjectRelation" name="cq" upperBound="-1" eType="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/DefaultMappedTransferObjectTypeForEntity)/MappedTransferObject" changeable="false" derived="true">
-        <eAnnotations xmi:id="(psm/(esm/_u0n4oL_REeyKo--giI1wiw)/TransferObjectRelationForDefaultTransferObjectTypeFromOneWayRelationMemberProperty)/TransferObjectRelationBindingAnnotation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/binding">
-          <details xmi:id="(psm/(esm/_u0n4oL_REeyKo--giI1wiw)/TransferObjectRelationForDefaultTransferObjectTypeFromOneWayRelationMemberProperty)/TransferObjectRelationBindingAnnotation/binding" key="value" value="cq"/>
-        </eAnnotations>
-        <eAnnotations xmi:id="(psm/(esm/_u0n4oL_REeyKo--giI1wiw)/TransferObjectRelationForDefaultTransferObjectTypeFromOneWayRelationMemberProperty)/TransferObjectRelationParameterizedAnnotation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/parameterized">
-          <details xmi:id="(psm/(esm/_u0n4oL_REeyKo--giI1wiw)/TransferObjectRelationForDefaultTransferObjectTypeFromOneWayRelationMemberProperty)/TransferObjectRelationParameterizedAnnotation/parameterized" key="value" value="true"/>
-          <details xmi:id="(psm/(esm/_u0n4oL_REeyKo--giI1wiw)/TransferObjectRelationForDefaultTransferObjectTypeFromOneWayRelationMemberProperty)/TransferObjectRelationParameterizedAnnotation/parameterizedType" key="type" value="ParameterizedQueryTest.QueryInput"/>
-        </eAnnotations>
-        <eAnnotations xmi:id="(psm/(esm/_u0n4oL_REeyKo--giI1wiw)/TransferObjectRelationForDefaultTransferObjectTypeFromOneWayRelationMemberProperty)/TransferObjectRelationPermissions" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/permissions">
-          <details xmi:id="(psm/(esm/_u0n4oL_REeyKo--giI1wiw)/TransferObjectRelationForDefaultTransferObjectTypeFromOneWayRelationMemberProperty)/TransferObjectRelationPermissions/Create" key="create" value="false"/>
-          <details xmi:id="(psm/(esm/_u0n4oL_REeyKo--giI1wiw)/TransferObjectRelationForDefaultTransferObjectTypeFromOneWayRelationMemberProperty)/TransferObjectRelationPermissions/Update" key="update" value="true"/>
-          <details xmi:id="(psm/(esm/_u0n4oL_REeyKo--giI1wiw)/TransferObjectRelationForDefaultTransferObjectTypeFromOneWayRelationMemberProperty)/TransferObjectRelationPermissions/Delete" key="delete" value="true"/>
-        </eAnnotations>
-      </eStructuralFeatures>
-      <eStructuralFeatures xsi:type="ecore:EAttribute" xmi:id="(psm/(esm/_8GxEIL_REeyKo--giI1wiw)/TransferAttributeFromAttributeForDefaultTransferObjectType)/TransferObjectAttribute" name="name" eType="(psm/(esm/_jQ2Tcr_REeyKo--giI1wiw)/StringType)/StringType">
-        <eAnnotations xmi:id="(psm/(esm/_8GxEIL_REeyKo--giI1wiw)/TransferAttributeFromAttributeForDefaultTransferObjectType)/TransferObjectAttributeBindingAnnotation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/binding">
-          <details xmi:id="(psm/(esm/_8GxEIL_REeyKo--giI1wiw)/TransferAttributeFromAttributeForDefaultTransferObjectType)/TransferObjectAttributeBindingAnnotation/binding" key="value" value="name"/>
-        </eAnnotations>
-        <eAnnotations xmi:id="(psm/(esm/_8GxEIL_REeyKo--giI1wiw)/TransferAttributeFromAttributeForDefaultTransferObjectType)/StringTransferAttributeConstraints" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/constraints">
-          <details xmi:id="(psm/(esm/_8GxEIL_REeyKo--giI1wiw)/TransferAttributeFromAttributeForDefaultTransferObjectType)/StringTransferAttributeConstraints/MaxLength" key="maxLength" value="255"/>
-        </eAnnotations>
-      </eStructuralFeatures>
+    <eClassifiers xsi:type="ecore:EDataType" xmi:id="(psm/(esm/_GYpkkMCLEeymX5-FvH_ZQQ)/AutoGeneratedBooleanType)/BooleanType" name="_BooleanType" instanceClassName="java.lang.Boolean"/>
+    <eClassifiers xsi:type="ecore:EDataType" xmi:id="(psm/(esm/_GYpkkMCLEeymX5-FvH_ZQQ)/AutoGeneratedIntegerType)/IntegerType" name="_IntegerType" instanceClassName="java.lang.Integer"/>
+    <eClassifiers xsi:type="ecore:EDataType" xmi:id="(psm/(esm/_GYpkkMCLEeymX5-FvH_ZQQ)/AutoGeneratedStringType)/StringType" name="_StringType" instanceClassName="java.lang.String"/>
+    <eClassifiers xsi:type="ecore:EEnum" xmi:id="(psm/(esm/_GYpkkMCLEeymX5-FvH_ZQQ)/StringOperationEnumeration)/Enumeration" name="_StringOperation">
+      <eLiterals xmi:id="(psm/(esm/_GYpkkMCLEeymX5-FvH_ZQQ)/StringOperationEnumeration)/Enumeration/Literal1" name="lessThan" literal="lessThan"/>
+      <eLiterals xmi:id="(psm/(esm/_GYpkkMCLEeymX5-FvH_ZQQ)/StringOperationEnumeration)/Enumeration/Literal2" name="greaterThan" value="1" literal="greaterThan"/>
+      <eLiterals xmi:id="(psm/(esm/_GYpkkMCLEeymX5-FvH_ZQQ)/StringOperationEnumeration)/Enumeration/Literal3" name="lessOrEqual" value="2" literal="lessOrEqual"/>
+      <eLiterals xmi:id="(psm/(esm/_GYpkkMCLEeymX5-FvH_ZQQ)/StringOperationEnumeration)/Enumeration/Literal4" name="greaterOrEqual" value="3" literal="greaterOrEqual"/>
+      <eLiterals xmi:id="(psm/(esm/_GYpkkMCLEeymX5-FvH_ZQQ)/StringOperationEnumeration)/Enumeration/Literal5" name="equal" value="4" literal="equal"/>
+      <eLiterals xmi:id="(psm/(esm/_GYpkkMCLEeymX5-FvH_ZQQ)/StringOperationEnumeration)/Enumeration/Literal6" name="notEqual" value="5" literal="notEqual"/>
+      <eLiterals xmi:id="(psm/(esm/_GYpkkMCLEeymX5-FvH_ZQQ)/StringOperationEnumeration)/Enumeration/Literal7" name="matches" value="6" literal="matches"/>
+      <eLiterals xmi:id="(psm/(esm/_GYpkkMCLEeymX5-FvH_ZQQ)/StringOperationEnumeration)/Enumeration/Literal8" name="like" value="7" literal="like"/>
     </eClassifiers>
   </eSubpackages>
-  <eSubpackages xmi:id="(psm/(esm/_jQ2Tf7_REeyKo--giI1wiw)/Package)/Package" name="measures" nsURI="http://blackbelt.hu/judo/ParameterizedQueryTest/ParameterizedQueryTest/measures" nsPrefix="runtimeParameterizedQueryTestParameterizedQueryTestMeasures"/>
-  <eSubpackages xmi:id="(psm/(esm/_jQ2TcL_REeyKo--giI1wiw)/OptionalTransferObjectTypeRootPackage)/Package" name="_optional_transferobjecttypes" nsURI="http://blackbelt.hu/judo/ParameterizedQueryTest/ParameterizedQueryTest/_optional_transferobjecttypes" nsPrefix="runtimeParameterizedQueryTestParameterizedQueryTest_optional_transferobjecttypes">
-    <eClassifiers xsi:type="ecore:EClass" xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/OptionalMappedTransferObjectType)/MappedTransferObject" name="Tester">
-      <eAnnotations xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/OptionalMappedTransferObjectType)/MappedEntityTypeAnnotationOnMappedTransferObject" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/mappedEntityType">
-        <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/OptionalMappedTransferObjectType)/MappedEntityTypeAnnotationOnMappedTransferObject/MappedEntityType" key="value" value="ParameterizedQueryTest.Tester"/>
+  <eSubpackages xmi:id="(psm/(esm/_GYpkkMCLEeymX5-FvH_ZQQ)/_default_transferobjecttypes)/Package" name="_default_transferobjecttypes" nsURI="http://blackbelt.hu/judo/ParameterizedQueryTest/ParameterizedQueryTest/_default_transferobjecttypes" nsPrefix="runtimeParameterizedQueryTestParameterizedQueryTest_default_transferobjecttypes">
+    <eClassifiers xsi:type="ecore:EClass" xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/DefaultMappedTransferObjectTypeForEntity)/MappedTransferObject" name="Tester">
+      <eAnnotations xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/DefaultMappedTransferObjectTypeForEntity)/TransferObjectTypeAnnotationClass" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/transferObjectType">
+        <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/DefaultMappedTransferObjectTypeForEntity)/TransferObjectTypeAnnotationClass/TransferObject" key="value" value="true"/>
       </eAnnotations>
-      <eAnnotations xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/OptionalMappedTransferObjectType)/OverrideAnnotationClassForOptionalClass" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/override">
-        <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/OptionalMappedTransferObjectType)/OverrideAnnotationClassForOptionalClass/Override" key="value" value="ParameterizedQueryTest._default_transferobjecttypes.Tester"/>
+      <eAnnotations xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/DefaultMappedTransferObjectTypeForEntity)/MappedEntityTypeAnnotationOnMappedTransferObject" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/mappedEntityType">
+        <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/DefaultMappedTransferObjectTypeForEntity)/MappedEntityTypeAnnotationOnMappedTransferObject/MappedEntityType" key="value" value="ParameterizedQueryTest.Tester"/>
       </eAnnotations>
-      <eAnnotations xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/OptionalMappedTransferObjectType)/OptionalAnnotationForOptionalClass" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/optional">
-        <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/OptionalMappedTransferObjectType)/OptionalAnnotationForOptionalClass/Optional" key="value" value="true"/>
-      </eAnnotations>
-      <eAnnotations xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/OptionalMappedTransferObjectType)/TransferObjectTypeAnnotationClass" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/transferObjectType">
-        <details xmi:id="(psm/(esm/_mxmdYL_REeyKo--giI1wiw)/OptionalMappedTransferObjectType)/TransferObjectTypeAnnotationClass/TransferObject" key="value" value="true"/>
-      </eAnnotations>
-      <eStructuralFeatures xsi:type="ecore:EAttribute" xmi:id="(psm/(esm/_8GxEIL_REeyKo--giI1wiw)/OptionalTransferAttributeFromStoredAttribute)/TransferObjectAttribute" name="name" eType="(psm/(esm/_jQ2Tcr_REeyKo--giI1wiw)/StringType)/StringType">
-        <eAnnotations xmi:id="(psm/(esm/_8GxEIL_REeyKo--giI1wiw)/OptionalTransferAttributeFromStoredAttribute)/TransferObjectAttributeBindingAnnotation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/binding">
-          <details xmi:id="(psm/(esm/_8GxEIL_REeyKo--giI1wiw)/OptionalTransferAttributeFromStoredAttribute)/TransferObjectAttributeBindingAnnotation/binding" key="value" value="name"/>
+      <eOperations xmi:id="(psm/(esm/_LAH-oMCOEeymX5-FvH_ZQQ)/ListTransferOperationForRelation)/BoundTransferOperation" name="_listCq" upperBound="-1" eType="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/DefaultMappedTransferObjectTypeForEntity)/MappedTransferObject">
+        <eAnnotations xmi:id="(psm/(esm/_LAH-oMCOEeymX5-FvH_ZQQ)/ListTransferOperationForRelation)/OutputParameterName" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/outputParameterName">
+          <details xmi:id="(psm/(esm/_LAH-oMCOEeymX5-FvH_ZQQ)/ListTransferOperationForRelation)/OutputParameterName/Name" key="value" value="output"/>
         </eAnnotations>
-        <eAnnotations xmi:id="(psm/(esm/_8GxEIL_REeyKo--giI1wiw)/OptionalTransferAttributeFromStoredAttribute)/StringTransferAttributeConstraints" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/constraints">
-          <details xmi:id="(psm/(esm/_8GxEIL_REeyKo--giI1wiw)/OptionalTransferAttributeFromStoredAttribute)/StringTransferAttributeConstraints/MaxLength" key="maxLength" value="255"/>
+        <eAnnotations xmi:id="(psm/(esm/_LAH-oMCOEeymX5-FvH_ZQQ)/ListTransferOperationForRelation)/StatefulAnnotationOnOperationWithBehaviour" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/stateful">
+          <details xmi:id="(psm/(esm/_LAH-oMCOEeymX5-FvH_ZQQ)/ListTransferOperationForRelation)/StatefulAnnotationOnOperationWithBehaviour/Stateful" key="value" value="false"/>
+        </eAnnotations>
+        <eAnnotations xmi:id="(psm/(esm/_LAH-oMCOEeymX5-FvH_ZQQ)/ListTransferOperationForRelation)/BoundOperationAnnotation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/bound">
+          <details xmi:id="(psm/(esm/_LAH-oMCOEeymX5-FvH_ZQQ)/ListTransferOperationForRelation)/BoundOperationAnnotation/Bound" key="value" value="true"/>
+        </eAnnotations>
+        <eAnnotations xmi:id="(psm/(esm/_LAH-oMCOEeymX5-FvH_ZQQ)/ListTransferOperationForRelation)/BoundTransferOperation/BindingAnnotation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/binding">
+          <details xmi:id="(psm/(esm/_LAH-oMCOEeymX5-FvH_ZQQ)/ListTransferOperationForRelation)/BoundTransferOperation/BindingAnnotation/Binding" key="value" value="_listCqForParameterizedQueryTest_Tester"/>
+        </eAnnotations>
+        <eAnnotations xmi:id="(psm/(esm/_LAH-oMCOEeymX5-FvH_ZQQ)/ListTransferOperationForRelation)/BehaviourAnnotation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/behaviour">
+          <details xmi:id="(psm/(esm/_LAH-oMCOEeymX5-FvH_ZQQ)/ListTransferOperationForRelation)/BehaviourAnnotation/Type" key="type" value="list"/>
+          <details xmi:id="(psm/(esm/_LAH-oMCOEeymX5-FvH_ZQQ)/ListTransferOperationForRelation)/BehaviourAnnotation/Owner" key="owner" value="ParameterizedQueryTest._default_transferobjecttypes.Tester#cq"/>
+        </eAnnotations>
+        <eAnnotations xmi:id="(psm/(esm/_LAH-oMCOEeymX5-FvH_ZQQ)/ListTransferOperationForRelation)/OperationPermissions" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/permissions">
+          <details xmi:id="(psm/(esm/_LAH-oMCOEeymX5-FvH_ZQQ)/ListTransferOperationForRelation)/OperationPermissions/Update" key="update" value="true"/>
+          <details xmi:id="(psm/(esm/_LAH-oMCOEeymX5-FvH_ZQQ)/ListTransferOperationForRelation)/OperationPermissions/Delete" key="delete" value="true"/>
+        </eAnnotations>
+        <eAnnotations xmi:id="(psm/(esm/_LAH-oMCOEeymX5-FvH_ZQQ)/ListTransferOperationForRelation)/ImmutableAnnotationOnOperation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/immutable">
+          <details xmi:id="(psm/(esm/_LAH-oMCOEeymX5-FvH_ZQQ)/ListTransferOperationForRelation)/ImmutableAnnotationOnOperation/Immutable" key="value" value="false"/>
+        </eAnnotations>
+        <eParameters xmi:id="(psm/(esm/_LAH-oMCOEeymX5-FvH_ZQQ)/ListTransferOperationForRelation/Input)/InputParameter" name="input" eType="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/QueryCustomizerType)/UnmappedTransferObject"/>
+      </eOperations>
+      <eOperations xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/RefreshTransferOperationForTransferObjectType)/BoundTransferOperation" name="_refreshInstanceParameterizedQueryTest_Tester" lowerBound="1" eType="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/DefaultMappedTransferObjectTypeForEntity)/MappedTransferObject">
+        <eAnnotations xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/RefreshTransferOperationForTransferObjectType)/OutputParameterName" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/outputParameterName">
+          <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/RefreshTransferOperationForTransferObjectType)/OutputParameterName/Name" key="value" value="output"/>
+        </eAnnotations>
+        <eAnnotations xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/RefreshTransferOperationForTransferObjectType)/StatefulAnnotationOnOperationWithBehaviour" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/stateful">
+          <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/RefreshTransferOperationForTransferObjectType)/StatefulAnnotationOnOperationWithBehaviour/Stateful" key="value" value="true"/>
+        </eAnnotations>
+        <eAnnotations xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/RefreshTransferOperationForTransferObjectType)/BoundOperationAnnotation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/bound">
+          <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/RefreshTransferOperationForTransferObjectType)/BoundOperationAnnotation/Bound" key="value" value="true"/>
+        </eAnnotations>
+        <eAnnotations xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/RefreshTransferOperationForTransferObjectType)/BoundTransferOperation/BindingAnnotation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/binding">
+          <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/RefreshTransferOperationForTransferObjectType)/BoundTransferOperation/BindingAnnotation/Binding" key="value" value="_refreshInstanceForParameterizedQueryTest_Tester"/>
+        </eAnnotations>
+        <eAnnotations xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/RefreshTransferOperationForTransferObjectType)/BehaviourAnnotation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/behaviour">
+          <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/RefreshTransferOperationForTransferObjectType)/BehaviourAnnotation/Type" key="type" value="refresh"/>
+          <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/RefreshTransferOperationForTransferObjectType)/BehaviourAnnotation/Owner" key="owner" value="ParameterizedQueryTest._default_transferobjecttypes.Tester"/>
+        </eAnnotations>
+        <eAnnotations xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/RefreshTransferOperationForTransferObjectType)/OperationPermissions" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/permissions">
+          <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/RefreshTransferOperationForTransferObjectType)/OperationPermissions/Update" key="update" value="false"/>
+          <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/RefreshTransferOperationForTransferObjectType)/OperationPermissions/Delete" key="delete" value="false"/>
+        </eAnnotations>
+        <eAnnotations xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/RefreshTransferOperationForTransferObjectType)/ImmutableAnnotationOnOperation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/immutable">
+          <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/RefreshTransferOperationForTransferObjectType)/ImmutableAnnotationOnOperation/Immutable" key="value" value="false"/>
+        </eAnnotations>
+        <eParameters xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/RefreshTransferOperationForTransferObjectType/Input)/InputParameter" name="input" eType="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/QueryCustomizerType)/UnmappedTransferObject"/>
+      </eOperations>
+      <eOperations xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/UpdateTransferOperationForTransferObjectType)/BoundTransferOperation" name="_updateInstanceParameterizedQueryTest_Tester" lowerBound="1" eType="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/DefaultMappedTransferObjectTypeForEntity)/MappedTransferObject">
+        <eAnnotations xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/UpdateTransferOperationForTransferObjectType)/OutputParameterName" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/outputParameterName">
+          <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/UpdateTransferOperationForTransferObjectType)/OutputParameterName/Name" key="value" value="output"/>
+        </eAnnotations>
+        <eAnnotations xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/UpdateTransferOperationForTransferObjectType)/StatefulAnnotationOnOperationWithBehaviour" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/stateful">
+          <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/UpdateTransferOperationForTransferObjectType)/StatefulAnnotationOnOperationWithBehaviour/Stateful" key="value" value="true"/>
+        </eAnnotations>
+        <eAnnotations xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/UpdateTransferOperationForTransferObjectType)/BoundOperationAnnotation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/bound">
+          <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/UpdateTransferOperationForTransferObjectType)/BoundOperationAnnotation/Bound" key="value" value="true"/>
+        </eAnnotations>
+        <eAnnotations xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/UpdateTransferOperationForTransferObjectType)/BoundTransferOperation/BindingAnnotation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/binding">
+          <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/UpdateTransferOperationForTransferObjectType)/BoundTransferOperation/BindingAnnotation/Binding" key="value" value="_updateInstanceForParameterizedQueryTest_Tester"/>
+        </eAnnotations>
+        <eAnnotations xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/UpdateTransferOperationForTransferObjectType)/BehaviourAnnotation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/behaviour">
+          <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/UpdateTransferOperationForTransferObjectType)/BehaviourAnnotation/Type" key="type" value="updateInstance"/>
+          <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/UpdateTransferOperationForTransferObjectType)/BehaviourAnnotation/Owner" key="owner" value="ParameterizedQueryTest._default_transferobjecttypes.Tester"/>
+        </eAnnotations>
+        <eAnnotations xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/UpdateTransferOperationForTransferObjectType)/OperationPermissions" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/permissions">
+          <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/UpdateTransferOperationForTransferObjectType)/OperationPermissions/Update" key="update" value="false"/>
+          <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/UpdateTransferOperationForTransferObjectType)/OperationPermissions/Delete" key="delete" value="false"/>
+        </eAnnotations>
+        <eAnnotations xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/UpdateTransferOperationForTransferObjectType)/ImmutableAnnotationOnOperation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/immutable">
+          <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/UpdateTransferOperationForTransferObjectType)/ImmutableAnnotationOnOperation/Immutable" key="value" value="false"/>
+        </eAnnotations>
+        <eParameters xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/UpdateTransferOperationForTransferObjectType/Input)/InputParameter" name="input" lowerBound="1" eType="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/DefaultMappedTransferObjectTypeForEntity)/MappedTransferObject"/>
+      </eOperations>
+      <eOperations xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/ValidateUpdateTransferOperationForTransferObjectType)/BoundTransferOperation" name="_validateUpdateInstanceParameterizedQueryTest_Tester" lowerBound="1" eType="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/DefaultMappedTransferObjectTypeForEntity)/MappedTransferObject">
+        <eAnnotations xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/ValidateUpdateTransferOperationForTransferObjectType)/OutputParameterName" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/outputParameterName">
+          <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/ValidateUpdateTransferOperationForTransferObjectType)/OutputParameterName/Name" key="value" value="output"/>
+        </eAnnotations>
+        <eAnnotations xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/ValidateUpdateTransferOperationForTransferObjectType)/StatefulAnnotationOnOperationWithBehaviour" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/stateful">
+          <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/ValidateUpdateTransferOperationForTransferObjectType)/StatefulAnnotationOnOperationWithBehaviour/Stateful" key="value" value="false"/>
+        </eAnnotations>
+        <eAnnotations xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/ValidateUpdateTransferOperationForTransferObjectType)/BoundOperationAnnotation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/bound">
+          <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/ValidateUpdateTransferOperationForTransferObjectType)/BoundOperationAnnotation/Bound" key="value" value="true"/>
+        </eAnnotations>
+        <eAnnotations xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/ValidateUpdateTransferOperationForTransferObjectType)/BoundTransferOperation/BindingAnnotation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/binding">
+          <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/ValidateUpdateTransferOperationForTransferObjectType)/BoundTransferOperation/BindingAnnotation/Binding" key="value" value="_validateUpdateInstanceForParameterizedQueryTest_Tester"/>
+        </eAnnotations>
+        <eAnnotations xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/ValidateUpdateTransferOperationForTransferObjectType)/BehaviourAnnotation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/behaviour">
+          <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/ValidateUpdateTransferOperationForTransferObjectType)/BehaviourAnnotation/Type" key="type" value="validateUpdate"/>
+          <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/ValidateUpdateTransferOperationForTransferObjectType)/BehaviourAnnotation/Owner" key="owner" value="ParameterizedQueryTest._default_transferobjecttypes.Tester"/>
+        </eAnnotations>
+        <eAnnotations xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/ValidateUpdateTransferOperationForTransferObjectType)/OperationPermissions" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/permissions">
+          <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/ValidateUpdateTransferOperationForTransferObjectType)/OperationPermissions/Update" key="update" value="false"/>
+          <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/ValidateUpdateTransferOperationForTransferObjectType)/OperationPermissions/Delete" key="delete" value="false"/>
+        </eAnnotations>
+        <eAnnotations xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/ValidateUpdateTransferOperationForTransferObjectType)/ImmutableAnnotationOnOperation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/immutable">
+          <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/ValidateUpdateTransferOperationForTransferObjectType)/ImmutableAnnotationOnOperation/Immutable" key="value" value="false"/>
+        </eAnnotations>
+        <eParameters xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/ValidateUpdateTransferOperationForTransferObjectType/Input)/InputParameter" name="input" lowerBound="1" eType="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/DefaultMappedTransferObjectTypeForEntity)/MappedTransferObject"/>
+      </eOperations>
+      <eOperations xmi:id="(psm/(esm/_CQEjoMChEeymX5-FvH_ZQQ)/BoundTransferOperationInDefaultTransferObjectType)/BoundTransferOperation" name="test">
+        <eAnnotations xmi:id="(psm/(esm/_CQEjoMChEeymX5-FvH_ZQQ)/BoundTransferOperationInDefaultTransferObjectType)/BoundOperationAnnotation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/bound">
+          <details xmi:id="(psm/(esm/_CQEjoMChEeymX5-FvH_ZQQ)/BoundTransferOperationInDefaultTransferObjectType)/BoundOperationAnnotation/Bound" key="value" value="true"/>
+        </eAnnotations>
+        <eAnnotations xmi:id="(psm/(esm/_CQEjoMChEeymX5-FvH_ZQQ)/BoundTransferOperationInDefaultTransferObjectType)/BoundTransferOperation/BindingAnnotation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/binding">
+          <details xmi:id="(psm/(esm/_CQEjoMChEeymX5-FvH_ZQQ)/BoundTransferOperationInDefaultTransferObjectType)/BoundTransferOperation/BindingAnnotation/Binding" key="value" value="test"/>
+        </eAnnotations>
+        <eAnnotations xmi:id="(psm/(esm/_CQEjoMChEeymX5-FvH_ZQQ)/BoundTransferOperationInDefaultTransferObjectType)/OperationPermissions" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/permissions">
+          <details xmi:id="(psm/(esm/_CQEjoMChEeymX5-FvH_ZQQ)/BoundTransferOperationInDefaultTransferObjectType)/OperationPermissions/Update" key="update" value="false"/>
+          <details xmi:id="(psm/(esm/_CQEjoMChEeymX5-FvH_ZQQ)/BoundTransferOperationInDefaultTransferObjectType)/OperationPermissions/Delete" key="delete" value="false"/>
+        </eAnnotations>
+        <eAnnotations xmi:id="(psm/(esm/_CQEjoMChEeymX5-FvH_ZQQ)/BoundTransferOperationInDefaultTransferObjectType)/ImmutableAnnotationOnOperation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/immutable">
+          <details xmi:id="(psm/(esm/_CQEjoMChEeymX5-FvH_ZQQ)/BoundTransferOperationInDefaultTransferObjectType)/ImmutableAnnotationOnOperation/Immutable" key="value" value="false"/>
+        </eAnnotations>
+        <eAnnotations xmi:id="(psm/(esm/_CQEjoMChEeymX5-FvH_ZQQ)/BoundTransferOperationInDefaultTransferObjectType)/StatefulAnnotationOnOperation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/stateful">
+          <details xmi:id="(psm/(esm/_CQEjoMChEeymX5-FvH_ZQQ)/BoundTransferOperationInDefaultTransferObjectType)/StatefulAnnotationOnOperation/Stateful" key="value" value="true"/>
+        </eAnnotations>
+      </eOperations>
+      <eOperations xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/DeleteTransferOperationForTransferObjectType)/BoundTransferOperation" name="_deleteInstanceParameterizedQueryTest_Tester">
+        <eAnnotations xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/DeleteTransferOperationForTransferObjectType)/BoundOperationAnnotation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/bound">
+          <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/DeleteTransferOperationForTransferObjectType)/BoundOperationAnnotation/Bound" key="value" value="true"/>
+        </eAnnotations>
+        <eAnnotations xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/DeleteTransferOperationForTransferObjectType)/BoundTransferOperation/BindingAnnotation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/binding">
+          <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/DeleteTransferOperationForTransferObjectType)/BoundTransferOperation/BindingAnnotation/Binding" key="value" value="_deleteInstanceForParameterizedQueryTest_Tester"/>
+        </eAnnotations>
+        <eAnnotations xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/DeleteTransferOperationForTransferObjectType)/BehaviourAnnotation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/behaviour">
+          <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/DeleteTransferOperationForTransferObjectType)/BehaviourAnnotation/Type" key="type" value="deleteInstance"/>
+          <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/DeleteTransferOperationForTransferObjectType)/BehaviourAnnotation/Owner" key="owner" value="ParameterizedQueryTest._default_transferobjecttypes.Tester"/>
+        </eAnnotations>
+        <eAnnotations xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/DeleteTransferOperationForTransferObjectType)/OperationPermissions" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/permissions">
+          <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/DeleteTransferOperationForTransferObjectType)/OperationPermissions/Update" key="update" value="false"/>
+          <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/DeleteTransferOperationForTransferObjectType)/OperationPermissions/Delete" key="delete" value="false"/>
+        </eAnnotations>
+        <eAnnotations xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/DeleteTransferOperationForTransferObjectType)/ImmutableAnnotationOnOperation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/immutable">
+          <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/DeleteTransferOperationForTransferObjectType)/ImmutableAnnotationOnOperation/Immutable" key="value" value="false"/>
+        </eAnnotations>
+        <eAnnotations xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/DeleteTransferOperationForTransferObjectType)/StatefulAnnotationOnOperationWithBehaviour" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/stateful">
+          <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/DeleteTransferOperationForTransferObjectType)/StatefulAnnotationOnOperationWithBehaviour/Stateful" key="value" value="true"/>
+        </eAnnotations>
+      </eOperations>
+      <eStructuralFeatures xsi:type="ecore:EReference" xmi:id="(psm/(esm/_LAH-oMCOEeymX5-FvH_ZQQ)/TransferObjectRelationForDefaultTransferObjectTypeFromOneWayRelationMemberProperty)/TransferObjectRelation" name="cq" upperBound="-1" eType="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/DefaultMappedTransferObjectTypeForEntity)/MappedTransferObject" changeable="false" derived="true">
+        <eAnnotations xmi:id="(psm/(esm/_LAH-oMCOEeymX5-FvH_ZQQ)/TransferObjectRelationForDefaultTransferObjectTypeFromOneWayRelationMemberProperty)/TransferObjectRelationBindingAnnotation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/binding">
+          <details xmi:id="(psm/(esm/_LAH-oMCOEeymX5-FvH_ZQQ)/TransferObjectRelationForDefaultTransferObjectTypeFromOneWayRelationMemberProperty)/TransferObjectRelationBindingAnnotation/binding" key="value" value="cq"/>
+        </eAnnotations>
+        <eAnnotations xmi:id="(psm/(esm/_LAH-oMCOEeymX5-FvH_ZQQ)/TransferObjectRelationForDefaultTransferObjectTypeFromOneWayRelationMemberProperty)/TransferObjectRelationParameterizedAnnotation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/parameterized">
+          <details xmi:id="(psm/(esm/_LAH-oMCOEeymX5-FvH_ZQQ)/TransferObjectRelationForDefaultTransferObjectTypeFromOneWayRelationMemberProperty)/TransferObjectRelationParameterizedAnnotation/parameterized" key="value" value="true"/>
+          <details xmi:id="(psm/(esm/_LAH-oMCOEeymX5-FvH_ZQQ)/TransferObjectRelationForDefaultTransferObjectTypeFromOneWayRelationMemberProperty)/TransferObjectRelationParameterizedAnnotation/parameterizedType" key="type" value="ParameterizedQueryTest.QueryInput"/>
+        </eAnnotations>
+        <eAnnotations xmi:id="(psm/(esm/_LAH-oMCOEeymX5-FvH_ZQQ)/TransferObjectRelationForDefaultTransferObjectTypeFromOneWayRelationMemberProperty)/TransferObjectRelationPermissions" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/permissions">
+          <details xmi:id="(psm/(esm/_LAH-oMCOEeymX5-FvH_ZQQ)/TransferObjectRelationForDefaultTransferObjectTypeFromOneWayRelationMemberProperty)/TransferObjectRelationPermissions/Create" key="create" value="false"/>
+          <details xmi:id="(psm/(esm/_LAH-oMCOEeymX5-FvH_ZQQ)/TransferObjectRelationForDefaultTransferObjectTypeFromOneWayRelationMemberProperty)/TransferObjectRelationPermissions/Update" key="update" value="true"/>
+          <details xmi:id="(psm/(esm/_LAH-oMCOEeymX5-FvH_ZQQ)/TransferObjectRelationForDefaultTransferObjectTypeFromOneWayRelationMemberProperty)/TransferObjectRelationPermissions/Delete" key="delete" value="true"/>
+        </eAnnotations>
+      </eStructuralFeatures>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" xmi:id="(psm/(esm/_ap2M4MCLEeymX5-FvH_ZQQ)/TransferAttributeFromAttributeForDefaultTransferObjectType)/TransferObjectAttribute" name="name" lowerBound="1" eType="(psm/(esm/_GYpkksCLEeymX5-FvH_ZQQ)/StringType)/StringType">
+        <eAnnotations xmi:id="(psm/(esm/_ap2M4MCLEeymX5-FvH_ZQQ)/TransferAttributeFromAttributeForDefaultTransferObjectType)/TransferObjectAttributeBindingAnnotation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/binding">
+          <details xmi:id="(psm/(esm/_ap2M4MCLEeymX5-FvH_ZQQ)/TransferAttributeFromAttributeForDefaultTransferObjectType)/TransferObjectAttributeBindingAnnotation/binding" key="value" value="name"/>
+        </eAnnotations>
+        <eAnnotations xmi:id="(psm/(esm/_ap2M4MCLEeymX5-FvH_ZQQ)/TransferAttributeFromAttributeForDefaultTransferObjectType)/StringTransferAttributeConstraints" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/constraints">
+          <details xmi:id="(psm/(esm/_ap2M4MCLEeymX5-FvH_ZQQ)/TransferAttributeFromAttributeForDefaultTransferObjectType)/StringTransferAttributeConstraints/MaxLength" key="maxLength" value="255"/>
+        </eAnnotations>
+      </eStructuralFeatures>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" xmi:id="(psm/(esm/_OtxUEMCZEeymX5-FvH_ZQQ)/TransferAttributeFromPropertyForDefaultTransferObjectType)/TransferObjectAttribute" name="pq" eType="(psm/(esm/_GYpkksCLEeymX5-FvH_ZQQ)/StringType)/StringType" changeable="false" derived="true">
+        <eAnnotations xmi:id="(psm/(esm/_OtxUEMCZEeymX5-FvH_ZQQ)/TransferAttributeFromPropertyForDefaultTransferObjectType)/TransferObjectAttributeBindingAnnotation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/binding">
+          <details xmi:id="(psm/(esm/_OtxUEMCZEeymX5-FvH_ZQQ)/TransferAttributeFromPropertyForDefaultTransferObjectType)/TransferObjectAttributeBindingAnnotation/binding" key="value" value="pq"/>
+        </eAnnotations>
+        <eAnnotations xmi:id="(psm/(esm/_OtxUEMCZEeymX5-FvH_ZQQ)/TransferAttributeFromPropertyForDefaultTransferObjectType)/TransferAttributeParameterizedAnnotation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/parameterized">
+          <details xmi:id="(psm/(esm/_OtxUEMCZEeymX5-FvH_ZQQ)/TransferAttributeFromPropertyForDefaultTransferObjectType)/TransferAttributeParameterizedAnnotation/parameterized" key="value" value="true"/>
+          <details xmi:id="(psm/(esm/_OtxUEMCZEeymX5-FvH_ZQQ)/TransferAttributeFromPropertyForDefaultTransferObjectType)/TransferAttributeParameterizedAnnotation/parameterizedType" key="type" value="ParameterizedQueryTest.QueryInput"/>
+        </eAnnotations>
+        <eAnnotations xmi:id="(psm/(esm/_OtxUEMCZEeymX5-FvH_ZQQ)/TransferAttributeFromPropertyForDefaultTransferObjectType)/StringTransferAttributeConstraints" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/constraints">
+          <details xmi:id="(psm/(esm/_OtxUEMCZEeymX5-FvH_ZQQ)/TransferAttributeFromPropertyForDefaultTransferObjectType)/StringTransferAttributeConstraints/MaxLength" key="maxLength" value="255"/>
         </eAnnotations>
       </eStructuralFeatures>
     </eClassifiers>
-    <eClassifiers xsi:type="ecore:EClass" xmi:id="(psm/(esm/_q8nsUL_REeyKo--giI1wiw)/OptionalUnmappedTransferObjectType)/UnmappedTransferObject" name="QueryInput">
-      <eAnnotations xmi:id="(psm/(esm/_q8nsUL_REeyKo--giI1wiw)/OptionalUnmappedTransferObjectType)/OverrideAnnotationClassForOptionalClass" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/override">
-        <details xmi:id="(psm/(esm/_q8nsUL_REeyKo--giI1wiw)/OptionalUnmappedTransferObjectType)/OverrideAnnotationClassForOptionalClass/Override" key="value" value="ParameterizedQueryTest.QueryInput"/>
+  </eSubpackages>
+  <eSubpackages xmi:id="(psm/(esm/_GYpkn8CLEeymX5-FvH_ZQQ)/Package)/Package" name="measures" nsURI="http://blackbelt.hu/judo/ParameterizedQueryTest/ParameterizedQueryTest/measures" nsPrefix="runtimeParameterizedQueryTestParameterizedQueryTestMeasures"/>
+  <eSubpackages xmi:id="(psm/(esm/_GYpkkMCLEeymX5-FvH_ZQQ)/OptionalTransferObjectTypeRootPackage)/Package" name="_optional_transferobjecttypes" nsURI="http://blackbelt.hu/judo/ParameterizedQueryTest/ParameterizedQueryTest/_optional_transferobjecttypes" nsPrefix="runtimeParameterizedQueryTestParameterizedQueryTest_optional_transferobjecttypes">
+    <eClassifiers xsi:type="ecore:EClass" xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/OptionalMappedTransferObjectType)/MappedTransferObject" name="Tester">
+      <eAnnotations xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/OptionalMappedTransferObjectType)/MappedEntityTypeAnnotationOnMappedTransferObject" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/mappedEntityType">
+        <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/OptionalMappedTransferObjectType)/MappedEntityTypeAnnotationOnMappedTransferObject/MappedEntityType" key="value" value="ParameterizedQueryTest.Tester"/>
       </eAnnotations>
-      <eAnnotations xmi:id="(psm/(esm/_q8nsUL_REeyKo--giI1wiw)/OptionalUnmappedTransferObjectType)/OptionalAnnotationForOptionalClass" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/optional">
-        <details xmi:id="(psm/(esm/_q8nsUL_REeyKo--giI1wiw)/OptionalUnmappedTransferObjectType)/OptionalAnnotationForOptionalClass/Optional" key="value" value="true"/>
+      <eAnnotations xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/OptionalMappedTransferObjectType)/OverrideAnnotationClassForOptionalClass" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/override">
+        <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/OptionalMappedTransferObjectType)/OverrideAnnotationClassForOptionalClass/Override" key="value" value="ParameterizedQueryTest._default_transferobjecttypes.Tester"/>
       </eAnnotations>
-      <eAnnotations xmi:id="(psm/(esm/_q8nsUL_REeyKo--giI1wiw)/OptionalUnmappedTransferObjectType)/TransferObjectTypeAnnotationClass" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/transferObjectType">
-        <details xmi:id="(psm/(esm/_q8nsUL_REeyKo--giI1wiw)/OptionalUnmappedTransferObjectType)/TransferObjectTypeAnnotationClass/TransferObject" key="value" value="true"/>
+      <eAnnotations xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/OptionalMappedTransferObjectType)/OptionalAnnotationForOptionalClass" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/optional">
+        <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/OptionalMappedTransferObjectType)/OptionalAnnotationForOptionalClass/Optional" key="value" value="true"/>
       </eAnnotations>
-      <eStructuralFeatures xsi:type="ecore:EAttribute" xmi:id="(psm/(esm/_sKoXkL_REeyKo--giI1wiw)/OptionalTransferAttributeFromTransientAttribute)/TransferObjectAttribute" name="attribute" eType="(psm/(esm/_jQ2Tcr_REeyKo--giI1wiw)/StringType)/StringType">
-        <eAnnotations xmi:id="(psm/(esm/_sKoXkL_REeyKo--giI1wiw)/OptionalTransferAttributeFromTransientAttribute)/StringTransferAttributeConstraints" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/constraints">
-          <details xmi:id="(psm/(esm/_sKoXkL_REeyKo--giI1wiw)/OptionalTransferAttributeFromTransientAttribute)/StringTransferAttributeConstraints/MaxLength" key="maxLength" value="255"/>
+      <eAnnotations xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/OptionalMappedTransferObjectType)/TransferObjectTypeAnnotationClass" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/transferObjectType">
+        <details xmi:id="(psm/(esm/_Yed6cMCLEeymX5-FvH_ZQQ)/OptionalMappedTransferObjectType)/TransferObjectTypeAnnotationClass/TransferObject" key="value" value="true"/>
+      </eAnnotations>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" xmi:id="(psm/(esm/_ap2M4MCLEeymX5-FvH_ZQQ)/OptionalTransferAttributeFromStoredAttribute)/TransferObjectAttribute" name="name" eType="(psm/(esm/_GYpkksCLEeymX5-FvH_ZQQ)/StringType)/StringType">
+        <eAnnotations xmi:id="(psm/(esm/_ap2M4MCLEeymX5-FvH_ZQQ)/OptionalTransferAttributeFromStoredAttribute)/TransferObjectAttributeBindingAnnotation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/binding">
+          <details xmi:id="(psm/(esm/_ap2M4MCLEeymX5-FvH_ZQQ)/OptionalTransferAttributeFromStoredAttribute)/TransferObjectAttributeBindingAnnotation/binding" key="value" value="name"/>
         </eAnnotations>
-        <eAnnotations xmi:id="(psm/(esm/_sKoXkL_REeyKo--giI1wiw)/OptionalTransferAttributeFromTransientAttribute)/TransientAnnotationToTransferAttribute" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/transient">
-          <details xmi:id="(psm/(esm/_sKoXkL_REeyKo--giI1wiw)/OptionalTransferAttributeFromTransientAttribute)/TransientAnnotationToTransferAttribute/Entry" key="value" value="true"/>
+        <eAnnotations xmi:id="(psm/(esm/_ap2M4MCLEeymX5-FvH_ZQQ)/OptionalTransferAttributeFromStoredAttribute)/StringTransferAttributeConstraints" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/constraints">
+          <details xmi:id="(psm/(esm/_ap2M4MCLEeymX5-FvH_ZQQ)/OptionalTransferAttributeFromStoredAttribute)/StringTransferAttributeConstraints/MaxLength" key="maxLength" value="255"/>
+        </eAnnotations>
+      </eStructuralFeatures>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" xmi:id="(psm/(esm/_OtxUEMCZEeymX5-FvH_ZQQ)/TransferAttributeFromFromDerivedAttributeOfEntityType)/TransferObjectAttribute" name="pq" eType="(psm/(esm/_GYpkksCLEeymX5-FvH_ZQQ)/StringType)/StringType" derived="true">
+        <eAnnotations xmi:id="(psm/(esm/_OtxUEMCZEeymX5-FvH_ZQQ)/TransferAttributeFromFromDerivedAttributeOfEntityType)/TransferObjectAttributeBindingAnnotation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/binding">
+          <details xmi:id="(psm/(esm/_OtxUEMCZEeymX5-FvH_ZQQ)/TransferAttributeFromFromDerivedAttributeOfEntityType)/TransferObjectAttributeBindingAnnotation/binding" key="value" value="pq"/>
+        </eAnnotations>
+        <eAnnotations xmi:id="(psm/(esm/_OtxUEMCZEeymX5-FvH_ZQQ)/TransferAttributeFromFromDerivedAttributeOfEntityType)/TransferAttributeParameterizedAnnotation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/parameterized">
+          <details xmi:id="(psm/(esm/_OtxUEMCZEeymX5-FvH_ZQQ)/TransferAttributeFromFromDerivedAttributeOfEntityType)/TransferAttributeParameterizedAnnotation/parameterized" key="value" value="true"/>
+          <details xmi:id="(psm/(esm/_OtxUEMCZEeymX5-FvH_ZQQ)/TransferAttributeFromFromDerivedAttributeOfEntityType)/TransferAttributeParameterizedAnnotation/parameterizedType" key="type" value="ParameterizedQueryTest.QueryInput"/>
+        </eAnnotations>
+        <eAnnotations xmi:id="(psm/(esm/_OtxUEMCZEeymX5-FvH_ZQQ)/TransferAttributeFromFromDerivedAttributeOfEntityType)/StringTransferAttributeConstraints" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/constraints">
+          <details xmi:id="(psm/(esm/_OtxUEMCZEeymX5-FvH_ZQQ)/TransferAttributeFromFromDerivedAttributeOfEntityType)/StringTransferAttributeConstraints/MaxLength" key="maxLength" value="255"/>
+        </eAnnotations>
+      </eStructuralFeatures>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" xmi:id="(psm/(esm/_dMBOsMCLEeymX5-FvH_ZQQ)/OptionalUnmappedTransferObjectType)/UnmappedTransferObject" name="QueryInput">
+      <eAnnotations xmi:id="(psm/(esm/_dMBOsMCLEeymX5-FvH_ZQQ)/OptionalUnmappedTransferObjectType)/OverrideAnnotationClassForOptionalClass" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/override">
+        <details xmi:id="(psm/(esm/_dMBOsMCLEeymX5-FvH_ZQQ)/OptionalUnmappedTransferObjectType)/OverrideAnnotationClassForOptionalClass/Override" key="value" value="ParameterizedQueryTest.QueryInput"/>
+      </eAnnotations>
+      <eAnnotations xmi:id="(psm/(esm/_dMBOsMCLEeymX5-FvH_ZQQ)/OptionalUnmappedTransferObjectType)/OptionalAnnotationForOptionalClass" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/optional">
+        <details xmi:id="(psm/(esm/_dMBOsMCLEeymX5-FvH_ZQQ)/OptionalUnmappedTransferObjectType)/OptionalAnnotationForOptionalClass/Optional" key="value" value="true"/>
+      </eAnnotations>
+      <eAnnotations xmi:id="(psm/(esm/_dMBOsMCLEeymX5-FvH_ZQQ)/OptionalUnmappedTransferObjectType)/TransferObjectTypeAnnotationClass" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/transferObjectType">
+        <details xmi:id="(psm/(esm/_dMBOsMCLEeymX5-FvH_ZQQ)/OptionalUnmappedTransferObjectType)/TransferObjectTypeAnnotationClass/TransferObject" key="value" value="true"/>
+      </eAnnotations>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" xmi:id="(psm/(esm/_ebboIMCLEeymX5-FvH_ZQQ)/OptionalTransferAttributeFromTransientAttribute)/TransferObjectAttribute" name="attribute" eType="(psm/(esm/_GYpkksCLEeymX5-FvH_ZQQ)/StringType)/StringType">
+        <eAnnotations xmi:id="(psm/(esm/_ebboIMCLEeymX5-FvH_ZQQ)/OptionalTransferAttributeFromTransientAttribute)/StringTransferAttributeConstraints" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/constraints">
+          <details xmi:id="(psm/(esm/_ebboIMCLEeymX5-FvH_ZQQ)/OptionalTransferAttributeFromTransientAttribute)/StringTransferAttributeConstraints/MaxLength" key="maxLength" value="255"/>
+        </eAnnotations>
+        <eAnnotations xmi:id="(psm/(esm/_ebboIMCLEeymX5-FvH_ZQQ)/OptionalTransferAttributeFromTransientAttribute)/TransientAnnotationToTransferAttribute" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/transient">
+          <details xmi:id="(psm/(esm/_ebboIMCLEeymX5-FvH_ZQQ)/OptionalTransferAttributeFromTransientAttribute)/TransientAnnotationToTransferAttribute/Entry" key="value" value="true"/>
         </eAnnotations>
       </eStructuralFeatures>
     </eClassifiers>
