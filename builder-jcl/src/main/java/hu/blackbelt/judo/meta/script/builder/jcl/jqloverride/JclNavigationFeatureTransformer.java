@@ -11,8 +11,7 @@ import hu.blackbelt.judo.meta.script.ScriptExpressionReference;
 import hu.blackbelt.judo.meta.script.builder.jcl.JclScriptBuilder;
 import hu.blackbelt.judo.meta.script.builder.jcl.JclScriptBuildingContext;
 import hu.blackbelt.judo.meta.script.immutable.ImmutableAware;
-import hu.blackbelt.judo.meta.script.operation.ComplexQueryCall;
-import hu.blackbelt.judo.meta.script.operation.OperationCallParameter;
+import hu.blackbelt.judo.meta.script.operation.*;
 import hu.blackbelt.judo.meta.script.operation.util.builder.*;
 
 import java.util.*;
@@ -49,13 +48,23 @@ public class JclNavigationFeatureTransformer<NE, P extends NE, E extends P, C ex
         });
     }
 
-    private Optional<OperationCallParameter> createQueryParam(CallParameter param, JclScriptBuildingContext<OP> context, RTE queryReference) {
+    private Optional<OperationCallParameter> createComplexQueryParam(CallParameter param, JclScriptBuildingContext<OP> context, RTE queryReference) {
         return Optional.ofNullable(param).flatMap(p -> {
             NE parameter = getModelAdapter().getReferenceParameterType(queryReference).orElseThrow(() -> new IllegalStateException("Query input type cannot be null"));
             // TODO: It works for now, but proper validation will be needed in the future (JNG-3608)
             Optional<TypeName> operationTypeName = scriptBuilder.getScriptModelAdapter().getExpressionModelAdapter().buildTypeName(parameter);
             ScriptExpressionReference assignable = scriptBuilder.createAssignable(param.getParam(), context, operationTypeName);
             return Optional.of(createComplexQueryCallParameter(assignable, queryReference));
+        });
+    }
+
+    private Optional<OperationCallParameter> createPrimitiveQueryParam(CallParameter param, JclScriptBuildingContext<OP> context, PTE queryAttribute) {
+        return Optional.ofNullable(param).flatMap(p -> {
+            NE parameter = getModelAdapter().getAttributeParameterType(queryAttribute).orElseThrow(() -> new IllegalStateException("Query input type cannot be null"));
+            // TODO: It works for now, but proper validation will be needed in the future (JNG-3608)
+            Optional<TypeName> operationTypeName = scriptBuilder.getScriptModelAdapter().getExpressionModelAdapter().buildTypeName(parameter);
+            ScriptExpressionReference assignable = scriptBuilder.createAssignable(param.getParam(), context, operationTypeName);
+            return Optional.of(createPrimitiveQueryCallParameter(assignable, queryAttribute));
         });
     }
 
@@ -79,8 +88,8 @@ public class JclNavigationFeatureTransformer<NE, P extends NE, E extends P, C ex
                 resultNavigationBase = (C) scriptBuilder.getScriptModelAdapter().getOperationReturnType(operation).orElse(null);
                 resultBaseExpression = getOperationExpression(baseExpression, jclFeature, subjectTypeName, jclContext, resultNavigationBase, operation);
             } else if (primitiveQueryOpt.isPresent()) {
-                // TODO: Currently operation cannot return primitive type
-                throw new UnsupportedOperationException(); // TODO
+                resultNavigationBase = null;
+                resultBaseExpression = getPrimitiveQueryExpression(baseExpression, jclFeature, subjectTypeName, jclContext, jclFeatureName, primitiveQueryOpt.get());
             } else if (complexQueryOpt.isPresent()) {
                 resultNavigationBase = getModelAdapter().getTarget(complexQueryOpt.get());
                 resultBaseExpression = getComplexQueryExpression(baseExpression, jclFeature, subjectTypeName, jclContext, resultNavigationBase, jclFeatureName, complexQueryOpt.get());
@@ -100,9 +109,20 @@ public class JclNavigationFeatureTransformer<NE, P extends NE, E extends P, C ex
                 .withName(subjectTypeName.getName())
                 .withNamespace(subjectTypeName.getNamespace())
                 .withQueryName(jclFeatureName)
-                .withInput(createQueryParam(jclFeature.getCall(), jclContext, complexQuery).orElseThrow())
+                .withInput(createComplexQueryParam(jclFeature.getCall(), jclContext, complexQuery).orElseThrow())
                 .withSubject(newScriptExpressionReferenceBuilder().withExpression(baseExpression).build())
                 .withTypeName(getModelAdapter().buildTypeName(resultNavigationBase).orElseThrow())
+                .build();
+    }
+
+    private PrimitiveQueryCall getPrimitiveQueryExpression(Expression baseExpression, JclFeature jclFeature, TypeName subjectTypeName, JclScriptBuildingContext<OP> jclContext, String jclFeatureName, PTE primitiveQuery) {
+        return newPrimitiveQueryCallBuilder()
+                .withName(subjectTypeName.getName())
+                .withNamespace(subjectTypeName.getNamespace())
+                .withQueryName(jclFeatureName)
+                .withInput(createPrimitiveQueryParam(jclFeature.getCall(), jclContext, primitiveQuery).orElseThrow())
+                .withSubject(newScriptExpressionReferenceBuilder().withExpression(baseExpression).build())
+                //.withTypeName(getModelAdapter().buildTypeName(null).orElseThrow())
                 .build();
     }
 
@@ -269,6 +289,19 @@ public class JclNavigationFeatureTransformer<NE, P extends NE, E extends P, C ex
                         scriptBuilder.getScriptModelAdapter()
                                      .getExpressionModelAdapter()
                                      .buildTypeName(getModelAdapter().getReferenceParameterType(query).orElseThrow())
+                                     .orElseThrow())
+                .build();
+    }
+
+    private OperationCallParameter createPrimitiveQueryCallParameter(ScriptExpressionReference assignable, PTE query) {
+        return newOperationCallParameterBuilder()
+                .withValue(assignable)
+                .withLowerBound(0).withUpperBound(1)
+                .withName(scriptBuilder.getScriptModelAdapter().getPrimitiveQueryParameterName(query))
+                .withTypeName(
+                        scriptBuilder.getScriptModelAdapter()
+                                     .getExpressionModelAdapter()
+                                     .buildTypeName(getModelAdapter().getAttributeParameterType(query).orElseThrow())
                                      .orElseThrow())
                 .build();
     }

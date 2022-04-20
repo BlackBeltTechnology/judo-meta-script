@@ -264,7 +264,7 @@
       </genClasses>
       <genClasses ecoreClass="script.ecore#//operation/PrimitiveQueryCall">
         <genOperations ecoreOperation="script.ecore#//operation/PrimitiveQueryCall/getObjectType"
-            body="return modelAdapter.get(getTypeName()).orElse(null);">
+            body="return null;">
           <genParameters ecoreParameter="script.ecore#//operation/PrimitiveQueryCall/getObjectType/modelAdapter"/>
         </genOperations>
         <genOperations ecoreOperation="script.ecore#//operation/PrimitiveQueryCall/toString"

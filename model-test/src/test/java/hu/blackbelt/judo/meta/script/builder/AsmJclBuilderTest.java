@@ -1382,12 +1382,25 @@ public class AsmJclBuilderTest {
     }
 
     @Test
-    public void testParameterizedQueryCall() {
+    public void testComplexQueryCall() {
         initResources("ParameterizedQueryTest-asm.model", "ParameterizedQueryTest-measure.model");
 
         assertDoesNotThrow(() -> createScript("var Tester t = new Tester(name = 'T')\n" +
                                               "var Tester[] ts = t.cq(new QueryInput(attribute = 'T'))",
                                               "ParameterizedQueryTest", "Tester"));
+    }
+
+    @Test
+    @Disabled
+    public void testPrimitiveQueryCall() {
+        initResources("ParameterizedQueryTest-asm.model", "ParameterizedQueryTest-measure.model");
+
+        assertDoesNotThrow(() -> {
+            Script script = createScript("var Tester t = new Tester(name = 'T')\n" +
+                                         "var Tester tnew = new Tester(name = t.pq(new QueryInput(attribute = 'T')))",
+                                         "ParameterizedQueryTest", "Tester");
+            return script;
+        });
     }
 
 }
