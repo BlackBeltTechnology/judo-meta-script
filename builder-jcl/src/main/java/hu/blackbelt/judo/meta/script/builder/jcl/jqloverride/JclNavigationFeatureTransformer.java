@@ -50,7 +50,7 @@ public class JclNavigationFeatureTransformer<NE, P extends NE, E extends P, C ex
 
     private Optional<OperationCallParameter> createComplexQueryParam(CallParameter param, JclScriptBuildingContext<OP> context, RTE queryReference) {
         return Optional.ofNullable(param).flatMap(p -> {
-            NE parameter = getModelAdapter().getReferenceParameterType(queryReference).orElseThrow(() -> new IllegalStateException("Query input type cannot be null"));
+            NE parameter = getModelAdapter().getTransferRelationParameterType((TR) queryReference).orElseThrow(() -> new IllegalStateException("Query input type cannot be null"));
             // TODO: It works for now, but proper validation will be needed in the future (JNG-3608)
             Optional<TypeName> operationTypeName = scriptBuilder.getScriptModelAdapter().getExpressionModelAdapter().buildTypeName(parameter);
             ScriptExpressionReference assignable = scriptBuilder.createAssignable(param.getParam(), context, operationTypeName);
@@ -60,7 +60,7 @@ public class JclNavigationFeatureTransformer<NE, P extends NE, E extends P, C ex
 
     private Optional<OperationCallParameter> createPrimitiveQueryParam(CallParameter param, JclScriptBuildingContext<OP> context, PTE queryAttribute) {
         return Optional.ofNullable(param).flatMap(p -> {
-            NE parameter = getModelAdapter().getAttributeParameterType(queryAttribute).orElseThrow(() -> new IllegalStateException("Query input type cannot be null"));
+            NE parameter = getModelAdapter().getTransferAttributeParameterType((TA) queryAttribute).orElseThrow(() -> new IllegalStateException("Query input type cannot be null"));
             // TODO: It works for now, but proper validation will be needed in the future (JNG-3608)
             Optional<TypeName> operationTypeName = scriptBuilder.getScriptModelAdapter().getExpressionModelAdapter().buildTypeName(parameter);
             ScriptExpressionReference assignable = scriptBuilder.createAssignable(param.getParam(), context, operationTypeName);
@@ -282,13 +282,12 @@ public class JclNavigationFeatureTransformer<NE, P extends NE, E extends P, C ex
     private OperationCallParameter createComplexQueryCallParameter(ScriptExpressionReference assignable, RTE query) {
         return newOperationCallParameterBuilder()
                 .withValue(assignable)
-                .withLowerBound(scriptBuilder.getScriptModelAdapter().getQueryParameterLowerBound(query))
-                .withUpperBound(scriptBuilder.getScriptModelAdapter().getQueryParameterUpperBound(query))
+                .withLowerBound(1).withUpperBound(1)
                 .withName(scriptBuilder.getScriptModelAdapter().getComplexQueryParameterName(query))
                 .withTypeName(
                         scriptBuilder.getScriptModelAdapter()
                                      .getExpressionModelAdapter()
-                                     .buildTypeName(getModelAdapter().getReferenceParameterType(query).orElseThrow())
+                                     .buildTypeName(getModelAdapter().getTransferRelationParameterType((TR) query).orElseThrow())
                                      .orElseThrow())
                 .build();
     }
@@ -296,12 +295,12 @@ public class JclNavigationFeatureTransformer<NE, P extends NE, E extends P, C ex
     private OperationCallParameter createPrimitiveQueryCallParameter(ScriptExpressionReference assignable, PTE query) {
         return newOperationCallParameterBuilder()
                 .withValue(assignable)
-                .withLowerBound(0).withUpperBound(1)
+                .withLowerBound(1).withUpperBound(1)
                 .withName(scriptBuilder.getScriptModelAdapter().getPrimitiveQueryParameterName(query))
                 .withTypeName(
                         scriptBuilder.getScriptModelAdapter()
                                      .getExpressionModelAdapter()
-                                     .buildTypeName(getModelAdapter().getAttributeParameterType(query).orElseThrow())
+                                     .buildTypeName(getModelAdapter().getTransferAttributeParameterType((TA) query).orElseThrow())
                                      .orElseThrow())
                 .build();
     }

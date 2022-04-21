@@ -110,12 +110,12 @@ public class EsmScriptModelAdapter implements ScriptModelAdapter<NamespaceElemen
 
     @Override
     public String getPrimitiveQueryParameterName(PrimitiveTypedElement operationParameter) {
-        return "input";
+        return operationParameter.getInput().getName();
     }
 
     @Override
     public String getComplexQueryParameterName(ReferenceTypedElement operationParameter) {
-        return "input";
+        return operationParameter.getInput().getName();
     }
 
     @Override
