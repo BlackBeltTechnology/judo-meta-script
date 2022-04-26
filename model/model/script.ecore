@@ -422,6 +422,9 @@
       <eStructuralFeatures xsi:type="ecore:EReference" name="typeName" lowerBound="1"
           eType="ecore:EClass platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//TypeName"
           containment="true"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="staticCall" lowerBound="1"
+          eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          defaultValueLiteral="false"/>
     </eClassifiers>
     <eClassifiers xsi:type="ecore:EClass" name="ComplexQueryCall" eSuperTypes="#//operation/ParameterizedQueryCall platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//CollectionExpression">
       <eOperations name="getObjectType" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EJavaObject">

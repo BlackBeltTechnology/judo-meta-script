@@ -4,6 +4,7 @@ import hu.blackbelt.judo.meta.expression.*;
 import hu.blackbelt.judo.meta.expression.builder.jql.ExpressionBuildingVariableResolver;
 import hu.blackbelt.judo.meta.expression.builder.jql.JqlTransformers;
 import hu.blackbelt.judo.meta.expression.builder.jql.expression.JqlNavigationFeatureTransformer;
+import hu.blackbelt.judo.meta.expression.collection.ImmutableCollection;
 import hu.blackbelt.judo.meta.jcl.jcldsl.CallParameter;
 import hu.blackbelt.judo.meta.jcl.jcldsl.JclFeature;
 import hu.blackbelt.judo.meta.jql.jqldsl.Feature;
@@ -112,6 +113,7 @@ public class JclNavigationFeatureTransformer<NE, P extends NE, E extends P, C ex
                 .withInput(createComplexQueryParam(jclFeature.getCall(), jclContext, complexQuery).orElseThrow())
                 .withSubject(newScriptExpressionReferenceBuilder().withExpression(baseExpression).build())
                 .withTypeName(getModelAdapter().buildTypeName(resultNavigationBase).orElseThrow())
+                .withStaticCall(baseExpression instanceof ImmutableCollection) // duh it might be tricky
                 .build();
     }
 
@@ -123,6 +125,7 @@ public class JclNavigationFeatureTransformer<NE, P extends NE, E extends P, C ex
                 .withInput(createPrimitiveQueryParam(jclFeature.getCall(), jclContext, primitiveQuery).orElseThrow())
                 .withSubject(newScriptExpressionReferenceBuilder().withExpression(baseExpression).build())
                 //.withTypeName(getModelAdapter().buildTypeName(null).orElseThrow())
+                .withStaticCall(baseExpression instanceof ImmutableCollection) // duh it might be tricky
                 .build();
     }
 
