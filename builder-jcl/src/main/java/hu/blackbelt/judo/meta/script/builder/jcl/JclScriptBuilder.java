@@ -308,8 +308,8 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
         if ((source instanceof ObjectExpression || source instanceof CollectionExpression) && targetTypeName.isPresent()) {
             IterableExpression sourceObject = (IterableExpression) source;
             NE sourceType = (NE) sourceObject.getObjectType(getExpressionModelAdapter());
-            NE targetType = getExpressionModelAdapter().get(targetTypeName.get()).get();
-            if (!sourceType.equals(targetType)) {
+            NE targetType = getExpressionModelAdapter().get(targetTypeName.get()).orElse(null);
+            if (sourceType != null && !sourceType.equals(targetType)) {
                 if (JclScriptBuilder.isImmutable(sourceObject)) {
                     throw new IllegalArgumentException("Cannot spawn immutable objects: " +
                                                        getExpressionModelAdapter().getFqName(sourceObject));

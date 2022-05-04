@@ -1416,7 +1416,9 @@ public class AsmJclBuilderTest {
         initResources("ParameterizedQueryTest-asm.model", "ParameterizedQueryTest-measure.model");
 
         assertDoesNotThrow(() -> createScript("var Tester t = new Tester(name = 'T')\n" +
-                                              "var Tester tnew = new Tester(name = t.pq(new QueryInput(attribute = 'T')))",
+                                              "var ParameterizedQueryTest::types::String s = t.pq(new QueryInput(attribute = 'T'))" +
+                                              "var Tester tnew = new Tester(name = s)",
+//                                              "var Tester tnew = new Tester(name = t.pq(new QueryInput(attribute = 'T')))",
                                               "ParameterizedQueryTest", "Tester"));
     }
 
