@@ -129,16 +129,6 @@ public class EsmScriptModelAdapter implements ScriptModelAdapter<NamespaceElemen
     }
 
     @Override
-    public int getQueryParameterLowerBound(ReferenceTypedElement parameter) {
-        return parameter.getLower();
-    }
-
-    @Override
-    public int getQueryParameterUpperBound(ReferenceTypedElement parameter) {
-        return parameter.getUpper();
-    }
-
-    @Override
     public boolean isImmutableParameter(Parameter parameter) {
         return true;
     }

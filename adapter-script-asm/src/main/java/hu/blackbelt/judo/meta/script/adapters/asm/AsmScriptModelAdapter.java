@@ -90,16 +90,6 @@ public class AsmScriptModelAdapter implements ScriptModelAdapter<EClassifier, ED
     }
 
     @Override
-    public int getQueryParameterLowerBound(EReference parameter) {
-        return parameter.getLowerBound();
-    }
-
-    @Override
-    public int getQueryParameterUpperBound(EReference parameter) {
-        return parameter.getUpperBound();
-    }
-
-    @Override
     public boolean isImmutableParameter(EParameter parameter) {
         return !AsmUtils.annotatedAsFalse(parameter, "immutable");
     }

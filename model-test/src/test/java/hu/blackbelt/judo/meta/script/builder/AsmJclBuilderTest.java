@@ -34,6 +34,7 @@ import org.junit.jupiter.params.provider.MethodSource;
 import java.io.File;
 import java.util.*;
 import java.util.Map.Entry;
+import java.util.function.Function;
 import java.util.stream.Stream;
 
 import static hu.blackbelt.epsilon.runtime.execution.ExecutionContext.executionContextBuilder;
@@ -70,12 +71,12 @@ public class AsmJclBuilderTest {
     }
 
     private void initResources(String asmModelPath, String measureModelPath) {
-        String usedAsmModelPath = !asmModelPath.contains("src/test/model/") && asmModelPath.matches("[^/\\\\]+\\.model")
-                ? "src/test/model/" + asmModelPath
-                : asmModelPath;
-        String usedMeasureModelPath = !measureModelPath.contains("src/test/model/") && measureModelPath.matches("[^/\\\\]+\\.model")
-                ? "src/test/model/" + measureModelPath
-                : measureModelPath;
+        Function<String, String> getModelPath = path ->
+                !path.contains("src/test/model/") && path.matches("[^/\\\\]+\\.model")
+                        ? "src/test/model/" + path
+                        : path;
+        String usedAsmModelPath = getModelPath.apply(asmModelPath);
+        String usedMeasureModelPath = getModelPath.apply(measureModelPath);
         try {
             AsmModelResourceSupport asmModelResourceSupport = AsmModelResourceSupport
                     .loadAsm(asmLoadArgumentsBuilder()
@@ -1416,9 +1417,12 @@ public class AsmJclBuilderTest {
         initResources("ParameterizedQueryTest-asm.model", "ParameterizedQueryTest-measure.model");
 
         assertDoesNotThrow(() -> createScript("var Tester t = new Tester(name = 'T')\n" +
+                                              "var Tester tnew = new Tester(name = t.pq(new QueryInput(attribute = 'T')))",
+                                              "ParameterizedQueryTest", "Tester"));
+
+        assertDoesNotThrow(() -> createScript("var Tester t = new Tester(name = 'T')\n" +
                                               "var ParameterizedQueryTest::types::String s = t.pq(new QueryInput(attribute = 'T'))" +
                                               "var Tester tnew = new Tester(name = s)",
-//                                              "var Tester tnew = new Tester(name = t.pq(new QueryInput(attribute = 'T')))",
                                               "ParameterizedQueryTest", "Tester"));
     }
 

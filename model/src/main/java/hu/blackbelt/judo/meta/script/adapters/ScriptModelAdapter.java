@@ -32,10 +32,6 @@ public interface ScriptModelAdapter<NE, P extends NE, E extends P, C extends NE,
 
     int getParameterUpperBound(OPP parameter);
 
-    int getQueryParameterLowerBound(RTE parameter);
-
-    int getQueryParameterUpperBound(RTE parameter);
-
     boolean isImmutableParameter(OPP parameter);
 
     boolean isContainment(RTE reference);

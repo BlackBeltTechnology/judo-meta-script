@@ -246,31 +246,37 @@
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute script.ecore#//operation/TypedOperationCall/outputName"/>
         <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference script.ecore#//operation/TypedOperationCall/typeName"/>
       </genClasses>
-      <genClasses image="false" ecoreClass="script.ecore#//operation/ParameterizedQueryCall">
-        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute script.ecore#//operation/ParameterizedQueryCall/queryName"/>
-        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference script.ecore#//operation/ParameterizedQueryCall/input"/>
-        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference script.ecore#//operation/ParameterizedQueryCall/subject"/>
-        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference script.ecore#//operation/ParameterizedQueryCall/typeName"/>
-        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute script.ecore#//operation/ParameterizedQueryCall/staticCall"/>
-        <genOperations ecoreOperation="script.ecore#//operation/ParameterizedQueryCall/toString"
-            body="return getNamespace() + &quot;::&quot; + getName() + &quot;.&quot; + getQueryName() + &quot;(&quot; + getInput().toString() + &quot;)&quot;;"/>
+    </nestedGenPackages>
+    <nestedGenPackages prefix="Query" disposableProviderFactory="true" ecorePackage="script.ecore#//query">
+      <genClasses image="false" ecoreClass="script.ecore#//query/ParameterizedQueryCall">
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute script.ecore#//query/ParameterizedQueryCall/queryName"/>
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference script.ecore#//query/ParameterizedQueryCall/input"/>
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference script.ecore#//query/ParameterizedQueryCall/subject"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute script.ecore#//query/ParameterizedQueryCall/staticCall"/>
+        <genOperations ecoreOperation="script.ecore#//query/ParameterizedQueryCall/toString"
+            body="return (isStaticCall() ? getNamespace() + &quot;::&quot; + getName() : getSubject()) + &quot;.&quot; + getQueryName() + &quot;(&quot; + getInput().toString() + &quot;)&quot;;"/>
       </genClasses>
-      <genClasses ecoreClass="script.ecore#//operation/ComplexQueryCall">
-        <genOperations ecoreOperation="script.ecore#//operation/ComplexQueryCall/getObjectType"
+      <genClasses ecoreClass="script.ecore#//query/ComplexQueryCall">
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference script.ecore#//query/ComplexQueryCall/typeName"/>
+        <genOperations ecoreOperation="script.ecore#//query/ComplexQueryCall/getObjectType"
             body="return modelAdapter.get(getTypeName()).orElse(null);">
-          <genParameters ecoreParameter="script.ecore#//operation/ComplexQueryCall/getObjectType/modelAdapter"/>
+          <genParameters ecoreParameter="script.ecore#//query/ComplexQueryCall/getObjectType/modelAdapter"/>
         </genOperations>
-        <genOperations ecoreOperation="script.ecore#//operation/ComplexQueryCall/toString"
-            body="return getNamespace() + &quot;::&quot; + getName() + &quot;.&quot; + getQueryName() + &quot;(&quot; + getInput().toString() + &quot;)&quot;;"/>
       </genClasses>
-      <genClasses ecoreClass="script.ecore#//operation/PrimitiveQueryCall">
-        <genOperations ecoreOperation="script.ecore#//operation/PrimitiveQueryCall/getObjectType"
+      <genClasses image="false" ecoreClass="script.ecore#//query/PrimitiveQueryCall">
+        <genOperations ecoreOperation="script.ecore#//query/PrimitiveQueryCall/getObjectType"
             body="return null;">
-          <genParameters ecoreParameter="script.ecore#//operation/PrimitiveQueryCall/getObjectType/modelAdapter"/>
+          <genParameters ecoreParameter="script.ecore#//query/PrimitiveQueryCall/getObjectType/modelAdapter"/>
         </genOperations>
-        <genOperations ecoreOperation="script.ecore#//operation/PrimitiveQueryCall/toString"
-            body="return getNamespace() + &quot;::&quot; + getName() + &quot;.&quot; + getQueryName() + &quot;(&quot; + getInput().toString() + &quot;)&quot;;"/>
       </genClasses>
+      <genClasses ecoreClass="script.ecore#//query/StringQueryCall"/>
+      <genClasses ecoreClass="script.ecore#//query/IntegerQueryCall"/>
+      <genClasses ecoreClass="script.ecore#//query/DecimalQueryCall"/>
+      <genClasses ecoreClass="script.ecore#//query/LogicalQueryCall"/>
+      <genClasses ecoreClass="script.ecore#//query/EnumerationQueryCall"/>
+      <genClasses ecoreClass="script.ecore#//query/CustomTypedQueryCall"/>
+      <genClasses ecoreClass="script.ecore#//query/DateQueryCall"/>
+      <genClasses ecoreClass="script.ecore#//query/TimestampQueryCall"/>
     </nestedGenPackages>
     <nestedGenPackages prefix="Binding" resource="XMI" disposableProviderFactory="true"
         dataTypeConverters="true" extensibleProviderFactory="true" childCreationExtenders="true"
