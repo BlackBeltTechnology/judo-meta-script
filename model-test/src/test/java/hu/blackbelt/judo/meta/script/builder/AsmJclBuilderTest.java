@@ -1410,6 +1410,12 @@ public class AsmJclBuilderTest {
         assertDoesNotThrow(() -> createScript("var Tester t = new Tester(name = 'T')\n" +
                                               "var Tester[] ts = t.cq(new QueryInput(attribute = 'T'))",
                                               "ParameterizedQueryTest", "Tester"));
+        assertDoesNotThrow(() -> createScript("var Tester t = new Tester(name = 'T')\n" +
+                                              "var Tester tn = t.cq(new QueryInput(attribute = 'T'))!any()",
+                                              "ParameterizedQueryTest", "Tester"));
+        assertDoesNotThrow(() -> createScript("var Tester t = new Tester(name = 'T')\n" +
+                                              "var Tester tn = t.cq(new QueryInput(attribute = 'T'))!filter(_t | _t.name == 'T')!any()",
+                                              "ParameterizedQueryTest", "Tester"));
     }
 
     @Test
@@ -1419,9 +1425,12 @@ public class AsmJclBuilderTest {
         assertDoesNotThrow(() -> createScript("var Tester t = new Tester(name = 'T')\n" +
                                               "var Tester tnew = new Tester(name = t.pq(new QueryInput(attribute = 'T')))",
                                               "ParameterizedQueryTest", "Tester"));
-
         assertDoesNotThrow(() -> createScript("var Tester t = new Tester(name = 'T')\n" +
                                               "var ParameterizedQueryTest::types::String s = t.pq(new QueryInput(attribute = 'T'))" +
+                                              "var Tester tnew = new Tester(name = s)",
+                                              "ParameterizedQueryTest", "Tester"));
+        assertDoesNotThrow(() -> createScript("var Tester t = new Tester(name = 'T')\n" +
+                                              "var ParameterizedQueryTest::types::String s = t.pq(new QueryInput(attribute = 'T'))!first(1)" +
                                               "var Tester tnew = new Tester(name = s)",
                                               "ParameterizedQueryTest", "Tester"));
     }
