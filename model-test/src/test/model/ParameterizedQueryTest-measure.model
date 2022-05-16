@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xmi:XMI xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:measure="http://blackbelt.hu/judo/meta/measure">
+  <measure:BaseMeasure xmi:id="(psm/(esm/_GYpkoMCLEeymX5-FvH_ZQQ)/Measure)/BaseMeasure" namespace="ParameterizedQueryTest::measures" name="Mass">
+    <units xmi:id="(psm/(esm/_GYpkocCLEeymX5-FvH_ZQQ)/Unit)/Unit" name="milligram" symbol="mg" rateDividend="0.0000010" rateDivisor="1.0"/>
+    <units xmi:id="(psm/(esm/_GYpkosCLEeymX5-FvH_ZQQ)/Unit)/Unit" name="gram" symbol="g" rateDividend="0.001" rateDivisor="1.0"/>
+    <units xmi:id="(psm/(esm/_GYpko8CLEeymX5-FvH_ZQQ)/Unit)/Unit" name="dekagram" symbol="dkg" rateDividend="0.01" rateDivisor="1.0"/>
+    <units xmi:id="(psm/(esm/_GYpkpMCLEeymX5-FvH_ZQQ)/Unit)/Unit" name="kilogram" symbol="kg" rateDividend="1.0" rateDivisor="1.0"/>
+    <units xmi:id="(psm/(esm/_GYpkpcCLEeymX5-FvH_ZQQ)/Unit)/Unit" name="quintal" symbol="q" rateDividend="100.0" rateDivisor="1.0"/>
+    <units xmi:id="(psm/(esm/_GYpkpsCLEeymX5-FvH_ZQQ)/Unit)/Unit" name="tonne" symbol="t" rateDividend="1000.0" rateDivisor="1.0"/>
+  </measure:BaseMeasure>
+  <measure:BaseMeasure xmi:id="(psm/(esm/_GYpkp8CLEeymX5-FvH_ZQQ)/Measure)/BaseMeasure" namespace="ParameterizedQueryTest::measures" name="Time">
+    <units xsi:type="measure:DurationUnit" xmi:id="(psm/(esm/_GYpkqMCLEeymX5-FvH_ZQQ)/DurationUnit)/DurationUnitMillisecond" name="millisecond" symbol="ms" rateDividend="0.001" rateDivisor="1.0" type="millisecond"/>
+    <units xsi:type="measure:DurationUnit" xmi:id="(psm/(esm/_GYpkqcCLEeymX5-FvH_ZQQ)/DurationUnit)/DurationUnitSecond" name="second" symbol="s" rateDividend="1.0" rateDivisor="1.0" type="second"/>
+    <units xsi:type="measure:DurationUnit" xmi:id="(psm/(esm/_GYpkqsCLEeymX5-FvH_ZQQ)/DurationUnit)/DurationUnitMinute" name="minute" symbol="min" rateDividend="60.0" rateDivisor="1.0" type="minute"/>
+    <units xsi:type="measure:DurationUnit" xmi:id="(psm/(esm/_GYpkq8CLEeymX5-FvH_ZQQ)/DurationUnit)/DurationUnitHour" name="hour" symbol="h" rateDividend="3600.0" rateDivisor="1.0" type="hour"/>
+    <units xsi:type="measure:DurationUnit" xmi:id="(psm/(esm/_GYpkrMCLEeymX5-FvH_ZQQ)/DurationUnit)/DurationUnitDay" name="day" symbol="" rateDividend="86400.0" rateDivisor="1.0" type="day"/>
+    <units xsi:type="measure:DurationUnit" xmi:id="(psm/(esm/_GYpkrcCLEeymX5-FvH_ZQQ)/DurationUnit)/DurationUnitWeek" name="week" symbol="" rateDividend="604800.0" rateDivisor="1.0" type="week"/>
+  </measure:BaseMeasure>
+  <measure:BaseMeasure xmi:id="(psm/(esm/_GYpkrsCLEeymX5-FvH_ZQQ)/Measure)/BaseMeasure" namespace="ParameterizedQueryTest::measures" name="Length">
+    <units xmi:id="(psm/(esm/_GYpkr8CLEeymX5-FvH_ZQQ)/Unit)/Unit" name="nanometre" symbol="nm" rateDividend="1.0E-9" rateDivisor="1.0"/>
+    <units xmi:id="(psm/(esm/_GYpksMCLEeymX5-FvH_ZQQ)/Unit)/Unit" name="micrometre" symbol="μm" rateDividend="0.0000010" rateDivisor="1.0"/>
+    <units xmi:id="(psm/(esm/_GYpkscCLEeymX5-FvH_ZQQ)/Unit)/Unit" name="millimetre" symbol="mm" rateDividend="0.001" rateDivisor="1.0"/>
+    <units xmi:id="(psm/(esm/_GYpkssCLEeymX5-FvH_ZQQ)/Unit)/Unit" name="centimetre" symbol="cm" rateDividend="0.01" rateDivisor="1.0"/>
+    <units xmi:id="(psm/(esm/_GYpks8CLEeymX5-FvH_ZQQ)/Unit)/Unit" name="decimetre" symbol="dm" rateDividend="0.1" rateDivisor="1.0"/>
+    <units xmi:id="(psm/(esm/_GYpktMCLEeymX5-FvH_ZQQ)/Unit)/Unit" name="metre" symbol="m" rateDividend="1.0" rateDivisor="1.0"/>
+    <units xmi:id="(psm/(esm/_GYpktcCLEeymX5-FvH_ZQQ)/Unit)/Unit" name="kilometre" symbol="km" rateDividend="1000.0" rateDivisor="1.0"/>
+    <units xmi:id="(psm/(esm/_GYpktsCLEeymX5-FvH_ZQQ)/Unit)/Unit" name="inch" symbol="&quot;" rateDividend="0.0254" rateDivisor="1.0"/>
+    <units xmi:id="(psm/(esm/_GYpkt8CLEeymX5-FvH_ZQQ)/Unit)/Unit" name="foot" symbol="ft" rateDividend="0.3048" rateDivisor="1.0"/>
+    <units xmi:id="(psm/(esm/_GYpkuMCLEeymX5-FvH_ZQQ)/Unit)/Unit" name="mile" symbol="mi" rateDividend="1609.344" rateDivisor="1.0"/>
+  </measure:BaseMeasure>
+  <measure:BaseMeasure xmi:id="(psm/(esm/_GYpkucCLEeymX5-FvH_ZQQ)/Measure)/BaseMeasure" namespace="ParameterizedQueryTest::measures" name="Temperature">
+    <units xmi:id="(psm/(esm/_GYpkusCLEeymX5-FvH_ZQQ)/Unit)/Unit" name="celsius" symbol="°C" rateDividend="1.0" rateDivisor="1.0"/>
+  </measure:BaseMeasure>
+  <measure:BaseMeasure xmi:id="(psm/(esm/_GYpk_cCLEeymX5-FvH_ZQQ)/Measure)/BaseMeasure" namespace="ParameterizedQueryTest::measures" name="ElectricCurrent">
+    <units xmi:id="(psm/(esm/_GYpk_sCLEeymX5-FvH_ZQQ)/Unit)/Unit" name="milliampere" symbol="mA" rateDividend="0.001" rateDivisor="1.0"/>
+    <units xmi:id="(psm/(esm/_GYpk_8CLEeymX5-FvH_ZQQ)/Unit)/Unit" name="ampere" symbol="A" rateDividend="1.0" rateDivisor="1.0"/>
+  </measure:BaseMeasure>
+  <measure:BaseMeasure xmi:id="(psm/(esm/_GYplAMCLEeymX5-FvH_ZQQ)/Measure)/BaseMeasure" namespace="ParameterizedQueryTest::measures" name="ThermodynamicTemperature">
+    <units xmi:id="(psm/(esm/_GYplAcCLEeymX5-FvH_ZQQ)/Unit)/Unit" name="kelvin" symbol="K" rateDividend="1.0" rateDivisor="1.0"/>
+  </measure:BaseMeasure>
+  <measure:BaseMeasure xmi:id="(psm/(esm/_GYplAsCLEeymX5-FvH_ZQQ)/Measure)/BaseMeasure" namespace="ParameterizedQueryTest::measures" name="AmountOfSubstance">
+    <units xmi:id="(psm/(esm/_GYplA8CLEeymX5-FvH_ZQQ)/Unit)/Unit" name="mol" symbol="mol" rateDividend="1.0" rateDivisor="1.0"/>
+  </measure:BaseMeasure>
+  <measure:BaseMeasure xmi:id="(psm/(esm/_GYplBMCLEeymX5-FvH_ZQQ)/Measure)/BaseMeasure" namespace="ParameterizedQueryTest::measures" name="LuminousIntensity">
+    <units xmi:id="(psm/(esm/_GYplBcCLEeymX5-FvH_ZQQ)/Unit)/Unit" name="candela" symbol="cd" rateDividend="1.0" rateDivisor="1.0"/>
+  </measure:BaseMeasure>
+  <measure:DerivedMeasure xmi:id="(psm/(esm/_GYpku8CLEeymX5-FvH_ZQQ)/DerivedMeasure)/DerivedMeasure" namespace="ParameterizedQueryTest::measures" name="Area">
+    <units xmi:id="(psm/(esm/_GYpkvMCLEeymX5-FvH_ZQQ)/Unit)/Unit" name="squareMillimetre" symbol="mm²" rateDividend="0.0000010" rateDivisor="1.0"/>
+    <units xmi:id="(psm/(esm/_GYpkvcCLEeymX5-FvH_ZQQ)/Unit)/Unit" name="squareCentimetre" symbol="cm²" rateDividend="0.00010" rateDivisor="1.0"/>
+    <units xmi:id="(psm/(esm/_GYpkvsCLEeymX5-FvH_ZQQ)/Unit)/Unit" name="squareDecimetre" symbol="dm²" rateDividend="0.01" rateDivisor="1.0"/>
+    <units xmi:id="(psm/(esm/_GYpkv8CLEeymX5-FvH_ZQQ)/Unit)/Unit" name="squareMetre" symbol="m²" rateDividend="1.0" rateDivisor="1.0"/>
+    <units xmi:id="(psm/(esm/_GYpkwMCLEeymX5-FvH_ZQQ)/Unit)/Unit" name="hectare" symbol="ha" rateDividend="10000.0" rateDivisor="1.0"/>
+    <units xmi:id="(psm/(esm/_GYpkwcCLEeymX5-FvH_ZQQ)/Unit)/Unit" name="squareKilometre" symbol="km²" rateDividend="1000000.0" rateDivisor="1.0"/>
+    <terms xmi:id="((psm/(esm/_GYpku8CLEeymX5-FvH_ZQQ)/DerivedMeasure)/DerivedMeasure)_((psm/(esm/_GYpkrsCLEeymX5-FvH_ZQQ)/Measure)/BaseMeasureTerm)" exponent="2" baseMeasure="(psm/(esm/_GYpkrsCLEeymX5-FvH_ZQQ)/Measure)/BaseMeasure"/>
+  </measure:DerivedMeasure>
+  <measure:DerivedMeasure xmi:id="(psm/(esm/_GYpkw8CLEeymX5-FvH_ZQQ)/DerivedMeasure)/DerivedMeasure" namespace="ParameterizedQueryTest::measures" name="Volume">
+    <units xmi:id="(psm/(esm/_GYpkxMCLEeymX5-FvH_ZQQ)/Unit)/Unit" name="cubicMillimetre" symbol="mm³" rateDividend="1.0E-9" rateDivisor="1.0"/>
+    <units xmi:id="(psm/(esm/_GYpkxcCLEeymX5-FvH_ZQQ)/Unit)/Unit" name="cubicCentimetre" symbol="cm³" rateDividend="0.0000010" rateDivisor="1.0"/>
+    <units xmi:id="(psm/(esm/_GYpkxsCLEeymX5-FvH_ZQQ)/Unit)/Unit" name="cubicDecimetre" symbol="dm³" rateDividend="0.001" rateDivisor="1.0"/>
+    <units xmi:id="(psm/(esm/_GYpkx8CLEeymX5-FvH_ZQQ)/Unit)/Unit" name="cubicMetre" symbol="m³" rateDividend="1.0" rateDivisor="1.0"/>
+    <units xmi:id="(psm/(esm/_GYpkyMCLEeymX5-FvH_ZQQ)/Unit)/Unit" name="millilitre" symbol="ml" rateDividend="0.0000010" rateDivisor="1.0"/>
+    <units xmi:id="(psm/(esm/_GYpkycCLEeymX5-FvH_ZQQ)/Unit)/Unit" name="centilitre" symbol="cl" rateDividend="0.000010" rateDivisor="1.0"/>
+    <units xmi:id="(psm/(esm/_GYpkysCLEeymX5-FvH_ZQQ)/Unit)/Unit" name="decilitre" symbol="dl" rateDividend="0.00010" rateDivisor="1.0"/>
+    <units xmi:id="(psm/(esm/_GYpky8CLEeymX5-FvH_ZQQ)/Unit)/Unit" name="litre" symbol="l" rateDividend="0.001" rateDivisor="1.0"/>
+    <units xmi:id="(psm/(esm/_GYpkzMCLEeymX5-FvH_ZQQ)/Unit)/Unit" name="hectolitre" symbol="hl" rateDividend="0.1" rateDivisor="1.0"/>
+    <terms xmi:id="((psm/(esm/_GYpkw8CLEeymX5-FvH_ZQQ)/DerivedMeasure)/DerivedMeasure)_((psm/(esm/_GYpkrsCLEeymX5-FvH_ZQQ)/Measure)/BaseMeasureTerm)" exponent="3" baseMeasure="(psm/(esm/_GYpkrsCLEeymX5-FvH_ZQQ)/Measure)/BaseMeasure"/>
+  </measure:DerivedMeasure>
+  <measure:DerivedMeasure xmi:id="(psm/(esm/_GYpkzsCLEeymX5-FvH_ZQQ)/DerivedMeasure)/DerivedMeasure" namespace="ParameterizedQueryTest::measures" name="Velocity">
+    <units xmi:id="(psm/(esm/_GYpkz8CLEeymX5-FvH_ZQQ)/Unit)/Unit" name="kilometrePerHour" symbol="km/h" rateDividend="1.0" rateDivisor="3.6"/>
+    <units xmi:id="(psm/(esm/_GYpk0MCLEeymX5-FvH_ZQQ)/Unit)/Unit" name="metrePerSecond" symbol="m/s" rateDividend="1.0" rateDivisor="1.0"/>
+    <terms xmi:id="((psm/(esm/_GYpkzsCLEeymX5-FvH_ZQQ)/DerivedMeasure)/DerivedMeasure)_((psm/(esm/_GYpkp8CLEeymX5-FvH_ZQQ)/Measure)/BaseMeasureTerm)" exponent="-1" baseMeasure="(psm/(esm/_GYpkp8CLEeymX5-FvH_ZQQ)/Measure)/BaseMeasure"/>
+    <terms xmi:id="((psm/(esm/_GYpkzsCLEeymX5-FvH_ZQQ)/DerivedMeasure)/DerivedMeasure)_((psm/(esm/_GYpkrsCLEeymX5-FvH_ZQQ)/Measure)/BaseMeasureTerm)" exponent="1" baseMeasure="(psm/(esm/_GYpkrsCLEeymX5-FvH_ZQQ)/Measure)/BaseMeasure"/>
+  </measure:DerivedMeasure>
+  <measure:DerivedMeasure xmi:id="(psm/(esm/_GYpk08CLEeymX5-FvH_ZQQ)/DerivedMeasure)/DerivedMeasure" namespace="ParameterizedQueryTest::measures" name="Acceleration">
+    <units xmi:id="(psm/(esm/_GYpk1MCLEeymX5-FvH_ZQQ)/Unit)/Unit" name="metrePerSecondSquared" symbol="m/s²" rateDividend="1.0" rateDivisor="1.0"/>
+    <terms xmi:id="((psm/(esm/_GYpk08CLEeymX5-FvH_ZQQ)/DerivedMeasure)/DerivedMeasure)_((psm/(esm/_GYpkp8CLEeymX5-FvH_ZQQ)/Measure)/BaseMeasureTerm)" exponent="-2" baseMeasure="(psm/(esm/_GYpkp8CLEeymX5-FvH_ZQQ)/Measure)/BaseMeasure"/>
+    <terms xmi:id="((psm/(esm/_GYpk08CLEeymX5-FvH_ZQQ)/DerivedMeasure)/DerivedMeasure)_((psm/(esm/_GYpkrsCLEeymX5-FvH_ZQQ)/Measure)/BaseMeasureTerm)" exponent="1" baseMeasure="(psm/(esm/_GYpkrsCLEeymX5-FvH_ZQQ)/Measure)/BaseMeasure"/>
+  </measure:DerivedMeasure>
+  <measure:DerivedMeasure xmi:id="(psm/(esm/_GYpk18CLEeymX5-FvH_ZQQ)/DerivedMeasure)/DerivedMeasure" namespace="ParameterizedQueryTest::measures" name="Momentum">
+    <units xmi:id="(psm/(esm/_GYpk2MCLEeymX5-FvH_ZQQ)/Unit)/Unit" name="kilogramMetrePerSecond" symbol="kg*m/s" rateDividend="1.0" rateDivisor="1.0"/>
+    <terms xmi:id="((psm/(esm/_GYpk18CLEeymX5-FvH_ZQQ)/DerivedMeasure)/DerivedMeasure)_((psm/(esm/_GYpkoMCLEeymX5-FvH_ZQQ)/Measure)/BaseMeasureTerm)" exponent="1" baseMeasure="(psm/(esm/_GYpkoMCLEeymX5-FvH_ZQQ)/Measure)/BaseMeasure"/>
+    <terms xmi:id="((psm/(esm/_GYpk18CLEeymX5-FvH_ZQQ)/DerivedMeasure)/DerivedMeasure)_((psm/(esm/_GYpkp8CLEeymX5-FvH_ZQQ)/Measure)/BaseMeasureTerm)" exponent="-1" baseMeasure="(psm/(esm/_GYpkp8CLEeymX5-FvH_ZQQ)/Measure)/BaseMeasure"/>
+    <terms xmi:id="((psm/(esm/_GYpk18CLEeymX5-FvH_ZQQ)/DerivedMeasure)/DerivedMeasure)_((psm/(esm/_GYpkrsCLEeymX5-FvH_ZQQ)/Measure)/BaseMeasureTerm)" exponent="1" baseMeasure="(psm/(esm/_GYpkrsCLEeymX5-FvH_ZQQ)/Measure)/BaseMeasure"/>
+  </measure:DerivedMeasure>
+  <measure:DerivedMeasure xmi:id="(psm/(esm/_GYpk28CLEeymX5-FvH_ZQQ)/DerivedMeasure)/DerivedMeasure" namespace="ParameterizedQueryTest::measures" name="Force">
+    <units xmi:id="(psm/(esm/_GYpk3MCLEeymX5-FvH_ZQQ)/Unit)/Unit" name="newton" symbol="N" rateDividend="1.0" rateDivisor="1.0"/>
+    <terms xmi:id="((psm/(esm/_GYpk28CLEeymX5-FvH_ZQQ)/DerivedMeasure)/DerivedMeasure)_((psm/(esm/_GYpkoMCLEeymX5-FvH_ZQQ)/Measure)/BaseMeasureTerm)" exponent="1" baseMeasure="(psm/(esm/_GYpkoMCLEeymX5-FvH_ZQQ)/Measure)/BaseMeasure"/>
+    <terms xmi:id="((psm/(esm/_GYpk28CLEeymX5-FvH_ZQQ)/DerivedMeasure)/DerivedMeasure)_((psm/(esm/_GYpkp8CLEeymX5-FvH_ZQQ)/Measure)/BaseMeasureTerm)" exponent="-2" baseMeasure="(psm/(esm/_GYpkp8CLEeymX5-FvH_ZQQ)/Measure)/BaseMeasure"/>
+    <terms xmi:id="((psm/(esm/_GYpk28CLEeymX5-FvH_ZQQ)/DerivedMeasure)/DerivedMeasure)_((psm/(esm/_GYpkrsCLEeymX5-FvH_ZQQ)/Measure)/BaseMeasureTerm)" exponent="1" baseMeasure="(psm/(esm/_GYpkrsCLEeymX5-FvH_ZQQ)/Measure)/BaseMeasure"/>
+  </measure:DerivedMeasure>
+  <measure:DerivedMeasure xmi:id="(psm/(esm/_GYpk38CLEeymX5-FvH_ZQQ)/DerivedMeasure)/DerivedMeasure" namespace="ParameterizedQueryTest::measures" name="Work">
+    <units xmi:id="(psm/(esm/_GYpk4MCLEeymX5-FvH_ZQQ)/Unit)/Unit" name="joule" symbol="J" rateDividend="1.0" rateDivisor="1.0"/>
+    <units xmi:id="(psm/(esm/_GYpk4cCLEeymX5-FvH_ZQQ)/Unit)/Unit" name="kilojoule" symbol="kJ" rateDividend="1000.0" rateDivisor="1.0"/>
+    <units xmi:id="(psm/(esm/_GYpk4sCLEeymX5-FvH_ZQQ)/Unit)/Unit" name="megajoule" symbol="MJ" rateDividend="1000000.0" rateDivisor="1.0"/>
+    <units xmi:id="(psm/(esm/_GYpk48CLEeymX5-FvH_ZQQ)/Unit)/Unit" name="watthour" rateDividend="3600.0" rateDivisor="1.0"/>
+    <units xmi:id="(psm/(esm/_GYpk5MCLEeymX5-FvH_ZQQ)/Unit)/Unit" name="kilowatthour" symbol="kWh" rateDividend="3600000.0" rateDivisor="1.0"/>
+    <terms xmi:id="((psm/(esm/_GYpk38CLEeymX5-FvH_ZQQ)/DerivedMeasure)/DerivedMeasure)_((psm/(esm/_GYpkoMCLEeymX5-FvH_ZQQ)/Measure)/BaseMeasureTerm)" exponent="1" baseMeasure="(psm/(esm/_GYpkoMCLEeymX5-FvH_ZQQ)/Measure)/BaseMeasure"/>
+    <terms xmi:id="((psm/(esm/_GYpk38CLEeymX5-FvH_ZQQ)/DerivedMeasure)/DerivedMeasure)_((psm/(esm/_GYpkp8CLEeymX5-FvH_ZQQ)/Measure)/BaseMeasureTerm)" exponent="-2" baseMeasure="(psm/(esm/_GYpkp8CLEeymX5-FvH_ZQQ)/Measure)/BaseMeasure"/>
+    <terms xmi:id="((psm/(esm/_GYpk38CLEeymX5-FvH_ZQQ)/DerivedMeasure)/DerivedMeasure)_((psm/(esm/_GYpkrsCLEeymX5-FvH_ZQQ)/Measure)/BaseMeasureTerm)" exponent="2" baseMeasure="(psm/(esm/_GYpkrsCLEeymX5-FvH_ZQQ)/Measure)/BaseMeasure"/>
+  </measure:DerivedMeasure>
+  <measure:DerivedMeasure xmi:id="(psm/(esm/_GYpk58CLEeymX5-FvH_ZQQ)/DerivedMeasure)/DerivedMeasure" namespace="ParameterizedQueryTest::measures" name="Power">
+    <units xmi:id="(psm/(esm/_GYpk6MCLEeymX5-FvH_ZQQ)/Unit)/Unit" name="watt" symbol="W" rateDividend="1.0" rateDivisor="1.0"/>
+    <units xmi:id="(psm/(esm/_GYpk6cCLEeymX5-FvH_ZQQ)/Unit)/Unit" name="kilowatt" symbol="kW" rateDividend="1000.0" rateDivisor="1.0"/>
+    <units xmi:id="(psm/(esm/_GYpk6sCLEeymX5-FvH_ZQQ)/Unit)/Unit" name="megawatt" symbol="MW" rateDividend="1000000.0" rateDivisor="1.0"/>
+    <terms xmi:id="((psm/(esm/_GYpk58CLEeymX5-FvH_ZQQ)/DerivedMeasure)/DerivedMeasure)_((psm/(esm/_GYpkoMCLEeymX5-FvH_ZQQ)/Measure)/BaseMeasureTerm)" exponent="1" baseMeasure="(psm/(esm/_GYpkoMCLEeymX5-FvH_ZQQ)/Measure)/BaseMeasure"/>
+    <terms xmi:id="((psm/(esm/_GYpk58CLEeymX5-FvH_ZQQ)/DerivedMeasure)/DerivedMeasure)_((psm/(esm/_GYpkp8CLEeymX5-FvH_ZQQ)/Measure)/BaseMeasureTerm)" exponent="-3" baseMeasure="(psm/(esm/_GYpkp8CLEeymX5-FvH_ZQQ)/Measure)/BaseMeasure"/>
+    <terms xmi:id="((psm/(esm/_GYpk58CLEeymX5-FvH_ZQQ)/DerivedMeasure)/DerivedMeasure)_((psm/(esm/_GYpkrsCLEeymX5-FvH_ZQQ)/Measure)/BaseMeasureTerm)" exponent="2" baseMeasure="(psm/(esm/_GYpkrsCLEeymX5-FvH_ZQQ)/Measure)/BaseMeasure"/>
+  </measure:DerivedMeasure>
+  <measure:DerivedMeasure xmi:id="(psm/(esm/_GYpk7cCLEeymX5-FvH_ZQQ)/DerivedMeasure)/DerivedMeasure" namespace="ParameterizedQueryTest::measures" name="Frequency">
+    <units xmi:id="(psm/(esm/_GYpk7sCLEeymX5-FvH_ZQQ)/Unit)/Unit" name="hertz" symbol="Hz" rateDividend="1.0" rateDivisor="1.0"/>
+    <units xmi:id="(psm/(esm/_GYpk78CLEeymX5-FvH_ZQQ)/Unit)/Unit" name="kilohertz" symbol="kHz" rateDividend="1000.0" rateDivisor="1.0"/>
+    <units xmi:id="(psm/(esm/_GYpk8MCLEeymX5-FvH_ZQQ)/Unit)/Unit" name="megahertz" symbol="Mhz" rateDividend="1000000.0" rateDivisor="1.0"/>
+    <units xmi:id="(psm/(esm/_GYpk8cCLEeymX5-FvH_ZQQ)/Unit)/Unit" name="gigahertz" symbol="Ghz" rateDividend="1.0E+9" rateDivisor="1.0"/>
+    <terms xmi:id="((psm/(esm/_GYpk7cCLEeymX5-FvH_ZQQ)/DerivedMeasure)/DerivedMeasure)_((psm/(esm/_GYpkp8CLEeymX5-FvH_ZQQ)/Measure)/BaseMeasureTerm)" exponent="-1" baseMeasure="(psm/(esm/_GYpkp8CLEeymX5-FvH_ZQQ)/Measure)/BaseMeasure"/>
+  </measure:DerivedMeasure>
+  <measure:DerivedMeasure xmi:id="(psm/(esm/_GYpk88CLEeymX5-FvH_ZQQ)/DerivedMeasure)/DerivedMeasure" namespace="ParameterizedQueryTest::measures" name="Pressure">
+    <units xmi:id="(psm/(esm/_GYpk9MCLEeymX5-FvH_ZQQ)/Unit)/Unit" name="pascal" symbol="Pa" rateDividend="1.0" rateDivisor="1.0"/>
+    <units xmi:id="(psm/(esm/_GYpk9cCLEeymX5-FvH_ZQQ)/Unit)/Unit" name="hectopascal" symbol="hPa" rateDividend="100.0" rateDivisor="1.0"/>
+    <terms xmi:id="((psm/(esm/_GYpk88CLEeymX5-FvH_ZQQ)/DerivedMeasure)/DerivedMeasure)_((psm/(esm/_GYpkoMCLEeymX5-FvH_ZQQ)/Measure)/BaseMeasureTerm)" exponent="1" baseMeasure="(psm/(esm/_GYpkoMCLEeymX5-FvH_ZQQ)/Measure)/BaseMeasure"/>
+    <terms xmi:id="((psm/(esm/_GYpk88CLEeymX5-FvH_ZQQ)/DerivedMeasure)/DerivedMeasure)_((psm/(esm/_GYpkp8CLEeymX5-FvH_ZQQ)/Measure)/BaseMeasureTerm)" exponent="-2" baseMeasure="(psm/(esm/_GYpkp8CLEeymX5-FvH_ZQQ)/Measure)/BaseMeasure"/>
+    <terms xmi:id="((psm/(esm/_GYpk88CLEeymX5-FvH_ZQQ)/DerivedMeasure)/DerivedMeasure)_((psm/(esm/_GYpkrsCLEeymX5-FvH_ZQQ)/Measure)/BaseMeasureTerm)" exponent="-1" baseMeasure="(psm/(esm/_GYpkrsCLEeymX5-FvH_ZQQ)/Measure)/BaseMeasure"/>
+  </measure:DerivedMeasure>
+  <measure:DerivedMeasure xmi:id="(psm/(esm/_GYpk-MCLEeymX5-FvH_ZQQ)/DerivedMeasure)/DerivedMeasure" namespace="ParameterizedQueryTest::measures" name="Density">
+    <units xmi:id="(psm/(esm/_GYpk-cCLEeymX5-FvH_ZQQ)/Unit)/Unit" name="kilogramPerCubicMetre" symbol="kg/m³" rateDividend="1.0" rateDivisor="1.0"/>
+    <units xmi:id="(psm/(esm/_GYpk-sCLEeymX5-FvH_ZQQ)/Unit)/Unit" name="gramPerCubicCentimetre" symbol="g/cm³" rateDividend="1000.0" rateDivisor="1.0"/>
+    <terms xmi:id="((psm/(esm/_GYpk-MCLEeymX5-FvH_ZQQ)/DerivedMeasure)/DerivedMeasure)_((psm/(esm/_GYpkoMCLEeymX5-FvH_ZQQ)/Measure)/BaseMeasureTerm)" exponent="1" baseMeasure="(psm/(esm/_GYpkoMCLEeymX5-FvH_ZQQ)/Measure)/BaseMeasure"/>
+    <terms xmi:id="((psm/(esm/_GYpk-MCLEeymX5-FvH_ZQQ)/DerivedMeasure)/DerivedMeasure)_((psm/(esm/_GYpkrsCLEeymX5-FvH_ZQQ)/Measure)/BaseMeasureTerm)" exponent="-3" baseMeasure="(psm/(esm/_GYpkrsCLEeymX5-FvH_ZQQ)/Measure)/BaseMeasure"/>
+  </measure:DerivedMeasure>
+  <measure:DerivedMeasure xmi:id="(psm/(esm/_GYplBsCLEeymX5-FvH_ZQQ)/DerivedMeasure)/DerivedMeasure" namespace="ParameterizedQueryTest::measures" name="ElectricCharge">
+    <units xmi:id="(psm/(esm/_GYplB8CLEeymX5-FvH_ZQQ)/Unit)/Unit" name="coulomb" symbol="C" rateDividend="1.0" rateDivisor="1.0"/>
+    <terms xmi:id="((psm/(esm/_GYplBsCLEeymX5-FvH_ZQQ)/DerivedMeasure)/DerivedMeasure)_((psm/(esm/_GYpkp8CLEeymX5-FvH_ZQQ)/Measure)/BaseMeasureTerm)" exponent="1" baseMeasure="(psm/(esm/_GYpkp8CLEeymX5-FvH_ZQQ)/Measure)/BaseMeasure"/>
+    <terms xmi:id="((psm/(esm/_GYplBsCLEeymX5-FvH_ZQQ)/DerivedMeasure)/DerivedMeasure)_((psm/(esm/_GYpk_cCLEeymX5-FvH_ZQQ)/Measure)/BaseMeasureTerm)" exponent="1" baseMeasure="(psm/(esm/_GYpk_cCLEeymX5-FvH_ZQQ)/Measure)/BaseMeasure"/>
+  </measure:DerivedMeasure>
+  <measure:DerivedMeasure xmi:id="(psm/(esm/_GYplCsCLEeymX5-FvH_ZQQ)/DerivedMeasure)/DerivedMeasure" namespace="ParameterizedQueryTest::measures" name="ElectricPotential">
+    <units xmi:id="(psm/(esm/_GYplC8CLEeymX5-FvH_ZQQ)/Unit)/Unit" name="volt" symbol="V" rateDividend="1.0" rateDivisor="1.0"/>
+    <units xmi:id="(psm/(esm/_GYplDMCLEeymX5-FvH_ZQQ)/Unit)/Unit" name="kilovolt" symbol="kV" rateDividend="1000.0" rateDivisor="1.0"/>
+    <terms xmi:id="((psm/(esm/_GYplCsCLEeymX5-FvH_ZQQ)/DerivedMeasure)/DerivedMeasure)_((psm/(esm/_GYpkoMCLEeymX5-FvH_ZQQ)/Measure)/BaseMeasureTerm)" exponent="1" baseMeasure="(psm/(esm/_GYpkoMCLEeymX5-FvH_ZQQ)/Measure)/BaseMeasure"/>
+    <terms xmi:id="((psm/(esm/_GYplCsCLEeymX5-FvH_ZQQ)/DerivedMeasure)/DerivedMeasure)_((psm/(esm/_GYpkp8CLEeymX5-FvH_ZQQ)/Measure)/BaseMeasureTerm)" exponent="-3" baseMeasure="(psm/(esm/_GYpkp8CLEeymX5-FvH_ZQQ)/Measure)/BaseMeasure"/>
+    <terms xmi:id="((psm/(esm/_GYplCsCLEeymX5-FvH_ZQQ)/DerivedMeasure)/DerivedMeasure)_((psm/(esm/_GYpkrsCLEeymX5-FvH_ZQQ)/Measure)/BaseMeasureTerm)" exponent="2" baseMeasure="(psm/(esm/_GYpkrsCLEeymX5-FvH_ZQQ)/Measure)/BaseMeasure"/>
+    <terms xmi:id="((psm/(esm/_GYplCsCLEeymX5-FvH_ZQQ)/DerivedMeasure)/DerivedMeasure)_((psm/(esm/_GYpk_cCLEeymX5-FvH_ZQQ)/Measure)/BaseMeasureTerm)" exponent="-1" baseMeasure="(psm/(esm/_GYpk_cCLEeymX5-FvH_ZQQ)/Measure)/BaseMeasure"/>
+  </measure:DerivedMeasure>
+  <measure:DerivedMeasure xmi:id="(psm/(esm/_GYplD8CLEeymX5-FvH_ZQQ)/DerivedMeasure)/DerivedMeasure" namespace="ParameterizedQueryTest::measures" name="Capacitance">
+    <units xmi:id="(psm/(esm/_GYplEMCLEeymX5-FvH_ZQQ)/Unit)/Unit" name="pikofarad" symbol="pF" rateDividend="1.0E-12" rateDivisor="1.0"/>
+    <units xmi:id="(psm/(esm/_GYplEcCLEeymX5-FvH_ZQQ)/Unit)/Unit" name="nanofarad" symbol="nF" rateDividend="1.0E-9" rateDivisor="1.0"/>
+    <units xmi:id="(psm/(esm/_GYplEsCLEeymX5-FvH_ZQQ)/Unit)/Unit" name="microfarad" symbol="μF" rateDividend="0.0000010" rateDivisor="1.0"/>
+    <units xmi:id="(psm/(esm/_GYplE8CLEeymX5-FvH_ZQQ)/Unit)/Unit" name="farad" symbol="F" rateDividend="1.0" rateDivisor="1.0"/>
+    <terms xmi:id="((psm/(esm/_GYplD8CLEeymX5-FvH_ZQQ)/DerivedMeasure)/DerivedMeasure)_((psm/(esm/_GYpkoMCLEeymX5-FvH_ZQQ)/Measure)/BaseMeasureTerm)" exponent="-1" baseMeasure="(psm/(esm/_GYpkoMCLEeymX5-FvH_ZQQ)/Measure)/BaseMeasure"/>
+    <terms xmi:id="((psm/(esm/_GYplD8CLEeymX5-FvH_ZQQ)/DerivedMeasure)/DerivedMeasure)_((psm/(esm/_GYpkp8CLEeymX5-FvH_ZQQ)/Measure)/BaseMeasureTerm)" exponent="4" baseMeasure="(psm/(esm/_GYpkp8CLEeymX5-FvH_ZQQ)/Measure)/BaseMeasure"/>
+    <terms xmi:id="((psm/(esm/_GYplD8CLEeymX5-FvH_ZQQ)/DerivedMeasure)/DerivedMeasure)_((psm/(esm/_GYpkrsCLEeymX5-FvH_ZQQ)/Measure)/BaseMeasureTerm)" exponent="-2" baseMeasure="(psm/(esm/_GYpkrsCLEeymX5-FvH_ZQQ)/Measure)/BaseMeasure"/>
+    <terms xmi:id="((psm/(esm/_GYplD8CLEeymX5-FvH_ZQQ)/DerivedMeasure)/DerivedMeasure)_((psm/(esm/_GYpk_cCLEeymX5-FvH_ZQQ)/Measure)/BaseMeasureTerm)" exponent="2" baseMeasure="(psm/(esm/_GYpk_cCLEeymX5-FvH_ZQQ)/Measure)/BaseMeasure"/>
+  </measure:DerivedMeasure>
+  <measure:DerivedMeasure xmi:id="(psm/(esm/_GYplFsCLEeymX5-FvH_ZQQ)/DerivedMeasure)/DerivedMeasure" namespace="ParameterizedQueryTest::measures" name="ElectricalResistance">
+    <units xmi:id="(psm/(esm/_GYplF8CLEeymX5-FvH_ZQQ)/Unit)/Unit" name="microohm" symbol="μΩ" rateDividend="0.0000010" rateDivisor="1.0"/>
+    <units xmi:id="(psm/(esm/_GYplGMCLEeymX5-FvH_ZQQ)/Unit)/Unit" name="milliohm" symbol="mΩ" rateDividend="0.001" rateDivisor="1.0"/>
+    <units xmi:id="(psm/(esm/_GYplGcCLEeymX5-FvH_ZQQ)/Unit)/Unit" name="ohm" symbol="Ω" rateDividend="1.0" rateDivisor="1.0"/>
+    <terms xmi:id="((psm/(esm/_GYplFsCLEeymX5-FvH_ZQQ)/DerivedMeasure)/DerivedMeasure)_((psm/(esm/_GYpkoMCLEeymX5-FvH_ZQQ)/Measure)/BaseMeasureTerm)" exponent="1" baseMeasure="(psm/(esm/_GYpkoMCLEeymX5-FvH_ZQQ)/Measure)/BaseMeasure"/>
+    <terms xmi:id="((psm/(esm/_GYplFsCLEeymX5-FvH_ZQQ)/DerivedMeasure)/DerivedMeasure)_((psm/(esm/_GYpkp8CLEeymX5-FvH_ZQQ)/Measure)/BaseMeasureTerm)" exponent="-3" baseMeasure="(psm/(esm/_GYpkp8CLEeymX5-FvH_ZQQ)/Measure)/BaseMeasure"/>
+    <terms xmi:id="((psm/(esm/_GYplFsCLEeymX5-FvH_ZQQ)/DerivedMeasure)/DerivedMeasure)_((psm/(esm/_GYpkrsCLEeymX5-FvH_ZQQ)/Measure)/BaseMeasureTerm)" exponent="2" baseMeasure="(psm/(esm/_GYpkrsCLEeymX5-FvH_ZQQ)/Measure)/BaseMeasure"/>
+    <terms xmi:id="((psm/(esm/_GYplFsCLEeymX5-FvH_ZQQ)/DerivedMeasure)/DerivedMeasure)_((psm/(esm/_GYpk_cCLEeymX5-FvH_ZQQ)/Measure)/BaseMeasureTerm)" exponent="-2" baseMeasure="(psm/(esm/_GYpk_cCLEeymX5-FvH_ZQQ)/Measure)/BaseMeasure"/>
+  </measure:DerivedMeasure>
+  <measure:DerivedMeasure xmi:id="(psm/(esm/_GYplHMCLEeymX5-FvH_ZQQ)/DerivedMeasure)/DerivedMeasure" namespace="ParameterizedQueryTest::measures" name="ElectricalConductance">
+    <units xmi:id="(psm/(esm/_GYplHcCLEeymX5-FvH_ZQQ)/Unit)/Unit" name="siemens" symbol="S" rateDividend="1.0" rateDivisor="1.0"/>
+    <terms xmi:id="((psm/(esm/_GYplHMCLEeymX5-FvH_ZQQ)/DerivedMeasure)/DerivedMeasure)_((psm/(esm/_GYpkoMCLEeymX5-FvH_ZQQ)/Measure)/BaseMeasureTerm)" exponent="-1" baseMeasure="(psm/(esm/_GYpkoMCLEeymX5-FvH_ZQQ)/Measure)/BaseMeasure"/>
+    <terms xmi:id="((psm/(esm/_GYplHMCLEeymX5-FvH_ZQQ)/DerivedMeasure)/DerivedMeasure)_((psm/(esm/_GYpkp8CLEeymX5-FvH_ZQQ)/Measure)/BaseMeasureTerm)" exponent="3" baseMeasure="(psm/(esm/_GYpkp8CLEeymX5-FvH_ZQQ)/Measure)/BaseMeasure"/>
+    <terms xmi:id="((psm/(esm/_GYplHMCLEeymX5-FvH_ZQQ)/DerivedMeasure)/DerivedMeasure)_((psm/(esm/_GYpkrsCLEeymX5-FvH_ZQQ)/Measure)/BaseMeasureTerm)" exponent="-2" baseMeasure="(psm/(esm/_GYpkrsCLEeymX5-FvH_ZQQ)/Measure)/BaseMeasure"/>
+    <terms xmi:id="((psm/(esm/_GYplHMCLEeymX5-FvH_ZQQ)/DerivedMeasure)/DerivedMeasure)_((psm/(esm/_GYpk_cCLEeymX5-FvH_ZQQ)/Measure)/BaseMeasureTerm)" exponent="2" baseMeasure="(psm/(esm/_GYpk_cCLEeymX5-FvH_ZQQ)/Measure)/BaseMeasure"/>
+  </measure:DerivedMeasure>
+  <measure:DerivedMeasure xmi:id="(psm/(esm/_GYplH8CLEeymX5-FvH_ZQQ)/DerivedMeasure)/DerivedMeasure" namespace="ParameterizedQueryTest::measures" name="MagneticFlux">
+    <units xmi:id="(psm/(esm/_GYplIMCLEeymX5-FvH_ZQQ)/Unit)/Unit" name="weber" symbol="Wb" rateDividend="1.0" rateDivisor="1.0"/>
+    <terms xmi:id="((psm/(esm/_GYplH8CLEeymX5-FvH_ZQQ)/DerivedMeasure)/DerivedMeasure)_((psm/(esm/_GYpkoMCLEeymX5-FvH_ZQQ)/Measure)/BaseMeasureTerm)" exponent="1" baseMeasure="(psm/(esm/_GYpkoMCLEeymX5-FvH_ZQQ)/Measure)/BaseMeasure"/>
+    <terms xmi:id="((psm/(esm/_GYplH8CLEeymX5-FvH_ZQQ)/DerivedMeasure)/DerivedMeasure)_((psm/(esm/_GYpkp8CLEeymX5-FvH_ZQQ)/Measure)/BaseMeasureTerm)" exponent="-2" baseMeasure="(psm/(esm/_GYpkp8CLEeymX5-FvH_ZQQ)/Measure)/BaseMeasure"/>
+    <terms xmi:id="((psm/(esm/_GYplH8CLEeymX5-FvH_ZQQ)/DerivedMeasure)/DerivedMeasure)_((psm/(esm/_GYpkrsCLEeymX5-FvH_ZQQ)/Measure)/BaseMeasureTerm)" exponent="2" baseMeasure="(psm/(esm/_GYpkrsCLEeymX5-FvH_ZQQ)/Measure)/BaseMeasure"/>
+    <terms xmi:id="((psm/(esm/_GYplH8CLEeymX5-FvH_ZQQ)/DerivedMeasure)/DerivedMeasure)_((psm/(esm/_GYpk_cCLEeymX5-FvH_ZQQ)/Measure)/BaseMeasureTerm)" exponent="-1" baseMeasure="(psm/(esm/_GYpk_cCLEeymX5-FvH_ZQQ)/Measure)/BaseMeasure"/>
+  </measure:DerivedMeasure>
+  <measure:DerivedMeasure xmi:id="(psm/(esm/_GYplI8CLEeymX5-FvH_ZQQ)/DerivedMeasure)/DerivedMeasure" namespace="ParameterizedQueryTest::measures" name="MagneticFluxDensity">
+    <units xmi:id="(psm/(esm/_GYplJMCLEeymX5-FvH_ZQQ)/Unit)/Unit" name="tesla" symbol="T" rateDividend="1.0" rateDivisor="1.0"/>
+    <terms xmi:id="((psm/(esm/_GYplI8CLEeymX5-FvH_ZQQ)/DerivedMeasure)/DerivedMeasure)_((psm/(esm/_GYpkoMCLEeymX5-FvH_ZQQ)/Measure)/BaseMeasureTerm)" exponent="1" baseMeasure="(psm/(esm/_GYpkoMCLEeymX5-FvH_ZQQ)/Measure)/BaseMeasure"/>
+    <terms xmi:id="((psm/(esm/_GYplI8CLEeymX5-FvH_ZQQ)/DerivedMeasure)/DerivedMeasure)_((psm/(esm/_GYpkp8CLEeymX5-FvH_ZQQ)/Measure)/BaseMeasureTerm)" exponent="-2" baseMeasure="(psm/(esm/_GYpkp8CLEeymX5-FvH_ZQQ)/Measure)/BaseMeasure"/>
+    <terms xmi:id="((psm/(esm/_GYplI8CLEeymX5-FvH_ZQQ)/DerivedMeasure)/DerivedMeasure)_((psm/(esm/_GYpk_cCLEeymX5-FvH_ZQQ)/Measure)/BaseMeasureTerm)" exponent="-1" baseMeasure="(psm/(esm/_GYpk_cCLEeymX5-FvH_ZQQ)/Measure)/BaseMeasure"/>
+  </measure:DerivedMeasure>
+  <measure:DerivedMeasure xmi:id="(psm/(esm/_GYplJ8CLEeymX5-FvH_ZQQ)/DerivedMeasure)/DerivedMeasure" namespace="ParameterizedQueryTest::measures" name="Inductance">
+    <units xmi:id="(psm/(esm/_GYplKMCLEeymX5-FvH_ZQQ)/Unit)/Unit" name="henry" symbol="H" rateDividend="1.0" rateDivisor="1.0"/>
+    <terms xmi:id="((psm/(esm/_GYplJ8CLEeymX5-FvH_ZQQ)/DerivedMeasure)/DerivedMeasure)_((psm/(esm/_GYpkoMCLEeymX5-FvH_ZQQ)/Measure)/BaseMeasureTerm)" exponent="1" baseMeasure="(psm/(esm/_GYpkoMCLEeymX5-FvH_ZQQ)/Measure)/BaseMeasure"/>
+    <terms xmi:id="((psm/(esm/_GYplJ8CLEeymX5-FvH_ZQQ)/DerivedMeasure)/DerivedMeasure)_((psm/(esm/_GYpkp8CLEeymX5-FvH_ZQQ)/Measure)/BaseMeasureTerm)" exponent="-2" baseMeasure="(psm/(esm/_GYpkp8CLEeymX5-FvH_ZQQ)/Measure)/BaseMeasure"/>
+    <terms xmi:id="((psm/(esm/_GYplJ8CLEeymX5-FvH_ZQQ)/DerivedMeasure)/DerivedMeasure)_((psm/(esm/_GYpkrsCLEeymX5-FvH_ZQQ)/Measure)/BaseMeasureTerm)" exponent="2" baseMeasure="(psm/(esm/_GYpkrsCLEeymX5-FvH_ZQQ)/Measure)/BaseMeasure"/>
+    <terms xmi:id="((psm/(esm/_GYplJ8CLEeymX5-FvH_ZQQ)/DerivedMeasure)/DerivedMeasure)_((psm/(esm/_GYpk_cCLEeymX5-FvH_ZQQ)/Measure)/BaseMeasureTerm)" exponent="-2" baseMeasure="(psm/(esm/_GYpk_cCLEeymX5-FvH_ZQQ)/Measure)/BaseMeasure"/>
+  </measure:DerivedMeasure>
+  <measure:DerivedMeasure xmi:id="(psm/(esm/_GYplK8CLEeymX5-FvH_ZQQ)/DerivedMeasure)/DerivedMeasure" namespace="ParameterizedQueryTest::measures" name="Illuminance">
+    <units xmi:id="(psm/(esm/_GYplLMCLEeymX5-FvH_ZQQ)/Unit)/Unit" name="lux" symbol="lx" rateDividend="1.0" rateDivisor="1.0"/>
+    <terms xmi:id="((psm/(esm/_GYplK8CLEeymX5-FvH_ZQQ)/DerivedMeasure)/DerivedMeasure)_((psm/(esm/_GYplBMCLEeymX5-FvH_ZQQ)/Measure)/BaseMeasureTerm)" exponent="1" baseMeasure="(psm/(esm/_GYplBMCLEeymX5-FvH_ZQQ)/Measure)/BaseMeasure"/>
+    <terms xmi:id="((psm/(esm/_GYplK8CLEeymX5-FvH_ZQQ)/DerivedMeasure)/DerivedMeasure)_((psm/(esm/_GYpkrsCLEeymX5-FvH_ZQQ)/Measure)/BaseMeasureTerm)" exponent="-2" baseMeasure="(psm/(esm/_GYpkrsCLEeymX5-FvH_ZQQ)/Measure)/BaseMeasure"/>
+  </measure:DerivedMeasure>
+</xmi:XMI>
