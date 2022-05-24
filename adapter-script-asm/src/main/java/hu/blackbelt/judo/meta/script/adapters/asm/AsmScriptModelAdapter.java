@@ -26,20 +26,23 @@ public class AsmScriptModelAdapter implements ScriptModelAdapter<EClassifier, ED
 
     @Override
     public Optional<? extends EAttribute> getPrimitiveQuery(EClassifier clazz, String queryName) {
-        return !(clazz instanceof EClass) || queryName == null || queryName.isEmpty()
-                ? Optional.empty()
-                : ((EClass) clazz).getEAllAttributes().stream()
-                                  .filter(r -> queryName.equals(r.getName())).findAny()
-                                  .filter(AsmScriptModelAdapter::isParameterizedFeature);
+        if (!(clazz instanceof EClass) || queryName == null || queryName.isEmpty()) {
+            return Optional.empty();
+        }
+        return ((EClass) clazz).getEAllAttributes().stream()
+                               .filter(r -> queryName.equals(r.getName())).findAny()
+                               .filter(AsmScriptModelAdapter::isParameterizedFeature);
     }
 
     @Override
     public Optional<? extends EReference> getComplexQuery(EClassifier clazz, String queryName) {
-        return !(clazz instanceof EClass) || queryName == null || queryName.isEmpty()
-                ? Optional.empty()
-                : ((EClass) clazz).getEAllReferences().stream()
-                                  .filter(r -> queryName.equals(r.getName())).findAny()
-                                  .filter(AsmScriptModelAdapter::isParameterizedFeature);
+        if (!(clazz instanceof EClass) || queryName == null || queryName.isEmpty()) {
+            return Optional.empty();
+        }
+
+        return ((EClass) clazz).getEAllReferences().stream()
+                               .filter(r -> queryName.equals(r.getName())).findAny()
+                               .filter(AsmScriptModelAdapter::isParameterizedFeature);
     }
 
     public static boolean isParameterizedFeature(EStructuralFeature feature) {

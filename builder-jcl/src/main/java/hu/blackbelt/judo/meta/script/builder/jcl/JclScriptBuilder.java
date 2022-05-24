@@ -641,9 +641,9 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
     private Expression createExpression(JqlExpression jql, EObject jclObject, JclScriptBuildingContext<OP> context) {
         try {
             return jqlExpressionBuilder.createExpression(CreateExpressionArguments.<C, TO, NE>builder()
-                                                                 .withJqlExpression(jql)
-                                                                 .withContext(context)
-                                                                 .build());
+                                                                                  .withJqlExpression(jql)
+                                                                                  .withContext(context)
+                                                                                  .build());
         } catch (Exception e) {
             addError(e.getMessage(), jclObject, context);
             return null;

@@ -41,8 +41,10 @@ import static hu.blackbelt.epsilon.runtime.execution.ExecutionContext.executionC
 import static hu.blackbelt.epsilon.runtime.execution.contexts.EvlExecutionContext.evlExecutionContextBuilder;
 import static hu.blackbelt.epsilon.runtime.execution.model.emf.WrappedEmfModelContext.wrappedEmfModelContextBuilder;
 import static hu.blackbelt.judo.meta.asm.support.AsmModelResourceSupport.LoadArguments.asmLoadArgumentsBuilder;
+import static hu.blackbelt.judo.meta.asm.support.AsmModelResourceSupport.loadAsm;
 import static hu.blackbelt.judo.meta.expression.util.builder.ExpressionBuilders.newTypeNameBuilder;
 import static hu.blackbelt.judo.meta.measure.support.MeasureModelResourceSupport.LoadArguments.measureLoadArgumentsBuilder;
+import static hu.blackbelt.judo.meta.measure.support.MeasureModelResourceSupport.loadMeasure;
 import static hu.blackbelt.judo.meta.script.builder.jcl.JclScriptBuilder.INVALID_UNSET_CALL;
 import static hu.blackbelt.judo.meta.script.support.ScriptModelResourceSupport.scriptModelResourceSupportBuilder;
 import static org.hamcrest.MatcherAssert.assertThat;
@@ -71,34 +73,31 @@ public class AsmJclBuilderTest {
     }
 
     private void initResources(String asmModelPath, String measureModelPath) {
-        Function<String, String> getModelPath = path ->
-                !path.contains("src/test/model/") && path.matches("[^/\\\\]+\\.model")
-                        ? "src/test/model/" + path
-                        : path;
+        Function<String, String> getModelPath = path -> !path.contains("src/test/model/") && path.matches("[^/\\\\]+\\.model")
+                                                        ? "src/test/model/" + path
+                                                        : path;
         String usedAsmModelPath = getModelPath.apply(asmModelPath);
         String usedMeasureModelPath = getModelPath.apply(measureModelPath);
         try {
-            AsmModelResourceSupport asmModelResourceSupport = AsmModelResourceSupport
-                    .loadAsm(asmLoadArgumentsBuilder()
-                                     .file(new File(usedAsmModelPath))
-                                     .uri(URI.createURI("urn:test.judo-meta-asm"))
-                                     .build());
+            AsmModelResourceSupport asmModelResourceSupport =
+                    loadAsm(asmLoadArgumentsBuilder()
+                                    .file(new File(usedAsmModelPath))
+                                    .uri(URI.createURI("urn:test.judo-meta-asm"))
+                                    .build());
             asmResource = asmModelResourceSupport.getResource();
-            MeasureModelResourceSupport measureModelResourceSupport = MeasureModelResourceSupport
-                    .loadMeasure(measureLoadArgumentsBuilder()
-                                         .file(new File(usedMeasureModelPath))
-                                         .uri(URI.createURI("urn:test.judo-meta-measure"))
-                                         .build());
+            MeasureModelResourceSupport measureModelResourceSupport =
+                    loadMeasure(measureLoadArgumentsBuilder()
+                                        .file(new File(usedMeasureModelPath))
+                                        .uri(URI.createURI("urn:test.judo-meta-measure"))
+                                        .build());
             measureResource = measureModelResourceSupport.getResource();
 
-            scriptModelResourceSupport = scriptModelResourceSupportBuilder()
-                    .uri(URI.createFileURI("urn:test.judo-meta-script")).build();
+            scriptModelResourceSupport = scriptModelResourceSupportBuilder().uri(URI.createFileURI("urn:test.judo-meta-script")).build();
 
             scriptAdapter = new AsmScriptExpressionModelAdapter(asmModelResourceSupport.getResourceSet(),
                                                                 measureModelResourceSupport.getResourceSet());
 
-            exprAdapter = new AsmModelAdapter(asmModelResourceSupport.getResourceSet(),
-                                              measureModelResourceSupport.getResourceSet());
+            exprAdapter = new AsmModelAdapter(asmModelResourceSupport.getResourceSet(), measureModelResourceSupport.getResourceSet());
 
             expressionBuilder = new JqlExpressionBuilder<>(scriptAdapter, scriptModelResourceSupport.getResource());
             expressionBuilder.setResolveDerived(false);

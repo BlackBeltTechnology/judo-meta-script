@@ -19,7 +19,7 @@ public class JclScriptBuildingContext<OP> implements ExpressionBuildingVariableR
 
 	public static class JclContextGraphNode extends JqlExpressionBuildingContext {
 		private JclContextGraphNode parent;
-		
+
 		public JclContextGraphNode(JclContextGraphNode parent) {
 			this.parent = parent;
 		}
@@ -44,13 +44,13 @@ public class JclScriptBuildingContext<OP> implements ExpressionBuildingVariableR
 		public JclContextGraphNode getParent() {
 			return parent;
 		}
-		
+
 		@Override
-		public boolean resolveOnlyCurrentLambdaScope() {		    
+		public boolean resolveOnlyCurrentLambdaScope() {
 		    return false;
 		}
 	}
-	
+
 	public void addError(String description, EObject jclObject) {
 		errors.add(new JclScriptBuildingError(description, jclObject));
 	}
@@ -66,16 +66,16 @@ public class JclScriptBuildingContext<OP> implements ExpressionBuildingVariableR
 	private void pushContext() {
 		this.currentContext = new JclContextGraphNode(currentContext);
 	}
-	
+
 	/**
-	 * 
+	 *
 	 * @param contextCreator The object which yields in creating the new context.
 	 */
 	public void pushContext(EObject contextCreator) {
 		pushContext();
 		contextCreatorMap.put(contextCreator, currentContext);
 	}
-	
+
 	public JclContextGraphNode findContextForCreator(EObject contextCreator) {
 		EObject contextCreatorCandidate = contextCreator;
 		JclContextGraphNode scopedContext = null;
@@ -146,14 +146,14 @@ public class JclScriptBuildingContext<OP> implements ExpressionBuildingVariableR
 
 	@Override
 	public void setInputParameterType(Object inputParameterType) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		throw new UnsupportedOperationException("Input parameter type should be defined during transformation based on parsed parameters!");
 	}
 
 	@Override
 	public Object getInputParameterType() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		throw new UnsupportedOperationException("Input parameter type is defined during transformation based on parsed parameters!");
 	}
-	
+
     @Override
     public Optional<String> getContextNamespace() {
         return Optional.ofNullable(contextNamespace);
@@ -204,7 +204,7 @@ public class JclScriptBuildingContext<OP> implements ExpressionBuildingVariableR
 	public void removeVariable(Variable variable) {
 		getCurrentContext().removeVariable(variable);
 	}
-	
+
 	@Override
 	public boolean resolveOnlyCurrentLambdaScope() {
 	    return false;
@@ -219,6 +219,6 @@ public class JclScriptBuildingContext<OP> implements ExpressionBuildingVariableR
     public void popVariableScope() {
         getCurrentContext().popVariableScope();
     }
-	
-	
+
+
 }

@@ -5,7 +5,6 @@ import hu.blackbelt.judo.meta.expression.builder.jql.ExpressionBuildingVariableR
 import hu.blackbelt.judo.meta.expression.builder.jql.JqlTransformers;
 import hu.blackbelt.judo.meta.expression.builder.jql.expression.JqlNavigationFeatureTransformer;
 import hu.blackbelt.judo.meta.expression.collection.ImmutableCollection;
-import hu.blackbelt.judo.meta.expression.constant.util.builder.ConstantBuilders;
 import hu.blackbelt.judo.meta.jcl.jcldsl.CallParameter;
 import hu.blackbelt.judo.meta.jcl.jcldsl.JclFeature;
 import hu.blackbelt.judo.meta.jql.jqldsl.Feature;
@@ -102,9 +101,9 @@ public class JclNavigationFeatureTransformer<NE, P extends NE, E extends P, C ex
                 resultNavigationBase = getModelAdapter().getTarget(complexQueryOpt.get());
                 resultBaseExpression = getComplexQueryExpression(baseExpression, jclFeature, subjectTypeName, jclContext, resultNavigationBase, jclFeatureName, complexQueryOpt.get());
             } else {
-                throw new NoSuchElementException(String.format("Callable feature of %s (%s) cannot be found: %s",
-                                                               getModelAdapter().getName(navigationBase).orElseThrow(),
-                                                               getModelAdapter().getFqName(navigationBase), jclFeatureName));
+                throw new NoSuchElementException(String.format("Callable feature of %s cannot be found: %s",
+                                                               getModelAdapter().getFqName(navigationBase),
+                                                               jclFeatureName));
             }
             return new JqlFeatureTransformResult<>(resultNavigationBase, resultBaseExpression);
         } else {
@@ -217,12 +216,12 @@ public class JclNavigationFeatureTransformer<NE, P extends NE, E extends P, C ex
                     throw new IllegalArgumentException("Cannot call operation on immutable object");
                 }
                 resultBaseExpression = scriptBuilder.getScriptModelAdapter().getUpperBound(operation) == 1
-                        ? getSingleBoundOperationExpression(jclContext, baseExpression, jclFeature, subjectTypeName, resultNavigationBase, operation)
-                        : getMultiBoundOperationExpression(jclContext, baseExpression, jclFeature, subjectTypeName, resultNavigationBase, operation);
+                                       ? getSingleBoundOperationExpression(jclContext, baseExpression, jclFeature, subjectTypeName, resultNavigationBase, operation)
+                                       : getMultiBoundOperationExpression(jclContext, baseExpression, jclFeature, subjectTypeName, resultNavigationBase, operation);
             } else { // unbound
                 resultBaseExpression = scriptBuilder.getScriptModelAdapter().getUpperBound(operation) == 1
-                        ? getSingleUnboundOperationExpression(jclContext, jclFeature, subjectTypeName, resultNavigationBase, operation)
-                        : getMultiUnboundOperationExpression(jclContext, jclFeature, subjectTypeName, resultNavigationBase, operation);
+                                       ? getSingleUnboundOperationExpression(jclContext, jclFeature, subjectTypeName, resultNavigationBase, operation)
+                                       : getMultiUnboundOperationExpression(jclContext, jclFeature, subjectTypeName, resultNavigationBase, operation);
             }
         } else { // void
             if (scriptBuilder.getScriptModelAdapter().isBound(operation)) { // bound void
