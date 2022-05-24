@@ -1434,4 +1434,6 @@ public class AsmJclBuilderTest {
                                               "ParameterizedQueryTest", "Tester"));
     }
 
+    // TODO: Negative test cases for query calls
+
 }
