@@ -191,19 +191,21 @@ public class EsmScriptModelAdapter implements ScriptModelAdapter<NamespaceElemen
 
 	@Override
 	public Optional<? extends PrimitiveTypedElement> getPrimitiveQuery(NamespaceElement clazz, String queryName) {
-		return !(clazz instanceof TransferObjectType) || queryName == null || queryName.isEmpty()
-			   ? Optional.empty()
-			   : EsmUtils.getAllDataMembers((TransferObjectType) clazz).stream()
-						 .filter(r -> r.isIsQuery() && queryName.equals(r.getName()))
-						 .findAny();
+		if (!(clazz instanceof TransferObjectType) || queryName == null || queryName.isEmpty()) {
+			return Optional.empty();
+		}
+		return EsmUtils.getAllDataMembers((TransferObjectType) clazz).stream()
+					   .filter(r -> r.isIsQuery() && queryName.equals(r.getName()))
+					   .findAny();
 	}
 
 	@Override
 	public Optional<? extends ReferenceTypedElement> getComplexQuery(NamespaceElement clazz, String queryName) {
-		return !(clazz instanceof TransferObjectType) || queryName == null || queryName.isEmpty()
-			   ? Optional.empty()
-			   : EsmUtils.getAllOneWayRelationMembers((TransferObjectType) clazz).stream()
-						 .filter(r -> r.isIsQuery() && queryName.equals(r.getName()))
-						 .findAny();
+		if (!(clazz instanceof TransferObjectType) || queryName == null || queryName.isEmpty()) {
+			return Optional.empty();
+		}
+		return EsmUtils.getAllOneWayRelationMembers((TransferObjectType) clazz).stream()
+					   .filter(r -> r.isIsQuery() && queryName.equals(r.getName()))
+					   .findAny();
 	}
 }
