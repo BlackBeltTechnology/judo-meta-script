@@ -42,6 +42,14 @@
    <extension point="org.eclipse.emf.ecore.generated_package">
       <!-- @generated script -->
       <package
+            uri="http://blackbelt.hu/judo/meta/script/query"
+            class="hu.blackbelt.judo.meta.script.query.QueryPackage"
+            genModel="model/script.genmodel"/>
+   </extension>
+
+   <extension point="org.eclipse.emf.ecore.generated_package">
+      <!-- @generated script -->
+      <package
             uri="http://blackbelt.hu/judo/meta/script/binding"
             class="hu.blackbelt.judo.meta.script.binding.BindingPackage"
             genModel="model/script.genmodel"/>
