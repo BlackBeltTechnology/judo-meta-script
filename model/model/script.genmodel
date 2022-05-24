@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <genmodel:GenModel xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore"
     xmlns:genmodel="http://www.eclipse.org/emf/2002/GenModel" modelDirectory="/hu.blackbelt.judo.meta.script.model/src-gen" modelPluginID="hu.blackbelt.judo.meta.script.model"
-    modelName="Script" rootExtendsClass="org.eclipse.emf.ecore.impl.MinimalEObjectImpl$Container"
+    modelName="Script" updateClasspath="false" rootExtendsClass="org.eclipse.emf.ecore.impl.MinimalEObjectImpl$Container"
     importerID="org.eclipse.emf.importer.ecore" complianceLevel="11.0" copyrightFields="false"
     usedGenPackages="platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.genmodel#//expression"
-    operationReflection="true" importOrganizing="true" updateClasspath="false">
+    operationReflection="true" importOrganizing="true">
   <foreignModel>script.ecore</foreignModel>
   <genPackages prefix="Script" basePackage="hu.blackbelt.judo.meta" resource="XMI"
       disposableProviderFactory="true" dataTypeConverters="true" extensibleProviderFactory="true"
@@ -246,6 +246,37 @@
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute script.ecore#//operation/TypedOperationCall/outputName"/>
         <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference script.ecore#//operation/TypedOperationCall/typeName"/>
       </genClasses>
+    </nestedGenPackages>
+    <nestedGenPackages prefix="Query" disposableProviderFactory="true" ecorePackage="script.ecore#//query">
+      <genClasses image="false" ecoreClass="script.ecore#//query/ParameterizedQueryCall">
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute script.ecore#//query/ParameterizedQueryCall/queryName"/>
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference script.ecore#//query/ParameterizedQueryCall/input"/>
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference script.ecore#//query/ParameterizedQueryCall/subject"/>
+        <genFeatures createChild="false" ecoreFeature="ecore:EAttribute script.ecore#//query/ParameterizedQueryCall/staticCall"/>
+        <genOperations ecoreOperation="script.ecore#//query/ParameterizedQueryCall/toString"
+            body="return (isStaticCall() ? getNamespace() + &quot;::&quot; + getName() : getSubject()) + &quot;.&quot; + getQueryName() + &quot;(&quot; + getInput().toString() + &quot;)&quot;;"/>
+      </genClasses>
+      <genClasses ecoreClass="script.ecore#//query/ComplexQueryCall">
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference script.ecore#//query/ComplexQueryCall/typeName"/>
+        <genOperations ecoreOperation="script.ecore#//query/ComplexQueryCall/getObjectType"
+            body="return modelAdapter.get(getTypeName()).orElse(null);">
+          <genParameters ecoreParameter="script.ecore#//query/ComplexQueryCall/getObjectType/modelAdapter"/>
+        </genOperations>
+      </genClasses>
+      <genClasses image="false" ecoreClass="script.ecore#//query/PrimitiveQueryCall">
+        <genOperations ecoreOperation="script.ecore#//query/PrimitiveQueryCall/getObjectType"
+            body="return null;">
+          <genParameters ecoreParameter="script.ecore#//query/PrimitiveQueryCall/getObjectType/modelAdapter"/>
+        </genOperations>
+      </genClasses>
+      <genClasses ecoreClass="script.ecore#//query/StringQueryCall"/>
+      <genClasses ecoreClass="script.ecore#//query/IntegerQueryCall"/>
+      <genClasses ecoreClass="script.ecore#//query/DecimalQueryCall"/>
+      <genClasses ecoreClass="script.ecore#//query/LogicalQueryCall"/>
+      <genClasses ecoreClass="script.ecore#//query/EnumerationQueryCall"/>
+      <genClasses ecoreClass="script.ecore#//query/CustomTypedQueryCall"/>
+      <genClasses ecoreClass="script.ecore#//query/DateQueryCall"/>
+      <genClasses ecoreClass="script.ecore#//query/TimestampQueryCall"/>
     </nestedGenPackages>
     <nestedGenPackages prefix="Binding" resource="XMI" disposableProviderFactory="true"
         dataTypeConverters="true" extensibleProviderFactory="true" childCreationExtenders="true"
