@@ -45,6 +45,7 @@ import static hu.blackbelt.judo.meta.expression.util.builder.ExpressionBuilders.
 import static hu.blackbelt.judo.meta.measure.support.MeasureModelResourceSupport.LoadArguments.measureLoadArgumentsBuilder;
 import static hu.blackbelt.judo.meta.measure.support.MeasureModelResourceSupport.loadMeasure;
 import static hu.blackbelt.judo.meta.script.builder.jcl.JclScriptBuilder.INVALID_UNSET_CALL;
+import static hu.blackbelt.judo.meta.script.builder.jcl.jqloverride.JclNavigationFeatureTransformer.*;
 import static hu.blackbelt.judo.meta.script.support.ScriptModelResourceSupport.scriptModelResourceSupportBuilder;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.*;
@@ -1247,6 +1248,28 @@ public class AsmJclBuilderTest {
         assertDoesNotThrow(() -> createScript("var Tester t = new Tester(name = 'T')\n" +
                                               "var Tester tn = t.cq(new QueryInput(attribute = 'T'))!filter(_t | _t.name == 'T')!any()",
                                               "ParameterizedQueryTest", "Tester"));
+
+        JclScriptBuildException exception =
+                assertThrows(JclScriptBuildException.class,
+                             () -> createScript("var Tester t = new Tester(name = 'T')\n" +
+                                                "var Tester[] ts = t.cq()",
+                                                "ParameterizedQueryTest", "Tester"));
+        assertThat(exception.getMessage(), containsString(EMPTY_QUERY_INPUT));
+
+        JclScriptBuildException exception1 =
+                assertThrows(JclScriptBuildException.class,
+                             () -> createScript("var Tester t = new Tester(name = 'T')\n" +
+                                                "var Tester[] ts = t.ss(new QueryInput(attribute = 'T'))",
+                                                "ParameterizedQueryTest", "Tester"));
+        assertThat(exception1.getMessage(),
+                   containsString(String.format(UNKNOWN_CALLABLE_FEATURE_FORMAT, "ParameterizedQueryTest._default_transferobjecttypes.Tester", "ss")));
+
+        JclScriptBuildException exception2 =
+                assertThrows(JclScriptBuildException.class,
+                             () -> createScript("var Tester[] ts = Tester.cq(new QueryInput(attribute = 'T'))",
+                                                "ParameterizedQueryTest", "Tester"));
+        assertThat(exception2.getMessage(),
+                   containsString(String.format(UNSUPPORTED_STATIC_QUERY_CALL_FORMAT, "ParameterizedQueryTest._default_transferobjecttypes.Tester", "cq")));
     }
 
     @Test
@@ -1264,8 +1287,30 @@ public class AsmJclBuilderTest {
                                               "var ParameterizedQueryTest::types::String s = t.pq(new QueryInput(attribute = 'T'))!first(1)" +
                                               "var Tester tnew = new Tester(name = s)",
                                               "ParameterizedQueryTest", "Tester"));
-    }
 
-    // TODO: Negative test cases for query calls
+        JclScriptBuildException exception =
+                assertThrows(JclScriptBuildException.class,
+                             () -> createScript("var Tester t = new Tester(name = 'T')\n" +
+                                                "var ParameterizedQueryTest::types::String s = t.pq()",
+                                                "ParameterizedQueryTest", "Tester"));
+        assertThat(exception.getMessage(), containsString(EMPTY_QUERY_INPUT));
+
+        JclScriptBuildException exception1 =
+                assertThrows(JclScriptBuildException.class,
+                             () -> createScript("var Tester t = new Tester(name = 'T')\n" +
+                                                "var ParameterizedQueryTest::types::String s = t.ss(new QueryInput(attribute = 'T'))" +
+                                                "var Tester tnew = new Tester(name = s)",
+                                                "ParameterizedQueryTest", "Tester"));
+        assertThat(exception1.getMessage(),
+                   containsString(String.format(UNKNOWN_CALLABLE_FEATURE_FORMAT, "ParameterizedQueryTest._default_transferobjecttypes.Tester", "ss")));
+
+        JclScriptBuildException exception2 =
+                assertThrows(JclScriptBuildException.class,
+                             () -> createScript("var ParameterizedQueryTest::types::String s = Tester.pq(new QueryInput(attribute = 'T'))" +
+                                                "var Tester tnew = new Tester(name = s)",
+                                                "ParameterizedQueryTest", "Tester"));
+        assertThat(exception2.getMessage(),
+                containsString(String.format(UNSUPPORTED_STATIC_QUERY_CALL_FORMAT, "ParameterizedQueryTest._default_transferobjecttypes.Tester", "pq")));
+    }
 
 }

@@ -29,9 +29,12 @@ public class JclNavigationFeatureTransformer<NE, P extends NE, E extends P, C ex
 
     private final JclScriptBuilder<NE, P, E, C, PTE, RTE, TO, TA, TR, S, M, U, OP, OPP> scriptBuilder;
 
-    public static final String UNSUPPORTED_PRIMITIVE_QUERY_CALL = "Primitive query call's return type is not supported: %s";
-    public static final String UNKNOWN_CALLABLE_FEATURE = "Callable feature of %s cannot be found: %s";
-    public static final String UNSUPPORTED_STATIC_QUERY_CALL = "Static parameterized query calls are only supported on unmapped transferobjects: %s#%s(...)";
+    public static final String UNKNOWN_NAVIGATION_BASE = "Navigation base cannot be null";
+    public static final String EMPTY_QUERY_INPUT = "Query input parameter cannot be empty";
+
+    public static final String UNKNOWN_CALLABLE_FEATURE_FORMAT = "Callable feature of %s cannot be found: %s";
+    public static final String UNSUPPORTED_STATIC_QUERY_CALL_FORMAT = "Static parameterized query calls are only supported on unmapped transferobjects: %s#%s(...)";
+    public static final String UNSUPPORTED_PRIMITIVE_QUERY_CALL_FORMAT = "Primitive query call's return type is not supported: %s";
 
     public JclNavigationFeatureTransformer(JqlTransformers<NE, P, E, C, PTE, RTE, TO, TA, TR, S, M, U> jqlTransformers, JclScriptBuilder<NE, P, E, C, PTE, RTE, TO, TA, TR, S, M, U, OP, OPP> scriptBuilder) {
         super(jqlTransformers);
@@ -59,35 +62,38 @@ public class JclNavigationFeatureTransformer<NE, P extends NE, E extends P, C ex
         });
     }
 
-    private Optional<OperationCallParameter> createComplexQueryParam(CallParameter param, JclScriptBuildingContext<OP> context, RTE queryReference) {
-        return Optional.ofNullable(param).flatMap(p -> {
-            NE parameter = getModelAdapter().getTransferRelationParameterType((TR) queryReference).orElseThrow(() -> new IllegalStateException("Query input type cannot be null"));
-            // TODO: It works for now, but proper validation will be needed in the future (JNG-3608)
-            Optional<TypeName> operationTypeName = scriptBuilder.getScriptModelAdapter().getExpressionModelAdapter().buildTypeName(parameter);
-            ScriptExpressionReference assignable = scriptBuilder.createAssignable(param.getParam(), context, operationTypeName);
-            return Optional.of(createComplexQueryCallParameter(assignable, queryReference));
-        });
+    private OperationCallParameter createComplexQueryParam(CallParameter param, JclScriptBuildingContext<OP> context, RTE queryReference) {
+        if (param == null || param.getParam() == null) {
+            context.addError(EMPTY_QUERY_INPUT, param);
+            return null;
+        }
+        NE parameter = getModelAdapter().getTransferRelationParameterType((TR) queryReference).orElseThrow(() -> new IllegalStateException("Query input type cannot be null"));
+        Optional<TypeName> operationTypeName = scriptBuilder.getScriptModelAdapter().getExpressionModelAdapter().buildTypeName(parameter);
+        ScriptExpressionReference assignable = scriptBuilder.createAssignable(param.getParam(), context, operationTypeName);
+        return createComplexQueryCallParameter(assignable, queryReference);
     }
 
-    private Optional<OperationCallParameter> createPrimitiveQueryParam(CallParameter param, JclScriptBuildingContext<OP> context, PTE queryAttribute) {
-        return Optional.ofNullable(param).flatMap(p -> {
-            NE parameter = getModelAdapter().getTransferAttributeParameterType((TA) queryAttribute).orElseThrow(() -> new IllegalStateException("Query input type cannot be null"));
-            // TODO: It works for now, but proper validation will be needed in the future (JNG-3608)
-            Optional<TypeName> operationTypeName = scriptBuilder.getScriptModelAdapter().getExpressionModelAdapter().buildTypeName(parameter);
-            ScriptExpressionReference assignable = scriptBuilder.createAssignable(param.getParam(), context, operationTypeName);
-            return Optional.of(createPrimitiveQueryCallParameter(assignable, queryAttribute));
-        });
+    private OperationCallParameter createPrimitiveQueryParam(CallParameter param, JclScriptBuildingContext<OP> context, PTE queryAttribute) {
+        if (param == null || param.getParam() == null) {
+            context.addError(EMPTY_QUERY_INPUT, param);
+            return null;
+        }
+        NE parameter = getModelAdapter().getTransferAttributeParameterType((TA) queryAttribute).orElseThrow(() -> new IllegalStateException("Query input type cannot be null"));
+        Optional<TypeName> operationTypeName = scriptBuilder.getScriptModelAdapter().getExpressionModelAdapter().buildTypeName(parameter);
+        ScriptExpressionReference assignable = scriptBuilder.createAssignable(param.getParam(), context, operationTypeName);
+        return createPrimitiveQueryCallParameter(assignable, queryAttribute);
     }
 
     @Override
     protected JqlFeatureTransformResult<C> transformExtendedFeature(Feature jqlFeature, ExpressionBuildingVariableResolver context, Expression baseExpression, C navigationBase) {
         JclFeature jclFeature = (JclFeature) jqlFeature;
+        JclScriptBuildingContext<OP> jclContext = (JclScriptBuildingContext<OP>) context;
         if (jclFeature.getCall() != null) {
             if (navigationBase == null) {
-                throw new IllegalArgumentException("Navigation base cannot be null");
+                jclContext.addError(UNKNOWN_NAVIGATION_BASE, jqlFeature);
+                return null;
             }
             TypeName subjectTypeName = getModelAdapter().buildTypeName(navigationBase).orElseThrow(() -> new IllegalArgumentException("Subject type name cannot be null"));
-            JclScriptBuildingContext<OP> jclContext = (JclScriptBuildingContext<OP>) context;
             String jclFeatureName = jclFeature.getName();
             Optional<? extends OP> operationOpt = scriptBuilder.getScriptModelAdapter().getOperation(navigationBase, jclFeatureName);
             Optional<? extends PTE> primitiveQueryOpt = scriptBuilder.getScriptModelAdapter().getPrimitiveQuery(navigationBase, jclFeatureName);
@@ -105,7 +111,7 @@ public class JclNavigationFeatureTransformer<NE, P extends NE, E extends P, C ex
                 resultNavigationBase = getModelAdapter().getTarget(complexQueryOpt.get());
                 resultBaseExpression = getComplexQueryExpression(baseExpression, jclFeature, subjectTypeName, jclContext, resultNavigationBase, jclFeatureName, complexQueryOpt.get());
             } else {
-                throw new NoSuchElementException(String.format(UNKNOWN_CALLABLE_FEATURE,
+                throw new NoSuchElementException(String.format(UNKNOWN_CALLABLE_FEATURE_FORMAT,
                                                                getModelAdapter().getFqName(navigationBase),
                                                                jclFeatureName));
             }
@@ -120,7 +126,7 @@ public class JclNavigationFeatureTransformer<NE, P extends NE, E extends P, C ex
                 .withName(subjectTypeName.getName())
                 .withNamespace(subjectTypeName.getNamespace())
                 .withQueryName(jclFeatureName)
-                .withInput(createComplexQueryParam(jclFeature.getCall(), jclContext, complexQuery).orElseThrow())
+                .withInput(createComplexQueryParam(jclFeature.getCall(), jclContext, complexQuery))
                 .withSubject(newScriptExpressionReferenceBuilder().withExpression(baseExpression).build())
                 .withTypeName(getModelAdapter().buildTypeName(resultNavigationBase).orElseThrow())
                 .withStaticCall(isValidStaticCall(baseExpression, jclFeatureName))
@@ -135,7 +141,7 @@ public class JclNavigationFeatureTransformer<NE, P extends NE, E extends P, C ex
                     .withName(subjectTypeName.getName())
                     .withNamespace(subjectTypeName.getNamespace())
                     .withQueryName(jclFeatureName)
-                    .withInput(createPrimitiveQueryParam(jclFeature.getCall(), jclContext, primitiveQuery).orElseThrow())
+                    .withInput(createPrimitiveQueryParam(jclFeature.getCall(), jclContext, primitiveQuery))
                     .withSubject(newScriptExpressionReferenceBuilder().withExpression(baseExpression).build())
                     .withStaticCall(isValidStaticCall(baseExpression, jclFeatureName))
                     .build();
@@ -144,7 +150,7 @@ public class JclNavigationFeatureTransformer<NE, P extends NE, E extends P, C ex
                     .withName(subjectTypeName.getName())
                     .withNamespace(subjectTypeName.getNamespace())
                     .withQueryName(jclFeatureName)
-                    .withInput(createPrimitiveQueryParam(jclFeature.getCall(), jclContext, primitiveQuery).orElseThrow())
+                    .withInput(createPrimitiveQueryParam(jclFeature.getCall(), jclContext, primitiveQuery))
                     .withSubject(newScriptExpressionReferenceBuilder().withExpression(baseExpression).build())
                     .withStaticCall(isValidStaticCall(baseExpression, jclFeatureName))
                     .build();
@@ -153,7 +159,7 @@ public class JclNavigationFeatureTransformer<NE, P extends NE, E extends P, C ex
                     .withName(subjectTypeName.getName())
                     .withNamespace(subjectTypeName.getNamespace())
                     .withQueryName(jclFeatureName)
-                    .withInput(createPrimitiveQueryParam(jclFeature.getCall(), jclContext, primitiveQuery).orElseThrow())
+                    .withInput(createPrimitiveQueryParam(jclFeature.getCall(), jclContext, primitiveQuery))
                     .withSubject(newScriptExpressionReferenceBuilder().withExpression(baseExpression).build())
                     .withStaticCall(isValidStaticCall(baseExpression, jclFeatureName))
                     .build();
@@ -162,7 +168,7 @@ public class JclNavigationFeatureTransformer<NE, P extends NE, E extends P, C ex
                     .withName(subjectTypeName.getName())
                     .withNamespace(subjectTypeName.getNamespace())
                     .withQueryName(jclFeatureName)
-                    .withInput(createPrimitiveQueryParam(jclFeature.getCall(), jclContext, primitiveQuery).orElseThrow())
+                    .withInput(createPrimitiveQueryParam(jclFeature.getCall(), jclContext, primitiveQuery))
                     .withSubject(newScriptExpressionReferenceBuilder().withExpression(baseExpression).build())
                     .withStaticCall(isValidStaticCall(baseExpression, jclFeatureName))
                     .build();
@@ -171,7 +177,7 @@ public class JclNavigationFeatureTransformer<NE, P extends NE, E extends P, C ex
                     .withName(subjectTypeName.getName())
                     .withNamespace(subjectTypeName.getNamespace())
                     .withQueryName(jclFeatureName)
-                    .withInput(createPrimitiveQueryParam(jclFeature.getCall(), jclContext, primitiveQuery).orElseThrow())
+                    .withInput(createPrimitiveQueryParam(jclFeature.getCall(), jclContext, primitiveQuery))
                     .withSubject(newScriptExpressionReferenceBuilder().withExpression(baseExpression).build())
                     .withStaticCall(isValidStaticCall(baseExpression, jclFeatureName))
                     .build();
@@ -180,7 +186,7 @@ public class JclNavigationFeatureTransformer<NE, P extends NE, E extends P, C ex
                     .withName(subjectTypeName.getName())
                     .withNamespace(subjectTypeName.getNamespace())
                     .withQueryName(jclFeatureName)
-                    .withInput(createPrimitiveQueryParam(jclFeature.getCall(), jclContext, primitiveQuery).orElseThrow())
+                    .withInput(createPrimitiveQueryParam(jclFeature.getCall(), jclContext, primitiveQuery))
                     .withSubject(newScriptExpressionReferenceBuilder().withExpression(baseExpression).build())
                     .withStaticCall(isValidStaticCall(baseExpression, jclFeatureName))
                     .build();
@@ -189,7 +195,7 @@ public class JclNavigationFeatureTransformer<NE, P extends NE, E extends P, C ex
                     .withName(subjectTypeName.getName())
                     .withNamespace(subjectTypeName.getNamespace())
                     .withQueryName(jclFeatureName)
-                    .withInput(createPrimitiveQueryParam(jclFeature.getCall(), jclContext, primitiveQuery).orElseThrow())
+                    .withInput(createPrimitiveQueryParam(jclFeature.getCall(), jclContext, primitiveQuery))
                     .withSubject(newScriptExpressionReferenceBuilder().withExpression(baseExpression).build())
                     .withStaticCall(isValidStaticCall(baseExpression, jclFeatureName))
                     .build();
@@ -198,12 +204,12 @@ public class JclNavigationFeatureTransformer<NE, P extends NE, E extends P, C ex
                     .withName(subjectTypeName.getName())
                     .withNamespace(subjectTypeName.getNamespace())
                     .withQueryName(jclFeatureName)
-                    .withInput(createPrimitiveQueryParam(jclFeature.getCall(), jclContext, primitiveQuery).orElseThrow())
+                    .withInput(createPrimitiveQueryParam(jclFeature.getCall(), jclContext, primitiveQuery))
                     .withSubject(newScriptExpressionReferenceBuilder().withExpression(baseExpression).build())
                     .withStaticCall(isValidStaticCall(baseExpression, jclFeatureName))
                     .build();
         } else {
-            throw new UnsupportedOperationException(String.format(UNSUPPORTED_PRIMITIVE_QUERY_CALL,
+            throw new UnsupportedOperationException(String.format(UNSUPPORTED_PRIMITIVE_QUERY_CALL_FORMAT,
                                                                   getModelAdapter().getFqName(primitiveQueryCallType)));
         }
 
@@ -219,7 +225,7 @@ public class JclNavigationFeatureTransformer<NE, P extends NE, E extends P, C ex
         }
         boolean staticCall = typeName != null;
         if (staticCall && !getModelAdapter().getAllUnmappedTransferObjectTypes().contains(typeName)) {
-            throw new IllegalStateException(String.format(UNSUPPORTED_STATIC_QUERY_CALL,
+            throw new IllegalStateException(String.format(UNSUPPORTED_STATIC_QUERY_CALL_FORMAT,
                                                           getModelAdapter().getFqName(typeName.get(getModelAdapter())),
                                                           jclFeatureName));
         }
