@@ -106,14 +106,17 @@ public class JclNavigationFeatureTransformer<NE, P extends NE, E extends P, C ex
                 resultBaseExpression = getOperationExpression(baseExpression, jclFeature, subjectTypeName, jclContext, resultNavigationBase, operation);
             } else if (primitiveQueryOpt.isPresent()) {
                 resultNavigationBase = null;
-                resultBaseExpression = getPrimitiveQueryExpression(baseExpression, jclFeature, subjectTypeName, jclContext, jclFeatureName, primitiveQueryOpt.get());
+                resultBaseExpression = getPrimitiveQueryExpression(baseExpression, jclFeature, subjectTypeName, jclContext, primitiveQueryOpt.get());
             } else if (complexQueryOpt.isPresent()) {
-                resultNavigationBase = getModelAdapter().getTarget(complexQueryOpt.get());
-                resultBaseExpression = getComplexQueryExpression(baseExpression, jclFeature, subjectTypeName, jclContext, resultNavigationBase, jclFeatureName, complexQueryOpt.get());
+                RTE complexQuery = complexQueryOpt.get();
+                resultNavigationBase = getModelAdapter().getTarget(complexQuery);
+                resultBaseExpression = getComplexQueryExpression(baseExpression, jclFeature, subjectTypeName, jclContext, resultNavigationBase, complexQuery);
             } else {
-                throw new NoSuchElementException(String.format(UNKNOWN_CALLABLE_FEATURE_FORMAT,
-                                                               getModelAdapter().getFqName(navigationBase),
-                                                               jclFeatureName));
+                jclContext.addError(String.format(UNKNOWN_CALLABLE_FEATURE_FORMAT,
+                                                  getModelAdapter().getFqName(navigationBase),
+                                                  jclFeatureName),
+                                    jclFeature);
+                return null;
             }
             return new JqlFeatureTransformResult<>(resultNavigationBase, resultBaseExpression);
         } else {
@@ -121,92 +124,92 @@ public class JclNavigationFeatureTransformer<NE, P extends NE, E extends P, C ex
         }
     }
 
-    private ComplexQueryCall getComplexQueryExpression(Expression baseExpression, JclFeature jclFeature, TypeName subjectTypeName, JclScriptBuildingContext<OP> jclContext, C resultNavigationBase, String jclFeatureName, RTE complexQuery) {
+    private ComplexQueryCall getComplexQueryExpression(Expression baseExpression, JclFeature jclFeature, TypeName subjectTypeName, JclScriptBuildingContext<OP> jclContext, C resultNavigationBase, RTE complexQuery) {
         return newComplexQueryCallBuilder()
                 .withName(subjectTypeName.getName())
                 .withNamespace(subjectTypeName.getNamespace())
-                .withQueryName(jclFeatureName)
+                .withQueryName(jclFeature.getName())
                 .withInput(createComplexQueryParam(jclFeature.getCall(), jclContext, complexQuery))
                 .withSubject(newScriptExpressionReferenceBuilder().withExpression(baseExpression).build())
                 .withTypeName(getModelAdapter().buildTypeName(resultNavigationBase).orElseThrow())
-                .withStaticCall(isValidStaticCall(baseExpression, jclFeatureName))
+                .withStaticCall(isStaticCall(baseExpression, jclFeature, jclContext))
                 .build();
     }
 
-    private PrimitiveQueryCall getPrimitiveQueryExpression(Expression baseExpression, JclFeature jclFeature, TypeName subjectTypeName, JclScriptBuildingContext<OP> jclContext, String jclFeatureName, PTE primitiveQuery) {
+    private PrimitiveQueryCall getPrimitiveQueryExpression(Expression baseExpression, JclFeature jclFeature, TypeName subjectTypeName, JclScriptBuildingContext<OP> jclContext, PTE primitiveQuery) {
         PrimitiveQueryCall primitiveQueryCall;
         P primitiveQueryCallType = getModelAdapter().getAttributeType(primitiveQuery).orElseThrow();
         if (getModelAdapter().isInteger(primitiveQueryCallType)) {
             primitiveQueryCall = newIntegerQueryCallBuilder()
                     .withName(subjectTypeName.getName())
                     .withNamespace(subjectTypeName.getNamespace())
-                    .withQueryName(jclFeatureName)
+                    .withQueryName(jclFeature.getName())
                     .withInput(createPrimitiveQueryParam(jclFeature.getCall(), jclContext, primitiveQuery))
                     .withSubject(newScriptExpressionReferenceBuilder().withExpression(baseExpression).build())
-                    .withStaticCall(isValidStaticCall(baseExpression, jclFeatureName))
+                    .withStaticCall(isStaticCall(baseExpression, jclFeature, jclContext))
                     .build();
         } else if (getModelAdapter().isDecimal(primitiveQueryCallType)) {
             primitiveQueryCall = newDecimalQueryCallBuilder()
                     .withName(subjectTypeName.getName())
                     .withNamespace(subjectTypeName.getNamespace())
-                    .withQueryName(jclFeatureName)
+                    .withQueryName(jclFeature.getName())
                     .withInput(createPrimitiveQueryParam(jclFeature.getCall(), jclContext, primitiveQuery))
                     .withSubject(newScriptExpressionReferenceBuilder().withExpression(baseExpression).build())
-                    .withStaticCall(isValidStaticCall(baseExpression, jclFeatureName))
+                    .withStaticCall(isStaticCall(baseExpression, jclFeature, jclContext))
                     .build();
         } else if (getModelAdapter().isBoolean(primitiveQueryCallType)) {
             primitiveQueryCall = newLogicalQueryCallBuilder()
                     .withName(subjectTypeName.getName())
                     .withNamespace(subjectTypeName.getNamespace())
-                    .withQueryName(jclFeatureName)
+                    .withQueryName(jclFeature.getName())
                     .withInput(createPrimitiveQueryParam(jclFeature.getCall(), jclContext, primitiveQuery))
                     .withSubject(newScriptExpressionReferenceBuilder().withExpression(baseExpression).build())
-                    .withStaticCall(isValidStaticCall(baseExpression, jclFeatureName))
+                    .withStaticCall(isStaticCall(baseExpression, jclFeature, jclContext))
                     .build();
         } else if (getModelAdapter().isString(primitiveQueryCallType)) {
             primitiveQueryCall = newStringQueryCallBuilder()
                     .withName(subjectTypeName.getName())
                     .withNamespace(subjectTypeName.getNamespace())
-                    .withQueryName(jclFeatureName)
+                    .withQueryName(jclFeature.getName())
                     .withInput(createPrimitiveQueryParam(jclFeature.getCall(), jclContext, primitiveQuery))
                     .withSubject(newScriptExpressionReferenceBuilder().withExpression(baseExpression).build())
-                    .withStaticCall(isValidStaticCall(baseExpression, jclFeatureName))
+                    .withStaticCall(isStaticCall(baseExpression, jclFeature, jclContext))
                     .build();
         } else if (getModelAdapter().isEnumeration(primitiveQueryCallType)) {
             primitiveQueryCall = newEnumerationQueryCallBuilder()
                     .withName(subjectTypeName.getName())
                     .withNamespace(subjectTypeName.getNamespace())
-                    .withQueryName(jclFeatureName)
+                    .withQueryName(jclFeature.getName())
                     .withInput(createPrimitiveQueryParam(jclFeature.getCall(), jclContext, primitiveQuery))
                     .withSubject(newScriptExpressionReferenceBuilder().withExpression(baseExpression).build())
-                    .withStaticCall(isValidStaticCall(baseExpression, jclFeatureName))
+                    .withStaticCall(isStaticCall(baseExpression, jclFeature, jclContext))
                     .build();
         } else if (getModelAdapter().isCustom(primitiveQueryCallType)) {
             primitiveQueryCall = newCustomTypedQueryCallBuilder()
                     .withName(subjectTypeName.getName())
                     .withNamespace(subjectTypeName.getNamespace())
-                    .withQueryName(jclFeatureName)
+                    .withQueryName(jclFeature.getName())
                     .withInput(createPrimitiveQueryParam(jclFeature.getCall(), jclContext, primitiveQuery))
                     .withSubject(newScriptExpressionReferenceBuilder().withExpression(baseExpression).build())
-                    .withStaticCall(isValidStaticCall(baseExpression, jclFeatureName))
+                    .withStaticCall(isStaticCall(baseExpression, jclFeature, jclContext))
                     .build();
         } else if (getModelAdapter().isDate(primitiveQueryCallType)) {
             primitiveQueryCall = newDateQueryCallBuilder()
                     .withName(subjectTypeName.getName())
                     .withNamespace(subjectTypeName.getNamespace())
-                    .withQueryName(jclFeatureName)
+                    .withQueryName(jclFeature.getName())
                     .withInput(createPrimitiveQueryParam(jclFeature.getCall(), jclContext, primitiveQuery))
                     .withSubject(newScriptExpressionReferenceBuilder().withExpression(baseExpression).build())
-                    .withStaticCall(isValidStaticCall(baseExpression, jclFeatureName))
+                    .withStaticCall(isStaticCall(baseExpression, jclFeature, jclContext))
                     .build();
         } else if (getModelAdapter().isTimestamp(primitiveQueryCallType)) {
             primitiveQueryCall = newTimestampQueryCallBuilder()
                     .withName(subjectTypeName.getName())
                     .withNamespace(subjectTypeName.getNamespace())
-                    .withQueryName(jclFeatureName)
+                    .withQueryName(jclFeature.getName())
                     .withInput(createPrimitiveQueryParam(jclFeature.getCall(), jclContext, primitiveQuery))
                     .withSubject(newScriptExpressionReferenceBuilder().withExpression(baseExpression).build())
-                    .withStaticCall(isValidStaticCall(baseExpression, jclFeatureName))
+                    .withStaticCall(isStaticCall(baseExpression, jclFeature, jclContext))
                     .build();
         } else {
             throw new UnsupportedOperationException(String.format(UNSUPPORTED_PRIMITIVE_QUERY_CALL_FORMAT,
@@ -216,7 +219,7 @@ public class JclNavigationFeatureTransformer<NE, P extends NE, E extends P, C ex
         return primitiveQueryCall;
     }
 
-    private boolean isValidStaticCall(Expression baseExpression, String jclFeatureName) {
+    private boolean isStaticCall(Expression baseExpression, JclFeature jclFeature, JclScriptBuildingContext<OP> jclContext) {
         TypeName typeName = null;
         if (baseExpression instanceof TypeReference) {
             typeName = ((TypeReference) baseExpression).getTypeName();
@@ -224,10 +227,11 @@ public class JclNavigationFeatureTransformer<NE, P extends NE, E extends P, C ex
             typeName = ((ImmutableCollection) baseExpression).getElementName();
         }
         boolean staticCall = typeName != null;
-        if (staticCall && !getModelAdapter().getAllUnmappedTransferObjectTypes().contains(typeName)) {
-            throw new IllegalStateException(String.format(UNSUPPORTED_STATIC_QUERY_CALL_FORMAT,
-                                                          getModelAdapter().getFqName(typeName.get(getModelAdapter())),
-                                                          jclFeatureName));
+        if (staticCall && !getModelAdapter().getAllUnmappedTransferObjectTypes().contains(typeName.get(getModelAdapter()))) {
+            jclContext.addError(String.format(UNSUPPORTED_STATIC_QUERY_CALL_FORMAT,
+                                              getModelAdapter().getFqName(typeName.get(getModelAdapter())),
+                                              jclFeature.getName()),
+                                jclFeature);
         }
         return staticCall;
     }
