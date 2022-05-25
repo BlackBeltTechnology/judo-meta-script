@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<namespace:Model xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:measure="http://blackbelt.hu/judo/meta/esm/measure" xmlns:namespace="http://blackbelt.hu/judo/meta/esm/namespace" xmlns:structure="http://blackbelt.hu/judo/meta/esm/structure" xmlns:type="http://blackbelt.hu/judo/meta/esm/type" xsi:schemaLocation="http://blackbelt.hu/judo/meta/esm/measure http://blackbelt.hu/judo/meta/esm#//measure http://blackbelt.hu/judo/meta/esm/namespace http://blackbelt.hu/judo/meta/esm#//namespace http://blackbelt.hu/judo/meta/esm/structure http://blackbelt.hu/judo/meta/esm#//structure http://blackbelt.hu/judo/meta/esm/type http://blackbelt.hu/judo/meta/esm#//type" xmi:id="_GYpkkMCLEeymX5-FvH_ZQQ" name="ParameterizedQueryTest" metaVersion="1.1.0.20220405_162202_08801cc6_develop" advanced="true">
+  <elements xsi:type="namespace:Package" xmi:id="_GYpkkcCLEeymX5-FvH_ZQQ" name="types">
+    <elements xsi:type="type:StringType" xmi:id="_GYpkksCLEeymX5-FvH_ZQQ" name="String" maxLength="255"/>
+    <elements xsi:type="type:NumericType" xmi:id="_GYpkk8CLEeymX5-FvH_ZQQ" name="Long" precision="18"/>
+    <elements xsi:type="type:NumericType" xmi:id="_GYpklMCLEeymX5-FvH_ZQQ" name="Integer" precision="9"/>
+    <elements xsi:type="type:NumericType" xmi:id="_GYpklcCLEeymX5-FvH_ZQQ" name="Double" precision="15" scale="4"/>
+    <elements xsi:type="type:NumericType" xmi:id="_GYpklsCLEeymX5-FvH_ZQQ" name="Float" precision="7" scale="4"/>
+    <elements xsi:type="type:BooleanType" xmi:id="_GYpkl8CLEeymX5-FvH_ZQQ" name="Boolean"/>
+    <elements xsi:type="type:DateType" xmi:id="_GYpkmMCLEeymX5-FvH_ZQQ" name="Date"/>
+    <elements xsi:type="type:TimestampType" xmi:id="_GYpkmcCLEeymX5-FvH_ZQQ" name="Timestamp" baseUnit="second"/>
+    <elements xsi:type="type:TimeType" xmi:id="_GYpkmsCLEeymX5-FvH_ZQQ" name="Time" baseUnit="second"/>
+    <elements xsi:type="type:StringType" xmi:id="_GYpkm8CLEeymX5-FvH_ZQQ" name="Phone" maxLength="20"/>
+    <elements xsi:type="type:StringType" xmi:id="_GYpknMCLEeymX5-FvH_ZQQ" name="Text" maxLength="250"/>
+    <elements xsi:type="type:StringType" xmi:id="_GYpkncCLEeymX5-FvH_ZQQ" name="URL" maxLength="1024"/>
+    <elements xsi:type="type:StringType" xmi:id="_GYpknsCLEeymX5-FvH_ZQQ" name="Email" maxLength="255" regExp="^[_A-Za-z0-9-\+]+(\.[_A-Za-z0-9-]+)*@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*(\.[A-Za-z]{2,})$"/>
+  </elements>
+  <elements xsi:type="namespace:Package" xmi:id="_GYpkn8CLEeymX5-FvH_ZQQ" name="measures">
+    <elements xsi:type="measure:Measure" xmi:id="_GYpkoMCLEeymX5-FvH_ZQQ" name="Mass">
+      <units xmi:id="_GYpkocCLEeymX5-FvH_ZQQ" name="milligram" rateDividend="1.0E-6" rateDivisor="1.0" symbol="mg"/>
+      <units xmi:id="_GYpkosCLEeymX5-FvH_ZQQ" name="gram" rateDividend="0.001" rateDivisor="1.0" symbol="g"/>
+      <units xmi:id="_GYpko8CLEeymX5-FvH_ZQQ" name="dekagram" rateDividend="0.01" rateDivisor="1.0" symbol="dkg"/>
+      <units xmi:id="_GYpkpMCLEeymX5-FvH_ZQQ" name="kilogram" rateDividend="1.0" rateDivisor="1.0" symbol="kg"/>
+      <units xmi:id="_GYpkpcCLEeymX5-FvH_ZQQ" name="quintal" rateDividend="100.0" rateDivisor="1.0" symbol="q"/>
+      <units xmi:id="_GYpkpsCLEeymX5-FvH_ZQQ" name="tonne" rateDividend="1000.0" rateDivisor="1.0" symbol="t"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_GYpkp8CLEeymX5-FvH_ZQQ" name="Time">
+      <units xsi:type="measure:DurationUnit" xmi:id="_GYpkqMCLEeymX5-FvH_ZQQ" name="millisecond" rateDividend="0.001" rateDivisor="1.0" symbol="ms" unitType="millisecond"/>
+      <units xsi:type="measure:DurationUnit" xmi:id="_GYpkqcCLEeymX5-FvH_ZQQ" name="second" rateDividend="1.0" rateDivisor="1.0" symbol="s" unitType="second"/>
+      <units xsi:type="measure:DurationUnit" xmi:id="_GYpkqsCLEeymX5-FvH_ZQQ" name="minute" rateDividend="60.0" rateDivisor="1.0" symbol="min" unitType="minute"/>
+      <units xsi:type="measure:DurationUnit" xmi:id="_GYpkq8CLEeymX5-FvH_ZQQ" name="hour" rateDividend="3600.0" rateDivisor="1.0" symbol="h" unitType="hour"/>
+      <units xsi:type="measure:DurationUnit" xmi:id="_GYpkrMCLEeymX5-FvH_ZQQ" name="day" rateDividend="86400.0" rateDivisor="1.0" symbol="" unitType="day"/>
+      <units xsi:type="measure:DurationUnit" xmi:id="_GYpkrcCLEeymX5-FvH_ZQQ" name="week" rateDividend="604800.0" rateDivisor="1.0" symbol=""/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_GYpkrsCLEeymX5-FvH_ZQQ" name="Length">
+      <units xmi:id="_GYpkr8CLEeymX5-FvH_ZQQ" name="nanometre" rateDividend="1.0E-9" rateDivisor="1.0" symbol="nm"/>
+      <units xmi:id="_GYpksMCLEeymX5-FvH_ZQQ" name="micrometre" rateDividend="1.0E-6" rateDivisor="1.0" symbol="μm"/>
+      <units xmi:id="_GYpkscCLEeymX5-FvH_ZQQ" name="millimetre" rateDividend="0.001" rateDivisor="1.0" symbol="mm"/>
+      <units xmi:id="_GYpkssCLEeymX5-FvH_ZQQ" name="centimetre" rateDividend="0.01" rateDivisor="1.0" symbol="cm"/>
+      <units xmi:id="_GYpks8CLEeymX5-FvH_ZQQ" name="decimetre" rateDividend="0.1" rateDivisor="1.0" symbol="dm"/>
+      <units xmi:id="_GYpktMCLEeymX5-FvH_ZQQ" name="metre" rateDividend="1.0" rateDivisor="1.0" symbol="m"/>
+      <units xmi:id="_GYpktcCLEeymX5-FvH_ZQQ" name="kilometre" rateDividend="1000.0" rateDivisor="1.0" symbol="km"/>
+      <units xmi:id="_GYpktsCLEeymX5-FvH_ZQQ" name="inch" rateDividend="0.0254" rateDivisor="1.0" symbol="&quot;"/>
+      <units xmi:id="_GYpkt8CLEeymX5-FvH_ZQQ" name="foot" rateDividend="0.3048" rateDivisor="1.0" symbol="ft"/>
+      <units xmi:id="_GYpkuMCLEeymX5-FvH_ZQQ" name="mile" rateDividend="1609.344" rateDivisor="1.0" symbol="mi"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_GYpkucCLEeymX5-FvH_ZQQ" name="Temperature">
+      <units xmi:id="_GYpkusCLEeymX5-FvH_ZQQ" name="celsius" rateDividend="1.0" rateDivisor="1.0" symbol="°C"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_GYpku8CLEeymX5-FvH_ZQQ" name="Area">
+      <units xmi:id="_GYpkvMCLEeymX5-FvH_ZQQ" name="squareMillimetre" rateDividend="1.0E-6" rateDivisor="1.0" symbol="mm²"/>
+      <units xmi:id="_GYpkvcCLEeymX5-FvH_ZQQ" name="squareCentimetre" rateDividend="1.0E-4" rateDivisor="1.0" symbol="cm²"/>
+      <units xmi:id="_GYpkvsCLEeymX5-FvH_ZQQ" name="squareDecimetre" rateDividend="0.01" rateDivisor="1.0" symbol="dm²"/>
+      <units xmi:id="_GYpkv8CLEeymX5-FvH_ZQQ" name="squareMetre" rateDividend="1.0" rateDivisor="1.0" symbol="m²"/>
+      <units xmi:id="_GYpkwMCLEeymX5-FvH_ZQQ" name="hectare" rateDividend="10000.0" rateDivisor="1.0" symbol="ha"/>
+      <units xmi:id="_GYpkwcCLEeymX5-FvH_ZQQ" name="squareKilometre" rateDividend="1000000.0" rateDivisor="1.0" symbol="km²"/>
+      <terms xmi:id="_GYpkwsCLEeymX5-FvH_ZQQ" exponent="2" unit="_GYpktMCLEeymX5-FvH_ZQQ"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_GYpkw8CLEeymX5-FvH_ZQQ" name="Volume">
+      <units xmi:id="_GYpkxMCLEeymX5-FvH_ZQQ" name="cubicMillimetre" rateDividend="1.0E-9" rateDivisor="1.0" symbol="mm³"/>
+      <units xmi:id="_GYpkxcCLEeymX5-FvH_ZQQ" name="cubicCentimetre" rateDividend="1.0E-6" rateDivisor="1.0" symbol="cm³"/>
+      <units xmi:id="_GYpkxsCLEeymX5-FvH_ZQQ" name="cubicDecimetre" rateDividend="0.001" rateDivisor="1.0" symbol="dm³"/>
+      <units xmi:id="_GYpkx8CLEeymX5-FvH_ZQQ" name="cubicMetre" rateDividend="1.0" rateDivisor="1.0" symbol="m³"/>
+      <units xmi:id="_GYpkyMCLEeymX5-FvH_ZQQ" name="millilitre" rateDividend="1.0E-6" rateDivisor="1.0" symbol="ml"/>
+      <units xmi:id="_GYpkycCLEeymX5-FvH_ZQQ" name="centilitre" rateDividend="1.0E-5" rateDivisor="1.0" symbol="cl"/>
+      <units xmi:id="_GYpkysCLEeymX5-FvH_ZQQ" name="decilitre" rateDividend="1.0E-4" rateDivisor="1.0" symbol="dl"/>
+      <units xmi:id="_GYpky8CLEeymX5-FvH_ZQQ" name="litre" rateDividend="0.001" rateDivisor="1.0" symbol="l"/>
+      <units xmi:id="_GYpkzMCLEeymX5-FvH_ZQQ" name="hectolitre" rateDividend="0.1" rateDivisor="1.0" symbol="hl"/>
+      <terms xmi:id="_GYpkzcCLEeymX5-FvH_ZQQ" exponent="3" unit="_GYpktMCLEeymX5-FvH_ZQQ"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_GYpkzsCLEeymX5-FvH_ZQQ" name="Velocity">
+      <units xmi:id="_GYpkz8CLEeymX5-FvH_ZQQ" name="kilometrePerHour" rateDividend="1.0" rateDivisor="3.6" symbol="km/h"/>
+      <units xmi:id="_GYpk0MCLEeymX5-FvH_ZQQ" name="metrePerSecond" rateDividend="1.0" rateDivisor="1.0" symbol="m/s"/>
+      <terms xmi:id="_GYpk0cCLEeymX5-FvH_ZQQ" exponent="1" unit="_GYpktMCLEeymX5-FvH_ZQQ"/>
+      <terms xmi:id="_GYpk0sCLEeymX5-FvH_ZQQ" exponent="-1" unit="_GYpkqcCLEeymX5-FvH_ZQQ"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_GYpk08CLEeymX5-FvH_ZQQ" name="Acceleration">
+      <units xmi:id="_GYpk1MCLEeymX5-FvH_ZQQ" name="metrePerSecondSquared" rateDividend="1.0" rateDivisor="1.0" symbol="m/s²"/>
+      <terms xmi:id="_GYpk1cCLEeymX5-FvH_ZQQ" exponent="1" unit="_GYpk0MCLEeymX5-FvH_ZQQ"/>
+      <terms xmi:id="_GYpk1sCLEeymX5-FvH_ZQQ" exponent="-1" unit="_GYpkqcCLEeymX5-FvH_ZQQ"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_GYpk18CLEeymX5-FvH_ZQQ" name="Momentum">
+      <units xmi:id="_GYpk2MCLEeymX5-FvH_ZQQ" name="kilogramMetrePerSecond" rateDividend="1.0" rateDivisor="1.0" symbol="kg*m/s"/>
+      <terms xmi:id="_GYpk2cCLEeymX5-FvH_ZQQ" exponent="1" unit="_GYpkpMCLEeymX5-FvH_ZQQ"/>
+      <terms xmi:id="_GYpk2sCLEeymX5-FvH_ZQQ" exponent="1" unit="_GYpk0MCLEeymX5-FvH_ZQQ"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_GYpk28CLEeymX5-FvH_ZQQ" name="Force">
+      <units xmi:id="_GYpk3MCLEeymX5-FvH_ZQQ" name="newton" rateDividend="1.0" rateDivisor="1.0" symbol="N"/>
+      <terms xmi:id="_GYpk3cCLEeymX5-FvH_ZQQ" exponent="1" unit="_GYpkpMCLEeymX5-FvH_ZQQ"/>
+      <terms xmi:id="_GYpk3sCLEeymX5-FvH_ZQQ" exponent="1" unit="_GYpk1MCLEeymX5-FvH_ZQQ"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_GYpk38CLEeymX5-FvH_ZQQ" name="Work">
+      <units xmi:id="_GYpk4MCLEeymX5-FvH_ZQQ" name="joule" rateDividend="1.0" rateDivisor="1.0" symbol="J"/>
+      <units xmi:id="_GYpk4cCLEeymX5-FvH_ZQQ" name="kilojoule" rateDividend="1000.0" rateDivisor="1.0" symbol="kJ"/>
+      <units xmi:id="_GYpk4sCLEeymX5-FvH_ZQQ" name="megajoule" rateDividend="1000000.0" rateDivisor="1.0" symbol="MJ"/>
+      <units xmi:id="_GYpk48CLEeymX5-FvH_ZQQ" name="watthour" rateDividend="3600.0" rateDivisor="1.0"/>
+      <units xmi:id="_GYpk5MCLEeymX5-FvH_ZQQ" name="kilowatthour" rateDividend="3600000.0" rateDivisor="1.0" symbol="kWh"/>
+      <terms xmi:id="_GYpk5cCLEeymX5-FvH_ZQQ" exponent="1" unit="_GYpk3MCLEeymX5-FvH_ZQQ"/>
+      <terms xmi:id="_GYpk5sCLEeymX5-FvH_ZQQ" exponent="1" unit="_GYpktMCLEeymX5-FvH_ZQQ"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_GYpk58CLEeymX5-FvH_ZQQ" name="Power">
+      <units xmi:id="_GYpk6MCLEeymX5-FvH_ZQQ" name="watt" rateDividend="1.0" rateDivisor="1.0" symbol="W"/>
+      <units xmi:id="_GYpk6cCLEeymX5-FvH_ZQQ" name="kilowatt" rateDividend="1000.0" rateDivisor="1.0" symbol="kW"/>
+      <units xmi:id="_GYpk6sCLEeymX5-FvH_ZQQ" name="megawatt" rateDividend="1000000.0" rateDivisor="1.0" symbol="MW"/>
+      <terms xmi:id="_GYpk68CLEeymX5-FvH_ZQQ" exponent="1" unit="_GYpk4MCLEeymX5-FvH_ZQQ"/>
+      <terms xmi:id="_GYpk7MCLEeymX5-FvH_ZQQ" exponent="-1" unit="_GYpkqcCLEeymX5-FvH_ZQQ"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_GYpk7cCLEeymX5-FvH_ZQQ" name="Frequency">
+      <units xmi:id="_GYpk7sCLEeymX5-FvH_ZQQ" name="hertz" rateDividend="1.0" rateDivisor="1.0" symbol="Hz"/>
+      <units xmi:id="_GYpk78CLEeymX5-FvH_ZQQ" name="kilohertz" rateDividend="1000.0" rateDivisor="1.0" symbol="kHz"/>
+      <units xmi:id="_GYpk8MCLEeymX5-FvH_ZQQ" name="megahertz" rateDividend="1000000.0" rateDivisor="1.0" symbol="Mhz"/>
+      <units xmi:id="_GYpk8cCLEeymX5-FvH_ZQQ" name="gigahertz" rateDividend="1.0E9" rateDivisor="1.0" symbol="Ghz"/>
+      <terms xmi:id="_GYpk8sCLEeymX5-FvH_ZQQ" exponent="-1" unit="_GYpkqcCLEeymX5-FvH_ZQQ"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_GYpk88CLEeymX5-FvH_ZQQ" name="Pressure">
+      <units xmi:id="_GYpk9MCLEeymX5-FvH_ZQQ" name="pascal" rateDividend="1.0" rateDivisor="1.0" symbol="Pa"/>
+      <units xmi:id="_GYpk9cCLEeymX5-FvH_ZQQ" name="hectopascal" rateDividend="100.0" rateDivisor="1.0" symbol="hPa"/>
+      <terms xmi:id="_GYpk9sCLEeymX5-FvH_ZQQ" exponent="1" unit="_GYpk3MCLEeymX5-FvH_ZQQ"/>
+      <terms xmi:id="_GYpk98CLEeymX5-FvH_ZQQ" exponent="-1" unit="_GYpkv8CLEeymX5-FvH_ZQQ"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_GYpk-MCLEeymX5-FvH_ZQQ" name="Density">
+      <units xmi:id="_GYpk-cCLEeymX5-FvH_ZQQ" name="kilogramPerCubicMetre" rateDividend="1.0" rateDivisor="1.0" symbol="kg/m³"/>
+      <units xmi:id="_GYpk-sCLEeymX5-FvH_ZQQ" name="gramPerCubicCentimetre" rateDividend="1000.0" rateDivisor="1.0" symbol="g/cm³"/>
+      <terms xmi:id="_GYpk-8CLEeymX5-FvH_ZQQ" exponent="1" unit="_GYpkpMCLEeymX5-FvH_ZQQ"/>
+      <terms xmi:id="_GYpk_MCLEeymX5-FvH_ZQQ" exponent="-1" unit="_GYpkx8CLEeymX5-FvH_ZQQ"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_GYpk_cCLEeymX5-FvH_ZQQ" name="ElectricCurrent">
+      <units xmi:id="_GYpk_sCLEeymX5-FvH_ZQQ" name="milliampere" rateDividend="0.001" rateDivisor="1.0" symbol="mA"/>
+      <units xmi:id="_GYpk_8CLEeymX5-FvH_ZQQ" name="ampere" rateDividend="1.0" rateDivisor="1.0" symbol="A"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_GYplAMCLEeymX5-FvH_ZQQ" name="ThermodynamicTemperature">
+      <units xmi:id="_GYplAcCLEeymX5-FvH_ZQQ" name="kelvin" rateDividend="1.0" rateDivisor="1.0" symbol="K"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_GYplAsCLEeymX5-FvH_ZQQ" name="AmountOfSubstance">
+      <units xmi:id="_GYplA8CLEeymX5-FvH_ZQQ" name="mol" rateDividend="1.0" rateDivisor="1.0" symbol="mol"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_GYplBMCLEeymX5-FvH_ZQQ" name="LuminousIntensity">
+      <units xmi:id="_GYplBcCLEeymX5-FvH_ZQQ" name="candela" rateDividend="1.0" rateDivisor="1.0" symbol="cd"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_GYplBsCLEeymX5-FvH_ZQQ" name="ElectricCharge">
+      <units xmi:id="_GYplB8CLEeymX5-FvH_ZQQ" name="coulomb" rateDividend="1.0" rateDivisor="1.0" symbol="C"/>
+      <terms xmi:id="_GYplCMCLEeymX5-FvH_ZQQ" exponent="1" unit="_GYpk_8CLEeymX5-FvH_ZQQ"/>
+      <terms xmi:id="_GYplCcCLEeymX5-FvH_ZQQ" exponent="1" unit="_GYpkqcCLEeymX5-FvH_ZQQ"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_GYplCsCLEeymX5-FvH_ZQQ" name="ElectricPotential">
+      <units xmi:id="_GYplC8CLEeymX5-FvH_ZQQ" name="volt" rateDividend="1.0" rateDivisor="1.0" symbol="V"/>
+      <units xmi:id="_GYplDMCLEeymX5-FvH_ZQQ" name="kilovolt" rateDividend="1000.0" rateDivisor="1.0" symbol="kV"/>
+      <terms xmi:id="_GYplDcCLEeymX5-FvH_ZQQ" exponent="1" unit="_GYpk4MCLEeymX5-FvH_ZQQ"/>
+      <terms xmi:id="_GYplDsCLEeymX5-FvH_ZQQ" exponent="-1" unit="_GYplB8CLEeymX5-FvH_ZQQ"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_GYplD8CLEeymX5-FvH_ZQQ" name="Capacitance">
+      <units xmi:id="_GYplEMCLEeymX5-FvH_ZQQ" name="pikofarad" rateDividend="1.0E-12" rateDivisor="1.0" symbol="pF"/>
+      <units xmi:id="_GYplEcCLEeymX5-FvH_ZQQ" name="nanofarad" rateDividend="1.0E-9" rateDivisor="1.0" symbol="nF"/>
+      <units xmi:id="_GYplEsCLEeymX5-FvH_ZQQ" name="microfarad" rateDividend="1.0E-6" rateDivisor="1.0" symbol="μF"/>
+      <units xmi:id="_GYplE8CLEeymX5-FvH_ZQQ" name="farad" rateDividend="1.0" rateDivisor="1.0" symbol="F"/>
+      <terms xmi:id="_GYplFMCLEeymX5-FvH_ZQQ" exponent="1" unit="_GYplB8CLEeymX5-FvH_ZQQ"/>
+      <terms xmi:id="_GYplFcCLEeymX5-FvH_ZQQ" exponent="-1" unit="_GYplC8CLEeymX5-FvH_ZQQ"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_GYplFsCLEeymX5-FvH_ZQQ" name="ElectricalResistance">
+      <units xmi:id="_GYplF8CLEeymX5-FvH_ZQQ" name="microohm" rateDividend="1.0E-6" rateDivisor="1.0" symbol="μΩ"/>
+      <units xmi:id="_GYplGMCLEeymX5-FvH_ZQQ" name="milliohm" rateDividend="0.001" rateDivisor="1.0" symbol="mΩ"/>
+      <units xmi:id="_GYplGcCLEeymX5-FvH_ZQQ" name="ohm" rateDividend="1.0" rateDivisor="1.0" symbol="Ω"/>
+      <terms xmi:id="_GYplGsCLEeymX5-FvH_ZQQ" exponent="1" unit="_GYplC8CLEeymX5-FvH_ZQQ"/>
+      <terms xmi:id="_GYplG8CLEeymX5-FvH_ZQQ" exponent="-1" unit="_GYpk_8CLEeymX5-FvH_ZQQ"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_GYplHMCLEeymX5-FvH_ZQQ" name="ElectricalConductance">
+      <units xmi:id="_GYplHcCLEeymX5-FvH_ZQQ" name="siemens" rateDividend="1.0" rateDivisor="1.0" symbol="S"/>
+      <terms xmi:id="_GYplHsCLEeymX5-FvH_ZQQ" exponent="-1" unit="_GYplGcCLEeymX5-FvH_ZQQ"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_GYplH8CLEeymX5-FvH_ZQQ" name="MagneticFlux">
+      <units xmi:id="_GYplIMCLEeymX5-FvH_ZQQ" name="weber" rateDividend="1.0" rateDivisor="1.0" symbol="Wb"/>
+      <terms xmi:id="_GYplIcCLEeymX5-FvH_ZQQ" exponent="1" unit="_GYplC8CLEeymX5-FvH_ZQQ"/>
+      <terms xmi:id="_GYplIsCLEeymX5-FvH_ZQQ" exponent="1" unit="_GYpkqcCLEeymX5-FvH_ZQQ"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_GYplI8CLEeymX5-FvH_ZQQ" name="MagneticFluxDensity">
+      <units xmi:id="_GYplJMCLEeymX5-FvH_ZQQ" name="tesla" rateDividend="1.0" rateDivisor="1.0" symbol="T"/>
+      <terms xmi:id="_GYplJcCLEeymX5-FvH_ZQQ" exponent="1" unit="_GYplIMCLEeymX5-FvH_ZQQ"/>
+      <terms xmi:id="_GYplJsCLEeymX5-FvH_ZQQ" exponent="-1" unit="_GYpkv8CLEeymX5-FvH_ZQQ"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_GYplJ8CLEeymX5-FvH_ZQQ" name="Inductance">
+      <units xmi:id="_GYplKMCLEeymX5-FvH_ZQQ" name="henry" rateDividend="1.0" rateDivisor="1.0" symbol="H"/>
+      <terms xmi:id="_GYplKcCLEeymX5-FvH_ZQQ" exponent="1" unit="_GYplIMCLEeymX5-FvH_ZQQ"/>
+      <terms xmi:id="_GYplKsCLEeymX5-FvH_ZQQ" exponent="-1" unit="_GYpk_8CLEeymX5-FvH_ZQQ"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_GYplK8CLEeymX5-FvH_ZQQ" name="Illuminance">
+      <units xmi:id="_GYplLMCLEeymX5-FvH_ZQQ" name="lux" rateDividend="1.0" rateDivisor="1.0" symbol="lx"/>
+      <terms xmi:id="_GYplLcCLEeymX5-FvH_ZQQ" exponent="1" unit="_GYplBcCLEeymX5-FvH_ZQQ"/>
+      <terms xmi:id="_GYplLsCLEeymX5-FvH_ZQQ" exponent="-1" unit="_GYpkv8CLEeymX5-FvH_ZQQ"/>
+    </elements>
+  </elements>
+  <elements xsi:type="structure:EntityType" xmi:id="_Yed6cMCLEeymX5-FvH_ZQQ" name="Tester" createable="true" updateable="true" deleteable="true" queries="_LAH-oMCOEeymX5-FvH_ZQQ _OtxUEMCZEeymX5-FvH_ZQQ">
+    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_LAH-oMCOEeymX5-FvH_ZQQ" lower="0" upper="-1" target="_Yed6cMCLEeymX5-FvH_ZQQ" name="cq" input="_dMBOsMCLEeymX5-FvH_ZQQ" isQuery="true" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="DERIVED" rangeType="ANY" binding="_LAH-oMCOEeymX5-FvH_ZQQ" getterExpression="Tester!filter(t | t.name == input.attribute)">
+      <inherited xmi:id="_LAM3IMCOEeymX5-FvH_ZQQ"/>
+    </relations>
+    <attributes xsi:type="structure:DataMember" xmi:id="_ap2M4MCLEeymX5-FvH_ZQQ" name="name" dataType="_GYpkksCLEeymX5-FvH_ZQQ" required="true" defaultExpression="" binding="_ap2M4MCLEeymX5-FvH_ZQQ" getterExpression="" identifier="false" memberType="STORED">
+      <inherited xmi:id="_aqDBMMCLEeymX5-FvH_ZQQ"/>
+    </attributes>
+    <attributes xsi:type="structure:DataMember" xmi:id="_OtxUEMCZEeymX5-FvH_ZQQ" name="pq" input="_dMBOsMCLEeymX5-FvH_ZQQ" isQuery="true" dataType="_GYpkksCLEeymX5-FvH_ZQQ" defaultExpression="" binding="_OtxUEMCZEeymX5-FvH_ZQQ" getterExpression="Tester!filter(t | t.name == input.attribute)!any().name" identifier="false" memberType="DERIVED">
+      <inherited xmi:id="_Ot4o0MCZEeymX5-FvH_ZQQ"/>
+    </attributes>
+    <mapping xmi:id="_YekoIMCLEeymX5-FvH_ZQQ" target="_Yed6cMCLEeymX5-FvH_ZQQ"/>
+    <operations xmi:id="_CQEjoMChEeymX5-FvH_ZQQ" name="test" customImplementation="false" body="// This operation will be implemented in script test&#xA;" stateful="true" operationType="INSTANCE" binding="" initializer="false">
+      <inherited xmi:id="_CQG_4MChEeymX5-FvH_ZQQ"/>
+    </operations>
+    <form xmi:id="_YfDJQMCLEeymX5-FvH_ZQQ" name="Entity_Form" label="Entity Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false"/>
+    <table xmi:id="_YfLsIMCLEeymX5-FvH_ZQQ" name="Entity_Table" label="Entity Table"/>
+    <view xmi:id="_Ye2U8MCLEeymX5-FvH_ZQQ" name="Entity_View" label="Entity View" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL"/>
+  </elements>
+  <elements xsi:type="structure:TransferObjectType" xmi:id="_dMBOsMCLEeymX5-FvH_ZQQ" name="QueryInput" createable="false" updateable="false" deleteable="false">
+    <attributes xsi:type="structure:DataMember" xmi:id="_ebboIMCLEeymX5-FvH_ZQQ" name="attribute" dataType="_GYpkksCLEeymX5-FvH_ZQQ" required="true" defaultExpression="" getterExpression="" identifier="false" memberType="TRANSIENT">
+      <inherited xmi:id="_ebi84MCLEeymX5-FvH_ZQQ"/>
+    </attributes>
+    <form xmi:id="_dMK_ssCLEeymX5-FvH_ZQQ" name="TransferObject_Form" label="TransferObject Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false"/>
+    <table xmi:id="_dMODAMCLEeymX5-FvH_ZQQ" name="TransferObject_Table" label="TransferObject Table"/>
+    <view xmi:id="_dMGuQMCLEeymX5-FvH_ZQQ" name="TransferObject_View" label="TransferObject View" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL"/>
+  </elements>
+  <annotations xmi:id="_GYplL8CLEeymX5-FvH_ZQQ" name="dashboard" className="hu.blackbelt.judo.meta.esm.accesspoint.Access"/>
+  <annotations xmi:id="_GYplMMCLEeymX5-FvH_ZQQ" name="profile" className="hu.blackbelt.judo.meta.esm.accesspoint.Access"/>
+</namespace:Model>
