@@ -451,6 +451,7 @@
     <eClassifiers xsi:type="ecore:EClass" name="LogicalQueryCall" eSuperTypes="#//query/PrimitiveQueryCall platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//LogicalExpression"/>
     <eClassifiers xsi:type="ecore:EClass" name="EnumerationQueryCall" eSuperTypes="#//query/PrimitiveQueryCall platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//EnumerationExpression"/>
     <eClassifiers xsi:type="ecore:EClass" name="CustomTypedQueryCall" eSuperTypes="#//query/PrimitiveQueryCall platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//CustomExpression"/>
+    <eClassifiers xsi:type="ecore:EClass" name="TimeQueryCall" eSuperTypes="#//query/PrimitiveQueryCall platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//TimeExpression"/>
     <eClassifiers xsi:type="ecore:EClass" name="DateQueryCall" eSuperTypes="#//query/PrimitiveQueryCall platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//DateExpression"/>
     <eClassifiers xsi:type="ecore:EClass" name="TimestampQueryCall" eSuperTypes="#//query/PrimitiveQueryCall platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//TimestampExpression"/>
   </eSubpackages>

@@ -17,6 +17,7 @@ import hu.blackbelt.judo.meta.script.operation.OperationCallParameter;
 import hu.blackbelt.judo.meta.script.operation.util.builder.*;
 import hu.blackbelt.judo.meta.script.query.ComplexQueryCall;
 import hu.blackbelt.judo.meta.script.query.PrimitiveQueryCall;
+import hu.blackbelt.judo.meta.script.query.util.builder.TimestampQueryCallBuilder;
 
 import java.util.*;
 
@@ -195,6 +196,15 @@ public class JclNavigationFeatureTransformer<NE, P extends NE, E extends P, C ex
                     .build();
         } else if (getModelAdapter().isDate(primitiveQueryCallType)) {
             primitiveQueryCall = newDateQueryCallBuilder()
+                    .withName(subjectTypeName.getName())
+                    .withNamespace(subjectTypeName.getNamespace())
+                    .withQueryName(jclFeature.getName())
+                    .withInput(createPrimitiveQueryParam(jclFeature.getCall(), jclContext, primitiveQuery))
+                    .withSubject(newScriptExpressionReferenceBuilder().withExpression(baseExpression).build())
+                    .withStaticCall(isStaticCall(baseExpression, jclFeature, jclContext))
+                    .build();
+        } else if (getModelAdapter().isTime(primitiveQueryCallType)) {
+            primitiveQueryCall = newTimeQueryCallBuilder()
                     .withName(subjectTypeName.getName())
                     .withNamespace(subjectTypeName.getNamespace())
                     .withQueryName(jclFeature.getName())

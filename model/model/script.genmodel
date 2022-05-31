@@ -275,6 +275,7 @@
       <genClasses ecoreClass="script.ecore#//query/LogicalQueryCall"/>
       <genClasses ecoreClass="script.ecore#//query/EnumerationQueryCall"/>
       <genClasses ecoreClass="script.ecore#//query/CustomTypedQueryCall"/>
+      <genClasses ecoreClass="script.ecore#//query/TimeQueryCall"/>
       <genClasses ecoreClass="script.ecore#//query/DateQueryCall"/>
       <genClasses ecoreClass="script.ecore#//query/TimestampQueryCall"/>
     </nestedGenPackages>
