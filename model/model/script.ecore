@@ -407,6 +407,54 @@
           containment="true"/>
     </eClassifiers>
   </eSubpackages>
+  <eSubpackages name="query" nsURI="http://blackbelt.hu/judo/meta/script/query" nsPrefix="query">
+    <eClassifiers xsi:type="ecore:EClass" name="ParameterizedQueryCall" abstract="true"
+        eSuperTypes="platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//ElementName platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//Expression">
+      <eOperations name="toString" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString">
+        <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
+          <details key="body" value="return (isStaticCall() ? getNamespace() + &quot;::&quot; + getName() : getSubject()) + &quot;.&quot; + getQueryName() + &quot;(&quot; + getInput().toString() + &quot;)&quot;;"/>
+        </eAnnotations>
+      </eOperations>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="queryName" lowerBound="1"
+          eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="input" lowerBound="1"
+          eType="#//operation/OperationCallParameter" containment="true"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="subject" eType="#//ScriptExpressionReference"
+          containment="true"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="staticCall" lowerBound="1"
+          eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          defaultValueLiteral="false"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="ComplexQueryCall" eSuperTypes="#//query/ParameterizedQueryCall platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//CollectionExpression">
+      <eOperations name="getObjectType" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EJavaObject">
+        <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
+          <details key="body" value="return modelAdapter.get(getTypeName()).orElse(null);"/>
+        </eAnnotations>
+        <eParameters name="modelAdapter" lowerBound="1" eType="ecore:EClass platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//ModelAdapter"/>
+      </eOperations>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="typeName" lowerBound="1"
+          eType="ecore:EClass platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//TypeName"
+          containment="true"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="PrimitiveQueryCall" abstract="true"
+        eSuperTypes="#//query/ParameterizedQueryCall">
+      <eOperations name="getObjectType" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EJavaObject">
+        <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
+          <details key="body" value="return null;"/>
+        </eAnnotations>
+        <eParameters name="modelAdapter" lowerBound="1" eType="ecore:EClass platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//ModelAdapter"/>
+      </eOperations>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="StringQueryCall" eSuperTypes="#//query/PrimitiveQueryCall platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//StringExpression"/>
+    <eClassifiers xsi:type="ecore:EClass" name="IntegerQueryCall" eSuperTypes="#//query/PrimitiveQueryCall platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//IntegerExpression"/>
+    <eClassifiers xsi:type="ecore:EClass" name="DecimalQueryCall" eSuperTypes="#//query/PrimitiveQueryCall platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//DecimalExpression"/>
+    <eClassifiers xsi:type="ecore:EClass" name="LogicalQueryCall" eSuperTypes="#//query/PrimitiveQueryCall platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//LogicalExpression"/>
+    <eClassifiers xsi:type="ecore:EClass" name="EnumerationQueryCall" eSuperTypes="#//query/PrimitiveQueryCall platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//EnumerationExpression"/>
+    <eClassifiers xsi:type="ecore:EClass" name="CustomTypedQueryCall" eSuperTypes="#//query/PrimitiveQueryCall platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//CustomExpression"/>
+    <eClassifiers xsi:type="ecore:EClass" name="TimeQueryCall" eSuperTypes="#//query/PrimitiveQueryCall platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//TimeExpression"/>
+    <eClassifiers xsi:type="ecore:EClass" name="DateQueryCall" eSuperTypes="#//query/PrimitiveQueryCall platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//DateExpression"/>
+    <eClassifiers xsi:type="ecore:EClass" name="TimestampQueryCall" eSuperTypes="#//query/PrimitiveQueryCall platform:/resource/hu.blackbelt.judo.meta.expression.model/model/expression.ecore#//TimestampExpression"/>
+  </eSubpackages>
   <eSubpackages name="binding" nsURI="http://blackbelt.hu/judo/meta/script/binding"
       nsPrefix="binding">
     <eClassifiers xsi:type="ecore:EClass" name="OperationBinding">
