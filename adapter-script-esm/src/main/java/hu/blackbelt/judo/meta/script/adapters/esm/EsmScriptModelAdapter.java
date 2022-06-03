@@ -11,6 +11,7 @@ import hu.blackbelt.judo.meta.expression.TypeName;
 import hu.blackbelt.judo.meta.expression.adapters.esm.EsmModelAdapter;
 import hu.blackbelt.judo.meta.script.adapters.ScriptModelAdapter;
 
+import javax.swing.text.html.Option;
 import java.util.*;
 
 public class EsmScriptModelAdapter implements ScriptModelAdapter<NamespaceElement, Primitive, EnumerationType, Class, PrimitiveTypedElement, ReferenceTypedElement, TransferObjectType, PrimitiveTypedElement, ReferenceTypedElement, Sequence, hu.blackbelt.judo.meta.esm.measure.Measure, hu.blackbelt.judo.meta.esm.measure.Unit, Operation, Parameter> {
@@ -118,13 +119,12 @@ public class EsmScriptModelAdapter implements ScriptModelAdapter<NamespaceElemen
 
 	@Override
 	public boolean isBound(Operation operation) {
-		return OperationType.INSTANCE.equals(operation.getOperationType())
-			   && (operation.eContainer() instanceof EntityType);
+		return OperationType.INSTANCE.equals(operation.getOperationType()) && (operation.eContainer() instanceof EntityType);
 	}
 
 	@Override
 	public Optional<Class> getOperationThisType(Operation operation) {
-		return isBound(operation) ? Optional.of((Class) operation.eContainer()) : null;
+		return isBound(operation) ? Optional.of((Class) operation.eContainer()) : Optional.empty();
 	}
 
 	@Override
@@ -173,8 +173,8 @@ public class EsmScriptModelAdapter implements ScriptModelAdapter<NamespaceElemen
 	public boolean isRequiredTransferRelation(ReferenceTypedElement relation) {
 		boolean result = false;
 		if (relation instanceof RelationFeature) {
-			result = relation.getLower() > 0 && (((RelationFeature) relation).getDefaultExpression() == null
-												 || ((RelationFeature) relation).getDefaultExpression().isEmpty());
+			String defaultExpression = ((RelationFeature) relation).getDefaultExpression();
+			result = relation.getLower() > 0 && (defaultExpression == null || defaultExpression.isEmpty());
 		}
 		return result;
 	}
