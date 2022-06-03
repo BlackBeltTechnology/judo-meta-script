@@ -1,20 +1,12 @@
 package hu.blackbelt.judo.meta.script.builder.jcl;
 
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Optional;
-
-import org.eclipse.emf.ecore.EObject;
-
 import hu.blackbelt.judo.meta.expression.Expression;
 import hu.blackbelt.judo.meta.expression.builder.jql.ExpressionBuildingVariableResolver;
 import hu.blackbelt.judo.meta.expression.builder.jql.JqlExpressionBuildingContext;
 import hu.blackbelt.judo.meta.expression.variable.Variable;
-import hu.blackbelt.judo.meta.script.builder.jcl.JclScriptBuildingContext.JclContextGraphNode;
+import org.eclipse.emf.ecore.EObject;
+
+import java.util.*;
 
 public class JclScriptBuildingContext<OP> implements ExpressionBuildingVariableResolver {
 
@@ -27,7 +19,7 @@ public class JclScriptBuildingContext<OP> implements ExpressionBuildingVariableR
 
 	public static class JclContextGraphNode extends JqlExpressionBuildingContext {
 		private JclContextGraphNode parent;
-		
+
 		public JclContextGraphNode(JclContextGraphNode parent) {
 			this.parent = parent;
 		}
@@ -52,13 +44,13 @@ public class JclScriptBuildingContext<OP> implements ExpressionBuildingVariableR
 		public JclContextGraphNode getParent() {
 			return parent;
 		}
-		
+
 		@Override
-		public boolean resolveOnlyCurrentLambdaScope() {		    
+		public boolean resolveOnlyCurrentLambdaScope() {
 		    return false;
 		}
 	}
-	
+
 	public void addError(String description, EObject jclObject) {
 		errors.add(new JclScriptBuildingError(description, jclObject));
 	}
@@ -74,16 +66,16 @@ public class JclScriptBuildingContext<OP> implements ExpressionBuildingVariableR
 	private void pushContext() {
 		this.currentContext = new JclContextGraphNode(currentContext);
 	}
-	
+
 	/**
-	 * 
+	 *
 	 * @param contextCreator The object which yields in creating the new context.
 	 */
 	public void pushContext(EObject contextCreator) {
 		pushContext();
 		contextCreatorMap.put(contextCreator, currentContext);
 	}
-	
+
 	public JclContextGraphNode findContextForCreator(EObject contextCreator) {
 		EObject contextCreatorCandidate = contextCreator;
 		JclContextGraphNode scopedContext = null;
@@ -153,10 +145,15 @@ public class JclScriptBuildingContext<OP> implements ExpressionBuildingVariableR
 	}
 
 	@Override
-	public Object getInputParameterType() {
-		throw new UnsupportedOperationException("Parameterized JCL expressions are not supported");
+	public void setInputParameterType(Object inputParameterType) {
+		throw new UnsupportedOperationException("Input parameter type should be defined during transformation based on parsed parameters!");
 	}
-	
+
+	@Override
+	public Object getInputParameterType() {
+		throw new UnsupportedOperationException("Input parameter type is defined during transformation based on parsed parameters!");
+	}
+
     @Override
     public Optional<String> getContextNamespace() {
         return Optional.ofNullable(contextNamespace);
@@ -207,7 +204,7 @@ public class JclScriptBuildingContext<OP> implements ExpressionBuildingVariableR
 	public void removeVariable(Variable variable) {
 		getCurrentContext().removeVariable(variable);
 	}
-	
+
 	@Override
 	public boolean resolveOnlyCurrentLambdaScope() {
 	    return false;
@@ -222,6 +219,6 @@ public class JclScriptBuildingContext<OP> implements ExpressionBuildingVariableR
     public void popVariableScope() {
         getCurrentContext().popVariableScope();
     }
-	
-	
+
+
 }

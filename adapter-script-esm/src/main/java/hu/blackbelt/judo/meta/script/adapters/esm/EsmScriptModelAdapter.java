@@ -1,9 +1,7 @@
 package hu.blackbelt.judo.meta.script.adapters.esm;
 
 import hu.blackbelt.judo.meta.esm.namespace.NamespaceElement;
-import hu.blackbelt.judo.meta.esm.operation.Operation;
-import hu.blackbelt.judo.meta.esm.operation.OperationType;
-import hu.blackbelt.judo.meta.esm.operation.Parameter;
+import hu.blackbelt.judo.meta.esm.operation.*;
 import hu.blackbelt.judo.meta.esm.runtime.EsmUtils;
 import hu.blackbelt.judo.meta.esm.structure.Class;
 import hu.blackbelt.judo.meta.esm.structure.*;
@@ -13,12 +11,10 @@ import hu.blackbelt.judo.meta.expression.TypeName;
 import hu.blackbelt.judo.meta.expression.adapters.esm.EsmModelAdapter;
 import hu.blackbelt.judo.meta.script.adapters.ScriptModelAdapter;
 
-import java.util.Collections;
-import java.util.List;
-import java.util.Optional;
+import javax.swing.text.html.Option;
+import java.util.*;
 
-public class EsmScriptModelAdapter implements
-		ScriptModelAdapter<NamespaceElement, Primitive, EnumerationType, Class, PrimitiveTypedElement, ReferenceTypedElement, TransferObjectType, PrimitiveTypedElement, ReferenceTypedElement, Sequence, hu.blackbelt.judo.meta.esm.measure.Measure, hu.blackbelt.judo.meta.esm.measure.Unit, Operation, Parameter> {
+public class EsmScriptModelAdapter implements ScriptModelAdapter<NamespaceElement, Primitive, EnumerationType, Class, PrimitiveTypedElement, ReferenceTypedElement, TransferObjectType, PrimitiveTypedElement, ReferenceTypedElement, Sequence, hu.blackbelt.judo.meta.esm.measure.Measure, hu.blackbelt.judo.meta.esm.measure.Unit, Operation, Parameter> {
 
 	private EsmModelAdapter esmModelAdapter;
 
@@ -39,8 +35,8 @@ public class EsmScriptModelAdapter implements
 
 		TransferObjectType transferObject = (TransferObjectType) clazz;
 		Optional<Operation> optOperation = transferObject.getOperations().stream()
-				.filter(operation -> operationName.equals(operation.getName()))
-				.findAny();
+														 .filter(operation -> operationName.equals(operation.getName()))
+														 .findAny();
 
 		// if not present, operation is potentially in a super type
 		if (optOperation.isPresent()) {
@@ -58,8 +54,8 @@ public class EsmScriptModelAdapter implements
 		}
 
 		return EsmUtils.getAllOperations(transferObject).stream()
-				.filter(o -> operationName.equals(o.getName()))
-				.findAny();
+					   .filter(o -> operationName.equals(o.getName()))
+					   .findAny();
 	}
 
 	@Override
@@ -123,13 +119,12 @@ public class EsmScriptModelAdapter implements
 
 	@Override
 	public boolean isBound(Operation operation) {
-		return OperationType.INSTANCE.equals(operation.getOperationType())
-				&& (operation.eContainer() instanceof EntityType);
+		return OperationType.INSTANCE.equals(operation.getOperationType()) && (operation.eContainer() instanceof EntityType);
 	}
 
 	@Override
 	public Optional<Class> getOperationThisType(Operation operation) {
-		return isBound(operation) ? Optional.of((Class) operation.eContainer()) : null;
+		return isBound(operation) ? Optional.of((Class) operation.eContainer()) : Optional.empty();
 	}
 
 	@Override
@@ -178,10 +173,39 @@ public class EsmScriptModelAdapter implements
 	public boolean isRequiredTransferRelation(ReferenceTypedElement relation) {
 		boolean result = false;
 		if (relation instanceof RelationFeature) {
-			result = relation.getLower() > 0 && (((RelationFeature) relation).getDefaultExpression() == null
-					|| ((RelationFeature) relation).getDefaultExpression().isEmpty());
+			String defaultExpression = ((RelationFeature) relation).getDefaultExpression();
+			result = relation.getLower() > 0 && (defaultExpression == null || defaultExpression.isEmpty());
 		}
 		return result;
 	}
 
+	@Override
+	public String getPrimitiveQueryParameterName(PrimitiveTypedElement operationParameter) {
+		return operationParameter.getInput().getName();
+	}
+
+	@Override
+	public String getComplexQueryParameterName(ReferenceTypedElement operationParameter) {
+		return operationParameter.getInput().getName();
+	}
+
+	@Override
+	public Optional<? extends PrimitiveTypedElement> getPrimitiveQuery(NamespaceElement clazz, String queryName) {
+		if (!(clazz instanceof TransferObjectType) || queryName == null || queryName.isEmpty()) {
+			return Optional.empty();
+		}
+		return EsmUtils.getAllDataMembers((TransferObjectType) clazz).stream()
+					   .filter(r -> r.isIsQuery() && queryName.equals(r.getName()))
+					   .findAny();
+	}
+
+	@Override
+	public Optional<? extends ReferenceTypedElement> getComplexQuery(NamespaceElement clazz, String queryName) {
+		if (!(clazz instanceof TransferObjectType) || queryName == null || queryName.isEmpty()) {
+			return Optional.empty();
+		}
+		return EsmUtils.getAllOneWayRelationMembers((TransferObjectType) clazz).stream()
+					   .filter(r -> r.isIsQuery() && queryName.equals(r.getName()))
+					   .findAny();
+	}
 }

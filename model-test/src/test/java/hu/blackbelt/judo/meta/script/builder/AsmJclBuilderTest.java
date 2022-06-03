@@ -33,13 +33,19 @@ import org.junit.jupiter.params.provider.MethodSource;
 import java.io.File;
 import java.util.*;
 import java.util.Map.Entry;
+import java.util.function.Function;
 import java.util.stream.Stream;
 
 import static hu.blackbelt.epsilon.runtime.execution.ExecutionContext.executionContextBuilder;
 import static hu.blackbelt.epsilon.runtime.execution.contexts.EvlExecutionContext.evlExecutionContextBuilder;
 import static hu.blackbelt.epsilon.runtime.execution.model.emf.WrappedEmfModelContext.wrappedEmfModelContextBuilder;
+import static hu.blackbelt.judo.meta.asm.support.AsmModelResourceSupport.LoadArguments.asmLoadArgumentsBuilder;
+import static hu.blackbelt.judo.meta.asm.support.AsmModelResourceSupport.loadAsm;
 import static hu.blackbelt.judo.meta.expression.util.builder.ExpressionBuilders.newTypeNameBuilder;
+import static hu.blackbelt.judo.meta.measure.support.MeasureModelResourceSupport.LoadArguments.measureLoadArgumentsBuilder;
+import static hu.blackbelt.judo.meta.measure.support.MeasureModelResourceSupport.loadMeasure;
 import static hu.blackbelt.judo.meta.script.builder.jcl.JclScriptBuilder.INVALID_UNSET_CALL;
+import static hu.blackbelt.judo.meta.script.builder.jcl.jqloverride.JclNavigationFeatureTransformer.*;
 import static hu.blackbelt.judo.meta.script.support.ScriptModelResourceSupport.scriptModelResourceSupportBuilder;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.*;
@@ -63,31 +69,36 @@ public class AsmJclBuilderTest {
     private ScriptUtils scriptUtils;
 
     @BeforeEach
-    public void setup() {
-        initResources("src/test/model/asm.model", "src/test/model/measure.model");
+    public void defaultInitialization() {
+        initResources("asm.model", "measure.model");
     }
 
     private void initResources(String asmModelPath, String measureModelPath) {
+        Function<String, String> getModelPath = path -> !path.contains("src/test/model/") && path.matches("[^/\\\\]+\\.model")
+                                                        ? "src/test/model/" + path
+                                                        : path;
+        String usedAsmModelPath = getModelPath.apply(asmModelPath);
+        String usedMeasureModelPath = getModelPath.apply(measureModelPath);
         try {
-            AsmModelResourceSupport asmModelResourceSupport = AsmModelResourceSupport
-                    .loadAsm(AsmModelResourceSupport.LoadArguments.asmLoadArgumentsBuilder()
-                                     .file(new File(asmModelPath)).uri(URI.createURI("urn:test.judo-meta-asm"))
-                                     .build());
+            AsmModelResourceSupport asmModelResourceSupport =
+                    loadAsm(asmLoadArgumentsBuilder()
+                                    .file(new File(usedAsmModelPath))
+                                    .uri(URI.createURI("urn:test.judo-meta-asm"))
+                                    .build());
             asmResource = asmModelResourceSupport.getResource();
-            MeasureModelResourceSupport measureModelResourceSupport = MeasureModelResourceSupport
-                    .loadMeasure(MeasureModelResourceSupport.LoadArguments.measureLoadArgumentsBuilder()
-                                         .file(new File(measureModelPath))
-                                         .uri(URI.createURI("urn:test.judo-meta-measure")).build());
+            MeasureModelResourceSupport measureModelResourceSupport =
+                    loadMeasure(measureLoadArgumentsBuilder()
+                                        .file(new File(usedMeasureModelPath))
+                                        .uri(URI.createURI("urn:test.judo-meta-measure"))
+                                        .build());
             measureResource = measureModelResourceSupport.getResource();
 
-            scriptModelResourceSupport = scriptModelResourceSupportBuilder()
-                    .uri(URI.createFileURI("urn:test.judo-meta-script")).build();
+            scriptModelResourceSupport = scriptModelResourceSupportBuilder().uri(URI.createFileURI("urn:test.judo-meta-script")).build();
 
             scriptAdapter = new AsmScriptExpressionModelAdapter(asmModelResourceSupport.getResourceSet(),
                                                                 measureModelResourceSupport.getResourceSet());
 
-            exprAdapter = new AsmModelAdapter(asmModelResourceSupport.getResourceSet(),
-                                              measureModelResourceSupport.getResourceSet());
+            exprAdapter = new AsmModelAdapter(asmModelResourceSupport.getResourceSet(), measureModelResourceSupport.getResourceSet());
 
             expressionBuilder = new JqlExpressionBuilder<>(scriptAdapter, scriptModelResourceSupport.getResource());
             expressionBuilder.setResolveDerived(false);
@@ -104,19 +115,33 @@ public class AsmJclBuilderTest {
         Log log = new Slf4jLog();
 
         // Execution context
-        executionContext = executionContextBuilder().log(log).resourceSet(scriptModelResourceSupport.getResourceSet())
+        executionContext = executionContextBuilder()
+                .log(log)
+                .resourceSet(scriptModelResourceSupport.getResourceSet())
                 .metaModels(Collections.emptyList())
                 .modelContexts(ImmutableList.of(
-                        wrappedEmfModelContextBuilder().log(log).name("NORTHWIND").validateModel(false)
-                                .aliases(ImmutableList.of("ASM")).resource(asmResource).build(),
-                        wrappedEmfModelContextBuilder().log(log).name("NORTHWIND_MEASURES").validateModel(false)
-                                .aliases(ImmutableList.of("MEASURES")).resource(measureResource).build(),
-                        wrappedEmfModelContextBuilder().log(log).name("SCRIPT").validateModel(true)
-                                .aliases(ImmutableList.of("SCRIPT"))
-                                .resource(scriptModelResourceSupport.getResource()).build()))
+                        wrappedEmfModelContextBuilder().log(log)
+                                                       .name("NORTHWIND")
+                                                       .validateModel(false)
+                                                       .resource(asmResource)
+                                                       .aliases(ImmutableList.of("ASM"))
+                                                       .build(),
+                        wrappedEmfModelContextBuilder().log(log)
+                                                       .name("NORTHWIND_MEASURES")
+                                                       .validateModel(false)
+                                                       .resource(measureResource)
+                                                       .aliases(ImmutableList.of("MEASURES"))
+                                                       .build(),
+                        wrappedEmfModelContextBuilder().log(log)
+                                                       .name("SCRIPT")
+                                                       .validateModel(true)
+                                                       .aliases(ImmutableList.of("SCRIPT"))
+                                                       .resource(scriptModelResourceSupport.getResource())
+                                                       .build()))
                 .injectContexts(ImmutableMap.of("scriptAdapter", scriptAdapter,
                                                 "scriptUtils", scriptUtils,
-                                                "exprAdapter", exprAdapter)).build();
+                                                "exprAdapter", exprAdapter))
+                .build();
 
         // run the model / metadata loading
         executionContext.load();
@@ -124,14 +149,16 @@ public class AsmJclBuilderTest {
         // Transformation script
         executionContext.executeProgram(evlExecutionContextBuilder()
                                                 .source(new File("../model/src/main/epsilon/validations/script.evl").toURI())
-                                                .expectedErrors(Collections.emptyList()).expectedWarnings(Collections.emptyList()).build());
+                                                .expectedErrors(Collections.emptyList())
+                                                .expectedWarnings(Collections.emptyList())
+                                                .build());
 
         executionContext.commit();
         executionContext.close();
     }
 
     @AfterEach
-    void tearDown(final TestInfo testInfo) throws Exception {
+    void tearDown() {
         asmResource = null;
         measureResource = null;
         scriptAdapter = null;
@@ -146,7 +173,11 @@ public class AsmJclBuilderTest {
     @SneakyThrows
     private Script createScript(String scriptBody, String namespace, String name) {
         Script script = scriptBuilder.createScript(scriptBody,
-                                                   newTypeNameBuilder().withNamespace(namespace).withName(name).build(), "test");
+                                                   newTypeNameBuilder()
+                                                           .withNamespace(namespace)
+                                                           .withName(name)
+                                                           .build(),
+                                                   "test");
         log.debug(script.toString());
         runEpsilon();
         return script;
@@ -458,8 +489,8 @@ public class AsmJclBuilderTest {
                 " createdItem ",
                 " createdItem  ",
                 "  createdItem",
-                "  createdItem  ",
-                "  createdItem "
+                "  createdItem ",
+                "  createdItem  "
         );
     }
 
@@ -1094,9 +1125,9 @@ public class AsmJclBuilderTest {
     }
 
     @Test
-    public void testInheritedOperationCall() throws Exception {
-        tearDown(null);
-        initResources("src/test/model/TestInheritedOperationCall-asm.model", "src/test/model/TestInheritedOperationCall-measure.model");
+    public void testInheritedOperationCall() {
+        initResources("TestInheritedOperationCall-asm.model", "TestInheritedOperationCall-measure.model");
+
         createScript("var TestInheritedOperationCall::Cashier c = new TestInheritedOperationCall::Cashier(name = 'c', cashierID = 'eid')\n" +
                      "c.scheduleWork()\n",
                      "TestInheritedOperationCall", "Tester");
@@ -1202,6 +1233,84 @@ public class AsmJclBuilderTest {
         JclScriptBuildException exception = assertThrows(
                 JclScriptBuildException.class, () -> createScript(scriptEntry.getKey()));
         assertThat(exception.getMessage(), containsString(scriptEntry.getValue()));
+    }
+
+    @Test
+    public void testComplexQueryCall() {
+        initResources("ParameterizedQueryTest-asm.model", "ParameterizedQueryTest-measure.model");
+
+        assertDoesNotThrow(() -> createScript("var Tester t = new Tester(name = 'T')\n" +
+                                              "var Tester[] ts = t.cq(new QueryInput(attribute = 'T'))",
+                                              "ParameterizedQueryTest", "Tester"));
+        assertDoesNotThrow(() -> createScript("var Tester t = new Tester(name = 'T')\n" +
+                                              "var Tester tn = t.cq(new QueryInput(attribute = 'T'))!any()",
+                                              "ParameterizedQueryTest", "Tester"));
+        assertDoesNotThrow(() -> createScript("var Tester t = new Tester(name = 'T')\n" +
+                                              "var Tester tn = t.cq(new QueryInput(attribute = 'T'))!filter(_t | _t.name == 'T')!any()",
+                                              "ParameterizedQueryTest", "Tester"));
+
+        JclScriptBuildException exception =
+                assertThrows(JclScriptBuildException.class,
+                             () -> createScript("var Tester t = new Tester(name = 'T')\n" +
+                                                "var Tester[] ts = t.cq()",
+                                                "ParameterizedQueryTest", "Tester"));
+        assertThat(exception.getMessage(), containsString(EMPTY_QUERY_INPUT));
+
+        JclScriptBuildException exception1 =
+                assertThrows(JclScriptBuildException.class,
+                             () -> createScript("var Tester t = new Tester(name = 'T')\n" +
+                                                "var Tester[] ts = t.ss(new QueryInput(attribute = 'T'))",
+                                                "ParameterizedQueryTest", "Tester"));
+        assertThat(exception1.getMessage(),
+                   containsString(String.format(UNKNOWN_CALLABLE_FEATURE_FORMAT, "ParameterizedQueryTest._default_transferobjecttypes.Tester", "ss")));
+
+        JclScriptBuildException exception2 =
+                assertThrows(JclScriptBuildException.class,
+                             () -> createScript("var Tester[] ts = Tester.cq(new QueryInput(attribute = 'T'))",
+                                                "ParameterizedQueryTest", "Tester"));
+        assertThat(exception2.getMessage(),
+                   containsString(String.format(UNSUPPORTED_STATIC_QUERY_CALL_FORMAT, "ParameterizedQueryTest._default_transferobjecttypes.Tester", "cq")));
+    }
+
+    @Test
+    public void testPrimitiveQueryCall() {
+        initResources("ParameterizedQueryTest-asm.model", "ParameterizedQueryTest-measure.model");
+
+        assertDoesNotThrow(() -> createScript("var Tester t = new Tester(name = 'T')\n" +
+                                              "var Tester tnew = new Tester(name = t.pq(new QueryInput(attribute = 'T')))",
+                                              "ParameterizedQueryTest", "Tester"));
+        assertDoesNotThrow(() -> createScript("var Tester t = new Tester(name = 'T')\n" +
+                                              "var ParameterizedQueryTest::types::String s = t.pq(new QueryInput(attribute = 'T'))" +
+                                              "var Tester tnew = new Tester(name = s)",
+                                              "ParameterizedQueryTest", "Tester"));
+        assertDoesNotThrow(() -> createScript("var Tester t = new Tester(name = 'T')\n" +
+                                              "var ParameterizedQueryTest::types::String s = t.pq(new QueryInput(attribute = 'T'))!first(1)" +
+                                              "var Tester tnew = new Tester(name = s)",
+                                              "ParameterizedQueryTest", "Tester"));
+
+        JclScriptBuildException exception =
+                assertThrows(JclScriptBuildException.class,
+                             () -> createScript("var Tester t = new Tester(name = 'T')\n" +
+                                                "var ParameterizedQueryTest::types::String s = t.pq()",
+                                                "ParameterizedQueryTest", "Tester"));
+        assertThat(exception.getMessage(), containsString(EMPTY_QUERY_INPUT));
+
+        JclScriptBuildException exception1 =
+                assertThrows(JclScriptBuildException.class,
+                             () -> createScript("var Tester t = new Tester(name = 'T')\n" +
+                                                "var ParameterizedQueryTest::types::String s = t.ss(new QueryInput(attribute = 'T'))" +
+                                                "var Tester tnew = new Tester(name = s)",
+                                                "ParameterizedQueryTest", "Tester"));
+        assertThat(exception1.getMessage(),
+                   containsString(String.format(UNKNOWN_CALLABLE_FEATURE_FORMAT, "ParameterizedQueryTest._default_transferobjecttypes.Tester", "ss")));
+
+        JclScriptBuildException exception2 =
+                assertThrows(JclScriptBuildException.class,
+                             () -> createScript("var ParameterizedQueryTest::types::String s = Tester.pq(new QueryInput(attribute = 'T'))" +
+                                                "var Tester tnew = new Tester(name = s)",
+                                                "ParameterizedQueryTest", "Tester"));
+        assertThat(exception2.getMessage(),
+                containsString(String.format(UNSUPPORTED_STATIC_QUERY_CALL_FORMAT, "ParameterizedQueryTest._default_transferobjecttypes.Tester", "pq")));
     }
 
 }
