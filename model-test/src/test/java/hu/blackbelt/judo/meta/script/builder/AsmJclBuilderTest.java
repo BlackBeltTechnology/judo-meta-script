@@ -4,7 +4,7 @@ import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
 import hu.blackbelt.epsilon.runtime.execution.ExecutionContext;
 import hu.blackbelt.epsilon.runtime.execution.api.Log;
-import hu.blackbelt.epsilon.runtime.execution.impl.Slf4jLog;
+import hu.blackbelt.epsilon.runtime.execution.impl.BufferedSlf4jLogger;
 import hu.blackbelt.judo.meta.asm.support.AsmModelResourceSupport;
 import hu.blackbelt.judo.meta.expression.adapters.asm.AsmModelAdapter;
 import hu.blackbelt.judo.meta.expression.builder.jql.JqlExpressionBuilder;
@@ -112,36 +112,36 @@ public class AsmJclBuilderTest {
     }
 
     private void runEpsilon() throws Exception {
-        Log log = new Slf4jLog();
-
         // Execution context
-        executionContext = executionContextBuilder()
-                .log(log)
-                .resourceSet(scriptModelResourceSupport.getResourceSet())
-                .metaModels(Collections.emptyList())
-                .modelContexts(ImmutableList.of(
-                        wrappedEmfModelContextBuilder().log(log)
-                                                       .name("NORTHWIND")
-                                                       .validateModel(false)
-                                                       .resource(asmResource)
-                                                       .aliases(ImmutableList.of("ASM"))
-                                                       .build(),
-                        wrappedEmfModelContextBuilder().log(log)
-                                                       .name("NORTHWIND_MEASURES")
-                                                       .validateModel(false)
-                                                       .resource(measureResource)
-                                                       .aliases(ImmutableList.of("MEASURES"))
-                                                       .build(),
-                        wrappedEmfModelContextBuilder().log(log)
-                                                       .name("SCRIPT")
-                                                       .validateModel(true)
-                                                       .aliases(ImmutableList.of("SCRIPT"))
-                                                       .resource(scriptModelResourceSupport.getResource())
-                                                       .build()))
-                .injectContexts(ImmutableMap.of("scriptAdapter", scriptAdapter,
-                                                "scriptUtils", scriptUtils,
-                                                "exprAdapter", exprAdapter))
-                .build();
+        try (Log bufferedLog = new BufferedSlf4jLogger(log)) {
+            executionContext = executionContextBuilder()
+                    .log(bufferedLog)
+                    .resourceSet(scriptModelResourceSupport.getResourceSet())
+                    .metaModels(Collections.emptyList())
+                    .modelContexts(ImmutableList.of(
+                            wrappedEmfModelContextBuilder().log(bufferedLog)
+                                                           .name("NORTHWIND")
+                                                           .validateModel(false)
+                                                           .resource(asmResource)
+                                                           .aliases(ImmutableList.of("ASM"))
+                                                           .build(),
+                            wrappedEmfModelContextBuilder().log(bufferedLog)
+                                                           .name("NORTHWIND_MEASURES")
+                                                           .validateModel(false)
+                                                           .resource(measureResource)
+                                                           .aliases(ImmutableList.of("MEASURES"))
+                                                           .build(),
+                            wrappedEmfModelContextBuilder().log(bufferedLog)
+                                                           .name("SCRIPT")
+                                                           .validateModel(true)
+                                                           .aliases(ImmutableList.of("SCRIPT"))
+                                                           .resource(scriptModelResourceSupport.getResource())
+                                                           .build()))
+                    .injectContexts(ImmutableMap.of("scriptAdapter", scriptAdapter,
+                                                    "scriptUtils", scriptUtils,
+                                                    "exprAdapter", exprAdapter))
+                    .build();
+        }
 
         // run the model / metadata loading
         executionContext.load();
