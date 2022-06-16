@@ -66,31 +66,32 @@
 		<timestamp>${maven.build.timestamp}</timestamp>
 		<maven.build.timestamp.format>yyyyMMddHHmmss</maven.build.timestamp.format>
 
-		<epsilon-runtime-version>1.4.0.20220608_125416_42b1cd6e_develop</epsilon-runtime-version>
-		<epsilon-runtime-eclipse-version>1.4.0.20220608_130119_180c71c5_develop</epsilon-runtime-eclipse-version>
+		<epsilon-runtime-version>1.4.0.20220616_093846_72efef9e_develop</epsilon-runtime-version>
+		<epsilon-runtime-eclipse-version>1.4.0.20220616_120313_0d84d4a0_develop</epsilon-runtime-eclipse-version>
 
 		<src.dir>src/main</src.dir>
 
 		<maven.compiler.source>11</maven.compiler.source>
 		<maven.compiler.target>11</maven.compiler.target>
-		<tycho-version>2.6.0</tycho-version>
+		<tycho-version>2.7.3</tycho-version>
 
         <emf-genmodel-generator-version>1.0.2.20220330_082302_0cadb6da_develop</emf-genmodel-generator-version>
 		<judo-genmodel-generator-version>1.0.1.20220405_155701_8eaa7eb0_develop</judo-genmodel-generator-version>
 		<judo-epp-common-version>4.22.0.20220316_195019_68b6d470_develop</judo-epp-common-version>
 
-		<judo-meta-psm-version>1.1.0.20220405_162250_fee181a8_develop</judo-meta-psm-version>
-        <judo-meta-asm-version>1.1.0.20220405_162156_c69f1a74_develop</judo-meta-asm-version>
-        <judo-meta-esm-version>1.1.0.20220405_162202_08801cc6_develop</judo-meta-esm-version>
-        <judo-meta-measure-version>1.0.0.20220405_162220_28539f03_develop</judo-meta-measure-version>
-        <judo-meta-expression-version>1.0.1.20220603_132743_7113fbf4_develop</judo-meta-expression-version>
-        <judo-meta-jcl-version>1.0.1.20220405_161807_52e7b547_develop</judo-meta-jcl-version>
-        <judo-meta-jql-version>1.0.1.20220405_161348_f273cd5a_develop</judo-meta-jql-version>
+		<judo-meta-psm-version>1.1.0.20220616_130458_6bde2e8a_develop</judo-meta-psm-version>
+        <judo-meta-asm-version>1.1.0.20220616_125224_61404e35_develop</judo-meta-asm-version>
+        <judo-meta-esm-version>1.1.0.20220616_130704_ec64052c_develop</judo-meta-esm-version>
+        <judo-meta-measure-version>1.0.0.20220616_130413_8b5d8659_develop</judo-meta-measure-version>
+        <judo-meta-expression-version>1.0.1.20220616_140151_782c52a4_develop</judo-meta-expression-version>
+        <judo-meta-jcl-version>1.0.1.20220616_141154_ab8e9f5d_develop</judo-meta-jcl-version>
+        <judo-meta-jql-version>1.0.1.20220616_130213_845c05f1_develop</judo-meta-jql-version>
 
 		<xtext-version>2.22.0</xtext-version>
 		<emf-mwe2-launch-version>2.12.1</emf-mwe2-launch-version>
 		<slf4j-version>1.7.36</slf4j-version>
 		<surefire-version>3.0.0-M5</surefire-version>
+		<!--suppress UnresolvedMavenProperty -->
 		<logback-test-config>${maven.multiModuleProjectDirectory}/logback-test.xml</logback-test-config>
 
 		<karaf-version>4.3.3</karaf-version>
@@ -582,6 +583,13 @@
 	<dependencyManagement>
 		<dependencies>
 			<dependency>
+				<groupId>fr.jmini.ecentral</groupId>
+				<artifactId>eclipse-platform-dependencies</artifactId>
+				<version>4.18</version>
+				<type>pom</type>
+				<scope>import</scope>
+			</dependency>
+			<dependency>
 				<groupId>hu.blackbelt.judo.meta</groupId>
 				<artifactId>hu.blackbelt.judo.meta.script.model</artifactId>
 				<version>${project.version}</version>
@@ -677,14 +685,17 @@
 
 	<dependencies>
 		<dependency>
+			<groupId>ch.qos.logback</groupId>
+			<artifactId>logback-classic</artifactId>
+			<scope>provided</scope>
+		</dependency>
+		<dependency>
 			<groupId>org.eclipse.emf</groupId>
 			<artifactId>org.eclipse.emf.ecore</artifactId>
-			<version>2.18.0</version>
 		</dependency>
 		<dependency>
 			<groupId>org.eclipse.emf</groupId>
 			<artifactId>org.eclipse.emf.common</artifactId>
-			<version>2.16.0</version>
 		</dependency>
 		<dependency>
 			<groupId>org.osgi</groupId>
@@ -899,5 +910,82 @@
 				</plugins>
 			</build>
 		</profile>
+
+        <profile>
+            <activation>
+                <activeByDefault>false</activeByDefault>
+            </activation>
+            <id>update-category-versions</id>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>com.google.code.maven-replacer-plugin</groupId>
+                        <artifactId>replacer</artifactId>
+                        <version>1.5.3</version>
+                        <executions>
+                            <execution>
+                                <phase>validate</phase>
+                                <goals>
+                                    <goal>replace</goal>
+                                </goals>
+                            </execution>
+                        </executions>
+                        <configuration>
+                            <file>${project.basedir}/category.xml</file>
+                            <replacements>
+                                <!-- EPP Common -->
+                                <replacement>
+                                    <token>(repository-reference\ location\=\")(.*?)(judo-epp-common\/)(.*?)(\")</token>
+                                    <value>repository-reference location="$2$3${judo-epp-common-version}"</value>
+                                </replacement>
+
+                                <!-- ASM -->
+                                <replacement>
+                                    <token>(repository-reference\ location\=\")(.*?)(judo-meta-asm\/)(.*?)(\")</token>
+                                    <value>repository-reference location="$2$3${judo-meta-asm-version}"</value>
+                                </replacement>
+
+                                <!-- ESM -->
+                                <replacement>
+                                    <token>(repository-reference\ location\=\")(.*?)(judo-meta-esm\/)(.*?)(\")</token>
+                                    <value>repository-reference location="$2$3${judo-meta-esm-version}"</value>
+                                </replacement>
+
+                                <!-- Measure -->
+                                <replacement>
+                                    <token>(repository-reference\ location\=\")(.*?)(judo-meta-measure\/)(.*?)(\")</token>
+                                    <value>repository-reference location="$2$3${judo-meta-measure-version}"</value>
+                                </replacement>
+
+                                <!-- JQL -->
+                                <replacement>
+                                    <token>(repository-reference\ location\=\")(.*?)(judo-meta-jql\/)(.*?)(\")</token>
+                                    <value>repository-reference location="$2$3${judo-meta-jql-version}"</value>
+                                </replacement>
+
+                                <!-- JCL -->
+                                <replacement>
+                                    <token>(repository-reference\ location\=\")(.*?)(judo-meta-jcl\/)(.*?)(\")</token>
+                                    <value>repository-reference location="$2$3${judo-meta-jcl-version}"</value>
+                                </replacement>
+
+                                <!-- Expression -->
+                                <replacement>
+                                    <token>(repository-reference\ location\=\")(.*?)(judo-meta-expression\/)(.*?)(\")</token>
+                                    <value>repository-reference location="$2$3${judo-meta-expression-version}"</value>
+                                </replacement>
+
+                                <!-- Epsilon Runtime -->
+                                <replacement>
+                                    <token>(repository-reference\ location\=\")(.*?)(epsilon-runtime-eclipse\/)(.*?)(\")</token>
+                                    <value>repository-reference location="$2$3${epsilon-runtime-eclipse-version}"</value>
+                                </replacement>
+                            </replacements>
+                            <regex>true</regex>
+                        </configuration>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
 	</profiles>
 </project>
