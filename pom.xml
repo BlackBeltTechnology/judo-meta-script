@@ -77,15 +77,15 @@
 
         <emf-genmodel-generator-version>1.0.2.20220330_082302_0cadb6da_develop</emf-genmodel-generator-version>
 		<judo-genmodel-generator-version>1.0.1.20220405_155701_8eaa7eb0_develop</judo-genmodel-generator-version>
-		<judo-epp-common-version>4.22.0.20220316_195019_68b6d470_develop</judo-epp-common-version>
+		<judo-epp-common-version>4.23.0.20220616_204655_940b5c26_feature_Update_to_2022_03</judo-epp-common-version>
 
-		<judo-meta-psm-version>1.1.0.20220616_130458_6bde2e8a_develop</judo-meta-psm-version>
-        <judo-meta-asm-version>1.1.0.20220616_125224_61404e35_develop</judo-meta-asm-version>
-        <judo-meta-esm-version>1.1.0.20220616_130704_ec64052c_develop</judo-meta-esm-version>
-        <judo-meta-measure-version>1.0.0.20220616_130413_8b5d8659_develop</judo-meta-measure-version>
-        <judo-meta-expression-version>1.0.1.20220616_140151_782c52a4_develop</judo-meta-expression-version>
-        <judo-meta-jcl-version>1.0.1.20220616_141154_ab8e9f5d_develop</judo-meta-jcl-version>
-        <judo-meta-jql-version>1.0.1.20220616_130213_845c05f1_develop</judo-meta-jql-version>
+        <judo-meta-psm-version>1.1.0.20220616_233527_1f1d6701_feature_JNG_3784_FixingTycho</judo-meta-psm-version>
+        <judo-meta-asm-version>1.1.0.20220616_233557_c20986c3_feature_JNG_3784_FixingTycho</judo-meta-asm-version>
+        <judo-meta-esm-version>1.1.0.20220616_233610_9dfe1524_feature_JNG_3784_FixingTycho</judo-meta-esm-version>
+        <judo-meta-measure-version>1.0.0.20220616_233813_180a2739_feature_JNG_3784_FixingTycho</judo-meta-measure-version>
+        <judo-meta-expression-version>1.0.1.20220616_235047_08db5e0f_feature_JNG_3784_FixingTycho</judo-meta-expression-version>
+        <judo-meta-jcl-version>1.0.1.20220616_234910_c257cce9_feature_JNG_3784_FixingTycho</judo-meta-jcl-version>
+        <judo-meta-jql-version>1.0.1.20220616_233726_d15ba154_feature_JNG_3784_FixingTycho</judo-meta-jql-version>
 
 		<xtext-version>2.22.0</xtext-version>
 		<emf-mwe2-launch-version>2.12.1</emf-mwe2-launch-version>
@@ -537,6 +537,17 @@
 							</goals>
 						</execution>
 					</executions>
+				</plugin>
+
+				<plugin>
+					<groupId>org.eclipse.tycho</groupId>
+					<artifactId>tycho-packaging-plugin</artifactId>
+					<version>${tycho-version}</version>
+					<configuration>
+						<!-- required to have valid consumable Maven artifacts
+						https://github.com/eclipse/tycho/issues/781 -->
+						<skipPomGeneration>true</skipPomGeneration>
+					</configuration>
 				</plugin>
 
 				<plugin>
