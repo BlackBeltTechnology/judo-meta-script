@@ -4,12 +4,11 @@ import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
 import hu.blackbelt.epsilon.runtime.execution.ExecutionContext;
 import hu.blackbelt.epsilon.runtime.execution.api.Log;
-import hu.blackbelt.epsilon.runtime.execution.impl.Slf4jLog;
+import hu.blackbelt.epsilon.runtime.execution.impl.BufferedSlf4jLogger;
 import hu.blackbelt.judo.meta.asm.runtime.AsmUtils;
 import hu.blackbelt.judo.meta.asm.support.AsmModelResourceSupport;
 import hu.blackbelt.judo.meta.expression.TypeName;
 import hu.blackbelt.judo.meta.expression.builder.jql.JqlExpressionBuilder;
-import hu.blackbelt.judo.meta.expression.constant.util.builder.BooleanConstantBuilder;
 import hu.blackbelt.judo.meta.measure.Measure;
 import hu.blackbelt.judo.meta.measure.Unit;
 import hu.blackbelt.judo.meta.measure.support.MeasureModelResourceSupport;
@@ -20,13 +19,12 @@ import hu.blackbelt.judo.meta.script.binding.OperationBinding;
 import hu.blackbelt.judo.meta.script.builder.jcl.JclScriptBuildException;
 import hu.blackbelt.judo.meta.script.builder.jcl.JclScriptBuilder;
 import hu.blackbelt.judo.meta.script.support.ScriptModelResourceSupport;
+import lombok.extern.slf4j.Slf4j;
 import org.eclipse.emf.common.util.URI;
 import org.eclipse.emf.ecore.*;
 import org.eclipse.emf.ecore.resource.Resource;
 import org.eclipse.emf.ecore.util.EcoreUtil;
 import org.junit.jupiter.api.*;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 import java.io.File;
 import java.util.Collection;
@@ -40,11 +38,10 @@ import static hu.blackbelt.judo.meta.script.binding.util.builder.BindingBuilders
 import static hu.blackbelt.judo.meta.script.support.ScriptModelResourceSupport.scriptModelResourceSupportBuilder;
 import static hu.blackbelt.judo.meta.script.util.builder.ScriptBuilders.*;
 
+@Slf4j
 public class AsmBindingValidationTest {
 
 	private JqlExpressionBuilder<EClassifier, EDataType, EEnum, EClass, EAttribute, EReference, EClass, EAttribute, EReference, EClassifier, Measure, Unit> expressionBuilder;
-	private static final Log log = new Slf4jLog();
-	private static final Logger logger = LoggerFactory.getLogger(AsmBindingValidationTest.class.getName());
 
 	private Resource asmResource;
 	private Resource measureResource;
@@ -105,19 +102,21 @@ public class AsmBindingValidationTest {
 	private void runEpsilon(Collection<String> expectedErrors, Collection<String> expectedWarnings ) throws Exception {
 
 		// Execution context
-		executionContext = executionContextBuilder().log(log).resourceSet(scriptModelResourceSupport.getResourceSet())
-				.metaModels(Collections.emptyList())
-				.modelContexts(ImmutableList.of(
-						wrappedEmfModelContextBuilder().log(log).name("NORTHWIND").validateModel(false)
-								.aliases(ImmutableList.of("ASM")).resource(asmResource).build(),
-						wrappedEmfModelContextBuilder().log(log).name("NORTHWIND_MEASURES").validateModel(false)
-								.aliases(ImmutableList.of("MEASURES")).resource(measureResource).build(),
-						wrappedEmfModelContextBuilder().log(log).name("SCRIPT").validateModel(false)
-								.aliases(ImmutableList.of("SCRIPT"))
-								.resource(scriptModelResourceSupport.getResource()).build()))
-				.injectContexts(ImmutableMap.of("exprAdapter", exprAdapter,
-											"scriptUtils",scriptUtils,
-											"scriptAdapter", scriptAdapter)).build();
+		try (Log bufferedLog = new BufferedSlf4jLogger(log)) {
+			executionContext = executionContextBuilder().log(bufferedLog).resourceSet(scriptModelResourceSupport.getResourceSet())
+					.metaModels(Collections.emptyList())
+					.modelContexts(ImmutableList.of(
+							wrappedEmfModelContextBuilder().log(bufferedLog).name("NORTHWIND").validateModel(false)
+									.aliases(ImmutableList.of("ASM")).resource(asmResource).build(),
+							wrappedEmfModelContextBuilder().log(bufferedLog).name("NORTHWIND_MEASURES").validateModel(false)
+									.aliases(ImmutableList.of("MEASURES")).resource(measureResource).build(),
+							wrappedEmfModelContextBuilder().log(bufferedLog).name("SCRIPT").validateModel(false)
+									.aliases(ImmutableList.of("SCRIPT"))
+									.resource(scriptModelResourceSupport.getResource()).build()))
+					.injectContexts(ImmutableMap.of("exprAdapter", exprAdapter,
+												"scriptUtils",scriptUtils,
+												"scriptAdapter", scriptAdapter)).build();
+		}
 
 		// run the model / metadata loading
 		executionContext.load();
