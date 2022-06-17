@@ -77,15 +77,15 @@
 
         <emf-genmodel-generator-version>1.0.2.20220330_082302_0cadb6da_develop</emf-genmodel-generator-version>
 		<judo-genmodel-generator-version>1.0.1.20220405_155701_8eaa7eb0_develop</judo-genmodel-generator-version>
-		<judo-epp-common-version>4.23.0.20220616_204655_940b5c26_feature_Update_to_2022_03</judo-epp-common-version>
+		<judo-epp-common-version>4.23.0.20220617_120427_1e370db3_develop</judo-epp-common-version>
 
-        <judo-meta-psm-version>1.1.0.20220616_233527_1f1d6701_feature_JNG_3784_FixingTycho</judo-meta-psm-version>
-        <judo-meta-asm-version>1.1.0.20220616_233557_c20986c3_feature_JNG_3784_FixingTycho</judo-meta-asm-version>
-        <judo-meta-esm-version>1.1.0.20220616_233610_9dfe1524_feature_JNG_3784_FixingTycho</judo-meta-esm-version>
-        <judo-meta-measure-version>1.0.0.20220616_233813_180a2739_feature_JNG_3784_FixingTycho</judo-meta-measure-version>
-        <judo-meta-expression-version>1.0.1.20220616_235047_08db5e0f_feature_JNG_3784_FixingTycho</judo-meta-expression-version>
-        <judo-meta-jcl-version>1.0.1.20220616_234910_c257cce9_feature_JNG_3784_FixingTycho</judo-meta-jcl-version>
-        <judo-meta-jql-version>1.0.1.20220616_233726_d15ba154_feature_JNG_3784_FixingTycho</judo-meta-jql-version>
+        <judo-meta-psm-version>1.1.0.20220617_192419_7c6cd643_develop</judo-meta-psm-version>
+        <judo-meta-asm-version>1.1.0.20220617_192358_f467dc3f_develop</judo-meta-asm-version>
+        <judo-meta-esm-version>1.1.0.20220617_163909_f8e8cda8_develop</judo-meta-esm-version>
+        <judo-meta-measure-version>1.0.0.20220617_192409_b95a7f05_develop</judo-meta-measure-version>
+        <judo-meta-expression-version>1.0.1.20220617_192809_f942fc1b_develop</judo-meta-expression-version>
+        <judo-meta-jcl-version>1.0.1.20220617_192102_8fac5af7_develop</judo-meta-jcl-version>
+        <judo-meta-jql-version>1.0.1.20220617_120749_c65368da_develop</judo-meta-jql-version>
 
 		<xtext-version>2.22.0</xtext-version>
 		<emf-mwe2-launch-version>2.12.1</emf-mwe2-launch-version>
