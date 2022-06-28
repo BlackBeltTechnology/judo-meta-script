@@ -21,7 +21,7 @@
         <dependency>
             <groupId>hu.blackbelt.judo.meta</groupId>
             <artifactId>hu.blackbelt.judo.meta.expression.model.adapter.esm</artifactId>
-            <version>${judo-meta-expression-version}</version>
+            <version>${judo-meta-expression-esm-version}</version>
         </dependency>
         <dependency>
             <groupId>hu.blackbelt.judo.meta</groupId>
