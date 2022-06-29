@@ -73,6 +73,6 @@
     <repository-reference location="https://nexus.judo.technology/repository/p2/judo-meta-measure/1.0.0.20220629_125044_16e15b24_develop" enabled="true" />
     <repository-reference location="https://nexus.judo.technology/repository/p2/judo-meta-jql/1.0.1.20220629_123627_2802d30e_develop" enabled="true" />
     <repository-reference location="https://nexus.judo.technology/repository/p2/judo-meta-jcl/1.0.1.20220629_124146_35511cb7_develop" enabled="true" />
-    <repository-reference location="https://nexus.judo.technology/repository/p2/judo-meta-expression/1.0.1.20220629_130101_a1e14717_develop" enabled="true" />
+    <repository-reference location="https://nexus.judo.technology/repository/p2/judo-meta-expression/1.0.1.20220629_162820_56ca208c_develop" enabled="true" />
 	-->
 </site>
