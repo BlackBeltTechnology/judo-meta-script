@@ -68,11 +68,11 @@
    <repository-reference location="https://nexus.judo.technology/repository/p2/judo-epp-common/4.23.0.20220617_120427_1e370db3_develop" enabled="true" />
    <repository-reference location="https://nexus.judo.technology/repository/p2/epsilon-runtime-eclipse/1.4.0.20220629_124147_7f70e44e_develop" enabled="true" />
 
-    <repository-reference location="https://nexus.judo.technology/repository/p2/judo-meta-asm/1.1.0.20220629_125026_5f754291_develop" enabled="true" />
+    <repository-reference location="https://nexus.judo.technology/repository/p2/judo-meta-asm/1.1.0.20220810_200335_414c916c_develop" enabled="true" />
     <repository-reference location="https://nexus.judo.technology/repository/p2/judo-meta-esm/1.1.0.20220629_125034_53b4c718_develop" enabled="true" />
-    <repository-reference location="https://nexus.judo.technology/repository/p2/judo-meta-measure/1.0.0.20220629_125044_16e15b24_develop" enabled="true" />
-    <repository-reference location="https://nexus.judo.technology/repository/p2/judo-meta-jql/1.0.1.20220629_123627_2802d30e_develop" enabled="true" />
-    <repository-reference location="https://nexus.judo.technology/repository/p2/judo-meta-jcl/1.0.1.20220629_124146_35511cb7_develop" enabled="true" />
-    <repository-reference location="https://nexus.judo.technology/repository/p2/judo-meta-expression/1.0.1.20220629_162820_56ca208c_develop" enabled="true" />
+    <repository-reference location="https://nexus.judo.technology/repository/p2/judo-meta-measure/1.0.0.20220810_200407_b462ed83_develop" enabled="true" />
+    <repository-reference location="https://nexus.judo.technology/repository/p2/judo-meta-jql/1.0.1.20220810_200808_368dac00_develop" enabled="true" />
+    <repository-reference location="https://nexus.judo.technology/repository/p2/judo-meta-jcl/1.0.1.20220824_153157_0f3ee1f2_develop" enabled="true" />
+    <repository-reference location="https://nexus.judo.technology/repository/p2/judo-meta-expression/1.0.1.20220824_153559_f9297afc_develop" enabled="true" />
 	-->
 </site>
