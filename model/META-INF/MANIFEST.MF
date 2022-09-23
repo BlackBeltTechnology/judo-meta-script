@@ -1,13 +1,13 @@
 Manifest-Version: 1.0
 Bundle-ManifestVersion: 2
-Bundle-Name: %pluginName
+Bundle-Name: JUDO Script Model
 Bundle-SymbolicName: hu.blackbelt.judo.meta.script.model;singleton:=true
-Bundle-Version: 1.0.0.qualifier
+Bundle-Version: 1.0.1
 Bundle-ClassPath: .
-Bundle-Vendor: %providerName
+Bundle-Vendor: BlackBelt Technology
 Bundle-Localization: plugin
-Bundle-RequiredExecutionEnvironment: JavaSE-1.8
-Bundle-Activator: hu.blackbelt.judo.meta.eclipse.script.Activator
+Bundle-RequiredExecutionEnvironment: JavaSE-11
+Bundle-Activator: hu.blackbelt.judo.eclipse.script.Activator
 Require-Bundle: org.eclipse.core.runtime,
  org.eclipse.emf.ecore;visibility:=reexport,
  org.eclipse.emf.ecore.xmi;visibility:=reexport,
@@ -15,13 +15,27 @@ Require-Bundle: org.eclipse.core.runtime,
  org.eclipse.epsilon.evl.emf.validation,
  org.eclipse.ui.ide,
  org.eclipse.epsilon.common,
- hu.blackbelt.epsilon.runtime.execution
+ hu.blackbelt.epsilon.runtime.execution,
+ hu.blackbelt.judo.meta.expression.model
 Export-Package: hu.blackbelt.judo.meta.script,
+ hu.blackbelt.judo.meta.script.adapters,
  hu.blackbelt.judo.meta.script.impl,
  hu.blackbelt.judo.meta.script.runtime,
  hu.blackbelt.judo.meta.script.support,
+ hu.blackbelt.judo.meta.script.operation,
+ hu.blackbelt.judo.meta.script.operation.util,
+ hu.blackbelt.judo.meta.script.operation.util.builder,
+ hu.blackbelt.judo.meta.script.query,
+ hu.blackbelt.judo.meta.script.query.util,
+ hu.blackbelt.judo.meta.script.query.util.builder,
  hu.blackbelt.judo.meta.script.util,
- hu.blackbelt.judo.meta.script.util.builder
+ hu.blackbelt.judo.meta.script.util.builder,
+ hu.blackbelt.judo.meta.script.binding,
+ hu.blackbelt.judo.meta.script.binding.util,
+ hu.blackbelt.judo.meta.script.binding.util.builder,
+ hu.blackbelt.judo.meta.script.immutable,
+ hu.blackbelt.judo.meta.script.immutable.util.builder
 Bundle-ActivationPolicy: lazy
 Automatic-Module-Name: hu.blackbelt.judo.meta.script.model
-Import-Package: org.slf4j;version="1.7.2"
+Import-Package: hu.blackbelt.judo.meta.expression,
+ org.slf4j;version="1.7.2"

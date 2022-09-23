@@ -6,22 +6,73 @@
    <feature id="hu.blackbelt.judo.meta.script.feature">
       <category name="script"/>
    </feature>
-   <category-def name="script" label="Judo Script">
-      <description>
-         Judo Script: contains all features in this build.
-      </description>
-   </category-def>
-
    <feature id="hu.blackbelt.judo.meta.script.feature.source">
       <category name="script_source"/>
    </feature>
-   <category-def name="script_source" label="Judo Script source">
+   <feature id="hu.blackbelt.judo.meta.script.adapter.asm.feature">
+      <category name="adapters"/>
+   </feature>
+   <feature id="hu.blackbelt.judo.meta.script.adapter.asm.feature.source">
+      <category name="adapters_source"/>
+   </feature>   
+   <feature id="hu.blackbelt.judo.meta.script.adapter.esm.feature">
+      <category name="adapters"/>
+   </feature>
+  <feature id="hu.blackbelt.judo.meta.script.adapter.esm.feature.source">
+      <category name="adapters_source"/>
+   </feature>
+   <feature id="hu.blackbelt.judo.meta.script.builder.jcl.asm.feature">
+      <category name="builders"/>
+   </feature>
+   <feature id="hu.blackbelt.judo.meta.script.builder.jcl.asm.feature.source">
+      <category name="builders_source"/>
+   </feature>   
+   <feature id="hu.blackbelt.judo.meta.script.builder.jcl.feature">
+      <category name="builders"/>
+   </feature>
+   <feature id="hu.blackbelt.judo.meta.script.builder.jcl.feature.source">
+      <category name="builders_source"/>
+   </feature>   
+   <category-def name="script" label="JUDO Script">
       <description>
-         Judo Script: source code.
+         JUDO Script: contains all features in this build.
+      </description>
+   </category-def>
+   <category-def name="script_source" label="JUDO Script source">
+      <description>
+         JUDO Script: source code.
+      </description>
+   </category-def>
+   <category-def name="adapters" label="JUDO Script">
+      <description>
+         JUDO Script adapters
+      </description>
+   </category-def>
+   <category-def name="adapters_source" label="JUDO Script">
+      <description>
+         JUDO Script adapters sources
+      </description>
+   </category-def>
+   <category-def name="builders" label="JUDO Script">
+      <description>
+         JUDO Script builders
+      </description>
+   </category-def>
+   <category-def name="builders_source" label="JUDO Script">
+      <description>
+         JUDO Script builders sources
       </description>
    </category-def>
 
-   <!-- This is currently ignored by Tycho, see https://bugs.eclipse.org/bugs/show_bug.cgi?id=453708 -->
-   <!-- The tycho plugin 1.5.0 will fix it -->
-   <repository-reference location="https://nexus.judo.technology/repository/p2/epsilon-runtime-eclipse/1.2.0.20191105_183445_4b0b2da_develop" enabled="true" />
+	<!--
+   <repository-reference location="https://nexus.judo.technology/repository/p2/judo-epp-common/4.23.0.20220617_120427_1e370db3_develop" enabled="true" />
+   <repository-reference location="https://nexus.judo.technology/repository/p2/epsilon-runtime-eclipse/1.4.0.20220629_124147_7f70e44e_develop" enabled="true" />
+
+    <repository-reference location="https://nexus.judo.technology/repository/p2/judo-meta-asm/1.1.0.20220901_121048_5b18a69d_develop" enabled="true" />
+    <repository-reference location="https://nexus.judo.technology/repository/p2/judo-meta-esm/1.1.0.20220831_205922_ce084765_develop" enabled="true" />
+    <repository-reference location="https://nexus.judo.technology/repository/p2/judo-meta-measure/1.0.0.20220901_121041_607ea7b1_develop" enabled="true" />
+    <repository-reference location="https://nexus.judo.technology/repository/p2/judo-meta-jql/1.0.1.20220901_121131_aff994b2_develop" enabled="true" />
+    <repository-reference location="https://nexus.judo.technology/repository/p2/judo-meta-jcl/1.0.1.20220902_155504_9ae32ba7_develop" enabled="true" />
+    <repository-reference location="https://nexus.judo.technology/repository/p2/judo-meta-expression/1.0.1.20220902_155839_54554c59_develop" enabled="true" />
+	-->
 </site>
