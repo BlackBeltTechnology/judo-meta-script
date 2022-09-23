@@ -88,12 +88,12 @@
 
         <judo-meta-psm-version>1.2.1</judo-meta-psm-version>
         <judo-meta-asm-version>1.1.1</judo-meta-asm-version>
-        <judo-meta-esm-version>1.1.0.20220921_233715_a2febb01_develop</judo-meta-esm-version>
+        <judo-meta-esm-version>1.1.0</judo-meta-esm-version>
         <judo-meta-measure-version>1.0.0</judo-meta-measure-version>
         <judo-meta-expression-version>1.0.1</judo-meta-expression-version>
-		<judo-meta-expression-esm-version>1.0.1.20220921_234927_95b898fd_develop</judo-meta-expression-esm-version>
+		<judo-meta-expression-esm-version>1.0.1</judo-meta-expression-esm-version>
 		<judo-meta-expression-asm-version>1.0.1</judo-meta-expression-asm-version>
-        <judo-meta-jcl-version>1.0.1.20220902_155504_9ae32ba7_develop</judo-meta-jcl-version>
+        <judo-meta-jcl-version>1.0.1</judo-meta-jcl-version>
         <judo-meta-jql-version>1.0.1</judo-meta-jql-version>
 
 		<xtext-version>2.28.0</xtext-version>
