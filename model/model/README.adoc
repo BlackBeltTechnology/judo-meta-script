@@ -1,0 +1,8 @@
+When editing the ecore file in Eclipse, you must edit the ecore and genmodel xml files directly afterwards:
+For Expression references replace ../../../ (or ../../ or ../, depends on the actual Eclipse project setup) with 
+platform:/resource/
+
+*replace-resource-path.sh* script can be used for this purpose.
+It accepts 1 optional parameter that overrides expression to be replaced.
+The *default value is "../.."* (which is actually "\.\./\.\." - special characters escaped).
+When passing parameter, special characters should be escaped (or not... it depends on wether regex is intended to be used or not)

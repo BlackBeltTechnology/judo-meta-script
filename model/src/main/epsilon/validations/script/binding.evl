@@ -1,0 +1,22 @@
+context SCRIPT!OperationBinding {
+	
+	constraint ScriptReturnStatementCardinalityIsValid {
+		guard: scriptAdapter.getUpperBound(scriptAdapter.getOperation(self.typeName.get(exprAdapter), self.operationName).get()) == 1 
+		check: scriptUtils.getReturnReferences(self.script).forAll( v | not scriptUtils.scriptReferenceIsMany(v))
+		message: "One or more return statement don't match the output cardinality of operation '" + self.operationName + "'"
+	}
+	
+	constraint ScriptReturnStatementCardinalityIsValidCollection {
+		guard: scriptAdapter.getUpperBound(scriptAdapter.getOperation(self.typeName.get(exprAdapter), self.operationName).get()) <> 1 
+		check: scriptUtils.getReturnReferences(self.script).forAll( v | scriptUtils.scriptReferenceIsMany(v))
+		message: "One or more return statement don't match the output cardinality of operation '" + self.operationName + "'"
+	}
+	
+	constraint ScriptReturnTypeIsValid {
+		guard: not scriptUtils.getReturnReferences(self.script).isEmpty()
+		check: scriptUtils.getReturnReferences(self.script).forAll( v | 
+			exprAdapter.getSuperTypes(v.getObjectType(exprAdapter)).including(v.getObjectType(exprAdapter))
+			.includes(scriptAdapter.getOperationReturnType(scriptAdapter.getOperation(self.typeName.get(exprAdapter), self.operationName).get()).get()))
+		message: "One or more return statement don't match the output type of operation '" + self.operationName + "'"
+	}
+}
