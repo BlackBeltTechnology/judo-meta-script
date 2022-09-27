@@ -90,9 +90,9 @@
         <judo-meta-asm-version>1.1.1</judo-meta-asm-version>
         <judo-meta-esm-version>1.1.0</judo-meta-esm-version>
         <judo-meta-measure-version>1.0.0</judo-meta-measure-version>
-        <judo-meta-expression-version>1.0.2.20220922_133351_9a8c331d_feature_JNG_3793_Support_new_functions</judo-meta-expression-version>
-		<judo-meta-expression-esm-version>1.0.2.20220926_124855_7717ca9a_feature_JNG_3793_Support_new_functions</judo-meta-expression-esm-version>
-		<judo-meta-expression-asm-version>1.0.2.20220926_125346_bcef3932_feature_JNG_3793_Support_new_functions</judo-meta-expression-asm-version>
+        <judo-meta-expression-version>1.0.2.20220927_105856_81d89843_feature_JNG_3793_Support_new_functions</judo-meta-expression-version>
+		<judo-meta-expression-esm-version>1.0.2.20220927_112052_455cd308_feature_JNG_3793_Support_new_functions</judo-meta-expression-esm-version>
+		<judo-meta-expression-asm-version>1.0.2.20220927_112549_d839bd32_feature_JNG_3793_Support_new_functions</judo-meta-expression-asm-version>
         <judo-meta-jcl-version>1.0.1</judo-meta-jcl-version>
         <judo-meta-jql-version>1.0.1</judo-meta-jql-version>
 
