@@ -50,7 +50,7 @@
       <unit id="hu.blackbelt.judo.meta.expression.builder.jql.asm.feature.feature.group" version="0.0.0"/>
     </location>
     <location includeAllPlatforms="false" includeConfigurePhase="true" includeMode="planner" includeSource="true" type="InstallableUnit">
-	  <repository location="https://nexus.judo.technology/repository/p2/judo-meta-expression-esm/1.0.2.20220927_200807_cf71eaea_develop"/>
+	  <repository location="https://nexus.judo.technology/repository/p2/judo-meta-expression-esm/1.0.2.20221004_230551_60311914_develop"/>
 	  <unit id="hu.blackbelt.judo.meta.expression.adapter.esm.feature.feature.group" version="0.0.0"/>
     </location>
     <location includeAllPlatforms="false" includeConfigurePhase="true" includeMode="planner" includeSource="true" type="InstallableUnit">
