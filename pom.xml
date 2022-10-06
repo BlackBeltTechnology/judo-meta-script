@@ -86,15 +86,15 @@
 		<judo-genmodel-generator-version>1.1.2.20221005_230703_6a1653f3_develop</judo-genmodel-generator-version>
 		<judo-epp-common-version>4.23.2.20220923_134801_d39d5940_develop</judo-epp-common-version>
 
-        <judo-meta-psm-version>1.2.2.20221005_232436_ebca40b1_develop</judo-meta-psm-version>
-        <judo-meta-asm-version>1.1.2.20221005_232439_c35b63bf_develop</judo-meta-asm-version>
+        <judo-meta-psm-version>1.2.2.20221006_004445_31fba004_develop</judo-meta-psm-version>
+        <judo-meta-asm-version>1.1.2.20221006_004501_e2ea11fc_develop</judo-meta-asm-version>
         <judo-meta-esm-version>1.1.1.20221005_232313_3f580f67_develop</judo-meta-esm-version>
-        <judo-meta-measure-version>1.0.1.20221005_232337_1ea69442_develop</judo-meta-measure-version>
-        <judo-meta-expression-version>1.0.2-SNAPSHOT</judo-meta-expression-version>
-		<judo-meta-expression-esm-version>1.0.2-SNAPSHOT</judo-meta-expression-esm-version>
-		<judo-meta-expression-asm-version>1.0.2-SNAPSHOT</judo-meta-expression-asm-version>
+        <judo-meta-measure-version>1.0.1.20221006_004558_6a14e94b_develop</judo-meta-measure-version>
+        <judo-meta-expression-version>1.0.2.20221006_142619_41d2c4d1_JNG_4140_Extend_JSL_JQL_functions</judo-meta-expression-version>
+		<judo-meta-expression-esm-version>1.0.2.20221006_143040_f87e7e59_JNG_4140_Extend_JSL_JQL_functions</judo-meta-expression-esm-version>
+		<judo-meta-expression-asm-version>1.0.2.20221006_143033_b6efe6de_JNG_4140_Extend_JSL_JQL_functions</judo-meta-expression-asm-version>
         <judo-meta-jcl-version>1.0.2.20221005_231818_94b7c0c5_develop</judo-meta-jcl-version>
-        <judo-meta-jql-version>1.0.2.20221005_231503_a3db91bb_develop</judo-meta-jql-version>
+        <judo-meta-jql-version>1.0.2.20221006_004537_4e35baab_develop</judo-meta-jql-version>
 
 		<xtext-version>2.28.0</xtext-version>
 		<emf-mwe2-launch-version>2.13.0</emf-mwe2-launch-version>
