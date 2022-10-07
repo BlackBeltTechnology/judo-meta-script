@@ -66,13 +66,13 @@
 
 	<!--
    <repository-reference location="https://nexus.judo.technology/repository/p2/judo-epp-common/4.23.2.20220923_134801_d39d5940_develop" enabled="true" />
-   <repository-reference location="https://nexus.judo.technology/repository/p2/epsilon-runtime-eclipse/1.5.1.20221005_231518_678a5c17_develop" enabled="true" />
+   <repository-reference location="https://nexus.judo.technology/repository/p2/epsilon-runtime-eclipse/1.5.1.20221006_154059_5880e34f_develop" enabled="true" />
 
-    <repository-reference location="https://nexus.judo.technology/repository/p2/judo-meta-asm/1.1.2.20221006_004501_e2ea11fc_develop" enabled="true" />
-    <repository-reference location="https://nexus.judo.technology/repository/p2/judo-meta-esm/1.1.1.20221005_232313_3f580f67_develop" enabled="true" />
-    <repository-reference location="https://nexus.judo.technology/repository/p2/judo-meta-measure/1.0.1.20221006_004558_6a14e94b_develop" enabled="true" />
-    <repository-reference location="https://nexus.judo.technology/repository/p2/judo-meta-jql/1.0.2.20221006_004537_4e35baab_develop" enabled="true" />
-    <repository-reference location="https://nexus.judo.technology/repository/p2/judo-meta-jcl/1.0.2.20221005_231818_94b7c0c5_develop" enabled="true" />
-    <repository-reference location="https://nexus.judo.technology/repository/p2/judo-meta-expression/1.0.2.20221006_142619_41d2c4d1_JNG_4140_Extend_JSL_JQL_functions" enabled="true" />
+    <repository-reference location="https://nexus.judo.technology/repository/p2/judo-meta-asm/1.1.2.20221006_173554_3d80808b_develop" enabled="true" />
+    <repository-reference location="https://nexus.judo.technology/repository/p2/judo-meta-esm/1.1.1.20221006_164951_f616a248_develop" enabled="true" />
+    <repository-reference location="https://nexus.judo.technology/repository/p2/judo-meta-measure/1.0.1.20221006_173431_e6b82cd6_develop" enabled="true" />
+    <repository-reference location="https://nexus.judo.technology/repository/p2/judo-meta-jql/1.0.2.20221006_173421_98f7c2f3_develop" enabled="true" />
+    <repository-reference location="https://nexus.judo.technology/repository/p2/judo-meta-jcl/1.0.2.20221006_173750_e2cb0177_develop" enabled="true" />
+    <repository-reference location="https://nexus.judo.technology/repository/p2/judo-meta-expression/1.0.2.20221006_173741_d75341cf_develop" enabled="true" />
 	-->
 </site>
