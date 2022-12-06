@@ -71,8 +71,8 @@
     <repository-reference location="https://nexus.judo.technology/repository/p2/judo-meta-asm/1.1.4.20221130_085619_85599a94_develop" enabled="true" />
     <repository-reference location="https://nexus.judo.technology/repository/p2/judo-meta-esm/1.1.1.20221123_202758_74311053_develop" enabled="true" />
     <repository-reference location="https://nexus.judo.technology/repository/p2/judo-meta-measure/1.0.1" enabled="true" />
-    <repository-reference location="https://nexus.judo.technology/repository/p2/judo-meta-jql/1.0.4.20221130_090438_bcc88d82_develop" enabled="true" />
-    <repository-reference location="https://nexus.judo.technology/repository/p2/judo-meta-jcl/1.0.2.20221130_230645_4020fe56_develop" enabled="true" />
-    <repository-reference location="https://nexus.judo.technology/repository/p2/judo-meta-expression/1.0.4.20221130_230654_ad6c1ae9_develop" enabled="true" />
+    <repository-reference location="https://nexus.judo.technology/repository/p2/judo-meta-jql/1.0.4.20221202_125903_6302fb21_develop" enabled="true" />
+    <repository-reference location="https://nexus.judo.technology/repository/p2/judo-meta-jcl/1.0.2.20221206_165456_3f00172d_develop" enabled="true" />
+    <repository-reference location="https://nexus.judo.technology/repository/p2/judo-meta-expression/1.0.5.20221206_165458_d89bc42d_develop" enabled="true" />
 	-->
 </site>
