@@ -86,15 +86,16 @@
 		<judo-genmodel-generator-version>1.1.2.20230111_083018_920c78cc_feature_JNG_4204_Java17</judo-genmodel-generator-version>
 		<judo-epp-common-version>4.26.0.20230110_101424_5c3a7fd3_feature_JNG_4204_Java17</judo-epp-common-version>
 
-        <judo-meta-psm-version>1.2.4.20230104_101110_84fa8111_develop</judo-meta-psm-version>
-        <judo-meta-asm-version>1.1.4.20230104_101021_1f09f02d_develop</judo-meta-asm-version>
-        <judo-meta-esm-version>1.1.1.20230104_100946_58cce477_develop</judo-meta-esm-version>
-        <judo-meta-measure-version>1.0.2.20230104_101002_4eea168c_develop</judo-meta-measure-version>
-        <judo-meta-expression-version>1.0.5.20230104_101301_ff3ea10c_develop</judo-meta-expression-version>
-		<judo-meta-expression-esm-version>1.0.2.20230104_101730_09fac9d3_develop</judo-meta-expression-esm-version>
-		<judo-meta-expression-asm-version>1.0.5.20230104_101722_3bac5cc6_develop</judo-meta-expression-asm-version>
-        <judo-meta-jcl-version>1.0.2.20221206_165456_3f00172d_develop</judo-meta-jcl-version>
-        <judo-meta-jql-version>1.0.4.20221202_125903_6302fb21_develop</judo-meta-jql-version>
+        <judo-meta-psm-version>1.2.4.20230112_150122_c58a9860_feature_JNG_4204_Java_17</judo-meta-psm-version>
+        <judo-meta-esm-version>1.1.1.20230111_205543_e8e73b89_feature_JNG_4204_Java17</judo-meta-esm-version>
+		<judo-meta-asm-version>1.1.4.20230111_195657_70e381b0_feature_JNG_4204_Java17</judo-meta-asm-version>
+        <judo-meta-measure-version>1.0.2.20230112_132150_3d779403_feature_JNG_4204_Java_17</judo-meta-measure-version>
+        <judo-meta-expression-version>1.0.5.20230112_135129_8f0d4f3a_feature_JNG_4204_Java_17</judo-meta-expression-version>
+		<judo-meta-jql-version>1.0.4.20230112_130947_459d602f_feature_JNG_4204_Java_17</judo-meta-jql-version>
+
+		<judo-meta-expression-esm-version>1.0.2.20230112_144802_24aef867_feature_JNG_4204_Java_17</judo-meta-expression-esm-version>
+		<judo-meta-expression-asm-version>1.0.5.20230112_151249_29a6cfce_feature_JNG_4204_Java_17</judo-meta-expression-asm-version>
+        <judo-meta-jcl-version>1.0.2.20230112_153518_d6d9bfeb_feature_JNG_4204_Java_17</judo-meta-jcl-version>
 
 		<xtext-version>2.28.0</xtext-version>
 		<emf-mwe2-launch-version>2.13.0</emf-mwe2-launch-version>
@@ -150,7 +151,61 @@
 			<url>mvn:hu.blackbelt.judo:hu.blackbelt.judo.eclipse.emf.genmodel.generator.site:${judo-genmodel-generator-version}:zip</url>
 			<layout>p2</layout>
 		</repository>
-		
+
+		<repository>
+			<id>judo-meta-expression</id>
+			<url>mvn:hu.blackbelt.judo.meta:hu.blackbelt.judo.meta.expression.site:${judo-meta-expression-version}:zip</url>
+			<layout>p2</layout>
+		</repository>
+
+		<repository>
+			<id>judo-meta-asm</id>
+			<url>mvn:hu.blackbelt.judo.meta:hu.blackbelt.judo.meta.asm.site:${judo-meta-asm-version}:zip</url>
+			<layout>p2</layout>
+		</repository>
+
+		<repository>
+			<id>judo-meta-measure</id>
+			<url>mvn:hu.blackbelt.judo.meta:hu.blackbelt.judo.meta.measure.site:${judo-meta-measure-version}:zip</url>
+			<layout>p2</layout>
+		</repository>
+
+		<repository>
+			<id>judo-meta-jql</id>
+			<url>mvn:hu.blackbelt.judo.meta:hu.blackbelt.judo.meta.jql.site:${judo-meta-jql-version}:zip</url>
+			<layout>p2</layout>
+		</repository>
+
+		<repository>
+			<id>judo-meta-esm</id>
+			<url>mvn:hu.blackbelt.judo.meta:hu.blackbelt.judo.meta.esm.site:${judo-meta-esm-version}:zip</url>
+			<layout>p2</layout>
+		</repository>
+
+		<repository>
+			<id>judo-meta-psm</id>
+			<url>mvn:hu.blackbelt.judo.meta:hu.blackbelt.judo.meta.psm.site:${judo-meta-psm-version}:zip</url>
+			<layout>p2</layout>
+		</repository>
+
+		<repository>
+			<id>judo-meta-jcl</id>
+			<url>mvn:hu.blackbelt.judo.meta:hu.blackbelt.judo.meta.jcl.site:${judo-meta-jcl-version}:zip</url>
+			<layout>p2</layout>
+		</repository>
+
+		<repository>
+			<id>judo-meta-expression-esm</id>
+			<url>mvn:hu.blackbelt.judo.meta:hu.blackbelt.judo.meta.expression.esm.site:${judo-meta-expression-esm-version}:zip</url>
+			<layout>p2</layout>
+		</repository>
+
+		<repository>
+			<id>judo-meta-expression-asm</id>
+			<url>mvn:hu.blackbelt.judo.meta:hu.blackbelt.judo.meta.expression.asm.site:${judo-meta-expression-asm-version}:zip</url>
+			<layout>p2</layout>
+		</repository>
+
 	</repositories>
 
 	<build>
@@ -166,6 +221,9 @@
 				<groupId>org.eclipse.tycho</groupId>
 				<artifactId>target-platform-configuration</artifactId>
 				<version>${tycho-version}</version>
+				<configuration>
+					<resolveWithExecutionEnvironmentConstraints>false</resolveWithExecutionEnvironmentConstraints>
+				</configuration>
 			</plugin>
 
 			<plugin>
