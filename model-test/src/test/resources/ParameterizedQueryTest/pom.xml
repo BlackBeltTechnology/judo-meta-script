@@ -35,7 +35,7 @@
 
 		<sqlDialects>hsqldb</sqlDialects>
 
-		<judo-esm-archetype-version-defined>1.0.0.20220405_162652_4958b3cb_develop</judo-esm-archetype-version-defined>
+		<judo-meta-esm-version-defined>1.0.0.20220405_162652_4958b3cb_develop</judo-meta-esm-version-defined>
         <judo-meta-esm-version-defined>1.1.0.20220405_162202_08801cc6_develop</judo-meta-esm-version-defined>
         <judo-tatami-version-defined>1.1.0.20220405_164003_ca74107c_develop</judo-tatami-version-defined>
         <flutter-maven-plugin-version-defined>1.0.2.20220326_002737_efc0629e_develop</flutter-maven-plugin-version-defined>
@@ -48,7 +48,7 @@
         <judo-services-version-defined>1.1.0.20220405_170240_8fae0b0a_develop</judo-services-version-defined>
         <judo-rdbms-schema-version-defined>1.0.0.20220405_164837_c6d8d988_develop</judo-rdbms-schema-version-defined>
         <judo-tatami-client-version-defined>1.1.0.20220405_164836_73c0887f_develop</judo-tatami-client-version-defined>
-        <judo-esm-fullstack-project-archetype-version-defined>1.0.0.20220405_194937_0f25a613_develop</judo-esm-fullstack-project-archetype-version-defined>
+        <judo-esm-fullstack-project-template-version-defined>1.0.0.20220405_194937_0f25a613_develop</judo-esm-fullstack-project-template-version-defined>
 
 	</properties>
 
@@ -79,9 +79,9 @@
 		<pluginManagement>
 			<plugins>
 				<plugin>
-		            <groupId>hu.blackbelt.judo.archetype</groupId>
-		            <artifactId>judo-esm-archetype-maven-plugin</artifactId>
-					<version>${judo-esm-archetype-version-defined}</version>
+		            <groupId>hu.blackbelt.judo.meta</groupId>
+		            <artifactId>judo-esm-generator-maven-plugin</artifactId>
+					<version>${judo-meta-esm-version-defined}</version>
 				</plugin>
 				
 				<!--This plugin's configuration is used to store Eclipse m2e settings only. It has no influence on the Maven build itself.-->
@@ -288,8 +288,8 @@
                             <file>${project.basedir}/pom.xml</file>
                             <replacements>
                                 <replacement>
-                                    <token><![CDATA[\<judo-esm-archetype-version-defined\>([0-9]+.*)\<\/judo-esm-archetype-version-defined\>]]></token>
-                                    <value><![CDATA[<judo-esm-archetype-version-defined>${judo-esm-archetype-version}</judo-esm-archetype-version-defined>]]></value>
+                                    <token><![CDATA[\<judo-meta-esm-version-defined\>([0-9]+.*)\<\/judo-meta-esm-version-defined\>]]></token>
+                                    <value><![CDATA[<judo-meta-esm-version-defined>${judo-meta-esm-version}</judo-meta-esm-version-defined>]]></value>
                                 </replacement>
 
                                 <replacement>
@@ -353,8 +353,8 @@
 								</replacement>
 								
 								<replacement>
-								    <token><![CDATA[\<judo-esm-fullstack-project-archetype-version-defined\>([0-9]+.*)<\/judo-esm-fullstack-project-archetype-version-defined\>]]></token>
-								    <value><![CDATA[<judo-esm-fullstack-project-archetype-version-defined>${judo-esm-fullstack-project-archetype-version}</judo-esm-fullstack-project-archetype-version-defined>]]></value>
+								    <token><![CDATA[\<judo-esm-fullstack-project-template-version-defined\>([0-9]+.*)<\/judo-esm-fullstack-project-template-version-defined\>]]></token>
+								    <value><![CDATA[<judo-esm-fullstack-project-template-version-defined>${judo-esm-fullstack-project-template-version}</judo-esm-fullstack-project-template-version-defined>]]></value>
 								</replacement>
 							</replacements>
                             <regex>true</regex>
@@ -388,9 +388,9 @@
 		    <build>
 		        <plugins>
 		            <plugin>
-		                <groupId>hu.blackbelt.judo.archetype</groupId>
-		                <artifactId>judo-esm-archetype-maven-plugin</artifactId>
-		                <version>${judo-esm-archetype-version-defined}</version>
+		                <groupId>hu.blackbelt.judo.meta</groupId>
+		                <artifactId>judo-esm-generator-maven-plugin</artifactId>
+		                <version>${judo-meta-esm-version-defined}</version>
 		                <executions>
 		                    <execution>
 		                        <id>execute-esm-test-model-from-artifact</id>
@@ -400,10 +400,10 @@
 		                        </goals>
 		                        <configuration>
 		                            <uris>
-		                                <uri>mvn:hu.blackbelt.judo.archetype:judo-esm-fullstack-project-archetype:${judo-esm-fullstack-project-archetype-version-defined}</uri>
+		                                <uri>mvn:hu.blackbelt.judo.template:judo-esm-fullstack-project-template:${judo-esm-fullstack-project-template-version-defined}</uri>
 		                            </uris>
 		                            <helpers>
-		                                <helper>hu.blackbelt.judo.esm.fullstack.project.archetype.EsmProjectHelper</helper>
+		                                <helper>hu.blackbelt.judo.esm.fullstack.project.template.EsmProjectHelper</helper>
 		                            </helpers>
 		                            <type>fullstack-project</type>
 		                            <esm>
@@ -443,9 +443,9 @@
 		
 		                <dependencies>
 		                    <dependency>
-		                        <groupId>hu.blackbelt.judo.archetype</groupId>
-		                        <artifactId>judo-esm-fullstack-project-archetype</artifactId>
-		                        <version>${judo-esm-fullstack-project-archetype-version-defined}</version>
+		                        <groupId>hu.blackbelt.judo.template</groupId>
+		                        <artifactId>judo-esm-fullstack-project-template</artifactId>
+		                        <version>${judo-esm-fullstack-project-template-version-defined}</version>
 		                    </dependency>
 		                </dependencies>
 		            </plugin>

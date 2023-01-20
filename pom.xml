@@ -87,7 +87,7 @@
 		<judo-epp-common-version>4.26.0.20230112_142558_abc6093e_develop</judo-epp-common-version>
 
         <judo-meta-psm-version>1.2.4.20230115_193253_58b91836_develop</judo-meta-psm-version>
-        <judo-meta-esm-version>1.1.1.20230115_193320_7eb300f0_develop</judo-meta-esm-version>
+		<judo-meta-esm-version>1.1.1.20230118_184950_6831f0fd_feature_JNG_4383_MoveEsmGeneratorToMetaPhase2</judo-meta-esm-version>
 		<judo-meta-asm-version>1.1.4.20230115_193303_85d42399_develop</judo-meta-asm-version>
         <judo-meta-measure-version>1.0.2.20230115_193227_384fc999_develop</judo-meta-measure-version>
         <judo-meta-expression-version>1.0.5.20230115_193835_1fc051de_develop</judo-meta-expression-version>
@@ -97,7 +97,7 @@
 		<judo-meta-expression-asm-version>1.0.5.20230115_194151_730654d5_develop</judo-meta-expression-asm-version>
         <judo-meta-jcl-version>1.0.2.20230115_193837_1b41ed1d_develop</judo-meta-jcl-version>
 
-		<xtext-version>2.28.0</xtext-version>
+		<xtext-version>2.29.0</xtext-version>
 		<emf-mwe2-launch-version>2.13.0</emf-mwe2-launch-version>
 		<slf4j-version>1.7.36</slf4j-version>
 		<surefire-version>3.0.0-M7</surefire-version>
@@ -263,6 +263,10 @@
 				<configuration>
 					<updatePomFile>true</updatePomFile>
 					<flattenMode>resolveCiFriendliesOnly</flattenMode>
+					<pomElements>
+						<dependencies>flatten</dependencies>
+						<repositories>flatten</repositories>
+					</pomElements>
 				</configuration>
 				<executions>
 					<execution>
