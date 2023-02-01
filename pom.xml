@@ -73,8 +73,8 @@
 		<timestamp>${maven.build.timestamp}</timestamp>
 		<maven.build.timestamp.format>yyyyMMddHHmmss</maven.build.timestamp.format>
 
-		<epsilon-runtime-version>1.5.1.20230104_095653_96994f3f_develop</epsilon-runtime-version>
-		<epsilon-runtime-eclipse-version>1.5.4.20230120_152832_e1d8a015_develop</epsilon-runtime-eclipse-version>
+		<epsilon-runtime-version>1.5.1.20230131_040908_b66123cd_develop</epsilon-runtime-version>
+		<epsilon-runtime-eclipse-version>1.5.4.20230131_041159_c6df5e76_develop</epsilon-runtime-eclipse-version>
 
 		<src.dir>src/main</src.dir>
 
@@ -86,16 +86,16 @@
 		<judo-genmodel-generator-version>1.1.2.20230120_213943_e83cbc72_develop</judo-genmodel-generator-version>
 		<judo-epp-common-version>4.26.0.20230112_142558_abc6093e_develop</judo-epp-common-version>
 
-        <judo-meta-psm-version>1.2.4.20230120_214344_41188201_develop</judo-meta-psm-version>
-		<judo-meta-esm-version>1.1.1.20230124_190425_8f2d20d7_develop</judo-meta-esm-version>
-		<judo-meta-asm-version>1.1.4.20230120_214109_bc66b5d5_develop</judo-meta-asm-version>
+        <judo-meta-psm-version>1.2.4.20230131_041716_92193b26_develop</judo-meta-psm-version>
+		<judo-meta-esm-version>1.1.1.20230131_041436_385d0d2f_develop</judo-meta-esm-version>
+		<judo-meta-asm-version>1.1.4.20230131_041438_f7d755c5_develop</judo-meta-asm-version>
         <judo-meta-measure-version>1.0.2.20230120_221748_d79a178b_develop</judo-meta-measure-version>
-        <judo-meta-expression-version>1.0.5.20230120_221931_7057000b_develop</judo-meta-expression-version>
-		<judo-meta-jql-version>1.0.4.20230120_214128_7bc5a1e4_develop</judo-meta-jql-version>
+        <judo-meta-expression-version>1.0.5.20230201_041534_ffcfa727_develop</judo-meta-expression-version>
+		<judo-meta-jql-version>1.0.4.20230131_040907_eb2d118a_develop</judo-meta-jql-version>
 
-		<judo-meta-expression-esm-version>1.0.2.20230125_040716_7d6fc5da_develop</judo-meta-expression-esm-version>
-		<judo-meta-expression-asm-version>1.0.5.20230120_222229_187b00d8_develop</judo-meta-expression-asm-version>
-        <judo-meta-jcl-version>1.0.2.20230120_214447_9a1d55c9_develop</judo-meta-jcl-version>
+		<judo-meta-expression-esm-version>1.0.2.20230201_041915_a7b6573d_develop</judo-meta-expression-esm-version>
+		<judo-meta-expression-asm-version>1.0.5.20230201_041918_605246c2_develop</judo-meta-expression-asm-version>
+        <judo-meta-jcl-version>1.0.2.20230131_041233_a6a825c7_develop</judo-meta-jcl-version>
 
 		<xtext-version>2.29.0</xtext-version>
 		<emf-mwe2-launch-version>2.13.0</emf-mwe2-launch-version>
@@ -107,7 +107,7 @@
 		<karaf-version>4.4.1</karaf-version>
 		<cxf-version>3.4.4</cxf-version>
 
-		<osgi-utils-version>1.1.0</osgi-utils-version>
+		<osgi-utils-version>1.1.1.20230131_040731_bda34657_develop</osgi-utils-version>
 		<karaf-features-version>2.0.1</karaf-features-version>
 		<pax-exam-version>4.13.4</pax-exam-version>
 
