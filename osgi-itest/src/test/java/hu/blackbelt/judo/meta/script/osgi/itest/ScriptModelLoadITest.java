@@ -92,7 +92,7 @@ public class ScriptModelLoadITest {
                 .set( Constants.BUNDLE_MANIFESTVERSION, "2")
                 .set( Constants.BUNDLE_SYMBOLICNAME, DEMO )
                 //set( Constants.IMPORT_PACKAGE, "meta/psm;version=\"" + getConfiguration(META_PSM_IMPORT_RANGE) +"\"")
-                .set( "Script-Models", "file=model/" + DEMO + ".model;version=1.0.0;name=" + DEMO + ";checksum=notset;meta-version-range=\"[1.0.0,2)\"")
+                .set( "Script-Models", "file=model/" + DEMO + ".model;name=" + DEMO)
                 .build( withBnd());
     }
 
