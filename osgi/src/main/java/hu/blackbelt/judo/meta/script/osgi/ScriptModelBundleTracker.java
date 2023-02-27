@@ -52,19 +52,9 @@ import static java.util.Optional.ofNullable;
 
 @Component(immediate = true)
 @Slf4j
-@Designate(ocd = ScriptModelBundleTracker.TrackerConfig.class)
 public class ScriptModelBundleTracker {
 
     public static final String SCRIPT_MODELS = "Script-Models";
-
-    @ObjectClassDefinition(name="Script Model Bundle Tracker")
-    public @interface TrackerConfig {
-        @AttributeDefinition(
-                name = "Tags",
-                description = "Which tags are on the loaded model when there is no one defined in bundle"
-        )
-        String tags() default "";
-    }
 
     @Reference
     BundleTrackerManager bundleTrackerManager;
@@ -73,11 +63,8 @@ public class ScriptModelBundleTracker {
 
     Map<String, ScriptModel> scriptModels = new HashMap<>();
 
-    TrackerConfig config;
-
     @Activate
-    public void activate(final ComponentContext componentContext, final TrackerConfig trackerConfig) {
-        this.config = trackerConfig;
+    public void activate(final ComponentContext componentContext) {
         bundleTrackerManager.registerBundleCallback(this.getClass().getName(),
                 new ScriptRegisterCallback(componentContext.getBundleContext()),
                 new ScriptUnregisterCallback(),
@@ -115,30 +102,22 @@ public class ScriptModelBundleTracker {
                 if (scriptModelRegistrations.containsKey(key)) {
                     log.error("Script model already loaded: " + key);
                 } else {
-                    if (params.containsKey(ScriptModel.META_VERSION_RANGE)) {
-                        VersionRange versionRange = new VersionRange(params.get(ScriptModel.META_VERSION_RANGE).replaceAll("\"", ""));
-                        if (versionRange.includes(bundleContext.getBundle().getVersion())) {
-                            // Unpack model
-                            try {
-                                ScriptModel scriptModel = ScriptModel.loadScriptModel(
-                                        ScriptModel.LoadArguments.scriptLoadArgumentsBuilder()
-                                                .inputStream(trackedBundle.getEntry(params.get("file")).openStream())
-                                                .name(params.get(ScriptModel.NAME))
-                                                .version(trackedBundle.getVersion().toString())
-                                                .checksum(Optional.ofNullable(params.get(ScriptModel.CHECKSUM)).orElse("notset"))
-                                                .tags(Stream.of(ofNullable(params.get(ScriptModel.TAGS)).orElse(config.tags()).split(",")).collect(Collectors.toSet()))
-                                                .acceptedMetaVersionRange(Optional.of(versionRange.toString()).orElse("[0,99)")));
+                    // Unpack model
+                    try {
+                        ScriptModel scriptModel = ScriptModel.loadScriptModel(
+                                ScriptModel.LoadArguments.scriptLoadArgumentsBuilder()
+                                        .inputStream(trackedBundle.getEntry(params.get("file")).openStream())
+                                        .name(params.get(ScriptModel.NAME))
+                                        .version(trackedBundle.getVersion().toString()));
 
-                                log.info("Registering Script model: " + scriptModel);
+                        log.info("Registering Script model: " + scriptModel);
 
-                                ServiceRegistration<ScriptModel> modelServiceRegistration = bundleContext.registerService(ScriptModel.class, scriptModel, scriptModel.toDictionary());
-                                scriptModels.put(key, scriptModel);
-                                scriptModelRegistrations.put(key, modelServiceRegistration);
+                        ServiceRegistration<ScriptModel> modelServiceRegistration = bundleContext.registerService(ScriptModel.class, scriptModel, scriptModel.toDictionary());
+                        scriptModels.put(key, scriptModel);
+                        scriptModelRegistrations.put(key, modelServiceRegistration);
 
-                            } catch (IOException | ScriptModel.ScriptValidationException e) {
-                                log.error("Could not load Script model: " + params.get(ScriptModel.NAME) + " from bundle: " + trackedBundle.getBundleId(), e);
-                            }
-                        }
+                    } catch (IOException | ScriptModel.ScriptValidationException e) {
+                        log.error("Could not load Script model: " + params.get(ScriptModel.NAME) + " from bundle: " + trackedBundle.getBundleId(), e);
                     }
                 }
             }
