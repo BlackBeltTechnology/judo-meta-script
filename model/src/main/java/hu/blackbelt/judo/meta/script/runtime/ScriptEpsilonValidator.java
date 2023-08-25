@@ -34,18 +34,18 @@ import java.util.Collection;
 import org.eclipse.epsilon.common.util.UriUtil;
 
 import hu.blackbelt.epsilon.runtime.execution.ExecutionContext;
-import hu.blackbelt.epsilon.runtime.execution.api.Log;
+import org.slf4j.Logger;
 import hu.blackbelt.epsilon.runtime.execution.exceptions.ScriptExecutionException;
 
 public class ScriptEpsilonValidator {
 
-    public static void validateScript(Log log,
+    public static void validateScript(Logger log,
                                    ScriptModel scriptModel,
                                    URI scriptRoot) throws ScriptExecutionException, URISyntaxException {
         validateScript(log, scriptModel, scriptRoot, emptyList(), emptyList());
     }
 
-    public static void validateScript(Log log,
+    public static void validateScript(Logger log,
                                    ScriptModel scriptModel,
                                    URI scriptRoot,
                                    Collection<String> expectedErrors,
