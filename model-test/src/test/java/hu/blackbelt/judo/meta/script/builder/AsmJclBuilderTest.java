@@ -23,7 +23,7 @@ package hu.blackbelt.judo.meta.script.builder;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
 import hu.blackbelt.epsilon.runtime.execution.ExecutionContext;
-import hu.blackbelt.epsilon.runtime.execution.api.Log;
+import org.slf4j.Logger;
 import hu.blackbelt.epsilon.runtime.execution.impl.BufferedSlf4jLogger;
 import hu.blackbelt.judo.meta.asm.support.AsmModelResourceSupport;
 import hu.blackbelt.judo.meta.expression.adapters.asm.AsmModelAdapter;
@@ -133,7 +133,7 @@ public class AsmJclBuilderTest {
 
     private void runEpsilon() throws Exception {
         // Execution context
-        try (Log bufferedLog = new BufferedSlf4jLogger(log)) {
+        try (BufferedSlf4jLogger bufferedLog = new BufferedSlf4jLogger(log)) {
             executionContext = executionContextBuilder()
                     .log(bufferedLog)
                     .resourceSet(scriptModelResourceSupport.getResourceSet())
