@@ -23,7 +23,7 @@ package hu.blackbelt.judo.meta.script.runtime;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
 import hu.blackbelt.epsilon.runtime.execution.ExecutionContext;
-import hu.blackbelt.epsilon.runtime.execution.api.Log;
+import org.slf4j.Logger;
 import hu.blackbelt.epsilon.runtime.execution.impl.BufferedSlf4jLogger;
 import hu.blackbelt.judo.meta.asm.runtime.AsmUtils;
 import hu.blackbelt.judo.meta.asm.support.AsmModelResourceSupport;
@@ -122,7 +122,7 @@ public class AsmBindingValidationTest {
     private void runEpsilon(Collection<String> expectedErrors, Collection<String> expectedWarnings ) throws Exception {
 
         // Execution context
-        try (Log bufferedLog = new BufferedSlf4jLogger(log)) {
+        try (BufferedSlf4jLogger bufferedLog = new BufferedSlf4jLogger(log)) {
             executionContext = executionContextBuilder().log(bufferedLog).resourceSet(scriptModelResourceSupport.getResourceSet())
                     .metaModels(Collections.emptyList())
                     .modelContexts(ImmutableList.of(
