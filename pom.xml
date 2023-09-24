@@ -828,7 +828,7 @@
             <dependency>
                 <groupId>hu.blackbelt.judo.meta</groupId>
                 <artifactId>hu.blackbelt.judo.meta.jql.model</artifactId>
-                <version>${judo-meta-jqlversion}</version>
+                <version>${judo-meta-jql-version}</version>
             </dependency>
             <dependency>
                 <groupId>org.eclipse.xtext</groupId>
