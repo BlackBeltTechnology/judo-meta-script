@@ -96,7 +96,7 @@
 		<judo-meta-jql-version>1.0.4.20231107_041307_10280029_develop</judo-meta-jql-version>
 
 		<judo-meta-expression-esm-version>1.0.2.20240126_094750_4e98d02a_develop</judo-meta-expression-esm-version>
-		<judo-meta-expression-asm-version>1.0.5.20240128_194946_70221d23_feature_JNG_5435_AddOperationInputValidation</judo-meta-expression-asm-version>
+		<judo-meta-expression-asm-version>1.0.5.20240128_000046_dac177bf_develop</judo-meta-expression-asm-version>
         <judo-meta-jcl-version>1.0.2.20231107_042123_8b9a773f_develop</judo-meta-jcl-version>
 
         <xtext-version>2.31.0</xtext-version>
