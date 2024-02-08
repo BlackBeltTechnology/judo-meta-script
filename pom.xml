@@ -92,11 +92,11 @@
 		<judo-meta-esm-version>1.2.0.20240205_164112_2a630a9c_develop</judo-meta-esm-version>
 		<judo-meta-asm-version>1.1.4.20240127_234320_51195e3c_develop</judo-meta-asm-version>
         <judo-meta-measure-version>1.0.2.20231107_041238_36e3764d_develop</judo-meta-measure-version>
-        <judo-meta-expression-version>1.0.5.20231107_042129_0d5eab73_develop</judo-meta-expression-version>
+        <judo-meta-expression-version>1.0.5.20240208_015215_4c5b5f89_feature_JNG_5500_DynamicExpressionPerformance</judo-meta-expression-version>
 		<judo-meta-jql-version>1.0.4.20231107_041307_10280029_develop</judo-meta-jql-version>
 
-		<judo-meta-expression-esm-version>1.0.2.20240206_041404_9812732d_develop</judo-meta-expression-esm-version>
-		<judo-meta-expression-asm-version>1.0.5.20240128_000046_dac177bf_develop</judo-meta-expression-asm-version>
+		<judo-meta-expression-esm-version>1.0.2.20240208_015636_c49fc8b2_feature_JNG_5500_DynamicExpressionPerformance</judo-meta-expression-esm-version>
+		<judo-meta-expression-asm-version>1.0.5.20240208_015639_52a2584d_feature_JNG_5500_DynamicExpressionPerformance</judo-meta-expression-asm-version>
         <judo-meta-jcl-version>1.0.2.20231107_042123_8b9a773f_develop</judo-meta-jcl-version>
 
         <xtext-version>2.31.0</xtext-version>
