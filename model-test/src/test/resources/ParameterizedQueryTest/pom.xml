@@ -419,7 +419,6 @@
 		                                <validateModels>false</validateModels>
 		
 		                                <flutterMavenPluginVersion>${flutter-maven-plugin-version-defined}</flutterMavenPluginVersion>
-		                                <structuredMapProxyVersion>${structured-map-proxy-version-defined}</structuredMapProxyVersion>
 		                                <judoDaoApiVersion>${judo-dao-api-version-defined}</judoDaoApiVersion>
 		                                <judoDispatcherApiVersion>${judo-dispatcher-api-version-defined}</judoDispatcherApiVersion>
 		                                <judoSdkCommonVersion>${judo-sdk-common-version-defined}</judoSdkCommonVersion>
