@@ -39,7 +39,6 @@
         <judo-meta-esm-version-defined>1.1.0.20220405_162202_08801cc6_develop</judo-meta-esm-version-defined>
         <judo-tatami-version-defined>1.1.0.20220405_164003_ca74107c_develop</judo-tatami-version-defined>
         <flutter-maven-plugin-version-defined>1.0.2.20220326_002737_efc0629e_develop</flutter-maven-plugin-version-defined>
-        <structured-map-proxy-version-defined>1.0.6.20220301_160543_e228df4d_develop</structured-map-proxy-version-defined>
         <judo-dao-api-version-defined>1.0.2.20220301_152834_cea2e81e_develop</judo-dao-api-version-defined>
         <judo-dispatcher-api-version-defined>1.0.2.20220301_152852_a63b2efa_develop</judo-dispatcher-api-version-defined>
         <judo-sdk-common-version-defined>1.0.0.20220405_162646_7bf86e0e_develop</judo-sdk-common-version-defined>
@@ -301,12 +300,7 @@
 								    <token><![CDATA[\<flutter-maven-plugin-version-defined\>([0-9]+.*)<\/flutter-maven-plugin-version-defined\>]]></token>
 								    <value><![CDATA[<flutter-maven-plugin-version-defined>${flutter-maven-plugin-version}</flutter-maven-plugin-version-defined>]]></value>
 								</replacement>
-								
-								<replacement>
-								    <token><![CDATA[\<structured-map-proxy-version-defined\>([0-9]+.*)<\/structured-map-proxy-version-defined\>]]></token>
-								    <value><![CDATA[<structured-map-proxy-version-defined>${structured-map-proxy-version}</structured-map-proxy-version-defined>]]></value>
-								</replacement>
-								
+
 								<replacement>
 								    <token><![CDATA[\<judo-dao-api-version-defined\>([0-9]+.*)<\/judo-dao-api-version-defined\>]]></token>
 								    <value><![CDATA[<judo-dao-api-version-defined>${judo-dao-api-version}</judo-dao-api-version-defined>]]></value>
@@ -424,7 +418,6 @@
 		                                <validateModels>false</validateModels>
 		
 		                                <flutterMavenPluginVersion>${flutter-maven-plugin-version-defined}</flutterMavenPluginVersion>
-		                                <structuredMapProxyVersion>${structured-map-proxy-version-defined}</structuredMapProxyVersion>
 		                                <judoDaoApiVersion>${judo-dao-api-version-defined}</judoDaoApiVersion>
 		                                <judoDispatcherApiVersion>${judo-dispatcher-api-version-defined}</judoDispatcherApiVersion>
 		                                <judoSdkCommonVersion>${judo-sdk-common-version-defined}</judoSdkCommonVersion>
