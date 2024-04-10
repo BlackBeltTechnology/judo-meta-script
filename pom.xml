@@ -79,7 +79,7 @@
 
         <maven.compiler.source>17</maven.compiler.source>
         <maven.compiler.target>17</maven.compiler.target>
-        <tycho-version>4.0.2</tycho-version>
+        <tycho-version>4.0.7</tycho-version>
 
         <epsilon-runtime-version>1.5.1.20230914_115155_8ab2f00c_develop</epsilon-runtime-version>
 		<epsilon-runtime-eclipse-version>1.5.4.20230914_115404_bc7b4442_develop</epsilon-runtime-eclipse-version>
