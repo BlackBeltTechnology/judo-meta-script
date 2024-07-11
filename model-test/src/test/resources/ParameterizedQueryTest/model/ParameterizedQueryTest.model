@@ -189,7 +189,7 @@
     </elements>
   </elements>
   <elements xsi:type="structure:EntityType" xmi:id="_Yed6cMCLEeymX5-FvH_ZQQ" name="Tester" createable="true" updateable="true" deleteable="true" queries="_LAH-oMCOEeymX5-FvH_ZQQ _OtxUEMCZEeymX5-FvH_ZQQ">
-    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_LAH-oMCOEeymX5-FvH_ZQQ" lower="0" upper="-1" target="_Yed6cMCLEeymX5-FvH_ZQQ" name="cq" input="_dMBOsMCLEeymX5-FvH_ZQQ" isQuery="true" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="DERIVED" rangeType="ANY" binding="_LAH-oMCOEeymX5-FvH_ZQQ" getterExpression="Tester!filter(t | t.name == input.attribute)">
+    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_LAH-oMCOEeymX5-FvH_ZQQ" lower="0" upper="-1" target="_Yed6cMCLEeymX5-FvH_ZQQ" name="cq" input="_dMBOsMCLEeymX5-FvH_ZQQ" isQuery="true" createable="false" updateable="false" deleteable="false" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="DERIVED" rangeType="ANY" binding="_LAH-oMCOEeymX5-FvH_ZQQ" getterExpression="Tester!filter(t | t.name == input.attribute)">
       <inherited xmi:id="_LAM3IMCOEeymX5-FvH_ZQQ"/>
     </relations>
     <attributes xsi:type="structure:DataMember" xmi:id="_ap2M4MCLEeymX5-FvH_ZQQ" name="name" dataType="_GYpkksCLEeymX5-FvH_ZQQ" required="true" defaultExpression="" binding="_ap2M4MCLEeymX5-FvH_ZQQ" getterExpression="" identifier="false" memberType="STORED">
