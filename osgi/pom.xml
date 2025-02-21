@@ -46,13 +46,14 @@
 		<dependency>
 			<groupId>hu.blackbelt.epsilon</groupId>
 			<artifactId>epsilon-runtime-osgi</artifactId>
-			<scope>compile</scope>
+			<version>${epsilon-runtime-version}</version>
 		</dependency>
 
 		<dependency>
 			<groupId>hu.blackbelt.epsilon</groupId>
 			<artifactId>epsilon-runtime-execution</artifactId>
-			<scope>compile</scope>
+			<version>${epsilon-runtime-version}</version>
+			<scope>provided</scope>
 		</dependency>
 
 		<dependency>

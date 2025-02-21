@@ -399,21 +399,22 @@
                         <dependency>
                             <groupId>org.eclipse.jdt</groupId>
                             <artifactId>org.eclipse.jdt.core</artifactId>
-                            <version>3.28.0</version>
+                            <version>3.31.0</version>
                         </dependency>
 
                         <dependency>
                             <groupId>org.eclipse.jdt</groupId>
                             <artifactId>org.eclipse.jdt.compiler.apt</artifactId>
-                            <version>1.3.1200</version>
+                            <version>1.4.200</version>
                         </dependency>
                         <dependency>
                             <groupId>org.eclipse.jdt</groupId>
                             <artifactId>org.eclipse.jdt.compiler.tool</artifactId>
-                            <version>1.2.1100</version>
+                            <version>1.3.200</version>
                         </dependency>
                     </dependencies>
                 </plugin>
+
 
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
@@ -461,16 +462,16 @@
                     </executions>
                 </plugin>
 
-				<plugin>
-					<groupId>org.eclipse.tycho</groupId>
-					<artifactId>tycho-packaging-plugin</artifactId>
-					<version>${tycho-version}</version>
-					<configuration>
-						<!-- required to have valid consumable Maven artifacts
-						https://github.com/eclipse/tycho/issues/781 -->
-						<skipPomGeneration>true</skipPomGeneration>
-					</configuration>
-				</plugin>
+                <plugin>
+                    <groupId>org.eclipse.tycho</groupId>
+                    <artifactId>tycho-packaging-plugin</artifactId>
+                    <version>${tycho-version}</version>
+                    <configuration>
+                        <!-- required to have valid consumable Maven artifacts
+                        https://github.com/eclipse/tycho/issues/781 -->
+                        <skipPomGeneration>true</skipPomGeneration>
+                    </configuration>
+                </plugin>
 
                 <plugin>
                     <groupId>org.sonatype.plugins</groupId>
@@ -513,7 +514,7 @@
                     <version>${tycho-version}</version>
                     <configuration>
                         <!-- THE FOLLOWING LINE MUST NOT BE BROKEN BY AUTOFORMATTING -->
-                        <argLine>${jacoco.agent} ${platformSystemProperties} ${systemProperties} ${moduleProperties} ${additionalTestArguments}</argLine>
+                        <argLine>${jacoco.agent}${platformSystemProperties} ${systemProperties} ${moduleProperties} ${additionalTestArguments}</argLine>
                         <failIfNoTests>false</failIfNoTests>
                         <useUIHarness>false</useUIHarness>
                         <providerHint>junit5</providerHint>
@@ -531,6 +532,7 @@
                         <!--suppress UnresolvedMavenProperty -->
                         <argLine>
                             ${jacoco.agent}
+                            -noverify
                             -Dfile.encoding=UTF-8
                             --add-opens java.base/java.lang=ALL-UNNAMED
                             --add-opens java.base/java.util=ALL-UNNAMED
@@ -903,19 +905,6 @@
                 <version>${osgi-utils-version}</version>
             </dependency>
 
-			<dependency>
-				<groupId>hu.blackbelt.epsilon</groupId>
-				<artifactId>epsilon-runtime-osgi</artifactId>
-				<version>${epsilon-runtime-version}</version>
-			</dependency>
-
-			<dependency>
-				<groupId>hu.blackbelt.epsilon</groupId>
-				<artifactId>epsilon-runtime-execution</artifactId>
-				<version>${epsilon-runtime-version}</version>
-				<scope>provided</scope>
-			</dependency>
-
             <dependency>
                 <groupId>org.slf4j</groupId>
                 <artifactId>slf4j-api</artifactId>
@@ -1008,15 +997,15 @@
 				<module>adapter-script-esm</module>
 				<module>builder-jcl</module>
 				<module>builder-jcl-asm</module>
-				<module>feature-adapter-script-asm</module>
-				<module>feature-adapter-script-esm</module>
-				<module>feature-builder-jcl</module>
-				<module>feature-builder-jcl-asm</module>
 				<module>model</module>
 				<module>model-test</module>
 				<module>osgi</module>
 				<module>osgi-itest</module>
 				<module>feature</module>
+                <module>feature-adapter-script-asm</module>
+                <module>feature-adapter-script-esm</module>
+                <module>feature-builder-jcl</module>
+                <module>feature-builder-jcl-asm</module>
 				<module>site</module>
 			</modules>
         </profile>
@@ -1234,9 +1223,9 @@
                                 <phase>process-sources</phase>
                                 <configuration>
                                     <licenseName>epl_v2</licenseName>
-									<excludes>
-										<exclude>**/*.json</exclude>
-									</excludes>
+                                    <excludes>
+                                        <exclude>**/*.json</exclude>
+                                    </excludes>
                                 </configuration>
                             </execution>
                             <execution>
