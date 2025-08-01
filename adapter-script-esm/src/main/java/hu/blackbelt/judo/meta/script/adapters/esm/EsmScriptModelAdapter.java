@@ -162,7 +162,7 @@ public class EsmScriptModelAdapter implements ScriptModelAdapter<NamespaceElemen
             return Optional.of((Class) operation.eContainer());
         }
         if (operation.eContainer() instanceof TransferObjectType) {
-           return Optional.of(((TransferObjectType) operation).getMappedEntity());
+           return Optional.of(((TransferObjectType) operation.eContainer()).getMappedEntity());
         }
         return Optional.empty();
     }
