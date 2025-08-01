@@ -30,6 +30,7 @@ import hu.blackbelt.judo.meta.esm.type.Primitive;
 import hu.blackbelt.judo.meta.expression.TypeName;
 import hu.blackbelt.judo.meta.expression.adapters.esm.EsmModelAdapter;
 import hu.blackbelt.judo.meta.script.adapters.ScriptModelAdapter;
+import org.apache.poi.ss.formula.functions.T;
 
 import javax.swing.text.html.Option;
 import java.util.*;
@@ -139,12 +140,31 @@ public class EsmScriptModelAdapter implements ScriptModelAdapter<NamespaceElemen
 
     @Override
     public boolean isBound(Operation operation) {
-        return OperationType.INSTANCE.equals(operation.getOperationType()) && (operation.eContainer() instanceof EntityType);
+        if (!OperationType.INSTANCE.equals(operation.getOperationType())) {
+            return false;
+        }
+        Object container = operation.eContainer();
+        if (container instanceof EntityType) {
+            return true;
+        }
+        if (container instanceof TransferObjectType) {
+            return ((TransferObjectType) container).getMappedEntity() != null;
+        }
+        return false;
     }
 
     @Override
     public Optional<Class> getOperationThisType(Operation operation) {
-        return isBound(operation) ? Optional.of((Class) operation.eContainer()) : Optional.empty();
+        if (!isBound(operation)) {
+            return Optional.empty();
+        }
+        if (operation.eContainer() instanceof EntityType) {
+            return Optional.of((Class) operation.eContainer());
+        }
+        if (operation.eContainer() instanceof TransferObjectType) {
+           return Optional.of(((TransferObjectType) operation.eContainer()).getMappedEntity());
+        }
+        return Optional.empty();
     }
 
     @Override
