@@ -155,14 +155,9 @@ public class EsmScriptModelAdapter implements ScriptModelAdapter<NamespaceElemen
 
     @Override
     public Optional<Class> getOperationThisType(Operation operation) {
-        if (!isBound(operation)) {
-            return Optional.empty();
-        }
-        if (operation.eContainer() instanceof EntityType) {
-            return Optional.of((Class) operation.eContainer());
-        }
-        if (operation.eContainer() instanceof TransferObjectType) {
-           return Optional.of(((TransferObjectType) operation.eContainer()).getMappedEntity());
+        Object container = operation.eContainer();
+        if (isBound(operation) && (container instanceof TransferObjectType)) {
+            return Optional.of((Class) container);
         }
         return Optional.empty();
     }
