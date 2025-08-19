@@ -167,10 +167,7 @@
                                     <esm>${basedir}/model/${project.artifactId}.model</esm>
                                     <ignorePsm2Measure>false</ignorePsm2Measure>
                                     <ignorePsm2Asm>false</ignorePsm2Asm>
-                                    <ignoreAsm2Openapi>true</ignoreAsm2Openapi>
                                     <ignoreAsm2Keycloak>true</ignoreAsm2Keycloak>
-                                    <ignoreAsm2sdk>true</ignoreAsm2sdk>
-                                    <ignoreAsm2jaxrsapi>true</ignoreAsm2jaxrsapi>
                                     <ignoreAsm2Script>true</ignoreAsm2Script>
                                     <dialectList>${sqlDialects}</dialectList>
                                     <validateModels>true</validateModels>
