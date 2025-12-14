@@ -108,6 +108,9 @@
 		<judo-meta-expression-asm-version>1.0.5.20260202_145722_9edf4614_develop</judo-meta-expression-asm-version>
         <judo-meta-jcl-version>1.0.2.20260202_145355_3579f6a4_develop</judo-meta-jcl-version>
 
+        <!-- Zeta validation framework -->
+        <judo-zeta-version>1.0.0-SNAPSHOT</judo-zeta-version>
+
         <xtext-version>2.39.0</xtext-version>
         <emf-mwe2-launch-version>2.14.0</emf-mwe2-launch-version>
         <slf4j-version>2.0.16</slf4j-version>
