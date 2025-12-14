@@ -83,5 +83,27 @@
 			<scope>test</scope>
 		</dependency>
 
+		<!-- Zeta validation framework for dual testing -->
+		<dependency>
+			<groupId>hu.blackbelt.judo.zeta</groupId>
+			<artifactId>hu.blackbelt.judo.zeta.annotations</artifactId>
+			<version>${judo-zeta-version}</version>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>hu.blackbelt.judo.zeta</groupId>
+			<artifactId>hu.blackbelt.judo.zeta.validation-core</artifactId>
+			<version>${judo-zeta-version}</version>
+			<scope>test</scope>
+		</dependency>
+
+		<!-- JUnit 5 for parameterized tests -->
+		<dependency>
+			<groupId>org.junit.jupiter</groupId>
+			<artifactId>junit-jupiter-params</artifactId>
+			<version>5.11.3</version>
+			<scope>test</scope>
+		</dependency>
+
 	</dependencies>
 </project>
