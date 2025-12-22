@@ -76,6 +76,19 @@ public class ScriptModelLoadITest {
                         .groupId("hu.blackbelt.judo.meta")
                         .artifactId("hu.blackbelt.judo.meta.expression.osgi")
                         .versionAsInProject()),
+                // Zeta validation framework bundles
+                mavenBundle(maven()
+                        .groupId("hu.blackbelt.judo.zeta")
+                        .artifactId("hu.blackbelt.judo.zeta.annotations")
+                        .versionAsInProject()),
+                mavenBundle(maven()
+                        .groupId("hu.blackbelt.judo.zeta")
+                        .artifactId("hu.blackbelt.judo.zeta.common")
+                        .versionAsInProject()),
+                mavenBundle(maven()
+                        .groupId("hu.blackbelt.judo.zeta")
+                        .artifactId("hu.blackbelt.judo.zeta.validation-core")
+                        .versionAsInProject()),
                 getProvisonModelBundle());
     }
 
