@@ -25,6 +25,7 @@ import hu.blackbelt.judo.meta.script.adapters.ScriptModelAdapter;
 import hu.blackbelt.judo.meta.script.runtime.ScriptUtils;
 import hu.blackbelt.judo.meta.script.support.ScriptModelResourceSupport;
 import hu.blackbelt.judo.meta.script.validation.rules.OperationBindingValidations;
+import hu.blackbelt.judo.zeta.common.ExtensionMethodRegistry;
 import hu.blackbelt.judo.zeta.validation.core.Severity;
 import hu.blackbelt.judo.zeta.validation.core.ValidationContext;
 import hu.blackbelt.judo.zeta.validation.core.ValidationExecutor;
@@ -161,11 +162,15 @@ public class ScriptValidator {
 
             // Create validation infrastructure
             ValidationRegistry registry = new ValidationRegistry();
+            ExtensionMethodRegistry extensionRegistry = new ExtensionMethodRegistry();
 
             // Create validation context
             ValidationContext context = new ValidationContext(
-                    scriptModelSupport.getResourceSet()
+                    new ScriptModelProvider(),
+                    scriptModelSupport.getResourceSet(),
+                    extensionRegistry
             );
+            context.setValidationRegistry(registry);
 
             // Register validation rule classes
             try {
