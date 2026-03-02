@@ -29,11 +29,11 @@ gitGraph
     merge bugfix/JNG-4 id: "merge-fix-4"
     checkout develop
     merge release/1.0-beta1 id: "merge-release"
-    checkout main
+    checkout master
     merge release/1.0-beta1 id: "release-1.0"
     branch hotfix/JNG-6
     commit id: "hotfix-6"
-    checkout main
+    checkout master
     merge hotfix/JNG-6 id: "merge-hotfix"
     checkout develop
     merge hotfix/JNG-6 id: "merge-hotfix-dev"
