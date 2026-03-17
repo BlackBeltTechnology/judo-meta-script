@@ -1,0 +1,74 @@
+# JUDO Script Meta Model
+
+> Defines the Script metamodel in Ecore for JUDO's typed scripting language, with platform-specific adapters for ASM (Architecture Specific Model) and ESM (Editor Specific Model) target metamodels, plus a JCL (JUDO Control Language) script builder.
+
+Key facts:
+- Java 21, Maven 3.9.4+ with Tycho 4.0.13 for Eclipse/OSGi packaging
+- 14 submodules: core metamodel, 2 adapters, 2 builders, OSGi bundle, 5 Eclipse features, update site, tests
+- Built on Eclipse EMF (Ecore metamodeling), Epsilon (EVL validation), and XText
+- Depends on sibling JUDO metamodels: judo-meta-expression, judo-meta-jql, judo-meta-jcl, judo-meta-asm, judo-meta-esm
+- License: Eclipse Public License 2.0 (EPL-2.0)
+
+## Docs
+
+- [README.md](README.md): Project overview, build instructions, and architecture diagrams
+- [AGENTS.md](AGENTS.md): Developer guide with build commands, module descriptions, and coding conventions
+- [model/model/README.md](model/model/README.md): Ecore model editing notes and path fixup instructions
+- [.github/CIFLOW.md](.github/CIFLOW.md): Branching strategy and CI/CD workflow diagrams
+
+## Modules — Core
+
+- [model/pom.xml](model/pom.xml): Core Ecore metamodel (script.ecore), EMF-generated Java classes, Epsilon EVL validation rules, and the ScriptModelAdapter interface
+- [model-test/pom.xml](model-test/pom.xml): JUnit 5 unit tests for validation, execution context, ASM binding, and JCL builder scenarios
+
+## Modules — Adapters
+
+- [adapter-script-asm/pom.xml](adapter-script-asm/pom.xml): AsmScriptModelAdapter — translates the Script metamodel to the ASM (Architecture Specific Model) target using Ecore types
+- [adapter-script-esm/pom.xml](adapter-script-esm/pom.xml): EsmScriptModelAdapter — translates the Script metamodel to the ESM (Editor Specific Model) target
+
+## Modules — Builders
+
+- [builder-jcl/pom.xml](builder-jcl/pom.xml): JclScriptBuilder — parses JUDO Control Language and constructs Script model instances with hierarchical scoping and transformer registration
+- [builder-jcl-asm/pom.xml](builder-jcl-asm/pom.xml): AsmJclExtractor — ASM-specific JCL extractor that iterates EOperations with script annotations
+
+## Modules — OSGi
+
+- [osgi/pom.xml](osgi/pom.xml): OSGi bundle with ScriptModelBundleTracker for automatic bundle discovery and ScriptModel service registration
+- [osgi-itest/pom.xml](osgi-itest/pom.xml): Pax Exam integration tests verifying OSGi bundle loading and service registration on Apache Karaf
+
+## Modules — Eclipse Features
+
+- [feature/feature.xml](feature/feature.xml): Base Eclipse feature descriptor for the script model
+- [feature-adapter-script-asm/feature.xml](feature-adapter-script-asm/feature.xml): Eclipse feature for the ASM adapter
+- [feature-adapter-script-esm/feature.xml](feature-adapter-script-esm/feature.xml): Eclipse feature for the ESM adapter
+- [feature-builder-jcl/feature.xml](feature-builder-jcl/feature.xml): Eclipse feature for the JCL builder
+- [feature-builder-jcl-asm/feature.xml](feature-builder-jcl-asm/feature.xml): Eclipse feature for the ASM JCL builder
+- [site/pom.xml](site/pom.xml): P2 Eclipse update site aggregating all features
+
+## Depends on
+
+- [judo-meta-asm](../judo-meta-asm): ASM metamodel — Ecore-based architecture model with builders and validation
+- [judo-meta-esm](../judo-meta-esm): ESM metamodel — business entities, operations, access points, and UI structures
+- [judo-meta-expression](../judo-meta-expression): Expression metamodel — type-safe numeric, string, temporal, and collection expressions
+- [judo-meta-expression-asm](../judo-meta-expression-asm): Bridges Expression metamodel with ASM for symbolic reference resolution
+- [judo-meta-expression-esm](../judo-meta-expression-esm): Bridges Expression metamodel with ESM for expression evaluation and validation
+- [judo-meta-jcl](../judo-meta-jcl): JCL metamodel — typed expression and statement DSL extending JQL
+- [judo-meta-jql](../judo-meta-jql): JQL metamodel — Xtext-based declarative query language
+- [judo-meta-measure](../judo-meta-measure): SI units metamodel — measures, units, and conversion rates
+- [osgi-utils](../../runtime/osgi-utils): OSGi utility library — lifecycle tracking, config monitoring, ranked services
+- [epsilon-runtime](../../tools/epsilon-runtime): Eclipse Epsilon runtime for Maven and OSGi environments
+
+## Used by
+
+- [judo-jcl-ide-eclipse](../../eclipse/judo-jcl-ide-eclipse): Eclipse plugin for JCL script editing in Sirius modeler
+- [judo-platform](../../runtime/judo-platform): Model-driven OSGi runtime platform with REST APIs and Karaf deployment
+- [judo-script-codegen](../../runtime/judo-script-codegen): Transpiles JCL scripts into executable Java source code
+- [judo-services](../../runtime/judo-services): OSGi runtime services enabling multiple data models in a single Karaf container
+- [judo-tatami](../../runtime/judo-tatami): Model transformation pipeline — ESM/PSM to deployable application artifacts
+
+## Optional
+
+- [.github/workflows/build.yml](.github/workflows/build.yml): Main CI build, test, deploy, and release workflow
+- [.github/workflows/release.yml](.github/workflows/release.yml): Manual release workflow
+- [LICENSE.txt](LICENSE.txt): Eclipse Public License 2.0 text
+- [pom.xml](pom.xml): Parent POM with revision property, all dependency versions, and Maven profiles

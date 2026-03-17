@@ -1,253 +1,233 @@
-<!-- OPENSPEC:START -->
-# OpenSpec Instructions
-
-These instructions are for AI assistants working in this project.
-
-Always open `@/openspec/AGENTS.md` when the request:
-- Mentions planning or proposals (words like proposal, spec, change, plan)
-- Introduces new capabilities, breaking changes, architecture shifts, or big performance/security work
-- Sounds ambiguous and you need the authoritative spec before coding
-
-Use `@/openspec/AGENTS.md` to learn:
-- How to create and apply change proposals
-- Spec format and conventions
-- Project structure and guidelines
-
-Keep this managed block so 'openspec update' can refresh the instructions.
-
-<!-- OPENSPEC:END -->
-
-# JUDO Meta Script - Project Documentation
+# JUDO Script Meta Model - Project Documentation
 
 ## Project Overview
 
+
 **Repository:** BlackBeltTechnology/judo-meta-script
 **License:** Eclipse Public License 2.0 (EPL-2.0)
-**Java Version:** 21
-**Build System:** Maven 3.9.4+ with Tycho (Eclipse build tooling)
+**Java Version:** 21 (JavaSE-21)
+**Build System:** Maven 3.9.4+ with Tycho 4.0.13 for Eclipse/OSGi packaging
 
-This project contains the Script meta model for the JUDO platform. It acts as an Eclipse plugin with features and sites, and can be used standalone and in standard OSGi (without Eclipse).
+1. Defines the **Script metamodel** in Ecore (`model/model/script.ecore`) — a typed scripting language with CRUD operations (add, assign, remove, delete, unset), control flow (if/while/for), function calls, variable declarations, and return statements.
+2. Provides **platform-specific adapters** that translate the Script metamodel to ASM (Assembly) and ESM (Entity Specification) target metamodels via the generic `ScriptModelAdapter` interface.
+3. Implements a **JCL script builder** that parses JUDO Control Language and constructs Script model instances with hierarchical scoping, transformer registration, and error accumulation.
+4. Ships as both an **Eclipse plugin** (with P2 update site features) and a standalone **OSGi bundle** with automatic bundle tracking and service registration.
+5. Validates script models using **Epsilon EVL** rules that check return statement cardinality and type compatibility.
 
-Key capabilities:
-1. **Defines** a Script metamodel via EMF/Ecore for operation binding and scripting
-2. **Generates** Java code from the model using MWE2 workflows
-3. **Provides** both Eclipse UI and OSGi standalone runtime
-4. **Validates** models using dual validation (EVL and Java-based)
-5. **Distributes** via both Maven Central and Eclipse P2 repositories
+## Code Instructions
+
+1. First think through the problem, read the codebase for relevant files.
+2. Before you make any major changes, check in with me and I will verify the plan.
+3. Please every step of the way just give me a high level explanation of what changes you made.
+4. Make every task and code change you do as simple as possible. We want to avoid making any massive or complex changes. Every change should impact as little code as possible. Everything is about simplicity.
+5. Maintain a documentation file that describes how the architecture of the app works inside and out.
+6. Never speculate about code you have not opened. If the user references a specific file, you MUST read the file before answering. Make sure to investigate and read relevant files BEFORE answering questions about the codebase. Never make any claims about code before investigating unless you are certain of the correct answer - give grounded and hallucination-free answers.
+7. For implementation use TDD (Test-Driven Development): write or update tests first to define the expected behaviour, verify they fail, then write the minimal implementation to make them pass.
+8. Use DRY (Don't Repeat Yourself): extract reusable logic into separate classes, utilities, or components. If the same pattern appears in multiple places, refactor it into a shared helper.
 
 ## Directory Structure
 
 ```
 judo-meta-script/
-├── model/                          # Core Script metamodel (Ecore)
-│   └── src/main/
-│       ├── epsilon/validations/    # EVL validation rules
-│       └── java/.../validation/    # Java validation rules (Zeta framework)
-├── model-test/                     # Unit tests for metamodel and validation
-├── osgi/                           # OSGi bundle repackaging
-├── osgi-itest/                     # OSGi integration tests (Pax Exam)
-├── adapter-script-asm/             # ASM adapter for Script
-├── adapter-script-esm/             # ESM adapter for Script
-├── builder-jcl/                    # JCL builder
-├── builder-jcl-asm/                # JCL ASM builder
-├── feature/                        # Eclipse feature (model)
-├── feature-adapter-script-asm/     # ASM adapter feature
-├── feature-adapter-script-esm/     # ESM adapter feature
-├── feature-builder-jcl/            # JCL builder feature
-├── feature-builder-jcl-asm/        # JCL ASM builder feature
-├── site/                           # Eclipse P2 update site
-├── targetdefinition/               # P2 repository definitions
-├── docs/                           # Documentation
-│   └── validation/                 # Validation framework documentation
-└── openspec/                       # OpenSpec change management
+├── model/                          # Core Eclipse plugin: Ecore metamodel + generated Java
+│   ├── model/script.ecore          # The metamodel definition
+│   ├── src/main/java/              # Hand-written runtime, adapters, utils
+│   ├── src-gen/                    # EMF-generated code (DO NOT edit)
+│   └── src/main/epsilon/           # EVL validation rules
+├── adapter-script-asm/             # ASM metamodel adapter implementation
+├── adapter-script-esm/             # ESM metamodel adapter implementation
+├── builder-jcl/                    # JCL → Script builder (platform-independent)
+├── builder-jcl-asm/                # ASM-specific JCL extractor
+├── model-test/                     # JUnit 5 unit tests
+├── osgi/                           # OSGi bundle with ScriptModelBundleTracker
+├── osgi-itest/                     # Pax Exam integration tests on Karaf
+├── feature/                        # Eclipse feature descriptor
+├── feature-adapter-script-asm/     # Feature for ASM adapter
+├── feature-adapter-script-esm/     # Feature for ESM adapter
+├── feature-builder-jcl/            # Feature for JCL builder
+├── feature-builder-jcl-asm/        # Feature for ASM JCL builder
+├── site/                           # P2 Eclipse update site aggregator
+├── targetdefinition/               # Eclipse target platform definition
+├── .github/workflows/              # CI/CD GitHub Actions
+└── pom.xml                         # Parent POM with all dependency versions
 ```
 
 ## Core Modules
 
-### Model Definition Layer
+### Metamodel Layer
 
 | Module | Type | Purpose |
 |--------|------|---------|
-| `model/` | eclipse-plugin | Core Script metamodel via Ecore. Generates EMF code, builders, helpers. Contains EVL and Java validation rules. |
-| `model-test/` | test | Unit tests and validation tests using JUnit 5 with parameterized dual validation |
-
-### Runtime/OSGi Layer
-
-| Module | Type | Purpose |
-|--------|------|---------|
-| `osgi/` | bundle | Repackages model for OSGi environments using Apache Felix Bundle Plugin |
-| `osgi-itest/` | test | Pax Exam integration tests for Karaf container |
+| `model/` | Eclipse Plugin | Core Ecore metamodel (`script.ecore`), EMF-generated Java classes in `src-gen/`, MWE2-generated builders/helpers, Epsilon EVL validation rules, and hand-written runtime classes (`ScriptUtils`, `ScriptEpsilonValidator`, `ScriptModelAdapter` interface) |
 
 ### Adapter Layer
 
 | Module | Type | Purpose |
 |--------|------|---------|
-| `adapter-script-asm/` | bundle | ASM (Architecture Specific Model) adapter for Script |
-| `adapter-script-esm/` | bundle | ESM (Entity Specific Model) adapter for Script |
+| `adapter-script-asm/` | Maven JAR | `AsmScriptModelAdapter` — implements `ScriptModelAdapter` using Ecore types (`EClassifier`, `EClass`, `EAttribute`, `EReference`, `EOperation`, `EParameter`) for the ASM metamodel |
+| `adapter-script-esm/` | Maven JAR | `EsmScriptModelAdapter` — implements `ScriptModelAdapter` using ESM types (`NamespaceElement`, `Class`, `PrimitiveTypedElement`, `ReferenceTypedElement`, `Operation`, `Parameter`) |
 
 ### Builder Layer
 
 | Module | Type | Purpose |
 |--------|------|---------|
-| `builder-jcl/` | bundle | JCL (JUDO Component Language) builder |
-| `builder-jcl-asm/` | bundle | JCL ASM builder |
+| `builder-jcl/` | Maven JAR | `JclScriptBuilder` — parses JCL and builds Script models with hierarchical scoping (`JclScriptBuildingContext`), registers JCL-specific transformers for navigation, unary operations, spawn, and object selectors. Defines `JclExtractor` interface. |
+| `builder-jcl-asm/` | Maven JAR | `AsmJclExtractor` — ASM-specific implementation of `JclExtractor` that iterates `EOperation`s with script annotations to extract and build scripts |
 
-### Distribution Layer
+### OSGi Layer
 
 | Module | Type | Purpose |
 |--------|------|---------|
-| `feature/` | eclipse-feature | Bundles model and plugins |
-| `feature-*` | eclipse-feature | Additional adapter and builder features |
-| `site/` | eclipse-repository | P2 update site for Eclipse distribution |
+| `osgi/` | OSGi Bundle | Repackages the model with Epsilon runtime integration. Provides `ScriptModelBundleTracker` (OSGi Declarative Services component) that automatically discovers bundles with `Script-Models` manifest headers and registers `ScriptModel` services. |
+| `osgi-itest/` | Integration Test | Pax Exam tests that verify OSGi bundle loading, service registration, and model validation inside an Apache Karaf container |
 
-## Script Metamodel Structure
+### Test Layer
 
-The Script metamodel defines elements for operation binding and scripting:
+| Module | Type | Purpose |
+|--------|------|---------|
+| `model-test/` | JUnit 5 | `ScriptValidationTest` (Epsilon EVL validation), `ScriptExecutionContextTest` (execution context), `AsmBindingValidationTest` (ASM binding), `AsmJclBuilderTest` (JCL builder with parameterized scenarios) |
 
-| Element | Purpose |
-|---------|---------|
-| `Script` | Root script container with blocks and output definition |
-| `ScriptBlock` | Container for script statements |
-| `OperationBinding` | Binds a script to an operation with type and name |
-| `ScriptStatement` | Base for all script statements |
-| `ScriptReturnStatement` | Return statement with value expression |
-| `ScriptIfStatement` | Conditional branching |
-| `ScriptExpressionReference` | Reference to an expression |
+### Eclipse Distribution
 
-## Validation Framework
-
-The Script model supports **dual validation** using both EVL and Java:
-
-### EVL Validation
-- **Location:** `model/src/main/epsilon/validations/`
-- **Entry point:** `script.evl`
-- **Rules:** `script/binding.evl`
-
-### Java Validation (Zeta Framework)
-- **Location:** `model/src/main/java/hu/blackbelt/judo/meta/script/validation/`
-- **Entry point:** `ScriptValidator.java`
-- **Rules:** `rules/OperationBindingValidations.java`
-- **Constants:** `ScriptValidationConstants.java`
-
-### Validation Rules
-
-| Constraint | Description | Severity |
-|------------|-------------|----------|
-| `ScriptReturnStatementCardinalityIsValid` | Single-valued operations must have single-valued return statements | ERROR |
-| `ScriptReturnStatementCardinalityIsValidCollection` | Collection operations must have collection return statements | ERROR |
-| `ScriptReturnTypeIsValid` | Return statement types must match operation return types | ERROR |
-
-### Zeta Framework Documentation
-For detailed information about the Zeta validation framework:
-- [Zeta Validation Getting Started](https://github.com/BlackBeltTechnology/judo-zeta/blob/develop/docs/validation/getting-started.md)
-- [Zeta Validation User Guide](https://github.com/BlackBeltTechnology/judo-zeta/blob/develop/docs/validation/user-guide/)
-- [Zeta Annotation Reference](https://github.com/BlackBeltTechnology/judo-zeta/blob/develop/docs/validation/reference/annotations.md)
+| Module | Type | Purpose |
+|--------|------|---------|
+| `feature/` | Eclipse Feature | Base feature descriptor for the script model |
+| `feature-adapter-script-asm/` | Eclipse Feature | Feature for ASM adapter |
+| `feature-adapter-script-esm/` | Eclipse Feature | Feature for ESM adapter |
+| `feature-builder-jcl/` | Eclipse Feature | Feature for JCL builder |
+| `feature-builder-jcl-asm/` | Eclipse Feature | Feature for ASM JCL builder |
+| `site/` | P2 Update Site | Aggregates all features into an installable Eclipse update site |
 
 ## Technology Stack
 
 ### Core Technologies
-- **Eclipse Modeling Framework (EMF)** - Metamodel foundation
-- **Ecore** - Model definition language
-- **MWE2** (Model Workflow Engine) - Code generation workflows
-- **Epsilon** - Model validation (EVL) and transformation
-- **Tycho** - Eclipse plugin build
-- **Zeta Validation Framework** - Native Java validation with annotations
+- **Eclipse EMF 2.12+** — Ecore metamodeling, code generation, resource management
+- **Epsilon 2.8.0** — EVL model validation rules
+- **XText 2.39.0** — DSL infrastructure
+- **MWE2 (Modeling Workflow Engine)** — Code generation from Ecore via `src/workflow/generateModel.mwe2`
+- **Lombok 1.18.34** — Boilerplate reduction (non-Eclipse modules only; Tycho incompatible)
+- **Google Guava 30.0** — Collection and utility support
+- **SLF4J 2.0.16 + Logback 1.5.12** — Logging
 
-### Runtime
-- **Apache Karaf** - OSGi container
-- **Apache Felix** - OSGi bundle plugin
-- **Pax Exam** - OSGi testing
+### JUDO Meta Dependencies
+- `judo-meta-expression` — Expression metamodel (base for script expressions)
+- `judo-meta-jql` — JUDO Query Language
+- `judo-meta-jcl` — JUDO Control Language (parsed by builder-jcl)
+- `judo-meta-asm` — Assembly metamodel (target for ASM adapter)
+- `judo-meta-esm` — Entity Specification Model (target for ESM adapter)
+- `judo-meta-measure` — Units of measure support
+- `judo-meta-psm` — Platform-Specific Model
 
 ### Build & Quality
-- **Maven** 3.9.4+ with wrapper
-- **JaCoCo** - Code coverage
-- **Lombok** - Annotation processing
-- **JUnit 5** - Testing with parameterized tests
+- **Maven 3.9.4+** with Maven wrapper (`./mvnw`)
+- **Tycho 4.0.13** — Eclipse plugin/OSGi bundle builds
+- **JUnit 5 (Jupiter)** with Hamcrest matchers
+- **Pax Exam 4.13.5** — OSGi integration testing on Karaf 4.4.7
+- **JaCoCo 0.8.12** — Code coverage
+- **SonarQube** — Static analysis (CI integration)
+- **GitHub Actions** — CI/CD workflows
 
 ## Build Commands
 
 ```bash
-# Standard build
-mvn clean install
-# or with wrapper
+# Full build (all modules)
 ./mvnw clean install
 
-# Memory requirements (configured in .mvn/jvm.config)
-# -Xms1024m -Xmx2048m
+# Build a single module
+./mvnw clean install -pl model
+./mvnw clean install -pl builder-jcl
+
+# Run all unit tests
+./mvnw clean test -pl model-test
+
+# Run a single test class
+./mvnw clean test -pl model-test -Dtest=ScriptValidationTest
+
+# Run a single test method
+./mvnw clean test -pl model-test -Dtest=AsmJclBuilderTest#testMethodName
+
+# Run OSGi integration tests (requires prior full build)
+./mvnw clean test -pl osgi-itest
+
+# Update Eclipse target definition versions
+./mvnw clean install -P update-target-versions -f targetdefinition/pom.xml
+
+# Update site category versions
+./mvnw clean install -P update-category-versions -f site/pom.xml
+
+# Run parent-only (skip modules)
+./mvnw clean install -DskipModules=true
 ```
 
 ### Maven Profiles
 
 | Profile | Purpose |
 |---------|---------|
-| `modules` | Includes all submodules (default) |
-| `sign-artifacts` | GPG signing for release |
-| `release-central` | Maven Central deployment |
-| `release-blackbelt` | BlackBelt Nexus deployment |
-| `update-target-versions` | Version substitution in target definitions |
-| `update-category-versions` | Version substitution in P2 site |
-
-## Code Generation Flow
-
-1. **MWE2 Workflow** (`model/src/workflow/generateModel.mwe2`)
-   - Generates EMF code from Script Ecore model
-   - Produces GenModel-based Java classes
-   - Generates builders and helpers
-
-2. **Model Compilation**
-   - Tycho compiles eclipse-plugin modules
-   - OSGi bundle compilation with Felix
-
-3. **Feature/Site Building**
-   - P2 metadata generation
-   - Feature packaging
-   - Update site assembly
+| `modules` | Active by default. Includes all 14 submodules. Disable with `-DskipModules=true`. |
+| `sign-artifacts` | GPG-sign all artifacts using `sign-maven-plugin`. |
+| `release-dummy` | Deploy to `/tmp` for testing the release process. |
+| `release-judong` | Deploy to JUDO nexus (`nexus.judo.technology`). |
+| `release-central` | Deploy to Maven Central via Sonatype OSSRH. Requires `sign-artifacts`. |
+| `generate-github-asciidoc-diagrams` | Generate PNG diagrams from AsciiDoc using PlantUML. |
+| `update-source-code-license` | Update EPL-2.0 license headers on all source files. |
 
 ## Key Configuration Files
 
 | File | Purpose |
 |------|---------|
-| `pom.xml` | Parent POM with module definitions and plugin management |
-| `.mvn/jvm.config` | JVM arguments for Maven build |
-| `.mvn/extensions.xml` | Maven extensions |
-| `model/model/script.ecore` | Core Script metamodel definition |
-| `model/model/script.genmodel` | EMF code generation model |
+| `pom.xml` | Parent POM with `<revision>` property controlling all module versions, all dependency versions, plugin configurations, and profile definitions |
+| `model/model/script.ecore` | The Ecore metamodel definition — source of truth for all generated code |
+| `model/model/script.genmodel` | EMF GenModel configuration controlling Java code generation |
+| `model/src/workflow/generateModel.mwe2` | MWE2 workflow that drives EMF code generation |
+| `model/src/main/epsilon/validations/script.evl` | Entry point for Epsilon EVL validation rules |
+| `model/src/main/epsilon/validations/script/binding.evl` | Validation constraints for return statement cardinality and type checking |
+| `.github/workflows/build.yml` | Main CI build, test, deploy, and release workflow |
+| `.github/workflows/release.yml` | Manual release workflow |
+| `targetdefinition/` | Eclipse target platform with P2 repository URLs (version-dependent) |
 
 ## Development Environment
 
 **Required:**
 - Java 21 JDK
-- Maven 3.9.4+
-- Eclipse IDE with:
-  - m2e (Maven integration)
-  - Epsilon plugin
-  - Modeling tools
-  - Xtext/Xtend plugins
+- Maven 3.9.4+ (or use `./mvnw`)
+- BlackBelt nexus repository access (credentials in `~/.m2/settings.xml`)
+
+**For Eclipse development:**
+- m2e, Epsilon, and Modeling Tools plugins
+- XTend, XText, MWE, and MWE2 features (for code generation)
+
+**Maven settings.xml** must include:
+```xml
+<mirrors>
+    <mirror>
+        <id>blackbelt-nexus-mirror</id>
+        <url>https://nexus.blackbelt.cloud/repository/maven</url>
+        <mirrorOf>central</mirrorOf>
+    </mirror>
+</mirrors>
+```
 
 ## Git Workflow
 
 - **Main Branch:** `develop`
-- **Versioning:** SNAPSHOT-based development
-- **Version Placeholder:** `$VERSION_PLACEHOLDER$` in model metadata
-- **Release Process:** CI/CD via Wercker with Maven Central and P2 deployment
+- **Release Branch:** `master`
+- **Versioning:** `1.0.2-SNAPSHOT` (single `<revision>` property in root POM)
+- **Branch naming:** `feature/JNG-xxx_summary`, `bugfix/JNG-xxx_summary`, `release/X.Y-betaN`
+- **Commit rule:** Every commit must reference a `JNG-xxx` JIRA ticket
+- **CI versioning:** SNAPSHOT builds get computed versions like `1.0.2.20260125_182755_commitId_branchName`
+- See [.github/CIFLOW.md](.github/CIFLOW.md) for detailed workflow diagrams
 
 ## Important Notes
 
-1. **Understand EMF/Ecore patterns** before modifying model code
-2. **Respect Tycho build constraints** when modifying Eclipse plugins
-3. **Validation rules** - Two implementations available:
-   - **EVL (Epsilon):** Located in `model/src/main/epsilon/validations/`
-   - **Java Validation (Zeta):** Located in `model/src/main/java/hu/blackbelt/judo/meta/script/validation/`
-   - Both validators produce identical results and are tested together
-   - See `docs/validation/java-validation-framework.md` for Java framework documentation
-4. **Use OpenSpec for significant changes** - See `openspec/AGENTS.md` for proposal workflow
+1. **`src-gen/` is generated code** — never edit files in `src-gen/` directories. Regenerate via MWE2 workflow or full Maven build.
+2. **Ecore path fixup** — after editing `script.ecore` in Eclipse, run `model/model/replace-resource-path.sh` to convert relative paths to `platform:/resource/` URIs.
+3. **Lombok exclusion** — Lombok is not used in Eclipse plugin projects (model, feature, site) due to Tycho incompatibility. It is only used in adapter and builder modules.
+4. **Version synchronization** — all module versions are driven by the single `<revision>` property in the root POM. Tycho replaces `.qualifier` with the computed version at build time.
+5. **OSGi bundle discovery** — bundles exposing Script models must include a `Script-Models` manifest header in the format `file=model/name.model;name=model-name`.
+6. **ScriptModelAdapter has 13 type parameters** — implementations must bind all generic types to the target metamodel's specific types (e.g., `EClassifier`, `EClass`, etc. for ASM).
 
 ## Related Documentation
 
-- `README.md` - Project overview
-- `AGENTS.md` - Detailed project documentation for AI assistants
-- `openspec/AGENTS.md` - OpenSpec workflow for spec-driven development
-- `openspec/project.md` - Project conventions for OpenSpec
-- `docs/validation/README.md` - Validation rules overview
-- `docs/validation/java-validation-framework.md` - Script-specific Java validation documentation
-- [Zeta Validation Documentation](https://github.com/BlackBeltTechnology/judo-zeta/tree/develop/docs/validation) - Complete Zeta framework documentation
+- [README.md](README.md) — Project overview, build instructions, and architecture diagrams
+- [.github/CIFLOW.md](.github/CIFLOW.md) — Branching strategy and CI/CD workflow diagrams
+- [model/model/README.md](model/model/README.md) — Ecore model editing notes and path fixup instructions

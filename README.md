@@ -1,102 +1,307 @@
-# JUDO Meta Script
+# JUDO Script Meta Model
 
-This project contains the Script meta model for the JUDO platform.
+The JUDO Script Meta Model defines a platform-independent scripting language for the JUDO framework. It provides an Ecore-based metamodel that captures script structures — variable declarations, CRUD operations (add, assign, remove, delete, unset), control flow (if/while/for), function calls, and return statements — along with typed inputs and outputs.
 
-It acts as an Eclipse plugin with features and sites, and can be used standalone and in standard OSGi (without Eclipse).
+This project acts as both an Eclipse plugin (with features and update sites) and a standalone OSGi bundle, making the metamodel usable inside Eclipse IDE, in OSGi containers like Apache Karaf, and in plain Maven-based Java projects.
 
-## Modules
+## Module Architecture
 
-- **targetdefinition** - Eclipse target definition defines the P2 repositories for all required MANIFEST features.
-  The JUDO update sites are version-based, so each version has its own update site. This causes versions to be coded in the URL.
-  The target definition in Tycho is loaded as an extension, which means there is no way to replace versions before Tycho is activated.
-  For that reason, a profile is created which can replace the versions with the dependency versions defined in parent.
-  To run version update:
-  ```bash
-  mvn clean install -P update-target-versions -f targetdefinition/pom.xml
-  ```
+The project is organized as a multi-module Maven build using Tycho for Eclipse/OSGi packaging. Each module serves a specific role in the metamodel lifecycle:
 
-- **model** - Eclipse plugin. It contains the model and Ecore-generated Java classes.
-  Builder and Helpers added with MWE2 workflow.
-  **Validation:** Both EVL and Java-based validation are supported. See [docs/validation/](docs/validation/) for details.
+```mermaid
+graph TD
+    subgraph Core
+        MODEL[model<br/>Ecore metamodel + generated Java]
+    end
 
-- **model-test** - Test module with unit tests including parameterized dual validation tests (EVL and Java).
+    subgraph Adapters
+        ASM_ADAPTER[adapter-script-asm<br/>ASM metamodel adapter]
+        ESM_ADAPTER[adapter-script-esm<br/>ESM metamodel adapter]
+    end
 
-- **osgi** - OSGi bundle. It repackages model and adds extra information/services for use in transformation pipelines on other platforms.
+    subgraph Builders
+        BUILDER_JCL[builder-jcl<br/>JCL → Script builder]
+        BUILDER_JCL_ASM[builder-jcl-asm<br/>ASM-specific JCL extractor]
+    end
 
-- **feature** - Eclipse feature repository - to be able to use for Eclipse installation.
+    subgraph OSGi
+        OSGI[osgi<br/>OSGi bundle + Epsilon runtime]
+    end
 
-- **site** - Eclipse Update Site - all built versions compiled as an update site.
-  The site definitions contain the required referenced repositories which contain required plugins.
-  The JUDO update sites are version-based, so each version has its own update site. This causes versions to be coded in the URL.
-  The category definition in Tycho is loaded as an extension, which means there is no way to replace versions before Tycho is activated.
-  For that reason, a profile is created which can replace the versions with the dependency versions defined in parent.
-  To run version update:
-  ```bash
-  mvn clean install -P update-category-versions -f site/pom.xml
-  ```
+    subgraph Eclipse Features
+        FEATURE[feature]
+        FEATURE_ASM[feature-adapter-script-asm]
+        FEATURE_ESM[feature-adapter-script-esm]
+        FEATURE_JCL[feature-builder-jcl]
+        FEATURE_JCL_ASM[feature-builder-jcl-asm]
+        SITE[site<br/>P2 update site]
+    end
 
-## Version Policy
+    subgraph Tests
+        MODEL_TEST[model-test<br/>JUnit 5 tests]
+        OSGI_ITEST[osgi-itest<br/>Pax Exam integration tests]
+    end
 
-Two worlds collide in this project. Maven and Eclipse have different views about versions. While Maven uses SNAPSHOT versions, Eclipse uses `.qualifier` in the qualifier part of semantic version.
+    ASM_ADAPTER --> MODEL
+    ESM_ADAPTER --> MODEL
+    BUILDER_JCL --> MODEL
+    BUILDER_JCL_ASM --> BUILDER_JCL
+    BUILDER_JCL_ASM --> ASM_ADAPTER
+    OSGI --> MODEL
+    MODEL_TEST -.->|tests| MODEL
+    MODEL_TEST -.->|tests| BUILDER_JCL_ASM
+    OSGI_ITEST -.->|tests| OSGI
+    FEATURE --> MODEL
+    FEATURE_ASM --> ASM_ADAPTER
+    FEATURE_ESM --> ESM_ADAPTER
+    FEATURE_JCL --> BUILDER_JCL
+    FEATURE_JCL_ASM --> BUILDER_JCL_ASM
+    SITE --> FEATURE
+    SITE --> FEATURE_ASM
+    SITE --> FEATURE_ESM
+    SITE --> FEATURE_JCL
+    SITE --> FEATURE_JCL_ASM
+```
 
-This means: `1.0.0.qualifier` is equivalent to Maven `1.0.0-SNAPSHOT`.
+| Module | Type | Description |
+|--------|------|-------------|
+| `model` | Eclipse Plugin | Core Ecore metamodel (`script.ecore`), EMF-generated Java classes, MWE2-generated builders/helpers, and Epsilon EVL validation rules |
+| `adapter-script-asm` | Maven JAR | Adapts the Script metamodel to the ASM (Assembly) metamodel using Ecore types (EClass, EAttribute, EReference) |
+| `adapter-script-esm` | Maven JAR | Adapts the Script metamodel to the ESM (Entity Specification) metamodel using ESM types (Class, PrimitiveTypedElement, etc.) |
+| `builder-jcl` | Maven JAR | Parses JCL (JUDO Control Language) and builds Script model instances, with hierarchical scoping and transformer registration |
+| `builder-jcl-asm` | Maven JAR | ASM-specific implementation of `JclExtractor` that iterates EOperations with script annotations |
+| `model-test` | Test | JUnit 5 tests covering validation, execution context, ASM binding, and JCL builder |
+| `osgi` | OSGi Bundle | Repackages the model with Epsilon runtime integration and provides `ScriptModelBundleTracker` for automatic service registration |
+| `osgi-itest` | Integration Test | Pax Exam tests running against Apache Karaf to verify OSGi bundle loading and service discovery |
+| `feature` / `feature-*` | Eclipse Feature | Eclipse feature descriptors for P2 update site installation |
+| `site` | Eclipse Update Site | Aggregates all features into a P2 update site |
 
-To address this, the Tycho versions plugin is used to replace qualifier and Maven versions for a technical version in every build.
+## Script Metamodel Overview
 
-## CI Build
+The metamodel is defined in `model/model/script.ecore` and centered around the Script-Block-Statement hierarchy:
 
-All built artifacts are tagged in git:
+```mermaid
+classDiagram
+    class Script {
+        +toString() String
+    }
+    class ScriptInput {
+        +name: String
+        +lowerBound: int
+        +upperBound: int
+        +immutable: boolean
+    }
+    class ScriptBlock {
+        +name: String
+        +toString() String
+    }
+    class ScriptStatement {
+        <<abstract>>
+    }
+    class ScriptDeclaration
+    class AddStatement {
+        +embedded: boolean
+    }
+    class AssignStatement {
+        +embedded: boolean
+        +integerType: boolean
+    }
+    class RemoveStatement {
+        +embedded: boolean
+    }
+    class CallStatement
+    class ScriptForStatement
+    class ScriptWhileStatement
+    class ScriptIfStatement
+    class ScriptReturnStatement
+    class ScriptDeleteStatement
+    class ScriptUnsetStatement {
+        +embedded: boolean
+    }
+    class ReferenceActor {
+        <<abstract>>
+    }
+    class ScriptExpressionReference
 
-https://github.com/BlackBeltTechnology/judo-meta-script/releases
+    Script *-- ScriptBlock : blocks
+    Script *-- ScriptInput : inputs
+    Script *-- ScriptInput : output
+    Script *-- ScriptInput : thisInstance
+    ScriptInput --> TypeName : typeName
 
-You can download the ZIP release of site and add to Eclipse, or you can add to your Eclipse via "Install new software" using the URL from P2 Update site of the required version.
+    ScriptBlock --|> ScriptStatement
+    ScriptBlock *-- ScriptStatement : statements
 
-All commits are built by Wercker:
+    ScriptDeclaration --|> ScriptStatement
+    AddStatement --|> ScriptStatement
+    AssignStatement --|> ScriptStatement
+    RemoveStatement --|> ScriptStatement
+    CallStatement --|> ScriptStatement
+    ScriptForStatement --|> ScriptStatement
+    ScriptWhileStatement --|> ScriptStatement
+    ScriptIfStatement --|> ScriptStatement
+    ScriptReturnStatement --|> ScriptStatement
+    ScriptDeleteStatement --|> ScriptStatement
+    ScriptUnsetStatement --|> ScriptStatement
 
-https://app.wercker.com/BlackbeltTechnology/judo-meta-script/runs
+    AddStatement ..|> ReferenceActor
+    AssignStatement ..|> ReferenceActor
+    RemoveStatement ..|> ReferenceActor
+    ScriptForStatement ..|> ReferenceActor
+    ScriptDeleteStatement ..|> ReferenceActor
+    ScriptUnsetStatement ..|> ReferenceActor
 
-When a commit arrives, the base part of version is used along with the current branch name and commit number. This helps determine which branch was used for the build.
+    ScriptReturnStatement --> ScriptExpressionReference : value
+    AddStatement --> ScriptExpressionReference : value
+    AssignStatement --> ScriptExpressionReference : value
+```
 
-For example:
+**Statement types at a glance:**
 
-When the version in the pom.xml is **1.0.1-SNAPSHOT** and the branch name is develop and it is the 40th commit on the branch, the version number will be **1.0.1.develop_40**
+| Statement | Purpose | Key References |
+|-----------|---------|----------------|
+| `AddStatement` | Add an element to a collection reference | reference (via ReferenceActor), value |
+| `AssignStatement` | Assign a value to a reference, with optional unit conversion | reference, value, unitDividend/unitDivisor |
+| `RemoveStatement` | Remove an element from a collection reference | reference, value |
+| `CallStatement` | Invoke an operation | call (ScriptOperationCall) |
+| `ScriptForStatement` | Iterate over a collection | reference, variable, statement |
+| `ScriptWhileStatement` | Loop with condition | condition, statement |
+| `ScriptIfStatement` | Conditional branching | condition, ifBranch, elseBranch |
+| `ScriptReturnStatement` | Return a value | value (ScriptExpressionReference) |
+| `ScriptDeleteStatement` | Delete an object | reference |
+| `ScriptUnsetStatement` | Unset/clear a reference | reference |
 
-The CI sets the pom versions and Eclipse versions before the build.
+## Build Lifecycle
 
-## Installation
+```mermaid
+flowchart LR
+    subgraph Standard["Maven Build"]
+        V[validate] --> C[compile]
+        C --> T[test]
+        T --> P[package]
+        P --> VR[verify]
+        VR --> I[install]
+    end
 
-The Eclipse P2 site can be installed via "Install new software" and adding the URL of the site listed on GitHub or the uncompressed ZIP folder. It contains the metamodel and UI provided for the default editor.
+    subgraph Plugins["Key Plugins"]
+        MWE2[MWE2 Workflow<br/>Code Generation]
+        TYCHO[Tycho<br/>Eclipse Packaging]
+        BUNDLE[Maven Bundle Plugin<br/>OSGi Manifest]
+        FLATTEN[Flatten Plugin<br/>POM Deployment]
+        REPLACER[Replacer Plugin<br/>Version Placeholders]
+    end
+
+    C --> MWE2
+    P --> TYCHO
+    P --> BUNDLE
+    I --> FLATTEN
+
+    subgraph Profiles["Maven Profiles"]
+        MODULES[modules<br/>default - all submodules]
+        SIGN[sign-artifacts<br/>GPG signing]
+        JUDONG[release-judong<br/>JUDO nexus]
+        CENTRAL[release-central<br/>Maven Central]
+        DUMMY[release-dummy<br/>test to /tmp]
+    end
+```
 
 ## Compilation
 
-### Import Project in Eclipse
+### Prerequisites
 
-The following plugins have to be installed to work:
-- m2e
-- Epsilon
-- Modeling tools
+- **Java 21** JDK
+- **Maven 3.9.4+** (or use the included Maven wrapper `./mvnw`)
+- BlackBelt nexus repository access (see [Maven Settings](#maven-settings) below)
 
-Or you can use the prebuilt JUDO Eclipse.
-
-### Compilation in Maven
-
-To compile the project in Maven, the minimum required Maven version is 3.5.4.
+### Building
 
 ```bash
+# Full build using Maven wrapper
+./mvnw clean install
+
+# Standard Maven (if installed)
 mvn clean install
 ```
 
-If Maven is not installed, the Maven wrapper can be used:
+The build uses Tycho to produce Eclipse plugin artifacts alongside standard Maven JARs.
+
+### Running Tests
+
+Tests in `model-test` use JUnit 5 with Hamcrest matchers. Integration tests in `osgi-itest` use Pax Exam with Apache Karaf.
 
 ```bash
-./mvnw clean install
+# Unit tests only
+./mvnw clean test -pl model-test
+
+# OSGi integration tests (requires prior full build)
+./mvnw clean test -pl osgi-itest
 ```
 
-Maven uses Tycho to make the Eclipse build.
+### Code Generation in Eclipse
 
-### Maven Settings
+To regenerate model code from within Eclipse, run as MWE2 Workflow:
 
-There are references to non-public artifacts, so the BlackBelt Nexus repository must be defined. The recommended way to achieve this:
+```
+hu.blackbelt.judo.meta.script.model project → src/workflow/generateModel.mwe2
+```
+
+Requires the XTend, XText, MWE, and MWE2 Eclipse features.
+
+## External Dependencies
+
+```mermaid
+graph LR
+    subgraph External["External Frameworks"]
+        EMF[Eclipse EMF 2.12+<br/>Metamodeling]
+        EPSILON[Epsilon 2.8<br/>Model Validation]
+        XTEXT[XText 2.39<br/>DSL Support]
+        MWE2[MWE2<br/>Code Generation]
+        KARAF[Apache Karaf 4.4.7<br/>OSGi Container]
+    end
+
+    subgraph JUDO["JUDO Meta Libraries"]
+        EXPR[judo-meta-expression<br/>Expression metamodel]
+        JQL[judo-meta-jql<br/>Query language]
+        JCL[judo-meta-jcl<br/>Control language]
+        ASM_META[judo-meta-asm<br/>Assembly metamodel]
+        ESM_META[judo-meta-esm<br/>Entity specification]
+        MEASURE[judo-meta-measure<br/>Units of measure]
+        PSM[judo-meta-psm<br/>Platform-specific model]
+    end
+
+    subgraph Project["This Project"]
+        MODEL_MOD[model]
+        ADAPTER_ASM[adapter-script-asm]
+        ADAPTER_ESM[adapter-script-esm]
+        BUILDER[builder-jcl]
+    end
+
+    MODEL_MOD --> EMF
+    MODEL_MOD --> EPSILON
+    MODEL_MOD --> EXPR
+    ADAPTER_ASM --> ASM_META
+    ADAPTER_ESM --> ESM_META
+    BUILDER --> JCL
+    BUILDER --> JQL
+    BUILDER --> MEASURE
+```
+
+## Version Policy
+
+This project bridges two versioning worlds:
+
+| Ecosystem | SNAPSHOT Convention | Example |
+|-----------|-------------------|---------|
+| Maven | `1.0.2-SNAPSHOT` | Standard Maven snapshot |
+| Eclipse/OSGi | `1.0.2.qualifier` | Tycho replaces `qualifier` at build time |
+
+The CI build replaces both SNAPSHOT and qualifier with a computed version: `{base}.{date}_{commitId}_{branchName}`. For example, version `1.0.2-SNAPSHOT` on the develop branch at commit 40 becomes `1.0.2.develop_40`.
+
+All module versions are controlled by the single `<revision>` property in the root POM.
+
+## Maven Settings
+
+The build requires access to the BlackBelt nexus repository. Add the following to your `~/.m2/settings.xml`:
 
 ```xml
 <servers>
@@ -119,130 +324,36 @@ There are references to non-public artifacts, so the BlackBelt Nexus repository 
 
 ### Maven Profiles
 
-For CI and release functions there are predefined profiles. They are activated in the phases of a build. The following profiles can be activated:
+| Profile | Purpose |
+|---------|---------|
+| `modules` | Active by default. Includes all submodules. Disable with `-DskipModules=true` to run parent-only operations. |
+| `sign-artifacts` | GPG-signs all artifacts. Requires GPG key configured in `settings.xml`. |
+| `release-dummy` | Deploys to `/tmp` for testing the release process. |
+| `release-judong` | Deploys to JUDO nexus (`nexus.judo.technology`). |
+| `release-central` | Deploys to Maven Central via Sonatype OSSRH. Requires `sign-artifacts`. |
+| `generate-github-asciidoc-diagrams` | Generates PNG diagrams from AsciiDoc using PlantUML. |
+| `update-source-code-license` | Updates EPL-2.0 license headers on source files. |
 
-- **modules** - Activated by default. Contains all submodules which are part of this project. When disabled, Maven can run only in parent. (For example, release-p2-blackbelt and release-github profiles)
+## Eclipse Installation
 
-- **sign-artifacts** - When activated, GPG signs all artifacts.
-  To work, the following server must be set in Maven's settings.xml:
-  ```xml
-  <server>
-      <id>[GPG_KEYNAME]</id>
-      <passphrase>[GPG_PASSPHRASE]</passphrase>
-  </server>
-  ```
+The P2 update site produced by the `site` module can be installed directly into Eclipse:
 
-- **release-dummy** - For test deploy; deploys artifacts in the /tmp directory.
+1. Go to **Help > Install New Software**
+2. Add the URL from the [GitHub Releases](https://github.com/BlackBeltTechnology/judo-meta-script/releases) page, or point to an uncompressed ZIP of the site artifact
+3. Select the desired features and complete installation
 
-- **release-blackbelt** - Releases Maven artifacts to blackbelt-nexus-distribution (https://nexus.blackbelt.cloud/repository/maven-judo-release/)
-  The credentials must be defined in settings.xml:
-  ```xml
-  <server>
-      <id>blackbelt-nexus-distribution</id>
-      <username>${BLACKBELT_NEXUS_USERNAME}</username>
-      <password>${BLACKBELT_NEXUS_PASSWORD}</password>
-  </server>
-  ```
-
-- **release_central** - Release to central repository. Requires sign-artifact profile and keys for central release set:
-  ```xml
-  <server>
-      <id>ossrh</id>
-      <username>${SONATYPE_USERNAME}</username>
-      <password>${SONATYPE_PASSWORD}</password>
-  </server>
-
-  <profile>
-      <id>ossrh</id>
-      <activation>
-          <activeByDefault>true</activeByDefault>
-      </activation>
-      <properties>
-          <gpg.keyname>${GPG_KEYNAME}</gpg.keyname>
-          <gpg.executable>${GPG_EXECUTABLE}</gpg.executable>
-          <gpg.passphrase>${GPG_PASSPHRASE}</gpg.passphrase>
-      </properties>
-  </profile>
-  ```
-
-### Code Generation in Eclipse
-
-To run code generation inside Eclipse, run as MWE2 Workflow:
-`hu.blackbelt.judo.meta.script.model` project `src/workflow/generateModel.mwe2`
-
-XTend, XText, MWE and MWE2 features must be installed.
-
-## Generate PGP Keys
-
-In this example we will use Docker to keep our system clean. Official Sonatype documentation is here: https://central.sonatype.org/pages/working-with-pgp-signatures.html
-
-```bash
-docker run -it maven:3.5.4-jdk-8 /bin/bash
-```
-
-Generating keys is an interactive command where your details must be defined. Later `<NAME>` and `<EMAIL>` will be used as given.
-
-```bash
-root@432f6837323b:/# gpg --gen-key
-```
-
-To check keys:
-
-```bash
-root@432f6837323b:/# gpg --list-keys
-```
-
-Add keys to a PGP keyserver. In our example Ubuntu's keyserver is used, but you can use any from: https://sks-keyservers.net/status/
-
-```bash
-root@432f6837323b:/# gpg --keyserver hkp://keyserver.ubuntu.com --send-keys <FINGERPRINT>
-```
-
-Export Secret Key - The returned string will be used as `$GPG_KEYS_SECRETKEYS` in our build:
-
-```bash
-root@432f6837323b:/# gpg -a --export-secret-keys <EMAIL> | base64 -w 0
-```
-
-Export Owner Trust Key - The returned string will be used as `$KEYS_OWNERTRUST` in our build:
-
-```bash
-root@432f6837323b:/# gpg --export-ownertrust | base64 -w 0
-```
-
-## Import PGP Keys
-
-GnuPG version >= 2.1 utils must be installed. Sometimes the curses-based Pinentry does not work. The most common reason for this is that the environment variable `GPG_TTY` has not been set correctly. Make sure it has been set to a real tty device and not just to '/dev/tty'; i.e. `GPG_TTY=tty` is plainly wrong; what you want is `GPG_TTY=\`tty\`` — note the back ticks. Also make sure that this environment variable gets exported; you should follow up the setting with an `export GPG_TTY` (assuming a Bourne style shell). Even for GUI-based Pinentries, you should have set GPG_TTY.
-
-```bash
-export GPG_TTY=$(tty)
-echo "$GPG_KEYS_SECRETKEYS" | base64 --decode | gpg --import --batch
-echo "$KEYS_OWNERTRUST" | base64 --decode | gpg --import-ownertrust
-```
-
-## Release
-
-The release is made by CI. Normally every commit creates a version based on the name of the branch. If a version is OK to release, there is a Wercker step to RELEASE. It will create the version without SNAPSHOT and build it. After that, it increases the minor number. While a release is running, all commits must be forbidden.
+> **Note:** The Eclipse target definition encodes version-specific P2 repository URLs. When dependency versions change, run `./mvnw clean install -P update-target-versions -f targetdefinition/pom.xml` to regenerate them.
 
 ## Troubleshooting
 
-### Run JUnit Tests in Eclipse
+### JUnit in Eclipse
 
-There is a problem with Eclipse and Tycho. The classpath does not contain JUnit.
+Tycho does not automatically add JUnit to the classpath. The workaround is a `Required-Bundle` entry in the MANIFEST for JUnit. See [Eclipse Bug 534587](https://bugs.eclipse.org/bugs/show_bug.cgi?id=534587).
 
-```xml
-<classpathentry kind="con" path="org.eclipse.jdt.junit.JUNIT_CONTAINER/5"/>
-```
+### Lombok
 
-Now Required-Bundle is added to Manifest, which is not the Tycho-recommended way.
+Tycho does not support Lombok generation directly ([lombok#285](https://github.com/rzwitserloot/lombok/issues/285)). Lombok is therefore not used in Eclipse plugin projects — all model code is EMF-generated instead.
 
-https://bugs.eclipse.org/bugs/show_bug.cgi?id=534587
+### Tycho Repository References
 
-### Problem with Lombok
-
-Tycho does not support Lombok generation directly as mentioned in https://github.com/rzwitserloot/lombok/issues/285. This will be fixed in a later version. For now, Lombok is not used in Eclipse projects; all code is generated.
-
-### Problems with Tycho
-
-Tycho 1.4.0 or below version does not handle repository references inside site definition, so all the referenced plugin sites have to be added manually.
-https://bugs.eclipse.org/bugs/show_bug.cgi?id=453708
+Tycho 1.4.0 and below does not handle repository references inside site definitions, so all referenced plugin sites must be added manually. See [Eclipse Bug 453708](https://bugs.eclipse.org/bugs/show_bug.cgi?id=453708).
