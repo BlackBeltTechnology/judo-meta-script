@@ -98,6 +98,13 @@
 		</dependency>
 
 		<!-- JUnit 5 for parameterized tests -->
+		<!-- EVL validation tests; no longer transitive via hu.blackbelt.judo.meta.asm.model (provided). split-etl-artifacts -->
+		<dependency>
+			<groupId>hu.blackbelt.epsilon</groupId>
+			<artifactId>epsilon-runtime-execution</artifactId>
+			<version>${epsilon-runtime-version}</version>
+			<scope>test</scope>
+		</dependency>
 		<dependency>
 			<groupId>org.junit.jupiter</groupId>
 			<artifactId>junit-jupiter-params</artifactId>
