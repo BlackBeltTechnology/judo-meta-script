@@ -40,10 +40,11 @@ import org.eclipse.emf.common.util.URI;
 import org.eclipse.emf.ecore.*;
 import org.eclipse.emf.ecore.resource.ResourceSet;
 import org.eclipse.emf.ecore.util.EcoreUtil;
+import org.eclipse.emf.ecore.xmi.XMLResource;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.util.stream.Collector;
+import java.util.List;
 import java.util.stream.Collectors;
 
 import static hu.blackbelt.judo.meta.script.binding.util.builder.BindingBuilders.newOperationBindingBuilder;
@@ -87,14 +88,21 @@ public class AsmJclExtractor implements JclExtractor {
             AsmUtils.getExtensionAnnotationCustomValue(operation, "script", "body", false).ifPresent(scriptBody -> {
                 TypeName typeName = modelAdapter.buildTypeName(operation.getEContainingClass()).orElseThrow(() -> new IllegalStateException("Illegal type name"));
                 try {
+                    String key = typeName.getNamespace() + "::" + typeName.getName() + "#" + operation.getName();
+                    XMLResource xmlResource = (XMLResource) scriptResourceSet.getResources().get(0);
+
                     Script script = scriptBuilder.createScript(scriptBody, typeName, operation.getName());
                     scriptResourceSet.getResources().get(0).getContents().add(script);
+                    assignContainmentIds(script, "(asm/" + key + ")/Script", xmlResource);
+
                     OperationBindingBuilder builder =
                             newOperationBindingBuilder()
                                     .withScript(script)
                                     .withTypeName(EcoreUtil.copy(typeName))
                                     .withOperationName(operation.getName());
-                    scriptResourceSet.getResources().get(0).getContents().add(builder.build());
+                    EObject binding = builder.build();
+                    scriptResourceSet.getResources().get(0).getContents().add(binding);
+                    assignContainmentIds(binding, "(asm/" + key + ")/OperationBinding", xmlResource);
                 } catch (JclScriptBuildException scriptBuildException) {
                     log.error("Script building errors when building {}.{} : {}",
                         new Object[]{
@@ -107,5 +115,37 @@ public class AsmJclExtractor implements JclExtractor {
             });
         });
         return scriptResourceSet;
+    }
+
+    /**
+     * Assigns deterministic XMI IDs to {@code root} and all of its containment descendants.
+     *
+     * <p>The root receives {@code rootId}. Each containment child is assigned an ID of the form
+     * {@code parentId + "/" + featureName} for single-valued features, or
+     * {@code parentId + "/" + featureName + "." + index} for multi-valued features (0-based index).</p>
+     *
+     * @param root     the root element (must already be in the resource)
+     * @param rootId   the XMI ID to assign to the root
+     * @param resource the XMLResource that owns the elements
+     */
+    static void assignContainmentIds(EObject root, String rootId, XMLResource resource) {
+        resource.setID(root, rootId);
+        for (EReference ref : root.eClass().getEAllReferences()) {
+            if (!ref.isContainment()) {
+                continue;
+            }
+            if (ref.isMany()) {
+                @SuppressWarnings("unchecked")
+                List<EObject> children = (List<EObject>) root.eGet(ref);
+                for (int i = 0; i < children.size(); i++) {
+                    assignContainmentIds(children.get(i), rootId + "/" + ref.getName() + "." + i, resource);
+                }
+            } else {
+                EObject child = (EObject) root.eGet(ref);
+                if (child != null) {
+                    assignContainmentIds(child, rootId + "/" + ref.getName(), resource);
+                }
+            }
+        }
     }
 }

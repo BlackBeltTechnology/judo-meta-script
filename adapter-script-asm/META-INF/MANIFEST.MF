@@ -9,12 +9,7 @@ Bundle-Localization: plugin
 Bundle-RequiredExecutionEnvironment: JavaSE-21
 Bundle-ActivationPolicy: lazy
 Automatic-Module-Name: hu.blackbelt.judo.meta.script.model.adapter.asm
-Import-Package: hu.blackbelt.epsilon.runtime.execution,
- hu.blackbelt.epsilon.runtime.execution.api,
- hu.blackbelt.epsilon.runtime.execution.contexts,
- hu.blackbelt.epsilon.runtime.execution.exceptions,
- hu.blackbelt.epsilon.runtime.execution.model.emf,
- hu.blackbelt.judo.meta.asm.runtime,
+Import-Package: hu.blackbelt.judo.meta.asm.runtime,
  hu.blackbelt.judo.meta.expression,
  hu.blackbelt.judo.meta.expression.adapters,
  hu.blackbelt.judo.meta.expression.adapters.asm,
@@ -25,7 +20,6 @@ Import-Package: hu.blackbelt.epsilon.runtime.execution,
  org.eclipse.emf.ecore,
  org.eclipse.emf.ecore.resource,
  org.eclipse.emf.ecore.util,
- org.eclipse.epsilon.common.util,
  org.slf4j;version="[1.6,3)"
 Export-Package: hu.blackbelt.judo.meta.script.adapters.asm
 Require-Bundle: org.eclipse.emf.ecore,
