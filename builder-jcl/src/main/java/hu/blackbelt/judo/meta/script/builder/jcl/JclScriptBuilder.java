@@ -147,6 +147,9 @@ public class JclScriptBuilder<NE, P extends NE, E extends P, C extends NE, PTE, 
     }
 
     public Script createScript(JclAction jclAction, TypeName typeName, String operationName) {
+        // Reset iterator counter so generated names (_iterator_1, _iterator_2, …) are
+        // deterministic per operation regardless of which order operations are processed.
+        jqlExpressionBuilder.resetIteratorCounter();
         return createScript(jclAction, typeName, operationName, new JclScriptBuildingContext<>());
     }
 
