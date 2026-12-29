@@ -141,11 +141,11 @@ platform definition with version-dependent P2 repository URLs.
 - **Epsilon 2.8.0** — EVL validation rules
 - **XText 2.39.0** — DSL infrastructure
 - **MWE2** — code generation from Ecore via `model/src/workflow/generateModel.mwe2`
-- **Lombok 1.18.34** — non-Eclipse modules only (Tycho incompatible)
+- **Lombok 1.18.48** — non-Eclipse modules only (Tycho incompatible)
 - **Google Guava 30.0**; **SLF4J 2.0.16 + Logback 1.5.12** logging
 - **Tycho 4.0.13** — Eclipse plugin / OSGi bundle builds
 - **JUnit 5 (Jupiter)** with Hamcrest; **Pax Exam 4.13.5** on **Karaf 4.4.7**
-- **JaCoCo 0.8.12** coverage; **SonarQube** static analysis in CI
+- **JaCoCo 0.8.16** coverage; **SonarQube** static analysis in CI
 - **Maven 3.9.4+** with wrapper (`./mvnw`); **GitHub Actions** CI/CD
 
 ### JUDO meta dependencies
