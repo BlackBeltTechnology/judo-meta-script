@@ -256,7 +256,7 @@ graph LR
         EPSILON[Epsilon 2.8<br/>Model Validation]
         XTEXT[XText 2.39<br/>DSL Support]
         MWE2[MWE2<br/>Code Generation]
-        KARAF[Apache Karaf 4.4.7<br/>OSGi Container]
+        KARAF[Apache Karaf 4.5.1<br/>OSGi Container]
     end
 
     subgraph JUDO["JUDO Meta Libraries"]
