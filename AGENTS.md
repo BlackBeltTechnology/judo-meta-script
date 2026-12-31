@@ -80,7 +80,7 @@ declared build order:
 | `model` | `…script.model`, `eclipse-plugin` | The metamodel and everything derived from it: `model/model/script.ecore` + `.genmodel`, the MWE2 workflow in `src/workflow/` that regenerates `src-gen/` builders and helpers, the EVL rules under `src/main/epsilon/validations/`, and the hand-written runtime (`ScriptUtils`, `ScriptEpsilonValidator`, the `ScriptModelAdapter` interface, validation rules, Eclipse activator). Only module keeping Epsilon: `ScriptEpsilonValidator` + Require-Bundle on Epsilon unchanged; adapters do not depend on it. 151 tests pass. See change: split-etl-artifacts. |
 | `model-test` | `…script.model.test`, `jar` | The behavioural contract: `ScriptValidationTest` (EVL rules), `ScriptExecutionContextTest` (execution context wiring), `AsmBindingValidationTest` (ASM binding), and `AsmJclBuilderTest` (parameterized JCL-build scenarios over `src/test/model` fixtures, including the `ParameterizedQueryTest` resources). Declares `epsilon-runtime-execution` `${epsilon-runtime-version}` test scope explicitly (EVL tests; no longer transitive via `meta.asm.model`). See change: split-etl-artifacts. |
 | `osgi` | `…script.osgi`, `bundle` | Repackages `model` with the Epsilon runtime for non-Eclipse OSGi containers, shipping `ScriptModelBundleTracker` (a Declarative Services component) which discovers bundles carrying the `Script-Models` manifest header and registers each as a `ScriptModel` service. |
-| `osgi-itest` | `…script.osgi.itest`, `jar` | Pax Exam 4.13.5 tests booting an Apache Karaf 4.4.7 container to assert the bundle resolves, the services register and validation runs live — the check the unit tests structurally cannot make. |
+| `osgi-itest` | `…script.osgi.itest`, `jar` | Pax Exam 4.13.5 tests booting an Apache Karaf 4.5.1 container to assert the bundle resolves, the services register and validation runs live — the check the unit tests structurally cannot make. |
 | `feature` | `…script.feature`, `eclipse-feature` | Installable Eclipse feature for the core script model plugin. Descriptor-only, no sources. |
 | `feature-adapter-script-asm` | `…script.adapter.asm.feature`, `eclipse-feature` | Installable Eclipse feature packaging the ASM adapter plugin. Descriptor-only. |
 | `feature-adapter-script-esm` | `…script.adapter.esm.feature`, `eclipse-feature` | Installable Eclipse feature packaging the ESM adapter plugin. Descriptor-only. |
@@ -144,7 +144,7 @@ platform definition with version-dependent P2 repository URLs.
 - **Lombok 1.18.48** — non-Eclipse modules only (Tycho incompatible)
 - **Google Guava 30.0**; **SLF4J 2.0.16 + Logback 1.5.12** logging
 - **Tycho 4.0.13** — Eclipse plugin / OSGi bundle builds
-- **JUnit 5 (Jupiter)** with Hamcrest; **Pax Exam 4.13.5** on **Karaf 4.4.7**
+- **JUnit 5 (Jupiter)** with Hamcrest; **Pax Exam 4.13.5** on **Karaf 4.5.1**
 - **JaCoCo 0.8.16** coverage; **SonarQube** static analysis in CI
 - **Maven 3.9.4+** with wrapper (`./mvnw`); **GitHub Actions** CI/CD
 
