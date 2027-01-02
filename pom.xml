@@ -377,6 +377,7 @@
                     <artifactId>maven-compiler-plugin</artifactId>
                     <version>3.10.1</version>
                     <configuration>
+                        <release>21</release>
                         <proc>full</proc>
                     </configuration>
                 </plugin>
@@ -543,6 +544,16 @@
                     <version>${surefire-version}</version>
                     <configuration>
                         <trimStackTrace>false</trimStackTrace>
+                        <!--
+                            org.eclipse.core.runtime is a split package (equinox.common, core.runtime, equinox.registry).
+                            All of them must be signed with the same certificate, otherwise a SecurityException
+                            "signer information does not match" is thrown. Keep the Maven Central copies only.
+                        -->
+                        <classpathDependencyExcludes>
+                            <classpathDependencyExclude>p2.eclipse.plugin:org.eclipse.equinox.common</classpathDependencyExclude>
+                            <classpathDependencyExclude>p2.eclipse.plugin:org.eclipse.core.runtime</classpathDependencyExclude>
+                            <classpathDependencyExclude>p2.eclipse.plugin:org.eclipse.equinox.registry</classpathDependencyExclude>
+                        </classpathDependencyExcludes>
                         <systemPropertyVariables>
                             <logback.configurationFile>${logback-test-config}</logback.configurationFile>
                         </systemPropertyVariables>
