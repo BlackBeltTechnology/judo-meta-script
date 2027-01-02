@@ -1,0 +1,14 @@
+[
+  {
+    "path": "model-test/src/test/model",
+    "reason": "Test data: input or expected output that tests read or compare"
+  },
+  {
+    "path": "model-test/src/test/resources/ParameterizedQueryTest",
+    "reason": "Test data: input or expected output that tests read or compare"
+  },
+  {
+    "path": "osgi-itest/src/test/resources",
+    "reason": "Test data: input or expected output that tests read or compare"
+  }
+]
